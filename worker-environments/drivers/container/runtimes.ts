@@ -13,6 +13,8 @@ export type RuntimeHost = {
   limitsMemory: boolean;
 };
 
+export type Mount = { source: string; path: string };
+
 export type NewContainer = {
   name: string;
   image: string;
@@ -20,7 +22,7 @@ export type NewContainer = {
   cpus: number;
   memoryMiB: number;
   network: "none" | "open";
-  mount?: { source: string; path: string };
+  mounts: readonly Mount[];
   /** Settings anyone may read, never a secret: a runtime stores them. */
   env: Record<string, string>;
   labels: Record<string, string>;
@@ -49,13 +51,6 @@ export interface Runtime {
   list(label: string, value: string): Promise<Found[]>;
   run(handle: string, script: string, args?: readonly string[]): Promise<Output>;
   remove(handle: string): Promise<void>;
-  /** The command line that runs a command with live streams. `names` are taken from the caller's own environment. */
-  execArgs(
-    name: string,
-    tag: string,
-    names: readonly string[],
-    command: readonly string[],
-  ): string[];
 }
 
 export type Output = { code: number; stdout: string; stderr: string };
@@ -107,9 +102,10 @@ abstract class CommandLine {
         `${name}=${value}`,
       ]),
       ...Object.entries(container.env).flatMap(([name, value]) => ["--env", `${name}=${value}`]),
-      ...(container.mount
-        ? ["--mount", `type=bind,source=${container.mount.source},target=${container.mount.path}`]
-        : []),
+      ...container.mounts.flatMap(({ source, path }) => [
+        "--mount",
+        `type=bind,source=${source},target=${path}`,
+      ]),
       ...flags,
       ...["--entrypoint", "/bin/sh"],
       container.image,
@@ -130,16 +126,6 @@ abstract class CommandLine {
 
   run(handle: string, script: string, args: readonly string[] = []): Promise<Output> {
     return call(this.name, ["exec", handle, "/bin/sh", "-c", script, "workenv", ...args]);
-  }
-
-  execArgs(name: string, tag: string, names: readonly string[], command: readonly string[]) {
-    // The shell gives a command that is missing its usual 127, where runtimes differ.
-    const script = 'cd -- "$WORKENV_WORKSPACE" && exec "$@"';
-    return [
-      ...["exec", "--interactive", "--env", `WORKENV_EXEC=${tag}`],
-      ...names.flatMap((variable) => ["--env", variable]),
-      ...[name, "/bin/sh", "-c", script, "workenv", ...command],
-    ];
   }
 }
 
