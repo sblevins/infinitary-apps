@@ -94,9 +94,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
         env:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
-      - name: Install the virtual screen
-        timeout-minutes: 10
-        run: scripts/apt-install.sh xvfb
+      - uses: ./.github/actions/linux-desktop
+      - uses: ./.github/actions/demo-encoder
       # The journey's time is the crewmate's, not the image's download.
       - name: Download the container's image
         run: '"$RUNTIME" pull docker.io/library/node:24-bookworm'
