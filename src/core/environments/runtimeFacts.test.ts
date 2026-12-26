@@ -8,43 +8,38 @@ import { refuseUncontained, runtimeFact } from "./runtimeFacts";
 // INF-18976's goal: every computer reports "its runtimes as typed facts", a missing runtime
 // "refuses the start, says what passes", and Antigravity's crewmates are refused "by name".
 
-// The app's own environment also names where installers put programs, and this computer may have a real runtime there.
-vi.mock("../hostEnv", () => ({ hostEnv: () => ({ ...process.env }) }));
-
 afterEach(() => {
   vi.useRealTimers();
-  vi.unstubAllEnvs();
 });
 
-/** A search path that holds these runtimes' programs and nothing else. */
+/** An environment whose search path holds these runtimes' programs and nothing else. */
 function installed(...names: string[]) {
   const dir = scratchDir("runtime-facts-");
   for (const name of names) {
     writeFileSync(join(dir, name), "#!/bin/sh\n");
     chmodSync(join(dir, name), 0o755);
   }
-  vi.stubEnv("PATH", dir);
+  return { PATH: dir };
 }
 
 describe("what a container runtime says of itself", () => {
   it("is ready when it answers, stopped when it fails or never answers, and missing with no program", async () => {
-    installed("podman");
-    expect(await runtimeFact("podman", async () => ({}))).toEqual({
+    const podman = installed("podman");
+    expect(await runtimeFact("podman", async () => ({}), podman)).toEqual({
       runtime: "podman",
       state: "ready",
     });
     const failed = async () => {
       throw new Error("Cannot connect to Podman");
     };
-    expect((await runtimeFact("podman", failed)).state).toBe("stopped");
+    expect((await runtimeFact("podman", failed, podman)).state).toBe("stopped");
     vi.useFakeTimers();
-    const hung = runtimeFact("podman", () => new Promise(() => {}));
+    const hung = runtimeFact("podman", () => new Promise(() => {}), podman);
     await vi.advanceTimersByTimeAsync(10_000);
     expect((await hung).state).toBe("stopped");
     vi.useRealTimers();
     const asked = vi.fn(async () => ({}));
-    installed();
-    expect((await runtimeFact("container", asked)).state).toBe("missing");
+    expect((await runtimeFact("container", asked, installed())).state).toBe("missing");
     expect(asked).not.toHaveBeenCalled();
   });
 });

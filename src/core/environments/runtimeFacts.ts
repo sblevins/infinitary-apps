@@ -15,9 +15,10 @@ const FACT_MS = 10_000;
 export async function runtimeFact(
   runtime: ContainerRuntime,
   ask: () => Promise<unknown> = () => RUNTIMES[runtime](() => hostEnv()).host(),
+  env: NodeJS.ProcessEnv = hostEnv(),
 ): Promise<RuntimeFact> {
   if (hostPlatform() === "win32") return { runtime, state: "unsupported" };
-  if (!onSearchPath(runtime, hostEnv(), hostPlatform())) return { runtime, state: "missing" };
+  if (!onSearchPath(runtime, env, hostPlatform())) return { runtime, state: "missing" };
   let limit: NodeJS.Timeout | undefined;
   const late = new Promise<"stopped">((resolve) => {
     limit = setTimeout(() => resolve("stopped"), FACT_MS);
