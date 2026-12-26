@@ -1,7 +1,7 @@
 /**
  * One press on a card of 250 calls reaches its asker as one message (INF-18817's approved plan: up to 250 waiting calls
  * share a card, and the asker hears once), so its answers share one length: `MESSAGE_EXCERPT_LIMIT` (`src/core/overflow.ts`)
- * for a crewmate that can open a file, one whole tool answer for the first mate, whose crewmate can, and eight where no file can help. The answers are a server's as the service hands them on, fenced as outside words.
+ * for a crewmate that can open a file, a crewmate's whole tool answer for the first mate, whose crewmate can, and eight where no file can help. The answers are a server's as the service hands them on, fenced as outside words.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";

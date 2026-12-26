@@ -248,11 +248,11 @@ A crewmate that can open the app's files holds 10,000 characters of them (`MESSA
 and each other answer is named by its length and the file that holds it.
 The first mate opens no file,
 but a crewmate it starts does,
-so it holds 50,000 (`ANSWER_WHOLE_MAX_CHARACTERS`),
-as much as one tool answer,
+so it holds 50,000,
+the length a crewmate's tool answer arrives whole at (`ANSWER_WHOLE_MAX_CHARACTERS`),
 and each other answer is named the same way.
-`read_more` cannot page them:
-it reads only what the first mate's own tools answered.
+That is shorter than its own tool answers may be,
+since `read_more` pages those and never a wake.
 An unsafe data reader,
 a crewmate whose task runs on another computer,
 and words kept only for some days ("Data from outside") hold 400,000 characters (`UNFILED_ANSWERS_MAX`),

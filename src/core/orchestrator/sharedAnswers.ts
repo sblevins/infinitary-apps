@@ -8,7 +8,7 @@ const CALL_ANSWER_TAG = "call-answer";
 
 /**
  * What one message holds of answers no file can stand in for: eight answers,
- * each as long as one tool answer reaches its model whole.
+ * each as long as a crewmate's tool answer arrives whole at.
  */
 export const UNFILED_ANSWERS_MAX = 8 * ANSWER_WHOLE_MAX_CHARACTERS;
 
@@ -22,9 +22,9 @@ export type AnswerAsker = "crewmate" | "elsewhere" | "reader" | "firstmate";
 
 /**
  * What one message holds of answers that can go to a file instead. The first
- * mate reaches a file only through a crewmate it starts, so it is told as
- * much as one tool answer brings it: `read_more` pages only what its own
- * tools answered, kept in memory, never a wake.
+ * mate's own tool answers may be longer (docs/claude-client.md, "Paged first
+ * mate answers"), but `read_more` pages only those, never a wake, so a wake
+ * stops at a crewmate's whole answer: a crewmate it starts can open the rest.
  */
 const FILED_ANSWERS_MAX: Partial<Record<AnswerAsker, number>> = {
   crewmate: MESSAGE_EXCERPT_LIMIT,
