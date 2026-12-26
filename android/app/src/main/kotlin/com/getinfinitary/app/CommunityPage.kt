@@ -30,7 +30,7 @@ import com.getinfinitary.kit.PhoneCommunityPage
 import kotlinx.coroutines.launch
 
 /**
- * Settings → Community on the phone, the iPhone's `PhoneCommunityView` (docs/android.md, "Community"): the runbooks and
+ * Settings → Community on the phone, the iPhone's `PhoneCommunityView` (docs/android/community.md): the runbooks and
  * panels people share, each kind its own section with Add, then the project's pages. Add has the computer raise the item's
  * consent card, which `add`'s owner shows on Home; Update and Remove stay in a computer's window. `changes` is off while
  * this phone may only read or its computer is out of reach.

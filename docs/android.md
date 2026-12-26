@@ -607,13 +607,6 @@ as on the iPhone.
 Every row, button, switch and choice is a keyboard stop: the arrows and Tab move among them, Enter or Space presses one, the left and right arrows step a choice, its options stacked one a line at a large text size or not, an automation's Right reaches its button, and Escape or Back goes back one page.
 `PhoneSettingsTest` checks, on a real session over a stand-in computer, that a phone that may only read or is out of reach sends no change from any page, and that each page keeps its last reading out of reach; the settings-pages journey drives the pages on a home that holds accounts, rules, usage, projects and runbooks (`tests/helpers/phoneSettings.ts`), on a phone and the tablet.
 
-#### Community
-
-Community is the last row under First mate, the iPhone's page (`docs/ios.md`, "Community"): the runbooks and panels people share with a search and Add, then GitHub, Discord and X (`PhoneCommunity`, `CommunityPage.kt`).
-Add closes Settings and shows the computer's consent card on Home once that card has reached the phone, unless the person left the page first.
-Each link opens in the phone's browser with no computer in reach.
-`PhoneCommunityTest` checks, on a real session over a stand-in computer, that a phone that may only read, is out of reach or is joined to a computer too old for the list sends no add.
-
 #### Google in Settings
 
 Settings → Integrations has the computer's Google row, the iPhone's (`docs/ios.md`, "Google in Settings"): who is signed in there, the person's own client set up from its file, Google's notice before anything is asked, Sign in, the client's states with Google Cloud's steps, and Sign out (`PhoneGoogle`, `GoogleSection.kt`).

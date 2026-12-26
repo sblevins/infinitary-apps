@@ -25,7 +25,7 @@ import java.util.regex.Pattern
  * The `settings-pages` part (scripts/android-test-plan.ts), what the iPhone's `testSettingsPages` checks: Settings shows
  * the computer's Projects, Intelligence, Runbooks, Usage and Automation in the computer's own words (docs/android.md,
  * "Settings pages in the computer's words"), with the changes the phone may make, and signing in, making, changing and
- * deleting stay on the computer. Community (docs/android.md, "Community") lists the runbooks and panels people share,
+ * deleting stay on the computer. Community (docs/android/community.md) lists the runbooks and panels people share,
  * whose Add raises the computer's consent card here, and the project's own pages, which need no computer.
  *
  * Data: the test home starts on the Settings data (`tests/helpers/phoneSettings.ts`): four accounts, the allowance

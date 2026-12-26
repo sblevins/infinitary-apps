@@ -39,7 +39,7 @@ val PhoneSession.communityHome: CommunityHome
     }
 
 /**
- * Settings → Community on the phone, the iPhone kit's `PhoneCommunity` (docs/android.md, "Community"): what people share,
+ * Settings → Community on the phone, the iPhone kit's `PhoneCommunity` (docs/android/community.md): what people share,
  * read from the computer, and the project's own pages, which need no computer. The computer's own script answers the page
  * as it answers the others. Unlike them, this page builds out of reach and with no answer at all, so its links always
  * show, and it asks for the list only once it is opened, since the ask may reach the public list on GitHub. Every member
