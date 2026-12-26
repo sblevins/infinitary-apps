@@ -143,7 +143,7 @@ When the home itself moves onto a computer that already ran one of its tasks, th
 
 ## The kit on every change
 
-`worker-environments.yml` runs the kit on Docker and Podman for each change to the standard, the host or a driver (`docs/testing/own-files-checks.md`).
+`worker-environments.yml` runs the kit on Docker and Podman for each change to the standard, the host, a driver or the app's use of them (`docs/testing/own-files-checks.md`).
 GitHub's Macs cannot start a virtual machine, so a change to the container driver or the kit also runs it on Apple `container`, on a Mac whose `container` service is running:
 
 ```sh
@@ -151,6 +151,19 @@ node worker-environments/kit/run.ts -- node "$PWD/worker-environments/drivers/co
 ```
 
 The kit makes its environments under an owner of its own, and destroys them when it ends.
+
+### The container journey
+
+The same workflow runs `tests/containers/task-container.spec.ts` on Docker and on Podman:
+the real app opens a crewmate's container, its command, commit, push, page and stop run inside, and closing its task removes that container and no other.
+The journey suite's machines have no container runtime, so it has a configuration of its own, and `INFINITARY_CONTAINER_RUNTIME` names the runtime.
+A change to the container driver also runs it on Apple `container`, after `pnpm build`:
+
+```sh
+INFINITARY_CONTAINER_RUNTIME=container pnpm exec playwright test -c playwright.containers.config.ts
+```
+
+### Every order
 
 The rules that must hold in every order of events are bounded checks:
 `tests/worker-environments/` drives the real container driver over a runtime kept in memory,

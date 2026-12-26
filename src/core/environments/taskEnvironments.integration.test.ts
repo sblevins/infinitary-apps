@@ -241,6 +241,8 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
     await environments().open(task("closed"));
     await environments().open(task("open"));
     const [left, stays] = [...computer.containers.keys()];
+    // The real driver's record of its containers, which this one keeps in memory.
+    mkdirSync(join(root, "state", RUNTIME));
     // The test's own computer has no Docker program, which the facts look for first.
     mkdirSync(join(root, "bin"));
     writeFileSync(join(root, "bin", RUNTIME), "");
@@ -254,6 +256,28 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
     }
     expect(left).toBeDefined();
     expect([...computer.containers.keys()]).toEqual([stays]);
+  });
+
+  // INF-18976's check run: Podman's answer left a store in a fresh home folder at every start.
+  it("asks no runtime at a start on a computer whose tasks have used none", async () => {
+    const asked: string[] = [];
+    const here = environments({
+      hostOf: (runtime) => {
+        asked.push(runtime);
+        throw new Error("no runtime was used");
+      },
+    });
+    mkdirSync(join(root, "bin"));
+    for (const runtime of ["docker", "podman", "container"])
+      writeFileSync(join(root, "bin", runtime), "", { mode: 0o755 });
+    const path = process.env.PATH;
+    process.env.PATH = `${join(root, "bin")}:${path}`;
+    try {
+      await here.sweep(() => false);
+    } finally {
+      process.env.PATH = path;
+    }
+    expect(asked).toEqual([]);
   });
 
   it("holds its size in the line once, from before it starts until its close", async () => {

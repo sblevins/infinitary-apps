@@ -387,10 +387,13 @@ export class TaskEnvironments {
   /**
    * Destroys what this app's closed tasks left, such as a container whose
    * runtime did not answer its close. `isOpen` is asked for each one just
-   * before, so a task that opens meanwhile keeps its own.
+   * before, so a task that opens meanwhile keeps its own. A runtime no task
+   * here has used is not asked: Podman's first answer makes a store of its own
+   * in the person's home folder.
    */
   async sweep(isOpen: (taskId: string) => boolean): Promise<void> {
     for (const runtime of CONTAINER_RUNTIMES) {
+      if (!existsSync(join(this.#options.stateDir, runtime))) continue;
       if ((await this.fact(runtime)).state !== "ready") continue;
       const host = this.#host(runtime);
       for (const { id } of await host.list()) {
