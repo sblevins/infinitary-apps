@@ -7,8 +7,8 @@ import type { WriteAskSent } from "./githubGateway";
 const CALL_ANSWER_TAG = "call-answer";
 
 /**
- * What one message holds of answers its asker could not open a file for:
- * eight answers, each as long as one tool answer reaches its model whole.
+ * What one message holds of answers no file can stand in for: eight answers,
+ * each as long as one tool answer reaches its model whole.
  */
 export const UNFILED_ANSWERS_MAX = 8 * ANSWER_WHOLE_MAX_CHARACTERS;
 
@@ -19,6 +19,17 @@ export const UNFILED_ANSWERS_MAX = 8 * ANSWER_WHOLE_MAX_CHARACTERS;
  * copy, or the `firstmate`, which has no file reads.
  */
 export type AnswerAsker = "crewmate" | "elsewhere" | "reader" | "firstmate";
+
+/**
+ * What one message holds of answers that can go to a file instead. The first
+ * mate reaches a file only through a crewmate it starts, so it is told as
+ * much as one tool answer brings it: `read_more` pages only what its own
+ * tools answered, kept in memory, never a wake.
+ */
+const FILED_ANSWERS_MAX: Partial<Record<AnswerAsker, number>> = {
+  crewmate: MESSAGE_EXCERPT_LIMIT,
+  firstmate: ANSWER_WHOLE_MAX_CHARACTERS,
+};
 
 /** The asker a crewmate's task is, from its record. */
 export function askerOf(
@@ -35,8 +46,8 @@ export function askerOf(
  * One click can answer 250 calls and its asker hears of them in one message,
  * so the answers of a message that names several share one length, the oldest
  * first. An answer rides whole or not at all: a cut could part a fence's
- * closing mark from the outside words it ends. One its asker can open a file
- * for goes there past a message's excerpt length. Any other stays whole up to
+ * closing mark from the outside words it ends. One a file can hold for its
+ * asker goes there past `FILED_ANSWERS_MAX`. Any other stays whole up to
  * `UNFILED_ANSWERS_MAX`, since asking again could put a call the captain
  * already approved before them a second time. Words kept only for some days
  * (docs/task-retention.md, "Words from outside") go to no file: the pass that
@@ -52,7 +63,7 @@ export function sharedAnswers<T extends { sent: WriteAskSent }>(
   return outcomes.map((one) => {
     const { answer, dated } = one.sent;
     if (answer === undefined) return one;
-    const most = asker === "crewmate" && !dated ? MESSAGE_EXCERPT_LIMIT : UNFILED_ANSWERS_MAX;
+    const most = (dated ? undefined : FILED_ANSWERS_MAX[asker]) ?? UNFILED_ANSWERS_MAX;
     if (held + answer.length <= most) {
       held += answer.length;
       return one;
@@ -64,7 +75,7 @@ export function sharedAnswers<T extends { sent: WriteAskSent }>(
 function leftOut(sent: WriteAskSent, answer: string, asker: AnswerAsker): string {
   // i18n-exempt: served to the model that asked for the call, which reads English
   const lead = `Its answer, ${answer.length} characters, is left out: this message already holds as many characters of answers as it takes.`;
-  if (!sent.dated && (asker === "crewmate" || asker === "firstmate")) {
+  if (!sent.dated && FILED_ANSWERS_MAX[asker] !== undefined) {
     const file = answerFile(answer);
     return asker === "crewmate"
       ? // i18n-exempt: served to the model that asked for the call, which reads English

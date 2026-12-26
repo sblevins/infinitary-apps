@@ -246,14 +246,19 @@ each whole or left out (`sharedAnswers`,
 `src/core/orchestrator/sharedAnswers.ts`).
 A crewmate that can open the app's files holds 10,000 characters of them (`MESSAGE_EXCERPT_LIMIT`),
 and each other answer is named by its length and the file that holds it.
+The first mate opens no file,
+but a crewmate it starts does,
+so it holds 50,000 (`ANSWER_WHOLE_MAX_CHARACTERS`),
+as much as one tool answer,
+and each other answer is named the same way.
+`read_more` cannot page them:
+it reads only what the first mate's own tools answered.
 An unsafe data reader,
-the first mate,
 a crewmate whose task runs on another computer,
 and words kept only for some days ("Data from outside") hold 400,000 characters (`UNFILED_ANSWERS_MAX`),
-since their asker can open no such file.
+since no file can stand in for them.
 Past that the message names the answer's length and the way its asker has:
 `web_read` of the same address for a reader's web page,
-a crewmate to open the file for the first mate,
 and a new call that only reads for the rest.
 An agent changes a call that still waits by asking again with `replaces`,
 naming its own waiting call of the same connection and action (`replaceableCall`):

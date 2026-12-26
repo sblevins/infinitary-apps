@@ -1,7 +1,7 @@
 /**
  * One press on a card of 250 calls reaches its asker as one message (INF-18817's approved plan: up to 250 waiting calls
  * share a card, and the asker hears once), so its answers share one length: `MESSAGE_EXCERPT_LIMIT` (`src/core/overflow.ts`)
- * for an asker that can open a file, and what eight whole tool answers hold for one that cannot. The answers are a server's as the service hands them on, fenced as outside words.
+ * for a crewmate that can open a file, one whole tool answer for the first mate, whose crewmate can, and eight where no file can help. The answers are a server's as the service hands them on, fenced as outside words.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -18,6 +18,7 @@ const ROWS = 250;
 /** What one message holds of answers, as docs/integrations.md states it. */
 const SHARED = 10_000;
 const UNFILED = 400_000;
+const FIRSTMATE = 50_000;
 
 let dir = "";
 beforeEach(() => {
@@ -124,16 +125,18 @@ describe("the answers of one press on 250 calls", () => {
     },
   );
 
-  // Past eight whole answers, each asker is told the way it has.
-  const nine = (over: Partial<WriteAskSent> = {}) =>
+  // Eight answers fill the length exactly; the ninth is named by the way its asker has.
+  const nine = (most: number, over: Partial<WriteAskSent> = {}) =>
     Array.from({ length: 9 }, (_, n) => ({
       id: `ask-${n}.`,
-      sent: sent({ answer: long(n, UNFILED / 8), ...over }),
+      sent: sent({ answer: long(n, most / 8), ...over }),
     }));
+  const again = "ask Club desk again with a new call that only reads";
   it.each([
     {
       who: "a reader's page",
       asker: "reader",
+      most: UNFILED,
       of: Array.from({ length: 9 }, (_, n) => page(n, UNFILED / 8)),
       way: "web_read, which opens it at once now",
       files: 0,
@@ -141,28 +144,39 @@ describe("the answers of one press on 250 calls", () => {
     {
       who: "a reader's call",
       asker: "reader",
-      of: nine(),
-      way: "ask Club desk again with a new call that only reads",
+      most: UNFILED,
+      of: nine(UNFILED),
+      way: again,
       files: 0,
     },
     {
-      who: "a dated answer",
-      asker: "crewmate",
-      of: nine({ dated: true }),
-      way: "ask Club desk again with a new call that only reads",
+      who: "a call from another computer",
+      asker: "elsewhere",
+      most: UNFILED,
+      of: nine(UNFILED),
+      way: again,
+      files: 0,
+    },
+    {
+      who: "the first mate's dated call",
+      asker: "firstmate",
+      most: UNFILED,
+      of: nine(UNFILED, { dated: true }),
+      way: again,
       files: 0,
     },
     {
       who: "the first mate's call",
       asker: "firstmate",
-      of: nine(),
+      most: FIRSTMATE,
+      of: nine(FIRSTMATE),
       way: "start a crewmate whose brief names that file",
       files: 1,
     },
-  ] as const)("names the way to read $who past the larger length", ({ asker, of, way, files }) => {
+  ] as const)("names the way to read $who past its length", ({ asker, most, of, way, files }) => {
     const words = told(of, asker);
-    for (let n = 0; n < 8; n++) expect(words).toContain(long(n, UNFILED / 8));
-    expect(words).not.toContain(long(8, UNFILED / 8));
+    for (let n = 0; n < 8; n++) expect(words).toContain(long(n, most / 8));
+    expect(words).not.toContain(long(8, most / 8));
     expect(words).toContain(way);
     const kept = readdirSync(dir).map((name) => join(dir, name));
     expect(kept).toHaveLength(files);
