@@ -27,6 +27,7 @@ import { planItemStateSchema } from "@shared/taskPlan";
 import { cutText, cutTextEnd } from "@shared/textCut";
 import { z } from "zod";
 import { bridgedToolFromShellCommand } from "../axi/appToolRegistry";
+import { lineCalls } from "../axi/lineCalls";
 import { APP_COMMAND_TOOL_NAME, runsTaskCommand, taskCommandShown } from "../axi/names";
 import { redactObserveText } from "../observe/redact";
 import { CAPTAIN_MESSAGE_OPENINGS, CAPTAIN_WORDS_HEAD } from "../orchestrator/captainWakes";
@@ -831,11 +832,36 @@ export function transcriptLines(
         return;
       }
       if (message.role === "assistant") {
-        for (const line of kept.assistant(message, id, at, worktree, () =>
-          assistantLines(message, id, at, worktree),
-        )) {
-          // A call's line is named by its call's id, cut short.
-          if (line.kind === "tool") calls.set(line.id, lines.length);
+        const content = Array.isArray(message.content) ? (message.content as JsonRecord[]) : [];
+        let words = "";
+        const flush = (part: number) => {
+          const said = words.trim();
+          words = "";
+          if (said) {
+            lines.push({
+              kind: "said",
+              id: `${id}#${part}`,
+              at,
+              text: bounded(redactObserveText(said)),
+            });
+          }
+        };
+        content.forEach((part, partIndex) => {
+          if (part.type === "text" && typeof part.text === "string") {
+            words += `${words ? "\n\n" : ""}${part.text}`;
+            return;
+          }
+          if (part.type !== "toolCall" || typeof part.name !== "string") return;
+          flush(partIndex);
+          const callId = typeof part.id === "string" && part.id ? part.id : `${id}#${partIndex}`;
+          const args = (
+            part.arguments && typeof part.arguments === "object" ? part.arguments : {}
+          ) as JsonRecord;
+          const { blocks, others } = blocksOf(part.name, args, `${id}#${partIndex}`, at);
+          lines.push(...blocks);
+          if (blocks.length > 0 && !others) return;
+          const line = callLine(part.name, args, shortCallId(callId), at, worktree);
+          calls.set(callId, line);
           lines.push(line);
         }
         return;
@@ -1231,6 +1257,28 @@ function placeByTime(lines: CrewLine[], line: CrewLine): void {
   const at = lines.findIndex((other) => other.at > line.at);
   if (at < 0) lines.push(line);
   else lines.splice(at, 0, line);
+}
+
+/**
+ * The blocks a call reads as, and whether it did anything else, which the call's own line then
+ * shows. A crewmate runs the app's tools as commands, several to a line; a session from before
+ * holds them as calls of the tools themselves.
+ */
+function blocksOf(
+  name: string,
+  args: JsonRecord,
+  id: string,
+  at: number,
+): { blocks: CrewLine[]; others: boolean } {
+  const line =
+    carriesCommand(name) && typeof args.command === "string"
+      ? lineCalls(args.command)
+      : { calls: [{ tool: name, args }], others: false };
+  const blocks = line.calls.flatMap(({ tool, args: fields }, index) => {
+    const block = blockLine(tool, fields, index === 0 ? id : `${id}.${index}`, at);
+    return block ? [block] : [];
+  });
+  return { blocks, others: line.others || blocks.length < line.calls.length };
 }
 
 /** A call to one of the app's own tools that reads as a block, or null for an ordinary call. */
