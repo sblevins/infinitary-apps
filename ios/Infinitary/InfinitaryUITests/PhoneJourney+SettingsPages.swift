@@ -555,12 +555,7 @@ extension PhoneJourney {
 
     /// As `settingsKeeps`, for a change the computer finishes after the phone has shown its answer.
     private func settingsHolds(_ path: String, _ expected: String, file: StaticString = #filePath, line: UInt = #line) async throws {
-        let deadline = Date().addingTimeInterval(30)
-        var kept = try await settingsHeld(path)
-        while kept != expected, Date() < deadline {
-            try await Task.sleep(for: .milliseconds(250))
-            kept = try await settingsHeld(path)
-        }
+        let kept = try await readPhoneUntil(30, read: { try await settingsHeld(path) }, until: { $0 == expected })
         XCTAssertEqual(kept, expected, path, file: file, line: line)
     }
 
