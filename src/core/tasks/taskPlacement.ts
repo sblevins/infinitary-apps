@@ -1028,9 +1028,10 @@ export class TaskPlacement {
   /**
    * Where a starting task's commands run, saved with it: once it began it
    * keeps this answer, whatever its project says by then, since its folder
-   * and its container were made for that one.
+   * and its container were made for that one. A queued task's claim settled
+   * it already (`TaskStarts.claimForDispatch`); this settles any other start.
    */
-  settleRunsIn(id: string, repo: Pick<RepoView, "kind" | "runsIn"> | undefined): RunsIn {
+  settleRunsIn(id: string, repo: Partial<Pick<RepoView, "kind" | "runsIn">> | undefined): RunsIn {
     return this.writer.write(() => {
       const record = this.writer.mustGet(id);
       const runsIn = runsInOf(record, repo);
