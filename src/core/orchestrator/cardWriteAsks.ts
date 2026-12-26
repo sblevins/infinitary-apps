@@ -9,8 +9,9 @@ import type { WriteAskSent } from "./githubGateway";
 import {
   askCall,
   listedOn,
+  type TakenCard,
   waitingIntegrationAsks,
-  writeAnsweredFacts,
+  writeAnsweredOf,
   writeSentSaid,
 } from "./integrationAsks";
 
@@ -47,29 +48,10 @@ export class CardWriteAsks {
   }
 
   /**
-   * A share the app quit in the middle of has no outcome and no one left to
-   * hear of it: at the start its crewmate is told once that it stopped, and
-   * finishes it under the same click (docs/listing-share.md, "Stopped partway").
-   */
-  tellCutShares(taskId: string): void {
-    const { delivery } = this.core.options.tasks;
-    for (const ask of this.core.options.tasks.get(taskId)?.delivery?.writeAsks ?? []) {
-      if (!("share" in ask) || !ask.share || ask.sentAt === undefined || ask.outcome) continue;
-      // i18n-exempt: served to the crewmate as a write-answered outcome
-      const outcome = { kind: "unknown" as const, why: "the app closed while it was publishing" };
-      delivery.recordWriteAskOutcome(taskId, ask.id, outcome);
-      this.tellWriteAnswered(taskId, undefined, [
-        {
-          id: ask.id,
-          sent: { ok: false, ask, call: shareCall(ask.share), place: ask.place, outcome },
-        },
-      ]);
-    }
-  }
-
-  /**
-   * What the captain's click on a crewmate's integration approval card takes,
-   * in the same write that resolves the card (`CardActions.act`), so a stop
+   * What the captain's click on an integration approval card takes - a
+   * crewmate's, or the first mate's or a panel's, whose asks wait on the row
+   * the host filed for the card (`taskId`) - in the same write that resolves
+   * the card (`CardActions.act`), so a stop
    * after the click never leaves its rows sendable again: every ask the card
    * listed, oldest first, one the captain unticked refused in the app's
    * words. A reader's offer row on the card is taken like any other row: its
@@ -96,9 +78,14 @@ export class CardWriteAsks {
       // answer runs: a stop before then, or the capped list dropping the
       // taken row first, would lose it, and a decision model could then
       // screen what the captain declined (docs/integrations.md).
+      // The first mate's and a panel's own Not now is answered as it is sent
+      // (`IntegrationsService.sendTaken`).
       const why = notAllowed.includes(id)
         ? NOT_ALLOWED_WHY
-        : choice === "deny" && "ask" in took && took.ask.kind === "integration"
+        : choice === "deny" &&
+            "ask" in took &&
+            took.ask.kind === "integration" &&
+            took.ask.by === undefined
           ? NOT_NOW_WHY
           : undefined;
       if (why && "ask" in took) {
@@ -237,17 +224,7 @@ export class CardWriteAsks {
       .steerCrewmate(
         taskId,
         {
-          facts: {
-            ...writeAnsweredFacts(first.id, first.sent),
-            ...(rest.length > 0
-              ? {
-                  also: rest.map((one) => {
-                    const { kind: _kind, ...facts } = writeAnsweredFacts(one.id, one.sent);
-                    return facts;
-                  }),
-                }
-              : {}),
-          },
+          facts: writeAnsweredOf(first, rest),
           once: `write-answered:${first.id}`,
         },
         "captain",
@@ -258,10 +235,3 @@ export class CardWriteAsks {
       });
   }
 }
-
-/** What a click on an integration approval card took, before any of it runs. */
-export type TakenCard = {
-  ids: string[];
-  outcomes: { id: string; sent: WriteAskSent }[];
-  taken: { id: string; taken: IntegrationAskTaken }[];
-};

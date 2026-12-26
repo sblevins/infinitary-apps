@@ -742,6 +742,7 @@ cardAntigravityOwnFolderBodyThere	account,where
 cardAntigravityOwnFolderKeeps	account	
 cardAntigravityOwnFolderKeepsThere	account	
 cardAntigravityOwnFolderMoved		
+cardAskChanged		
 cardAskNoticeAskAgain		
 cardAskNoticeCardRefused		
 cardAskNoticeClosedCard	title	
@@ -751,6 +752,7 @@ cardAskNoticeLeaveIt
 cardAskNoticeNothingSeen		
 cardAskNoticeQuoteLabel	time	
 cardAskNoticeTitle		
+cardAskShowAll	count	count
 cardAskedAutomation		
 cardAskedChoseOn	card	
 cardAskedFrom	key	
@@ -763,8 +765,14 @@ cardAskedYouAsked
 cardAskedYouChose		
 cardAskedYouReplied		
 cardAskedYouSaid		
+cardAsksCrewmateHow		
+cardAsksCrewmateLead	place,task	
+cardAsksFirstmateHow		
+cardAsksFirstmateLead	place	
 cardAsksMoreHow		
 cardAsksMoreWaiting	count	count
+cardAsksPanelHow		
+cardAsksPanelLead	panel,place	
 cardBodyDrawingsOff		
 cardBodyFailed		
 cardBodyFrameTitle	title	

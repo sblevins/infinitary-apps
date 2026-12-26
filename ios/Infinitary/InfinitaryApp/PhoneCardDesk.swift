@@ -22,6 +22,9 @@ struct PhoneCardSide: Equatable {
     /// INF-2565, the captain: "i don't think we should auto flip". A revision gives the card a new offer, so its pane is
     /// built again to draw the new body; the side it shows and the thread it has read live here and outlast that.
     var side = PhoneCardSide()
+    /// How far the face was scrolled from its top, and the offer it showed: a revision builds the pane again, whose face
+    /// goes back to this place once its body is as tall (`PhoneCardPane.keepPlace`). Unobserved: nothing draws from it.
+    @ObservationIgnored var place: (offer: String, fromTop: Double)?
     /// INF-5608 piece 2: the field's photos, kept here past the pane, so a refused press brings them back to it.
     var photos: [PhonePhoto] = []
     /// How much of the pane is built. The card underneath the deck builds one part at a turn of the run loop, so no turn
@@ -120,7 +123,7 @@ struct PhoneVoiceScroll: Equatable {
 
     /// A card off the stack comes back on its face.
     func turnBack(except ids: Set<String>) {
-        for (id, desk) in desks where !ids.contains(id) { desk.side = PhoneCardSide() }
+        for (id, desk) in desks where !ids.contains(id) { desk.side = PhoneCardSide(); desk.place = nil }
     }
 }
 
