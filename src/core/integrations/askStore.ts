@@ -71,6 +71,8 @@ export type IntegrationAskSent = {
   place: string;
   outcome: WriteAskOutcome;
   answer?: string;
+  /** The answer holds words kept only for some days (`keptLabelOf`), so no file may keep it. */
+  dated?: true;
   /** The captain's Allow for the rest of this task this click kept (INF-2993). */
   allowance?: IntegrationAllowance;
 };

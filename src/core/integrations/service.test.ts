@@ -884,6 +884,7 @@ describe("per-action approval (INF-950)", () => {
     expect(held.card).toBe(`integration-ask-${kept[0]?.id}`);
     const sent = await service.sendTaken("host-row", { ask: kept[0]! }, "once");
     expect(sent).toMatchObject({ ok: true, place: "Notes" });
+    expect(sent).not.toHaveProperty("dated");
     expect(f.binding.call).toHaveBeenCalledWith("mcp-notes", "add_note", call, firstmate);
     expect(service.view().integrations[0]?.actions[1]?.rule).toBe("ask");
     service.setRule("mcp-notes", "add_note", true);

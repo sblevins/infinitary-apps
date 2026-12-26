@@ -890,7 +890,10 @@ export class IntegrationsService {
       ? done({ kind: "unknown", why: answer.text })
       : answer.refused
         ? done({ kind: "refused", why: answer.text })
-        : done({ kind: "ran" }, answer.text);
+        : {
+            ...done({ kind: "ran" }, answer.text),
+            ...(keptLabelOf(row) === undefined ? {} : { dated: true as const }),
+          };
     return allowance ? { ...sent, allowance } : sent;
   }
 

@@ -8,6 +8,7 @@ What changed for the first mate:
 
 - `use_integration`'s description says that its waiting calls to one connection share one card, and that their outcomes arrive once.
 - `use_integration` takes `replaces`, the ask id of its own waiting call of the same connection and action: the new call takes that row's place, and the earlier version never runs. A `replaces` that names no such call is refused with nothing kept or sent, and the refusal says to leave it out to ask for one more row.
+- The `write-answered` wake says each call's outcome whole. Its answers share 10,000 characters, oldest first (`sharedAnswers`); one that does not fit is replaced by its length and where to read it. A crewmate's steer does the same.
 
 What changed for a crewmate: the same `replaces`, on `infinitary-integrations-axi call --replaces` and on an unsafe data reader's `use_integration`.
 

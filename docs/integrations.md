@@ -201,7 +201,8 @@ and the card is revised in place to list every waiting ask on it,
 in the order they arrived,
 marking the rows that joined in that revision;
 earlier ticks,
-texts the captain opened and the reading place stay.
+texts the captain opened,
+the row a step from the keyboard goes on from and the reading place stay.
 A first mate's or a panel's ask that joins is kept on the open card's own row, whose title follows the card's.
 A place's own question ("Google") never joins and always has its own card.
 Each row leads with the ask's action and its exact input,
@@ -238,6 +239,14 @@ a steer for a crewmate,
 a wake for the first mate,
 while a panel hears of each of its rows,
 an unticked one as declined (`IntegrationAsks.answerHostCard`).
+A message that names several outcomes says each one whole,
+while their answers share 10,000 characters (`MESSAGE_EXCERPT_LIMIT`),
+oldest first (`sharedAnswers`,
+`src/core/orchestrator/sharedAnswers.ts`):
+an answer past what is left is replaced whole by its length and the file that holds it,
+or,
+for words kept only for some days ("Data from outside"),
+by its length and the place to read it at.
 An agent changes a call that still waits by asking again with `replaces`,
 naming its own waiting call of the same connection and action (`replaceableCall`):
 the new call keeps the row's id,

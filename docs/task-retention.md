@@ -472,7 +472,12 @@ The Settings purge removes these files with the rest of the folder (next section
 ## Long texts in the overflow folder
 
 A text past its limit is cut where it is shown to an agent, with a pointer to its whole copy in `overflow/` (`capWithOverflow` and `overflowFilePath` in `src/core/overflow.ts`):
-reports, command output, pasted text, message excerpts and plan cards.
+reports,
+command output,
+pasted text,
+message excerpts,
+plan cards and the answers a message about one click on several calls has no room for (`sharedAnswers.ts`),
+except words from outside kept only for some days.
 A saved conversation can name such a file at any age, so nothing but the crew status report pass above removes one outside a purge.
 Words from outside in one are replaced in place once due ("Words from outside" below).
 
