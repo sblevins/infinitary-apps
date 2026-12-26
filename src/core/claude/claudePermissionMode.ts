@@ -36,6 +36,12 @@ export type ClaudeModePolicy = {
    * reaches the app too, and the tool is served alike.
    */
   sandboxesCommands?: true;
+  /**
+   * `env.CLAUDE_CODE_SHELL_PREFIX`: the client puts a tier's `env` over the
+   * one it was started with, so its commands go through the policy's program
+   * and never the app's, which is a container's only way in.
+   */
+  shellPrefix?: true;
 };
 
 /** One command hook as the managed tier and an organization's policy both name it. */
@@ -110,6 +116,10 @@ export function claudeModePolicy(effective: Settings | undefined): ClaudeModePol
   const sandbox = (
     settings.sandbox && typeof settings.sandbox === "object" ? settings.sandbox : {}
   ) as Record<string, unknown>;
+  const env = (settings.env && typeof settings.env === "object" ? settings.env : {}) as Record<
+    string,
+    unknown
+  >;
   return {
     bypassOff: permissions.disableBypassPermissionsMode === "disable",
     autoOff: permissions.disableAutoMode === "disable" || settings.disableAutoMode === "disable",
@@ -119,6 +129,7 @@ export function claudeModePolicy(effective: Settings | undefined): ClaudeModePol
     ...(sandbox.enabled === true && sandbox.allowUnsandboxedCommands === false
       ? { sandboxesCommands: true as const }
       : {}),
+    ...(env.CLAUDE_CODE_SHELL_PREFIX ? { shellPrefix: true as const } : {}),
   };
 }
 

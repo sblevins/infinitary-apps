@@ -3,6 +3,7 @@ import { delimiter, join } from "node:path";
 import { CREW_ENTER_ENV, CREW_SHELL_PATH_ENV, CREW_SHELL_PROGRAM } from "../axi/names";
 import { hostPlatform } from "../platform";
 import type { TaskShell } from "../session/session";
+import type { ClaudeModePolicy } from "./claudePermissionMode";
 
 /**
  * A Claude crewmate's shell commands run through the app's crew shell
@@ -63,6 +64,18 @@ export function withCrewShell(
 // i18n-exempt: why a session did not open, said to the first mate
 const NO_WAY_IN =
   "This task's commands run in a container, and Infinitary's shell program for the Claude client is not available here, so its session did not open.";
+
+/** Refuses a container's task a client whose managed policy runs its commands through a program of its own. */
+export function refusePolicyPrefix(
+  shell: Pick<TaskShell, "enter"> | undefined,
+  policy: Pick<ClaudeModePolicy, "shellPrefix">,
+): void {
+  if (shell?.enter && policy.shellPrefix) throw new Error(POLICY_PREFIX);
+}
+
+// i18n-exempt: why a session did not open, said to the first mate
+const POLICY_PREFIX =
+  "A Claude Code policy on this computer runs every command through its own program (CLAUDE_CODE_SHELL_PREFIX), so this task's commands could not enter its container. Start this task with another provider's model, or set its project to run in a working copy.";
 
 /** The shell the Claude client picks first for its commands, in its own order. */
 function crewClientShell(
