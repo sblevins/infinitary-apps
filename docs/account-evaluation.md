@@ -1386,8 +1386,12 @@ It also runs a live case through the production Antigravity session over the pro
 `scripts/evals/containedCrew.ts` runs five of those six kinds, three times each, with the crewmate's commands in a real container (`docs/worker-environments.md`, "In the app").
 Select it with `--module scripts/evals/containedCrew.ts --arm commands` and a Claude or Pi builder; Antigravity's crewmates cannot enter a container, and the largest tool's kind is its own.
 `INFINITARY_CONTAINER_RUNTIME` names the runtime (`docker` when unset), which must be running and holds the default image before the run.
-Each case opens its session through the app's own `containedOpen`: its shell runs in a container of its own, its app commands ride `app_command` over the case's task channel, and the case's end destroys the container.
+Each case opens its session through the app's own `containedOpen`:
+its shell runs in a container of its own,
+its app commands ride `app_command` over the case's task channel,
+and the case's end destroys the container.
 The git endpoint it opens with refuses every request, since no case has a remote.
+A computer that only runs work has no accounts in its own profile: `seedCrewLogin` (`scripts/bench/crewLogin.ts`) gives an empty folder the one login the crewmate's client already runs on, for `--user-data` to name.
 A sheet's ceilings are 300 requests and 30 million input tokens, within each case's own limits above.
 `node scripts/evals/antigravity-crew-score.ts RUN_DIR` scores it; its `largest-tool` row reads no runs.
 
