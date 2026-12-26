@@ -725,13 +725,17 @@
 "cardAskedYouChose" = "Twój wybór";
 "cardAskedYouReplied" = "Twoja odpowiedź";
 "cardAskedYouSaid" = "Twoje słowa";
+"cardAsksChange" = "Zmieniają coś poza Twoim projektem.";
 "cardAsksCrewmateHow" = "Każdy wiersz to jedno wywołanie: dane, z którymi zostanie uruchomione, a potem powód podany przez członka załogi. Każdy wiersz jest od razu zaznaczony; odznacz te, których nie chcesz uruchamiać.";
 "cardAsksCrewmateLead" = "Członek załogi pracujący nad „%2$@” prosi o uruchomienie tych wywołań w %1$@.";
 "cardAsksFirstmateHow" = "Każdy wiersz to jedno wywołanie: dane, z którymi zostanie uruchomione, a potem powód podany przez pierwszego oficera. Każdy wiersz jest od razu zaznaczony; odznacz te, których nie chcesz uruchamiać.";
 "cardAsksFirstmateLead" = "Twój pierwszy oficer prosi o uruchomienie tych wywołań w %1$@.";
 "cardAsksMoreHow" = "Pojawią się na osobnej karcie, gdy odpowiesz na tę. Żadne nie zostanie pominięte, zanim je zobaczysz.";
+"cardAsksOrder" = "Wywołania są uruchamiane od najstarszego, każde raz, z Twoim logowaniem do %1$@.";
 "cardAsksPanelHow" = "Każdy wiersz to jedno wywołanie: dane, z którymi zostanie uruchomione, a potem powód, dla którego panel go potrzebuje. Każdy wiersz jest od razu zaznaczony; odznacz te, których nie chcesz uruchamiać.";
 "cardAsksPanelLead" = "Twój panel „%1$@” prosi o uruchomienie tych wywołań w %2$@.";
+"cardAsksRead" = "Tylko odczytują i niczego nie zmieniają.";
+"cardAsksSend" = "Niektóre wysyłają coś do innych osób.";
 "cardBodyDrawingsOff" = "Ta karta jest zbyt duża, aby uruchomić jej rysunki, więc są wyłączone. Jej tekst i obrazy znajdziesz poniżej.";
 "cardBodyFailed" = "Zbyt wiele kart z rysunkami jest otwartych, aby narysować tę.";
 "cardBodyFrameTitle" = "Treść karty „%1$@”";

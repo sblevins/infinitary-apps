@@ -725,13 +725,17 @@
 "cardAskedYouChose" = "Du hast gewählt";
 "cardAskedYouReplied" = "Du hast geantwortet";
 "cardAskedYouSaid" = "Du hast gesagt";
+"cardAsksChange" = "Sie ändern etwas außerhalb deines Projekts.";
 "cardAsksCrewmateHow" = "Jede Zeile ist ein Aufruf: die Eingabe, die er ausführt, dann der Grund des Crewmitglieds. Jede Zeile ist angehakt; entferne den Haken bei allen, die nicht laufen sollen.";
 "cardAsksCrewmateLead" = "Das Crewmitglied an „%2$@“ möchte diese Aufrufe bei %1$@ ausführen.";
 "cardAsksFirstmateHow" = "Jede Zeile ist ein Aufruf: die Eingabe, die er ausführt, dann der Grund deines ersten Offiziers. Jede Zeile ist angehakt; entferne den Haken bei allen, die nicht laufen sollen.";
 "cardAsksFirstmateLead" = "Dein erster Offizier möchte diese Aufrufe bei %1$@ ausführen.";
 "cardAsksMoreHow" = "Sie erscheinen auf einer eigenen Karte, sobald du diese beantwortest. Keiner wird verworfen, bevor du ihn siehst.";
+"cardAsksOrder" = "Die Aufrufe laufen vom ältesten an, jeder einmal, mit deiner Anmeldung bei %1$@.";
 "cardAsksPanelHow" = "Jede Zeile ist ein Aufruf: die Eingabe, die er ausführt, dann wofür das Panel ihn braucht. Jede Zeile ist angehakt; entferne den Haken bei allen, die nicht laufen sollen.";
 "cardAsksPanelLead" = "Dein Panel „%1$@“ möchte diese Aufrufe bei %2$@ ausführen.";
+"cardAsksRead" = "Sie lesen nur und ändern nichts.";
+"cardAsksSend" = "Einige senden etwas an andere Personen.";
 "cardBodyDrawingsOff" = "Diese Karte ist zu groß, um ihre Zeichnungen auszuführen, deshalb sind sie aus. Ihre Wörter und Bilder stehen unten.";
 "cardBodyFailed" = "Es sind zu viele Karten mit Zeichnungen offen, um diese zu zeichnen.";
 "cardBodyFrameTitle" = "Inhalt von %1$@";

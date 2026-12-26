@@ -771,14 +771,18 @@ public enum PhoneMessages {
     public static func `cardAskedYouChose`() -> String { PhoneWords.format("cardAskedYouChose", []) }
     public static func `cardAskedYouReplied`() -> String { PhoneWords.format("cardAskedYouReplied", []) }
     public static func `cardAskedYouSaid`() -> String { PhoneWords.format("cardAskedYouSaid", []) }
+    public static func `cardAsksChange`() -> String { PhoneWords.format("cardAsksChange", []) }
     public static func `cardAsksCrewmateHow`() -> String { PhoneWords.format("cardAsksCrewmateHow", []) }
     public static func `cardAsksCrewmateLead`(`place`: String, `task`: String) -> String { PhoneWords.format("cardAsksCrewmateLead", [`place`, `task`]) }
     public static func `cardAsksFirstmateHow`() -> String { PhoneWords.format("cardAsksFirstmateHow", []) }
     public static func `cardAsksFirstmateLead`(`place`: String) -> String { PhoneWords.format("cardAsksFirstmateLead", [`place`]) }
     public static func `cardAsksMoreHow`() -> String { PhoneWords.format("cardAsksMoreHow", []) }
     public static func `cardAsksMoreWaiting`(`count`: Int) -> String { PhoneWords.format("cardAsksMoreWaiting", [`count`]) }
+    public static func `cardAsksOrder`(`place`: String) -> String { PhoneWords.format("cardAsksOrder", [`place`]) }
     public static func `cardAsksPanelHow`() -> String { PhoneWords.format("cardAsksPanelHow", []) }
     public static func `cardAsksPanelLead`(`panel`: String, `place`: String) -> String { PhoneWords.format("cardAsksPanelLead", [`panel`, `place`]) }
+    public static func `cardAsksRead`() -> String { PhoneWords.format("cardAsksRead", []) }
+    public static func `cardAsksSend`() -> String { PhoneWords.format("cardAsksSend", []) }
     public static func `cardBodyDrawingsOff`() -> String { PhoneWords.format("cardBodyDrawingsOff", []) }
     public static func `cardBodyFailed`() -> String { PhoneWords.format("cardBodyFailed", []) }
     public static func `cardBodyFrameTitle`(`title`: String) -> String { PhoneWords.format("cardBodyFrameTitle", [`title`]) }
@@ -11663,14 +11667,18 @@ extension PhoneWords {
         "cardAskedYouChose": [],
         "cardAskedYouReplied": [],
         "cardAskedYouSaid": [],
+        "cardAsksChange": [],
         "cardAsksCrewmateHow": [],
         "cardAsksCrewmateLead": ["place", "task"],
         "cardAsksFirstmateHow": [],
         "cardAsksFirstmateLead": ["place"],
         "cardAsksMoreHow": [],
         "cardAsksMoreWaiting": ["count"],
+        "cardAsksOrder": ["place"],
         "cardAsksPanelHow": [],
         "cardAsksPanelLead": ["panel", "place"],
+        "cardAsksRead": [],
+        "cardAsksSend": [],
         "cardBodyDrawingsOff": [],
         "cardBodyFailed": [],
         "cardBodyFrameTitle": ["title"],

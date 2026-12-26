@@ -892,6 +892,7 @@
     <string name="cardAskedYouChose">Du hast gewählt</string>
     <string name="cardAskedYouReplied">Du hast geantwortet</string>
     <string name="cardAskedYouSaid">Du hast gesagt</string>
+    <string name="cardAsksChange">Sie ändern etwas außerhalb deines Projekts.</string>
     <string name="cardAsksCrewmateHow">Jede Zeile ist ein Aufruf: die Eingabe, die er ausführt, dann der Grund des Crewmitglieds. Jede Zeile ist angehakt; entferne den Haken bei allen, die nicht laufen sollen.</string>
     <string name="cardAsksCrewmateLead">Das Crewmitglied an „%2$s“ möchte diese Aufrufe bei %1$s ausführen.</string>
     <string name="cardAsksFirstmateHow">Jede Zeile ist ein Aufruf: die Eingabe, die er ausführt, dann der Grund deines ersten Offiziers. Jede Zeile ist angehakt; entferne den Haken bei allen, die nicht laufen sollen.</string>
@@ -901,8 +902,11 @@
         <item quantity="one">%1$s weiterer Aufruf wartet</item>
         <item quantity="other">%1$s weitere Aufrufe warten</item>
     </plurals>
+    <string name="cardAsksOrder">Die Aufrufe laufen vom ältesten an, jeder einmal, mit deiner Anmeldung bei %1$s.</string>
     <string name="cardAsksPanelHow">Jede Zeile ist ein Aufruf: die Eingabe, die er ausführt, dann wofür das Panel ihn braucht. Jede Zeile ist angehakt; entferne den Haken bei allen, die nicht laufen sollen.</string>
     <string name="cardAsksPanelLead">Dein Panel „%1$s“ möchte diese Aufrufe bei %2$s ausführen.</string>
+    <string name="cardAsksRead">Sie lesen nur und ändern nichts.</string>
+    <string name="cardAsksSend">Einige senden etwas an andere Personen.</string>
     <string name="cardBodyDrawingsOff">Diese Karte ist zu groß, um ihre Zeichnungen auszuführen, deshalb sind sie aus. Ihre Wörter und Bilder stehen unten.</string>
     <string name="cardBodyFailed">Es sind zu viele Karten mit Zeichnungen offen, um diese zu zeichnen.</string>
     <string name="cardBodyFrameTitle">Inhalt von %1$s</string>

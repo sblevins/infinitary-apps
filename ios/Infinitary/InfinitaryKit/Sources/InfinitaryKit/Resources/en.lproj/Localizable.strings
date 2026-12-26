@@ -725,13 +725,17 @@
 "cardAskedYouChose" = "You chose";
 "cardAskedYouReplied" = "You replied";
 "cardAskedYouSaid" = "You said";
+"cardAsksChange" = "They change something outside your project.";
 "cardAsksCrewmateHow" = "Each row is one call: the input it runs, then the crewmate's reason. Every row comes ticked; untick any you do not want to run.";
 "cardAsksCrewmateLead" = "The crewmate on “%2$@” asks to run these on %1$@.";
 "cardAsksFirstmateHow" = "Each row is one call: the input it runs, then your first mate's reason. Every row comes ticked; untick any you do not want to run.";
 "cardAsksFirstmateLead" = "Your first mate asks to run these on %1$@.";
 "cardAsksMoreHow" = "They come up on a card of their own once you answer this one. None is dropped before you see it.";
+"cardAsksOrder" = "Calls run oldest first, each once, with your %1$@ sign-in.";
 "cardAsksPanelHow" = "Each row is one call: the input it runs, then why the panel needs it. Every row comes ticked; untick any you do not want to run.";
 "cardAsksPanelLead" = "Your panel “%1$@” asks to run these on %2$@.";
+"cardAsksRead" = "They read and change nothing.";
+"cardAsksSend" = "Some send something to other people.";
 "cardBodyDrawingsOff" = "This card is too large to run its drawings, so they are off. Its words and pictures are below.";
 "cardBodyFailed" = "Too many cards with drawings are open to draw this one.";
 "cardBodyFrameTitle" = "%1$@ body";

@@ -974,6 +974,7 @@
     <string name="cardAskedYouChose">Вы выбрали</string>
     <string name="cardAskedYouReplied">Вы ответили</string>
     <string name="cardAskedYouSaid">Вы сказали</string>
+    <string name="cardAsksChange">Они изменяют что-то за пределами вашего проекта.</string>
     <string name="cardAsksCrewmateHow">Каждая строка — один вызов: данные, с которыми он выполняется, затем причина члена экипажа. Во всех строках стоят галочки; снимите их там, где выполнять не нужно.</string>
     <string name="cardAsksCrewmateLead">Член экипажа, работающий над «%2$s», просит выполнить эти вызовы в %1$s.</string>
     <string name="cardAsksFirstmateHow">Каждая строка — один вызов: данные, с которыми он выполняется, затем причина старпома. Во всех строках стоят галочки; снимите их там, где выполнять не нужно.</string>
@@ -985,8 +986,11 @@
         <item quantity="many">Ещё %1$s вызовов ждут</item>
         <item quantity="other">Ещё %1$s вызова ждут</item>
     </plurals>
+    <string name="cardAsksOrder">Вызовы выполняются от самого старого, каждый один раз, с вашим входом в %1$s.</string>
     <string name="cardAsksPanelHow">Каждая строка — один вызов: данные, с которыми он выполняется, затем зачем он нужен панели. Во всех строках стоят галочки; снимите их там, где выполнять не нужно.</string>
     <string name="cardAsksPanelLead">Ваша панель «%1$s» просит выполнить эти вызовы в %2$s.</string>
+    <string name="cardAsksRead">Они только читают и ничего не изменяют.</string>
+    <string name="cardAsksSend">Некоторые отправляют что-то другим людям.</string>
     <string name="cardBodyDrawingsOff">Эта карточка слишком большая, чтобы запускать её рисунки, поэтому они выключены. Её текст и изображения ниже.</string>
     <string name="cardBodyFailed">Открыто слишком много карточек с рисунками, чтобы отрисовать эту.</string>
     <string name="cardBodyFrameTitle">Содержимое карточки «%1$s»</string>

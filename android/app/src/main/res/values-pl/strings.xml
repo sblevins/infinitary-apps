@@ -974,6 +974,7 @@
     <string name="cardAskedYouChose">Twój wybór</string>
     <string name="cardAskedYouReplied">Twoja odpowiedź</string>
     <string name="cardAskedYouSaid">Twoje słowa</string>
+    <string name="cardAsksChange">Zmieniają coś poza Twoim projektem.</string>
     <string name="cardAsksCrewmateHow">Każdy wiersz to jedno wywołanie: dane, z którymi zostanie uruchomione, a potem powód podany przez członka załogi. Każdy wiersz jest od razu zaznaczony; odznacz te, których nie chcesz uruchamiać.</string>
     <string name="cardAsksCrewmateLead">Członek załogi pracujący nad „%2$s” prosi o uruchomienie tych wywołań w %1$s.</string>
     <string name="cardAsksFirstmateHow">Każdy wiersz to jedno wywołanie: dane, z którymi zostanie uruchomione, a potem powód podany przez pierwszego oficera. Każdy wiersz jest od razu zaznaczony; odznacz te, których nie chcesz uruchamiać.</string>
@@ -985,8 +986,11 @@
         <item quantity="many">Czeka jeszcze %1$s wywołań</item>
         <item quantity="other">Czeka jeszcze %1$s wywołania</item>
     </plurals>
+    <string name="cardAsksOrder">Wywołania są uruchamiane od najstarszego, każde raz, z Twoim logowaniem do %1$s.</string>
     <string name="cardAsksPanelHow">Każdy wiersz to jedno wywołanie: dane, z którymi zostanie uruchomione, a potem powód, dla którego panel go potrzebuje. Każdy wiersz jest od razu zaznaczony; odznacz te, których nie chcesz uruchamiać.</string>
     <string name="cardAsksPanelLead">Twój panel „%1$s” prosi o uruchomienie tych wywołań w %2$s.</string>
+    <string name="cardAsksRead">Tylko odczytują i niczego nie zmieniają.</string>
+    <string name="cardAsksSend">Niektóre wysyłają coś do innych osób.</string>
     <string name="cardBodyDrawingsOff">Ta karta jest zbyt duża, aby uruchomić jej rysunki, więc są wyłączone. Jej tekst i obrazy znajdziesz poniżej.</string>
     <string name="cardBodyFailed">Zbyt wiele kart z rysunkami jest otwartych, aby narysować tę.</string>
     <string name="cardBodyFrameTitle">Treść karty „%1$s”</string>

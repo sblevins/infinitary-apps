@@ -1,5 +1,5 @@
 import type { Core } from "@core/index";
-import { ASK_ROW_WORDS } from "@shared/integrations";
+import * as m from "@shared/i18n/messages.generated";
 import { CLUB_DESK_NAME, CLUB_DESK_NINE } from "../e2e/scenarios/clubDesk";
 import type { StandInCall } from "../e2e/scenarios/mcpNotes";
 import { clearPhoneCards } from "./phoneCrewCards";
@@ -42,5 +42,5 @@ export function joinApprovalCard(core: Core): { title: string; joined: string } 
   const id = ask(core, CLUB_DESK_NINE[8] as StandInCall, 9);
   const { cards } = core.services.supervisor;
   cards.flushBroadcast();
-  return { title: cards.get(id)?.title ?? "", joined: ASK_ROW_WORDS.joined };
+  return { title: cards.get(id)?.title ?? "", joined: m.secretsRowsJoined() };
 }

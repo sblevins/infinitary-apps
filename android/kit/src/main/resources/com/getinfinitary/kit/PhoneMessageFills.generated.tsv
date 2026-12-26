@@ -765,14 +765,18 @@ cardAskedYouAsked
 cardAskedYouChose		
 cardAskedYouReplied		
 cardAskedYouSaid		
+cardAsksChange		
 cardAsksCrewmateHow		
 cardAsksCrewmateLead	place,task	
 cardAsksFirstmateHow		
 cardAsksFirstmateLead	place	
 cardAsksMoreHow		
 cardAsksMoreWaiting	count	count
+cardAsksOrder	place	
 cardAsksPanelHow		
 cardAsksPanelLead	panel,place	
+cardAsksRead		
+cardAsksSend		
 cardBodyDrawingsOff		
 cardBodyFailed		
 cardBodyFrameTitle	title	

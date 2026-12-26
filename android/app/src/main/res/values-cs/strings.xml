@@ -974,6 +974,7 @@
     <string name="cardAskedYouChose">Vaše volba</string>
     <string name="cardAskedYouReplied">Vaše odpověď</string>
     <string name="cardAskedYouSaid">Vaše zpráva</string>
+    <string name="cardAsksChange">Mění něco mimo váš projekt.</string>
     <string name="cardAsksCrewmateHow">Každý řádek je jedno volání: vstup, se kterým se spustí, a pak důvod člena posádky. Všechny řádky jsou zaškrtnuté; zrušte zaškrtnutí u těch, které nechcete spustit.</string>
     <string name="cardAsksCrewmateLead">Člen posádky pracující na „%2$s“ žádá o spuštění těchto volání v %1$s.</string>
     <string name="cardAsksFirstmateHow">Každý řádek je jedno volání: vstup, se kterým se spustí, a pak důvod prvního důstojníka. Všechny řádky jsou zaškrtnuté; zrušte zaškrtnutí u těch, které nechcete spustit.</string>
@@ -985,8 +986,11 @@
         <item quantity="many">Čeká ještě %1$s volání</item>
         <item quantity="other">Čeká ještě %1$s volání</item>
     </plurals>
+    <string name="cardAsksOrder">Volání se spouštějí od nejstaršího, každé jednou, s vaším přihlášením k %1$s.</string>
     <string name="cardAsksPanelHow">Každý řádek je jedno volání: vstup, se kterým se spustí, a pak proč ho panel potřebuje. Všechny řádky jsou zaškrtnuté; zrušte zaškrtnutí u těch, které nechcete spustit.</string>
     <string name="cardAsksPanelLead">Váš panel „%1$s“ žádá o spuštění těchto volání v %2$s.</string>
+    <string name="cardAsksRead">Jen čtou a nic nemění.</string>
+    <string name="cardAsksSend">Některá posílají něco jiným lidem.</string>
     <string name="cardBodyDrawingsOff">Tato karta je příliš velká na to, aby spustila své kresby, proto jsou vypnuté. Její text a obrázky najdete níže.</string>
     <string name="cardBodyFailed">Je otevřeno příliš mnoho karet s kresbami, takže tuto nelze vykreslit.</string>
     <string name="cardBodyFrameTitle">Obsah karty %1$s</string>

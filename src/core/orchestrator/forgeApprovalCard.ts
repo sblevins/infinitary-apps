@@ -264,7 +264,7 @@ function buildRowLines(
     '<div class="inf-ask-head">',
     `<span class="inf-ask-n">${n}</span>`,
     `<span class="inf-ask-name inf-ask-call">${text(ask.title)}</span>`,
-    joined ? `<span class="inf-ask-joined">${ASK_ROW_WORDS.joined}</span>` : "",
+    joined ? `<span class="inf-ask-joined">${text(m.secretsRowsJoined())}</span>` : "",
     "</div>",
     '<p class="inf-build-facts">',
     `<a class="inf-mono" href="${text(ask.issueUrl)}">${text(m.cardReaderOfferIssue({ number: String(ask.issue) }))}</a>`,

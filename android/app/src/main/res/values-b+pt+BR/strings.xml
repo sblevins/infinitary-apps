@@ -933,6 +933,7 @@
     <string name="cardAskedYouChose">Você escolheu</string>
     <string name="cardAskedYouReplied">Você respondeu</string>
     <string name="cardAskedYouSaid">Você disse</string>
+    <string name="cardAsksChange">Elas alteram algo fora do seu projeto.</string>
     <string name="cardAsksCrewmateHow">Cada linha é uma chamada: a entrada que ela executa e depois o motivo do tripulante. Todas as linhas vêm marcadas; desmarque as que você não quer executar.</string>
     <string name="cardAsksCrewmateLead">O tripulante em “%2$s” pede para executar estas chamadas em %1$s.</string>
     <string name="cardAsksFirstmateHow">Cada linha é uma chamada: a entrada que ela executa e depois o motivo do seu imediato. Todas as linhas vêm marcadas; desmarque as que você não quer executar.</string>
@@ -943,8 +944,11 @@
         <item quantity="many">Mais %1$s chamadas esperam</item>
         <item quantity="other">Mais %1$s chamadas esperam</item>
     </plurals>
+    <string name="cardAsksOrder">As chamadas são executadas da mais antiga para a mais recente, uma vez cada, com o seu login do %1$s.</string>
     <string name="cardAsksPanelHow">Cada linha é uma chamada: a entrada que ela executa e depois por que o painel precisa dela. Todas as linhas vêm marcadas; desmarque as que você não quer executar.</string>
     <string name="cardAsksPanelLead">Seu painel “%1$s” pede para executar estas chamadas em %2$s.</string>
+    <string name="cardAsksRead">Elas só leem e não alteram nada.</string>
+    <string name="cardAsksSend">Algumas enviam algo a outras pessoas.</string>
     <string name="cardBodyDrawingsOff">Este cartão é grande demais para executar seus desenhos, então eles estão desligados. As palavras e imagens dele estão abaixo.</string>
     <string name="cardBodyFailed">Há cartões com desenhos demais abertos para desenhar este.</string>
     <string name="cardBodyFrameTitle">Corpo de %1$s</string>

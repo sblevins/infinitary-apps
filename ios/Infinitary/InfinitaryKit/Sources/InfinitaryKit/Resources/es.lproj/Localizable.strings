@@ -725,13 +725,17 @@
 "cardAskedYouChose" = "Elegiste";
 "cardAskedYouReplied" = "Respondiste";
 "cardAskedYouSaid" = "Dijiste";
+"cardAsksChange" = "Cambian algo fuera de tu proyecto.";
 "cardAsksCrewmateHow" = "Cada fila es una llamada: la entrada que ejecuta y luego el motivo del tripulante. Todas las filas vienen marcadas; desmarca las que no quieras ejecutar.";
 "cardAsksCrewmateLead" = "El tripulante de «%2$@» pide ejecutar estas llamadas en %1$@.";
 "cardAsksFirstmateHow" = "Cada fila es una llamada: la entrada que ejecuta y luego el motivo de tu primer oficial. Todas las filas vienen marcadas; desmarca las que no quieras ejecutar.";
 "cardAsksFirstmateLead" = "Tu primer oficial pide ejecutar estas llamadas en %1$@.";
 "cardAsksMoreHow" = "Aparecen en una tarjeta propia en cuanto respondas esta. Ninguna se descarta antes de que la veas.";
+"cardAsksOrder" = "Las llamadas se ejecutan de la más antigua a la más reciente, una vez cada una, con tu inicio de sesión de %1$@.";
 "cardAsksPanelHow" = "Cada fila es una llamada: la entrada que ejecuta y luego por qué la necesita el panel. Todas las filas vienen marcadas; desmarca las que no quieras ejecutar.";
 "cardAsksPanelLead" = "Tu panel «%1$@» pide ejecutar estas llamadas en %2$@.";
+"cardAsksRead" = "Solo leen y no cambian nada.";
+"cardAsksSend" = "Algunas envían algo a otras personas.";
 "cardBodyDrawingsOff" = "Esta tarjeta es demasiado grande para ejecutar sus dibujos, así que están desactivados. Sus palabras e imágenes están abajo.";
 "cardBodyFailed" = "Hay demasiadas tarjetas con dibujos abiertas para dibujar esta.";
 "cardBodyFrameTitle" = "Cuerpo de %1$@";

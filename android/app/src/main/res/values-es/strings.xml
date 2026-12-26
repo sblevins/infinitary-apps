@@ -933,6 +933,7 @@
     <string name="cardAskedYouChose">Elegiste</string>
     <string name="cardAskedYouReplied">Respondiste</string>
     <string name="cardAskedYouSaid">Dijiste</string>
+    <string name="cardAsksChange">Cambian algo fuera de tu proyecto.</string>
     <string name="cardAsksCrewmateHow">Cada fila es una llamada: la entrada que ejecuta y luego el motivo del tripulante. Todas las filas vienen marcadas; desmarca las que no quieras ejecutar.</string>
     <string name="cardAsksCrewmateLead">El tripulante de «%2$s» pide ejecutar estas llamadas en %1$s.</string>
     <string name="cardAsksFirstmateHow">Cada fila es una llamada: la entrada que ejecuta y luego el motivo de tu primer oficial. Todas las filas vienen marcadas; desmarca las que no quieras ejecutar.</string>
@@ -943,8 +944,11 @@
         <item quantity="many">%1$s llamadas más esperan</item>
         <item quantity="other">%1$s llamadas más esperan</item>
     </plurals>
+    <string name="cardAsksOrder">Las llamadas se ejecutan de la más antigua a la más reciente, una vez cada una, con tu inicio de sesión de %1$s.</string>
     <string name="cardAsksPanelHow">Cada fila es una llamada: la entrada que ejecuta y luego por qué la necesita el panel. Todas las filas vienen marcadas; desmarca las que no quieras ejecutar.</string>
     <string name="cardAsksPanelLead">Tu panel «%1$s» pide ejecutar estas llamadas en %2$s.</string>
+    <string name="cardAsksRead">Solo leen y no cambian nada.</string>
+    <string name="cardAsksSend">Algunas envían algo a otras personas.</string>
     <string name="cardBodyDrawingsOff">Esta tarjeta es demasiado grande para ejecutar sus dibujos, así que están desactivados. Sus palabras e imágenes están abajo.</string>
     <string name="cardBodyFailed">Hay demasiadas tarjetas con dibujos abiertas para dibujar esta.</string>
     <string name="cardBodyFrameTitle">Cuerpo de %1$s</string>

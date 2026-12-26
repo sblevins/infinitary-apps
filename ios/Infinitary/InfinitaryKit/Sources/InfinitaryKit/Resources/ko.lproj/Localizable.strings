@@ -725,13 +725,17 @@
 "cardAskedYouChose" = "내가 고름";
 "cardAskedYouReplied" = "내가 답장함";
 "cardAskedYouSaid" = "내가 말함";
+"cardAsksChange" = "프로젝트 밖의 무언가를 변경합니다.";
 "cardAsksCrewmateHow" = "각 행은 한 번의 호출로, 실행할 입력과 선원의 이유를 보여 줍니다. 모든 행은 체크된 상태로 옵니다. 실행하지 않을 행은 체크를 해제하세요.";
 "cardAsksCrewmateLead" = "\"%2$@\" 작업을 맡은 선원이 %1$@에서 다음 호출을 실행하려고 합니다.";
 "cardAsksFirstmateHow" = "각 행은 한 번의 호출로, 실행할 입력과 일등항해사의 이유를 보여 줍니다. 모든 행은 체크된 상태로 옵니다. 실행하지 않을 행은 체크를 해제하세요.";
 "cardAsksFirstmateLead" = "일등항해사가 %1$@에서 다음 호출을 실행하려고 합니다.";
 "cardAsksMoreHow" = "이 카드에 답하면 별도의 카드에 나타납니다. 보기 전에 버려지는 호출은 없습니다.";
+"cardAsksOrder" = "호출은 오래된 것부터 한 번씩, 내 %1$@ 로그인으로 실행됩니다.";
 "cardAsksPanelHow" = "각 행은 한 번의 호출로, 실행할 입력과 패널에 필요한 이유를 보여 줍니다. 모든 행은 체크된 상태로 옵니다. 실행하지 않을 행은 체크를 해제하세요.";
 "cardAsksPanelLead" = "패널 \"%1$@\"이(가) %2$@에서 다음 호출을 실행하려고 합니다.";
+"cardAsksRead" = "읽기만 하고 아무것도 변경하지 않습니다.";
+"cardAsksSend" = "일부는 다른 사람에게 무언가를 보냅니다.";
 "cardBodyDrawingsOff" = "이 카드는 너무 커서 그림을 실행할 수 없어 그림을 껐어요. 글과 사진은 아래에 있어요.";
 "cardBodyFailed" = "그림이 있는 카드가 너무 많이 열려 있어서 이 카드를 그릴 수 없어요.";
 "cardBodyFrameTitle" = "%1$@ 본문";

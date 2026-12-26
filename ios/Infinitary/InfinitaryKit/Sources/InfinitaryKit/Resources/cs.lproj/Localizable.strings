@@ -725,13 +725,17 @@
 "cardAskedYouChose" = "Vaše volba";
 "cardAskedYouReplied" = "Vaše odpověď";
 "cardAskedYouSaid" = "Vaše zpráva";
+"cardAsksChange" = "Mění něco mimo váš projekt.";
 "cardAsksCrewmateHow" = "Každý řádek je jedno volání: vstup, se kterým se spustí, a pak důvod člena posádky. Všechny řádky jsou zaškrtnuté; zrušte zaškrtnutí u těch, které nechcete spustit.";
 "cardAsksCrewmateLead" = "Člen posádky pracující na „%2$@“ žádá o spuštění těchto volání v %1$@.";
 "cardAsksFirstmateHow" = "Každý řádek je jedno volání: vstup, se kterým se spustí, a pak důvod prvního důstojníka. Všechny řádky jsou zaškrtnuté; zrušte zaškrtnutí u těch, které nechcete spustit.";
 "cardAsksFirstmateLead" = "Váš první důstojník žádá o spuštění těchto volání v %1$@.";
 "cardAsksMoreHow" = "Objeví se na vlastní kartě, jakmile odpovíte na tuto. Žádné nebude zahozeno dřív, než ho uvidíte.";
+"cardAsksOrder" = "Volání se spouštějí od nejstaršího, každé jednou, s vaším přihlášením k %1$@.";
 "cardAsksPanelHow" = "Každý řádek je jedno volání: vstup, se kterým se spustí, a pak proč ho panel potřebuje. Všechny řádky jsou zaškrtnuté; zrušte zaškrtnutí u těch, které nechcete spustit.";
 "cardAsksPanelLead" = "Váš panel „%1$@“ žádá o spuštění těchto volání v %2$@.";
+"cardAsksRead" = "Jen čtou a nic nemění.";
+"cardAsksSend" = "Některá posílají něco jiným lidem.";
 "cardBodyDrawingsOff" = "Tato karta je příliš velká na to, aby spustila své kresby, proto jsou vypnuté. Její text a obrázky najdete níže.";
 "cardBodyFailed" = "Je otevřeno příliš mnoho karet s kresbami, takže tuto nelze vykreslit.";
 "cardBodyFrameTitle" = "Obsah karty %1$@";

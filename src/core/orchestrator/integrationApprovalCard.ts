@@ -326,7 +326,7 @@ export function rowTag(ask: WriteAsk, joined: ReadonlySet<string> | undefined): 
     ask.kind === "integration" && ask.revision
       ? m.cardAskChanged()
       : joined?.has(ask.id)
-        ? ASK_ROW_WORDS.joined
+        ? m.secretsRowsJoined()
         : undefined;
   return words === undefined ? "" : `<span class="inf-ask-joined">${escapeCardText(words)}</span>`;
 }
@@ -378,10 +378,10 @@ function integrationApprovalsCard(
   const reads = listed.every((ask) => ask.effect === "reads");
   const preferred = reads ? "always" : "once";
   const effect = reads
-    ? "They read and change nothing."
+    ? m.cardAsksRead()
     : listed.some((ask) => ask.effect === "sends")
-      ? "Some send something to other people."
-      : "They change something outside your project.";
+      ? m.cardAsksSend()
+      : m.cardAsksChange();
   // Every row must name its scope for the rest of the task to be offered,
   // and a row asked under Ask first leaves the card Only this time alone.
   const once = listed.some((ask) => ask.once);
@@ -420,7 +420,6 @@ function integrationApprovalsCard(
     ].join(""),
   );
   const descriptions = [...new Set(listed.map((ask) => ask.description ?? ""))].filter(Boolean);
-  const place = text(first.place);
   const asker = askerWords(first, task);
   const legend = integrationApprovalsButtonLines(
     scoped ? text(covers.join("; ")) : undefined,
@@ -435,7 +434,7 @@ function integrationApprovalsCard(
     meta: task ? task.title : APPROVAL_CARD_META,
     answeredBy: task ? "crewmate" : "firstmate",
     body: [
-      `<p>${text(asker.lead)} ${effect} ${descriptions.map((description) => text(description)).join(" ")}</p>`,
+      `<p>${text(asker.lead)} ${text(effect)} ${descriptions.map((description) => text(description)).join(" ")}</p>`,
       accountLine(first),
       `<p>${text(asker.how)}</p>`,
       `<ol class="inf-asks">${rows.join("")}<li class="inf-asks-tally" data-of="${ASK_ROW_WORDS.of}" data-ticked="${ASK_ROW_WORDS.ticked}"></li></ol>`,
@@ -454,7 +453,7 @@ function integrationApprovalsCard(
             )}</p>`,
           ]
         : []),
-      `<p class="inf-muted">Calls run oldest first, each once, with your ${place} sign-in.</p>`,
+      `<p class="inf-muted">${text(m.cardAsksOrder({ place: first.place }))}</p>`,
     ].join(""),
     actions: choices.map((choice) => ({
       id: choice,

@@ -851,6 +851,7 @@
     <string name="cardAskedYouChose">你选择了</string>
     <string name="cardAskedYouReplied">你回复了</string>
     <string name="cardAskedYouSaid">你说了</string>
+    <string name="cardAsksChange">它们会更改你项目之外的内容。</string>
     <string name="cardAsksCrewmateHow">每一行是一次调用：先是它运行的输入，然后是船员的理由。每一行默认已勾选；取消勾选你不想运行的行。</string>
     <string name="cardAsksCrewmateLead">处理“%2$s”的船员请求在 %1$s 上运行这些调用。</string>
     <string name="cardAsksFirstmateHow">每一行是一次调用：先是它运行的输入，然后是大副的理由。每一行默认已勾选；取消勾选你不想运行的行。</string>
@@ -859,8 +860,11 @@
     <plurals name="cardAsksMoreWaiting">
         <item quantity="other">还有 %1$s 个调用在等待</item>
     </plurals>
+    <string name="cardAsksOrder">调用从最早的开始运行，每个一次，使用你的 %1$s 登录。</string>
     <string name="cardAsksPanelHow">每一行是一次调用：先是它运行的输入，然后是面板需要它的原因。每一行默认已勾选；取消勾选你不想运行的行。</string>
     <string name="cardAsksPanelLead">你的面板“%1$s”请求在 %2$s 上运行这些调用。</string>
+    <string name="cardAsksRead">它们只读取，不更改任何内容。</string>
+    <string name="cardAsksSend">其中一些会向其他人发送内容。</string>
     <string name="cardBodyDrawingsOff">这张卡片太大，无法运行其中的绘图，所以绘图已关闭。它的文字和图片在下方。</string>
     <string name="cardBodyFailed">打开的带绘图卡片太多，无法绘制这张卡片。</string>
     <string name="cardBodyFrameTitle">%1$s 正文</string>

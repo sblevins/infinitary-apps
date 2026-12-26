@@ -851,6 +851,7 @@
     <string name="cardAskedYouChose">Bạn đã chọn</string>
     <string name="cardAskedYouReplied">Bạn đã trả lời</string>
     <string name="cardAskedYouSaid">Bạn đã nói</string>
+    <string name="cardAsksChange">Các lệnh này thay đổi thứ gì đó bên ngoài dự án của bạn.</string>
     <string name="cardAsksCrewmateHow">Mỗi dòng là một lệnh gọi: dữ liệu đầu vào mà nó chạy, rồi đến lý do của thủy thủ. Mọi dòng đều được chọn sẵn; hãy bỏ chọn bất kỳ dòng nào bạn không muốn chạy.</string>
     <string name="cardAsksCrewmateLead">Thủy thủ đang làm “%2$s” xin chạy các lệnh gọi này trên %1$s.</string>
     <string name="cardAsksFirstmateHow">Mỗi dòng là một lệnh gọi: dữ liệu đầu vào mà nó chạy, rồi đến lý do của thuyền phó. Mọi dòng đều được chọn sẵn; hãy bỏ chọn bất kỳ dòng nào bạn không muốn chạy.</string>
@@ -859,8 +860,11 @@
     <plurals name="cardAsksMoreWaiting">
         <item quantity="other">Còn %1$s lệnh gọi nữa đang chờ</item>
     </plurals>
+    <string name="cardAsksOrder">Các lệnh gọi chạy từ cũ nhất, mỗi lệnh một lần, bằng đăng nhập %1$s của bạn.</string>
     <string name="cardAsksPanelHow">Mỗi dòng là một lệnh gọi: dữ liệu đầu vào mà nó chạy, rồi đến lý do bảng cần nó. Mọi dòng đều được chọn sẵn; hãy bỏ chọn bất kỳ dòng nào bạn không muốn chạy.</string>
     <string name="cardAsksPanelLead">Bảng “%1$s” của bạn xin chạy các lệnh gọi này trên %2$s.</string>
+    <string name="cardAsksRead">Các lệnh này chỉ đọc và không thay đổi gì.</string>
+    <string name="cardAsksSend">Một số lệnh gửi nội dung cho người khác.</string>
     <string name="cardBodyDrawingsOff">Thẻ này quá lớn để chạy phần hình vẽ nên phần hình vẽ đã tắt. Chữ và ảnh của thẻ ở bên dưới.</string>
     <string name="cardBodyFailed">Đang mở quá nhiều thẻ có hình vẽ nên không thể vẽ thẻ này.</string>
     <string name="cardBodyFrameTitle">Nội dung %1$s</string>
