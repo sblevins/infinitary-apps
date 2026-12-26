@@ -499,7 +499,6 @@ export class Router {
       (model) => !without || model.provider !== without,
     );
     const servable = kept(pooled);
-    const available = enters(servable);
     // What Use on alone keeps from this task: the models it would route among but for that.
     const leftOut = options.pool
       ? kept(options.pool.leftOut ?? [])
@@ -519,6 +518,11 @@ export class Router {
     const tier = tierFor(shape);
     const modelId = tier.pin;
     const askPin = modelId ? findNamedOffering(modelId, servable) : undefined;
+    const entering = new Set(enters(servable));
+    const available = servable.filter(
+      (model) =>
+        entering.has(model) || (askPin && servedModelKey(model) === servedModelKey(askPin)),
+    );
     const useOnOnly = modelId
       ? !askPin && findNamedOffering(modelId, leftOut) !== undefined
       : available.length === 0 && leftOut.length > 0;
