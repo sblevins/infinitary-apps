@@ -267,7 +267,10 @@ export class CardWriteAsks {
     if (!ask.outcome)
       this.core.options.tasks.delivery.recordWriteAskOutcome(taskId, ask.id, outcome);
     const sent: WriteAskSent = {
-      ok: outcome.kind !== "refused" && outcome.kind !== "unknown",
+      ok:
+        outcome.kind === "answered"
+          ? outcome.status < 300
+          : outcome.kind !== "refused" && outcome.kind !== "unknown",
       ask,
       call: askCall(ask),
       place: ask.place,
