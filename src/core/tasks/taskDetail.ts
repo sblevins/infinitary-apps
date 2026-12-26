@@ -14,8 +14,7 @@ import { type TaskHold, taskHoldWords } from "@shared/taskHold";
 import { planOf } from "@shared/taskPlan";
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { isUnstartedWork, type TaskDetail, type TaskEventView } from "@shared/tasks";
-import { renderKeptAppToolMentions } from "../axi/appToolWords";
-import { openQuestionsOf } from "../orchestrator/lostQuestions";
+import { renderSavedAppToolMentions } from "../axi/appToolWords";
 import { withoutReaderMarksIn } from "../orchestrator/readerData";
 import { sameFilesOf } from "../orchestrator/reviewCarry";
 import { withoutFirstmateHint } from "../overflow";
@@ -298,7 +297,7 @@ export function* taskDetailParts(
     basis: tasks.graph.basisOf(record),
     skippedPlanBecause: record.shape?.skipped_plan_because ?? null,
     // A brief kept for its reader's words reads here as tools.
-    brief: renderKeptAppToolMentions(record.prompt, "tools"),
+    brief: renderSavedAppToolMentions(record.prompt),
     outcome: readableOutcome(record, timeline),
     modelLabel: record.model ? modelLabel(record.model) : null,
     ...(modelReason ? { modelReason } : {}),

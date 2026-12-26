@@ -17,7 +17,7 @@ import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { isFolderRepair } from "@shared/routingPolicy";
 import { type StayActor, StayRefused } from "@shared/stayDoors";
 import { planOf, type TaskPlan } from "@shared/taskPlan";
-import { renderKeptAppToolMentions } from "../axi/appToolWords";
+import { renderSavedAppToolMentions } from "../axi/appToolWords";
 import { computerBehind, contractChange } from "../connection/contractChanges";
 import { crewmateSessionsDir } from "../paths";
 import { NeedsNewConversation, NothingOpenedThere } from "../placed/crewMachines";
@@ -49,7 +49,7 @@ import { INBOX_ATTEMPT_MAX, type InboxRow } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { provisionTaskTemp } from "../tasks/taskTemp";
-import { openInWords } from "./crewAppCommands";
+import { withAppCommands } from "./crewAppCommands";
 import type { CrewCore } from "./crewCore";
 import { waitsForItsOpen } from "./crewFacts";
 import { foldRecoveryText, foldTold, heardFold } from "./crewFolds";
@@ -194,8 +194,13 @@ export class CrewSessions {
       throw new Error(`No backend is registered to serve account "${accountId ?? ""}".`);
     }
     noteOpenedAt(task, crewmate, accountId);
-    return openInWords(this.core.options, task, binding.backend, crewmate, (served) =>
-      this.openBound(task, served, binding, factory, movedTo, beforeOpen),
+    return this.openBound(
+      task,
+      withAppCommands(this.core.options, crewmate),
+      binding,
+      factory,
+      movedTo,
+      beforeOpen,
     );
   }
 
@@ -517,16 +522,12 @@ export class CrewSessions {
     // restarted turn serves it current (`refreshReview`), so the wake keeps only
     // the sections after it - the basis, the reviewed plan, policies - and the
     // reviewer reads each once.
-    // Its kept prompt was served in the words of the conversation it opened
-    // in, which a restart can record before this one's runtime holds them.
     const prompt =
       record && this.core.reviewBuilderOf(record)
-        ? (["tools", "commands"] as const)
-            .map((words) => renderKeptAppToolMentions(record.prompt, words))
-            .find((rendered) => served?.startsWith(rendered))
+        ? renderSavedAppToolMentions(record.prompt)
         : undefined;
-    const review = prompt !== undefined;
-    const brief = prompt !== undefined ? served?.slice(prompt.length).trimStart() : served;
+    const review = prompt !== undefined && served?.startsWith(prompt) === true;
+    const brief = review ? served?.slice(prompt.length).trimStart() : served;
     const earlier = this.savedConversation(taskId, machine, restart.from);
     // Known here for a restart whose open may wait or fail, leaving the lane's sweep to serve it.
     // Any other cuts no work by itself, a move of an idle task included: `CrewLane` marks

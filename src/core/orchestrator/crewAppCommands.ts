@@ -1,22 +1,11 @@
-import { appToolWordsFor } from "../axi/appToolSwitch";
-import { withAppToolWords } from "../axi/appToolWords";
-import { type ContractChangeName, contractChange } from "../connection/contractChanges";
+import { APP_TOOL_COMMANDS } from "../placed/placedSpecs";
 import { LOCAL_MACHINE_ID } from "../session/session";
-import type { TaskRuntime } from "./crewRuntime";
 import type { CrewmateSpec } from "./crewSession";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 
-/** A computer that runs work serves a crewmate its app tools as task commands (`app-tool-commands.md`). */
-const APP_TOOL_COMMANDS_OPEN = contractChange("app-tool-commands");
-/** A computer that runs work serves them through a command tool over the tools held (`app-command-tool.md`). */
-const APP_COMMAND_TOOL_OPEN = contractChange("app-command-tool");
+type Reach = Pick<CrewSupervisorOptions, "taskCommands" | "machines">;
 
-/** A computer that runs work answers the crewmate's guides from its own build (`crew-guides.md`). */
-const CREW_GUIDES = contractChange("crew-guides");
-
-type Reach = Pick<CrewSupervisorOptions, "appToolCommands" | "taskCommands" | "machines">;
-
-/** Where a crewmate served commands runs them: its shell, or its command tool. */
+/** Where a crewmate runs the app's commands: its shell, or its command tool. */
 export type AppCommandsCarrier = "shell" | "tool";
 
 /** What the computer a crewmate runs on can serve it: here always, there as its contract lists. */
@@ -42,65 +31,31 @@ function servedOn(
 }
 
 /**
- * Where a crewmate is served its bridged app tools as task commands, when
- * its runtime's switch is on (docs/axi-commands.md, "The switch"): in its
- * shell where a task channel grants them, here by this Mac's channel or there
- * by a computer that lists the change and supports task commands independently
- * of its browser; otherwise through its command tool over the tools it holds,
- * here or on a computer that lists that change ("With no task channel"). An
- * unsafe data reader has no shell, so it is served only the tool. Undefined
- * keeps its tools.
+ * Where a crewmate runs the app's commands (docs/axi-commands.md, "Served as
+ * commands"): in its shell where a task channel grants them, here by this
+ * Mac's channel or there by a computer that lists the change and supports task
+ * commands independently of its browser; otherwise through its command tool
+ * over the tools it holds ("With no task channel"). An unsafe data reader has
+ * no shell, so it is served only the tool. A computer that can serve neither
+ * is refused at its open as behind (`appCommandsRefusal`).
  */
-export function servesAppCommands(
+export function appCommandsCarrier(
   reach: Reach,
-  backend: string,
-  crewmate: CrewmateSpec,
-): AppCommandsCarrier | undefined {
-  if (reach.appToolCommands?.(backend) !== true) return undefined;
-  const serves = servedOn(reach, crewmate.machineId);
-  if (!crewmate.fenced && serves.shell && serves.commands) return "shell";
-  return serves.tool ? "tool" : undefined;
+  crewmate: Pick<CrewmateSpec, "machineId" | "fenced">,
+): AppCommandsCarrier {
+  if (crewmate.fenced) return "tool";
+  if (crewmate.machineId === LOCAL_MACHINE_ID)
+    return reach.taskCommands?.grantAppTools !== undefined ? "shell" : "tool";
+  const machines = reach.machines;
+  return machines?.keepsTaskCommands?.(crewmate.machineId) === true &&
+    machines.listsChange?.(crewmate.machineId, APP_TOOL_COMMANDS) === true
+    ? "shell"
+    : "tool";
 }
 
-/**
- * Whether a crewmate can open its guides (`crewGuides.ts`): through the commands it is served, or
- * on tools through the shell its command-only tools ride, here or on a computer that lists the
- * change. Any other - an unsafe data reader, a session no channel reaches, an older computer -
- * reads each guide's text whole in its prompt instead.
- */
-export function opensGuides(
-  reach: Reach,
-  crewmate: CrewmateSpec,
-  carrier: AppCommandsCarrier | undefined,
-): boolean {
-  if (crewmate.fenced) return false;
-  const serves = servedOn(reach, crewmate.machineId);
-  return serves.guides && (carrier !== undefined || serves.shell);
-}
-
-/**
- * Opens a crewmate's conversation with everything served from its opening on
- * - the prompt, its runbooks and tools, and later its wakes - naming the
- * app's tools in the words its runtime's switch chose (docs/axi-commands.md,
- * "The switch"); the task's runtime keeps that choice for its later turns.
- */
-export function openInWords<T>(
-  reach: Reach,
-  task: TaskRuntime,
-  backend: string,
-  asked: CrewmateSpec,
-  open: (crewmate: CrewmateSpec) => Promise<T>,
-): Promise<T> {
-  const carrier = servesAppCommands(reach, backend, asked);
-  const crewmate = opensGuides(reach, asked, carrier) ? { ...asked, guides: true as const } : asked;
-  task.appToolWords = appToolWordsFor(carrier !== undefined);
-  return withAppToolWords(task.appToolWords, () =>
-    open(
-      carrier === "tool"
-        ? { ...crewmate, appCommands: true, appCommandTool: true }
-        : carrier === "shell"
-          ? { ...crewmate, appCommands: true }
-          : crewmate,
-    ),
-  );
+/** The crewmate as its session opens, naming its command tool where no shell carries its commands. */
+export function withAppCommands(reach: Reach, crewmate: CrewmateSpec): CrewmateSpec {
+  return appCommandsCarrier(reach, crewmate) === "tool"
+    ? { ...crewmate, appCommandTool: true }
+    : crewmate;
 }
