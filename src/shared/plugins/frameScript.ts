@@ -4,6 +4,7 @@ import {
   CARD_QUESTION_LABEL_MAX,
   CARD_QUESTIONS_MAX_BYTES,
   CARD_WRITTEN_MAX,
+  LAST_QUESTION_ANSWER,
   OPENED_TEXT_ANSWER,
 } from "../cards";
 import { OWN_SPELLING, SPELLINGS } from "../codeNames";
@@ -240,6 +241,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   var ANSWERS_MAX = ${CARD_MAX_ANSWERS};
   var NAME_MAX = ${CARD_ANSWER_NAME_MAX};
   var OPENED = ${JSON.stringify(OPENED_TEXT_ANSWER)};
+  var LAST_QUESTION = ${JSON.stringify(LAST_QUESTION_ANSWER)};
   var QUESTIONS_MAX_BYTES = ${CARD_QUESTIONS_MAX_BYTES};
   var WRITTEN_MAX = ${CARD_WRITTEN_MAX};
   var WRITTEN_COUNT_FROM = ${Math.ceil(COMPOSER_COUNT_FROM * CARD_WRITTEN_MAX)};
@@ -1154,4 +1156,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-AS7nVeen/u2T9fjV83rxNJRcMDTpXNNvkNiRdeKP8Vc=";
+export const FRAME_BRIDGE_SHA256 = "sha256-m94wjIXSK+u3+Ue5QbuiOTd1UcTM40xcRM+uXKzoT5M=";

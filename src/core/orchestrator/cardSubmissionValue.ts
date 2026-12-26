@@ -9,8 +9,8 @@ import {
   type ChoiceCarriedRecord,
   cardAnswersBytes,
   cardSubmissionSchema,
+  questionAnswers,
   type TurnImage,
-  withoutOpenedTexts,
 } from "@shared/cards";
 import { type ChoiceCarried, cardChromeValueSchema } from "@shared/choiceCarried";
 import type { ReviewModelPick } from "@shared/reviewModelPick";
@@ -40,7 +40,7 @@ export function chromeValue(value: unknown): {
   const parsed = cardChromeValueSchema.safeParse(value);
   if (!parsed.success) throw new Error("The card's answers could not be read.");
   const { notes, files, attachedFiles, images, reviewModel } = parsed.data;
-  const answers = withoutOpenedTexts(parsed.data.answers);
+  const answers = questionAnswers(parsed.data.answers);
   if (cardAnswersBytes(answers) > CARD_ANSWERS_MAX_BYTES) {
     throw new Error(CARD_ANSWERS_BOUND_REFUSAL);
   }

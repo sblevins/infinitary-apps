@@ -30,7 +30,8 @@
  * A text the card opens in place (`<details data-inf-fold="its mark">`) is
  * kept open the same way: each reading but a collect names the opened ones
  * beside the questions (`OPENED_TEXT_ANSWER`), so the next version of the
- * card, whose own text keeps its mark, draws it open.
+ * card, whose own text keeps its mark, draws it open. The question last used
+ * rides there too (`LAST_QUESTION_ANSWER`), so a step goes on from it.
  *
  * A `data-inf-check-all` checkbox is the bridge's too: it ticks or clears
  * every named checkbox in its own fieldset, and shows ticked once all of
@@ -356,9 +357,18 @@ ${FRAME_QUESTION_SCRIPT}
     });
     return entries;
   }
-  function fillOpened(answers) {
+  // Where the captain is in the body, as entries of the draft beside its
+  // questions: the question last used, then the opened texts.
+  function placeEntries() {
+    var entries = openedTexts();
+    if (form.current) entries.unshift({ name: LAST_QUESTION, values: [], labels: [form.current], changed: true });
+    return entries;
+  }
+  function fillPlace(answers) {
     var open = {};
     answers.forEach(function (answer) {
+      // Only where a step starts from: focus stays where it is.
+      if (answer && answer.name === LAST_QUESTION && Array.isArray(answer.labels) && typeof answer.labels[0] === "string") form.current = answer.labels[0];
       if (answer && typeof answer.name === "string" && answer.name.indexOf(OPENED) === 0) open[answer.name] = answer.changed === true;
     });
     document.querySelectorAll("details[data-inf-fold]").forEach(function (text) {
@@ -391,8 +401,8 @@ ${FRAME_QUESTION_SCRIPT}
     });
     form.steps = steps === undefined ? askable(groups).length : steps;
     var message = { type: "answers", answered: answered, of: answers.length, steps: form.steps, changed: changed, picked: picked, defaults: defaults, answers: answers };
-    var opened = openedTexts().slice(0, ANSWERS_MAX - answers.length);
-    if (seq === undefined) message.answers = answers.concat(opened);
+    var place = placeEntries().slice(0, ANSWERS_MAX - answers.length);
+    if (seq === undefined) message.answers = answers.concat(place);
     var key = JSON.stringify(message);
     if (seq === undefined && key === form.last) return;
     form.last = key;
@@ -410,9 +420,9 @@ ${FRAME_QUESTION_SCRIPT}
     }
     post(message);
     // The host keeps the newest reading as the draft a redrawn body fills
-    // from: one that left words or opened texts out is followed at once by one
-    // that keeps them.
-    if (withheld || (seq !== undefined && opened.length > 0)) {
+    // from: one that left words or the captain's place out is followed at once
+    // by one that keeps them.
+    if (withheld || (seq !== undefined && place.length > 0)) {
       form.last = "";
       readForm();
     }
@@ -454,7 +464,7 @@ ${FRAME_QUESTION_SCRIPT}
   // change to the body on screen (\`live\` true), which waits on the
   // question being typed in and takes back a field emptied to its proposal.
   function fillForm(answers, live) {
-    fillOpened(answers);
+    fillPlace(answers);
     var byName = {};
     questions().forEach(function (group) { byName[group.name] = group; });
     var touched = [];

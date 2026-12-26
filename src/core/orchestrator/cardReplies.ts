@@ -14,8 +14,8 @@ import {
   cardAnswersBytes,
   cardAnswersSchema,
   cardTakesReplies,
+  questionAnswers,
   type TurnImage,
-  withoutOpenedTexts,
 } from "@shared/cards";
 import { isFeedbackRequest } from "@shared/feedback";
 import { isTurnReferencedFile, type TurnFile } from "@shared/pictureSets";
@@ -99,7 +99,7 @@ export class CardReplies {
     const typed = rawText.trim();
     const hasImages = Boolean(images?.length);
     const notes = sentNotes && placedNotes(this.core.cards.shown(id) ?? card, sentNotes);
-    const answers = givenAnswers && withoutOpenedTexts(givenAnswers);
+    const answers = givenAnswers && questionAnswers(givenAnswers);
     const bare = !typed && !hasImages && !files?.length && !attachedFiles?.length;
     // Answers alone are a reply: the send key from a card's question sends them.
     if (bare && !notes?.length && !answers?.length) throw new Error("A reply needs some words.");

@@ -23,9 +23,16 @@ export const CARD_ANSWER_NAME_MAX = 200;
  * questions, so a text the captain opened is open again in the card's next
  * version on every screen. `changed` says it is open and it never holds a
  * value, so no screen counts it as a pick; the core drops it from a press or
- * a reply (`withoutOpenedTexts`).
+ * a reply (`questionAnswers`).
  */
 export const OPENED_TEXT_ANSWER = "inf-opened:";
+/**
+ * The draft's one entry for the question the captain last used, so a step
+ * from the keyboard goes on from it in the card's next version. The question
+ * is named by its one label, never a value, which every screen would count
+ * as a pick; it is dropped wherever an opened text is.
+ */
+export const LAST_QUESTION_ANSWER = "inf-last-question";
 /**
  * One value or one label of an answer. The frame's reading is the shell's
  * draft and is bounded per value; what a footer click may SEND is
@@ -111,9 +118,14 @@ export const cardAnswerSchema = z.strictObject({
 export type CardAnswer = z.infer<typeof cardAnswerSchema>;
 export const cardAnswersSchema = z.array(cardAnswerSchema).max(CARD_MAX_ANSWERS);
 
-/** The answers to the body's questions, without its opened texts (`OPENED_TEXT_ANSWER`). */
-export function withoutOpenedTexts(answers: readonly CardAnswer[]): CardAnswer[] {
-  return answers.filter((answer) => !answer.name.startsWith(OPENED_TEXT_ANSWER));
+/**
+ * The answers to the body's questions, without what the draft keeps of where
+ * the captain is in it (`OPENED_TEXT_ANSWER`, `LAST_QUESTION_ANSWER`).
+ */
+export function questionAnswers(answers: readonly CardAnswer[]): CardAnswer[] {
+  return answers.filter(
+    (answer) => answer.name !== LAST_QUESTION_ANSWER && !answer.name.startsWith(OPENED_TEXT_ANSWER),
+  );
 }
 
 /**

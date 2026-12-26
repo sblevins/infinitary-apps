@@ -1461,7 +1461,10 @@ Nothing in a draft is sent to anyone until the captain presses a button or sends
   and the card's next version,
   whose text keeps its mark,
   draws it open.
-  It is no question: it is never counted as one, and no press or reply carries it.
+  The question the captain last used rides there the same way (`LAST_QUESTION_ANSWER`),
+  so a step from the keyboard goes on from it.
+  Neither is a question: they are never counted as one, and no press or reply carries them (`questionAnswers`,
+  `src/shared/cardAnswers.ts`).
 
 ## An answer task's card is its deliverable
 

@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
-  ASK_ROW_WORDS,
   INTEGRATION_APPROVAL_WORDS,
   integrationApprovalsTitle,
   NOT_ALLOWED_WHY,
@@ -169,8 +168,14 @@ test("the first mate's nine calls wait on one card that keeps its reader's place
     body.dispatchEvent(new WheelEvent("wheel"));
     body.scrollTop = 420;
   });
-  const place = await scroller.evaluate((body) => body.scrollTop);
-  expect(place).toBeGreaterThan(200);
+  expect(await scroller.evaluate((body) => body.scrollTop)).toBeGreaterThan(0);
+  // The row read, where the window shows it: a joining row also adds a line to the card's head.
+  const readRow = (count: number) =>
+    rowsOf(page, count)
+      .nth(2)
+      .boundingBox()
+      .then((box) => Math.round(box?.y ?? Number.NaN));
+  const place = await readRow(8);
   if (EVIDENCE) await regionShot(shownCard(page, before.title), join(EVIDENCE, "joins-before.png"));
 
   await test.step("a ninth call joins last, tagged and ticked, and the reader's place stays", async () => {
@@ -178,12 +183,15 @@ test("the first mate's nine calls wait on one card that keeps its reader's place
     await oneCard(page, 9);
     const nine = rowsOf(page, 9);
     await expect(nine.last()).toContainText(CLUB_DESK_JOINS.reason);
-    await expect(nine.last()).toContainText(ASK_ROW_WORDS.joined);
+    await expect(nine.last()).toContainText(m.secretsRowsJoined());
     await expect(nine.last().getByRole("checkbox")).toBeChecked();
     await expect(nine.nth(2).getByRole("checkbox")).not.toBeChecked();
     await expect(nine.locator("details[open]")).toHaveCount(1);
     await expect(nine.nth(2).locator("details")).toHaveAttribute("open", "");
-    await expect.poll(() => scroller.evaluate((body) => body.scrollTop)).toBe(place);
+    await expect(
+      shownCard(page, integrationApprovalsTitle(9, CLUB_DESK_NAME)).locator("[data-card-revised]"),
+    ).toBeVisible();
+    await expect.poll(() => readRow(9)).toBe(place);
     expect(await waitingRows(page, integrationApprovalsTitle(9, CLUB_DESK_NAME))).toBe(1);
     expect(await waitingRows(page, before.title)).toBe(0);
   });
@@ -239,9 +247,9 @@ test("the first mate's nine calls wait on one card that keeps its reader's place
     expect(desk.asked()).toEqual([]);
   });
 
-  await test.step("⌘J starts at the first row of the card a call joined, not after the rows its draft filled", async () => {
+  await test.step("⌘J goes on from the row last used before the ninth joined", async () => {
     await pressWindowKey(app, "J", ["meta"]);
-    await untilFocused(rowsOf(page, 9).first().getByRole("checkbox"));
+    await untilFocused(rowsOf(page, 9).nth(3).getByRole("checkbox"));
   });
 
   await test.step("⌘1 runs the eight ticked calls once each, oldest first, past the one the desk refuses", async () => {
@@ -278,6 +286,9 @@ test("a changed call takes its own row, and the version it replaced never runs",
   const card = await oneCard(page, 2);
   await pressKey(rows.first().locator("summary"), "Enter");
   await expect(rows.first()).toContainText(CLUB_DESK_CHANGED_LINE);
+  // No row was used yet, so a step starts at the first, whatever the draft filled.
+  await pressWindowKey(app, "J", ["meta"]);
+  await untilFocused(rows.first().getByRole("checkbox"));
   if (EVIDENCE) await regionShot(card, join(EVIDENCE, "changed-call-after.png"));
   await pressWindowKey(app, "1", ["meta"]);
   await expect.poll(() => seen.wakes.length, { timeout: 60_000 }).toBe(1);

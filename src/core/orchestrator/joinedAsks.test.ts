@@ -6,7 +6,8 @@
  * the cards, the record, what ran and what the asker heard. The order rule
  * behind them all is `joinedAsks.rule.test.ts`.
  */
-import { OPENED_TEXT_ANSWER } from "@shared/cards";
+import { LAST_QUESTION_ANSWER, OPENED_TEXT_ANSWER } from "@shared/cards";
+import { setCurrentLanguage } from "@shared/i18n/current";
 import { ALLOW_VALUE, allowFieldOf, integrationApprovalsTitle } from "@shared/integrations";
 import type { IntegrationAsk } from "@shared/writeAsk";
 import { describe, expect, it, vi } from "vitest";
@@ -193,6 +194,25 @@ describe("an asker's waiting calls share one card (INF-18817)", () => {
     },
   );
 
+  // Intent: AGENTS.md, "Put every user-facing word in the catalog in all
+  // languages". The expected words are the German catalog's, typed.
+  it("words what the rows do, their order and the joined tag in the captain's language", () => {
+    setCurrentLanguage("de");
+    try {
+      const h = askers();
+      h.ask("firstmate", email(1));
+      h.ask("firstmate", email(2));
+      const body = h.cards()[0]?.body ?? "";
+      expect(body).toContain("Einige senden etwas an andere Personen.");
+      expect(body).toContain(
+        "Die Aufrufe laufen vom ältesten an, jeder einmal, mit deiner Anmeldung bei Studio mail.",
+      );
+      expect(body).toContain("Kam hinzu, während diese Karte wartete");
+    } finally {
+      setCurrentLanguage("en");
+    }
+  });
+
   it.each(ASKERS)(
     "tags a row that joins a %s's card last, and refuses a press on the drawing before it",
     async (asker) => {
@@ -284,7 +304,7 @@ describe("an asker's waiting calls share one card (INF-18817)", () => {
     await again.disposeAll();
   });
 
-  it("tells the first mate a reply's untick and never which text the captain opened to read", () => {
+  it("tells the first mate a reply's untick and never which text the captain opened or which row they used last", () => {
     const h = askers();
     for (const n of [1, 2]) h.ask("firstmate", email(n));
     const id = h.cards()[0]?.id ?? "";
@@ -296,11 +316,18 @@ describe("an asker's waiting calls share one card (INF-18817)", () => {
       [
         { name: allowFieldOf("ia-mail-1"), values: [], changed: true },
         { name: `${OPENED_TEXT_ANSWER}ia-mail-2/1`, values: [], changed: true },
+        {
+          name: LAST_QUESTION_ANSWER,
+          values: [],
+          labels: [allowFieldOf("ia-mail-1")],
+          changed: true,
+        },
       ],
     );
     const told = JSON.stringify(thread);
     expect(told).toContain(allowFieldOf("ia-mail-1"));
     expect(told).not.toContain(OPENED_TEXT_ANSWER);
+    expect(told).not.toContain(LAST_QUESTION_ANSWER);
   });
 
   it("refuses a change that names another action's call, another asker's or one already answered, and keeps the card as it was", async () => {

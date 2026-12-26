@@ -27497,6 +27497,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You said`;
   }
+  function cardAsksChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر شيئًا خارج مشروعك.`;
+      case "cs":
+        return `Mění něco mimo váš projekt.`;
+      case "de":
+        return `Sie ändern etwas außerhalb deines Projekts.`;
+      case "es":
+        return `Cambian algo fuera de tu proyecto.`;
+      case "fr":
+        return `Ils modifient quelque chose hors de votre projet.`;
+      case "ja":
+        return `プロジェクトの外にあるものを変更します。`;
+      case "ko":
+        return `프로젝트 밖의 무언가를 변경합니다.`;
+      case "pl":
+        return `Zmieniają coś poza Twoim projektem.`;
+      case "pt-BR":
+        return `Elas alteram algo fora do seu projeto.`;
+      case "ru":
+        return `Они изменяют что-то за пределами вашего проекта.`;
+      case "vi":
+        return `Các lệnh này thay đổi thứ gì đó bên ngoài dự án của bạn.`;
+      case "zh-Hans":
+        return `它们会更改你项目之外的内容。`;
+      case "zh-Hant":
+        return `它們會更改你專案之外的內容。`;
+      case "en-XA":
+        return `[Ţĥéý çĥáñĝé šöɱéţĥîñĝ öûţšîðé ýöûŕ þŕöĵéçţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮They change something outside your project.‬`;
+    }
+    return `They change something outside your project.`;
+  }
   function cardAsksCrewmateHow() {
     switch (currentLanguage()) {
       case "ar":
@@ -27807,6 +27842,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} more calls wait`;
     }
   }
+  function cardAsksOrder(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُشغَّل الاستدعاءات من الأقدم إلى الأحدث، كل منها مرة واحدة، بتسجيل دخولك إلى ${place}.`;
+      case "cs":
+        return `Volání se spouštějí od nejstaršího, každé jednou, s vaším přihlášením k ${place}.`;
+      case "de":
+        return `Die Aufrufe laufen vom ältesten an, jeder einmal, mit deiner Anmeldung bei ${place}.`;
+      case "es":
+        return `Las llamadas se ejecutan de la más antigua a la más reciente, una vez cada una, con tu inicio de sesión de ${place}.`;
+      case "fr":
+        return `Les appels s’exécutent du plus ancien au plus récent, une fois chacun, avec votre connexion à ${place}.`;
+      case "ja":
+        return `呼び出しは古い順に 1 回ずつ、あなたの ${place} のサインインで実行されます。`;
+      case "ko":
+        return `호출은 오래된 것부터 한 번씩, 내 ${place} 로그인으로 실행됩니다.`;
+      case "pl":
+        return `Wywołania są uruchamiane od najstarszego, każde raz, z Twoim logowaniem do ${place}.`;
+      case "pt-BR":
+        return `As chamadas são executadas da mais antiga para a mais recente, uma vez cada, com o seu login do ${place}.`;
+      case "ru":
+        return `Вызовы выполняются от самого старого, каждый один раз, с вашим входом в ${place}.`;
+      case "vi":
+        return `Các lệnh gọi chạy từ cũ nhất, mỗi lệnh một lần, bằng đăng nhập ${place} của bạn.`;
+      case "zh-Hans":
+        return `调用从最早的开始运行，每个一次，使用你的 ${place} 登录。`;
+      case "zh-Hant":
+        return `呼叫從最早的開始執行，每個一次，使用你的 ${place} 登入。`;
+      case "en-XA":
+        return `[Çáļļš ŕûñ öļðéšţ ƒîŕšţ, éáçĥ öñçé, ŵîţĥ ýöûŕ ${place} šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Calls run oldest first, each once, with your ‬${place}‮ sign-in.‬`;
+    }
+    return `Calls run oldest first, each once, with your ${place} sign-in.`;
+  }
   function cardAsksPanelHow() {
     switch (currentLanguage()) {
       case "ar":
@@ -27878,6 +27949,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your panel “‬${panel}‮” asks to run these on ‬${place}‮.‬`;
     }
     return `Your panel “${panel}” asks to run these on ${place}.`;
+  }
+  function cardAsksRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقرأ فقط ولا تغيّر شيئًا.`;
+      case "cs":
+        return `Jen čtou a nic nemění.`;
+      case "de":
+        return `Sie lesen nur und ändern nichts.`;
+      case "es":
+        return `Solo leen y no cambian nada.`;
+      case "fr":
+        return `Ils lisent seulement et ne modifient rien.`;
+      case "ja":
+        return `読み取るだけで、何も変更しません。`;
+      case "ko":
+        return `읽기만 하고 아무것도 변경하지 않습니다.`;
+      case "pl":
+        return `Tylko odczytują i niczego nie zmieniają.`;
+      case "pt-BR":
+        return `Elas só leem e não alteram nada.`;
+      case "ru":
+        return `Они только читают и ничего не изменяют.`;
+      case "vi":
+        return `Các lệnh này chỉ đọc và không thay đổi gì.`;
+      case "zh-Hans":
+        return `它们只读取，不更改任何内容。`;
+      case "zh-Hant":
+        return `它們只讀取，不更改任何內容。`;
+      case "en-XA":
+        return `[Ţĥéý ŕéáð áñð çĥáñĝé ñöţĥîñĝ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮They read and change nothing.‬`;
+    }
+    return `They read and change nothing.`;
+  }
+  function cardAsksSend() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعضها يرسل شيئًا إلى أشخاص آخرين.`;
+      case "cs":
+        return `Některá posílají něco jiným lidem.`;
+      case "de":
+        return `Einige senden etwas an andere Personen.`;
+      case "es":
+        return `Algunas envían algo a otras personas.`;
+      case "fr":
+        return `Certains envoient quelque chose à d’autres personnes.`;
+      case "ja":
+        return `ほかの人に何かを送信するものがあります。`;
+      case "ko":
+        return `일부는 다른 사람에게 무언가를 보냅니다.`;
+      case "pl":
+        return `Niektóre wysyłają coś do innych osób.`;
+      case "pt-BR":
+        return `Algumas enviam algo a outras pessoas.`;
+      case "ru":
+        return `Некоторые отправляют что-то другим людям.`;
+      case "vi":
+        return `Một số lệnh gửi nội dung cho người khác.`;
+      case "zh-Hans":
+        return `其中一些会向其他人发送内容。`;
+      case "zh-Hant":
+        return `其中一些會向其他人傳送內容。`;
+      case "en-XA":
+        return `[Šöɱé šéñð šöɱéţĥîñĝ ţö öţĥéŕ þéöþļé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Some send something to other people.‬`;
+    }
+    return `Some send something to other people.`;
   }
   function cardBodyDrawingsOff() {
     switch (currentLanguage()) {
@@ -351946,14 +352087,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardAskedYouChose,
     cardAskedYouReplied,
     cardAskedYouSaid,
+    cardAsksChange,
     cardAsksCrewmateHow,
     cardAsksCrewmateLead,
     cardAsksFirstmateHow,
     cardAsksFirstmateLead,
     cardAsksMoreHow,
     cardAsksMoreWaiting,
+    cardAsksOrder,
     cardAsksPanelHow,
     cardAsksPanelLead,
+    cardAsksRead,
+    cardAsksSend,
     cardBodyDrawingsOff,
     cardBodyFailed,
     cardBodyFrameTitle,
@@ -360898,14 +361043,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardAskedYouChose": [],
     "cardAskedYouReplied": [],
     "cardAskedYouSaid": [],
+    "cardAsksChange": [],
     "cardAsksCrewmateHow": [],
     "cardAsksCrewmateLead": ["place", "task"],
     "cardAsksFirstmateHow": [],
     "cardAsksFirstmateLead": ["place"],
     "cardAsksMoreHow": [],
     "cardAsksMoreWaiting": ["count"],
+    "cardAsksOrder": ["place"],
     "cardAsksPanelHow": [],
     "cardAsksPanelLead": ["panel", "place"],
+    "cardAsksRead": [],
+    "cardAsksSend": [],
     "cardBodyDrawingsOff": [],
     "cardBodyFailed": [],
     "cardBodyFrameTitle": ["title"],
@@ -369479,6 +369628,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const CARD_MAX_ANSWER_VALUES = 256;
   const CARD_ANSWER_NAME_MAX = 200;
   const OPENED_TEXT_ANSWER = "inf-opened:";
+  const LAST_QUESTION_ANSWER = "inf-last-question";
   const CARD_ANSWER_TEXT_MAX = 16384;
   const CARD_ANSWERS_MAX_BYTES = 64 * 1024;
   `The card's answers must be JSON no larger than ${servedNumber(CARD_ANSWERS_MAX_BYTES)} bytes.`;
@@ -373578,6 +373728,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     });
     return picked || reach.find(function (control) { return control.hasAttribute("data-inf-recommended"); }) || reach[0];
   }
+  // The question a step starts from once focus rests on none, which the draft
+  // keeps for the card's next version.
+  function useQuestion(name) {
+    if (form.current === name) return;
+    form.current = name;
+    if (form.on && !form.locked) readForm();
+  }
   function stepQuestion(step, unpicked, wrap, restart, keyboard, seq) {
     var list = askable();
     var answer = { type: "questioned" };
@@ -373603,7 +373760,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       if (to < 0) to = wrap ? list.length - 1 : 0;
     }
     var group = list[to];
-    form.current = group.name;
+    useQuestion(group.name);
     var control = landing(group);
     // A plan's careful ticks are one group that holds every part's row, so a
     // step there shows the row it lands in (docs/task-graph.md).
@@ -373680,7 +373837,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   ["focusin", "change"].forEach(function (type) {
     document.addEventListener(type, function (event) {
       var name = questionAt(event.target);
-      if (name && !form.filling) form.current = name;
+      if (name && !form.filling) useQuestion(name);
     }, true);
   });
   // After the body's own handlers, on a question's control: Enter takes the
@@ -374196,9 +374353,18 @@ ${FRAME_QUESTION_SCRIPT}
     });
     return entries;
   }
-  function fillOpened(answers) {
+  // Where the captain is in the body, as entries of the draft beside its
+  // questions: the question last used, then the opened texts.
+  function placeEntries() {
+    var entries = openedTexts();
+    if (form.current) entries.unshift({ name: LAST_QUESTION, values: [], labels: [form.current], changed: true });
+    return entries;
+  }
+  function fillPlace(answers) {
     var open = {};
     answers.forEach(function (answer) {
+      // Only where a step starts from: focus stays where it is.
+      if (answer && answer.name === LAST_QUESTION && Array.isArray(answer.labels) && typeof answer.labels[0] === "string") form.current = answer.labels[0];
       if (answer && typeof answer.name === "string" && answer.name.indexOf(OPENED) === 0) open[answer.name] = answer.changed === true;
     });
     document.querySelectorAll("details[data-inf-fold]").forEach(function (text) {
@@ -374231,8 +374397,8 @@ ${FRAME_QUESTION_SCRIPT}
     });
     form.steps = steps === undefined ? askable(groups).length : steps;
     var message = { type: "answers", answered: answered, of: answers.length, steps: form.steps, changed: changed, picked: picked, defaults: defaults, answers: answers };
-    var opened = openedTexts().slice(0, ANSWERS_MAX - answers.length);
-    if (seq === undefined) message.answers = answers.concat(opened);
+    var place = placeEntries().slice(0, ANSWERS_MAX - answers.length);
+    if (seq === undefined) message.answers = answers.concat(place);
     var key = JSON.stringify(message);
     if (seq === undefined && key === form.last) return;
     form.last = key;
@@ -374250,9 +374416,9 @@ ${FRAME_QUESTION_SCRIPT}
     }
     post(message);
     // The host keeps the newest reading as the draft a redrawn body fills
-    // from: one that left words or opened texts out is followed at once by one
-    // that keeps them.
-    if (withheld || (seq !== undefined && opened.length > 0)) {
+    // from: one that left words or the captain's place out is followed at once
+    // by one that keeps them.
+    if (withheld || (seq !== undefined && place.length > 0)) {
       form.last = "";
       readForm();
     }
@@ -374294,7 +374460,7 @@ ${FRAME_QUESTION_SCRIPT}
   // change to the body on screen (\`live\` true), which waits on the
   // question being typed in and takes back a field emptied to its proposal.
   function fillForm(answers, live) {
-    fillOpened(answers);
+    fillPlace(answers);
     var byName = {};
     questions().forEach(function (group) { byName[group.name] = group; });
     var touched = [];
@@ -376649,7 +376815,7 @@ ${FRAME_PRIVATE_FINDER}
     }
     if (to < 0) to = 0;
     var group = list[to];
-    form.current = group.name;
+    useQuestion(group.name);
     var control = landing(group);
     for (var ancestor = control.parentElement; ancestor; ancestor = ancestor.parentElement) if (ancestor.tagName === "DETAILS") ancestor.open = true;
     resize();
@@ -376929,6 +377095,7 @@ ${FRAME_PRIVATE_FINDER}
   var ANSWERS_MAX = ${CARD_MAX_ANSWERS};
   var NAME_MAX = ${CARD_ANSWER_NAME_MAX};
   var OPENED = ${JSON.stringify(OPENED_TEXT_ANSWER)};
+  var LAST_QUESTION = ${JSON.stringify(LAST_QUESTION_ANSWER)};
   var QUESTIONS_MAX_BYTES = ${CARD_QUESTIONS_MAX_BYTES};
   var WRITTEN_MAX = ${CARD_WRITTEN_MAX};
   var WRITTEN_COUNT_FROM = ${Math.ceil(COMPOSER_COUNT_FROM * CARD_WRITTEN_MAX)};
@@ -377807,7 +377974,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-AS7nVeen/u2T9fjV83rxNJRcMDTpXNNvkNiRdeKP8Vc=";
+  const FRAME_BRIDGE_SHA256 = "sha256-m94wjIXSK+u3+Ue5QbuiOTd1UcTM40xcRM+uXKzoT5M=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
