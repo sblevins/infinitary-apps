@@ -184,7 +184,7 @@ second model. One more wording round needs more questions than you allowed.</p>
  * scroller holds the reading place and marks its scrolled edge, with the
  * words in a sandboxed frame of their own origin, as tall as they are.
  */
-function FramedCard({ id, scrolls }: { id: string; scrolls: number }) {
+function FramedCard({ id, scrolls, revised }: { id: string; scrolls: number; revised?: string }) {
   const ref = useCardReadingPlace(id, true);
   return (
     <ResponseCard
@@ -193,8 +193,11 @@ function FramedCard({ id, scrolls }: { id: string; scrolls: number }) {
       corner={false}
       minHeight={0}
       bodyRef={ref}
-      // The body's room in that card, with no air under the frame, so the body scrolls `scrolls` px.
-      bodyStyle={{ flex: "none", height: SCROLLER, paddingBottom: 0 }}
+      {...(revised === undefined
+        ? // The body's room in that card, with no air under the frame, so the body scrolls `scrolls` px.
+          { bodyStyle: { flex: "none", height: SCROLLER, paddingBottom: 0 } }
+        : // A card at its full height, whose body gives way to a line its head gains.
+          { revised, style: { height: SCROLLER + 120 } })}
     >
       <iframe
         title="Card body"
@@ -250,4 +253,49 @@ test("a person's wheel over the words takes a card to its top when its place is 
   // The top they scrolled to is the card's reading place now.
   const again = await framedVisit(id, FOLD_CLOSED);
   expect(again.scrollTop).toBe(0);
+});
+
+// INF-18817's approved plan: "A row that joins keeps earlier ticks, opened
+// text and the reading place." The first row to join adds the Revised line
+// above the words, about 21 px, which left the scroll offset as it was and
+// moved every word down by it.
+test("the words being read stay where they are as a revision adds a line to the card's head and takes it off", async () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  copies.push({
+    retire: () => {
+      root.unmount();
+      host.remove();
+    },
+  });
+  const draw = async (revised: string) => {
+    flushSync(() =>
+      root.render(<FramedCard id="read-head-grows" scrolls={600} revised={revised} />),
+    );
+    await frames();
+  };
+  await draw("");
+  const body = host.querySelector("[data-card-body]") as HTMLDivElement;
+  const words = host.querySelector("iframe") as HTMLIFrameElement;
+  const card = host.querySelector("[data-response-card]") as HTMLElement;
+  const top = () => words.getBoundingClientRect().top - card.getBoundingClientRect().top;
+  const bodyTop = () => body.getBoundingClientRect().top;
+
+  // At its start nothing is read past, so the first words move down with the head.
+  const start = bodyTop();
+  await draw("Revised 9:12 AM");
+  expect(bodyTop() - start).toBeGreaterThan(10);
+  expect(body.scrollTop).toBe(0);
+  await draw("");
+
+  body.scrollTop = 200;
+  await frames();
+  const read = top();
+  await draw("Revised 9:12 AM");
+  expect(bodyTop() - start).toBeGreaterThan(10);
+  expect(top()).toBeCloseTo(read, 0);
+  await draw("");
+  expect(bodyTop()).toBeCloseTo(start, 0);
+  expect(top()).toBeCloseTo(read, 0);
 });
