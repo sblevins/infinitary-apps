@@ -62,6 +62,7 @@ class CardsRevisedScrollJourney : CardLayoutJourney() {
         cardTitle(title)
         val card = listed(title)
         waitForBody(card)
+        CardNodes.awaitSettled()
         picture("approval-card-top")
         bringIntoView(row, "the row being read")
         CardNodes.awaitSettled()

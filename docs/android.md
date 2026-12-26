@@ -205,8 +205,16 @@ A scroll still in progress takes the next press to stop itself, and a swipe that
 The minus hears a press its card or the row took that way as its own tap once the finger lifts where it pressed (`tapThroughScroll`), so a tap on it right after a swipe still puts the card aside or shows the refusal.
 A change runs on the session's own scope, so a card that leaves at the tap still hears its outcome.
 A card the computer opens again under its id, a new opening with a new lifecycle (`docs/card-evidence.md`), opens at its top, as the iPhone draws it anew: the pager keeps each page's place under the card's id and opening, so a revision in place, a refusal bringing a card back, a page paged back to, a new window, which a new look makes, and a turn, a fold or a resize, which keep the window, keep it.
-The place is the part of the card at its view's top, the head, body or foot, and how far through that part, or the card's end while it rests there (`KeepCardPlace`, the kit's `PhoneCardScroll`).
-A revision in place whose head grows, as its first "Revised" line makes it, moves the scroll by as much, so the words being read stay where they are.
+The place is the part of the card at its view's top,
+the head,
+body or foot,
+and how far through that part,
+or the card's end while it rests there (`KeepCardPlace`,
+the kit's `PhoneCardScroll`);
+a revision in place whose head grows,
+as its first "Revised" line makes it,
+moves the scroll by as much,
+so the words being read stay where they are.
 A page made again stands its body at the body's last height until the body draws, and follows its place as the card's layout comes in until the card's own scroll or a field taking focus; a page whose window changed size follows the place it showed at the last size the same way, so on its side the phone shows the same part of the body at the top and turned back it shows the place the card was read at (the Android check's `cards-turn-place` part).
 Critique on a ready plan card (#426) and Advise on a Review finding card answer nothing,
 as on the Mac:
