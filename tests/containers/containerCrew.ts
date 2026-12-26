@@ -8,8 +8,11 @@ export const REPORT = "The page is pushed, and its build answers inside.";
 export const PAGE_TITLE = "Built inside";
 export const COMMIT = "feat: the page the crewmate wrote inside";
 export const BRANCH = "inf/container-journey";
-/** Outside every shared folder, so only the task's own container holds it. */
-export const MARK = "/written-inside";
+/**
+ * Outside every shared folder, so only the task's own container holds it. On
+ * Linux the crewmate's commands run as the person's own user, not root.
+ */
+export const MARK = "/var/tmp/infinitary-written-inside";
 
 /** What the crewmate's shell printed under one heading. */
 export function reading(printed: string, name: string): string {
