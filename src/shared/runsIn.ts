@@ -34,7 +34,30 @@ export function savedRunsIn(value: unknown): RunsIn {
 /** What a computer says of one runtime it could hold a task's container in. */
 export const runtimeFactSchema = z.object({
   runtime: containerRuntimeSchema,
-  /** `stopped`: installed, and its engine or service does not answer. */
-  state: z.enum(["ready", "stopped", "missing"]),
+  /** `stopped`: installed, and its engine or service does not answer. `unsupported`: a Windows computer. */
+  state: z.enum(["ready", "stopped", "missing", "unsupported"]),
 });
 export type RuntimeFact = z.infer<typeof runtimeFactSchema>;
+
+const TOOL_PREFIX = "container-runtime.";
+
+/**
+ * The required program that stands for a runtime ready to hold a container,
+ * when a home compares computers (`PlacementFacts.tools`). A computer from
+ * before containers finds no program of this name, so it answers that it has
+ * none, which is right of it.
+ */
+export function runtimeTool(runtime: ContainerRuntime): string {
+  return `${TOOL_PREFIX}${runtime}`;
+}
+
+export function runtimeOfTool(tool: string): ContainerRuntime | undefined {
+  if (!tool.startsWith(TOOL_PREFIX)) return undefined;
+  return containerRuntimeSchema.safeParse(tool.slice(TOOL_PREFIX.length)).data;
+}
+
+/** A required program as a person reads it. */
+export function toolName(tool: string): string {
+  const runtime = runtimeOfTool(tool);
+  return runtime ? RUNTIME_NAMES[runtime] : tool;
+}

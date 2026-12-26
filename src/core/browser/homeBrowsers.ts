@@ -12,6 +12,7 @@ import type { TaskService } from "../tasks/taskService";
 import {
   createHomeBrowserStores,
   type HomeBrowserAudit,
+  type HomeBrowserOptions,
   startTaskBrowsers,
 } from "./homeTaskBrowsers";
 
@@ -33,6 +34,7 @@ export function startHomeBrowsers({
   placed,
   emit,
   audit,
+  environments,
 }: {
   host: Pick<HostCapabilities, "app" | "browser" | "localDialProcess">;
   paths: AppPaths;

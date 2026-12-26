@@ -4,6 +4,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { kindAt, walk } from "../files/noFollow";
 import { git } from "../workspace/git";
 import { gitPath } from "../workspace/linkFiles";
+import { localFetch } from "../workspace/localFetch";
 import { OPERATION_UNDER_WAY } from "../workspace/operationUnderWay";
 import { packWork, unpackWork } from "../workspace/workMove";
 import { worktreeAdmin } from "../workspace/worktreeLink";
@@ -66,31 +67,6 @@ async function gitDirOf(project: string): Promise<string> {
 }
 
 /**
- * Fetches one object of the copy into `ref` of the project folder. It is
- * fetched from the project's side rather than pushed from the copy: a push
- * to the folder a clone's remote names also writes that remote's tracking
- * ref in the clone on some git versions, which no step notes or takes back.
- * The index's tree is on no ref: protocol v2 lets a fetch ask for any
- * object, while v0, which a person's git config may pin, refuses one no ref
- * advertises, and git hands no -c setting to a local fetch's upload-pack,
- * so v2 is asked for here.
- */
-async function fetchInto(project: string, copy: string, object: string, ref: string) {
-  await git(project, [
-    "-c",
-    "protocol.version=2",
-    "fetch",
-    "--quiet",
-    "--no-tags",
-    "--no-write-fetch-head",
-    "--no-recurse-submodules",
-    "--no-auto-maintenance",
-    copy,
-    `${object}:${ref}`,
-  ]);
-}
-
-/**
  * Brings what a copy reaches into the project folder: its branch, created
  * there as it is in the clone, and the objects its index names, which no
  * commit may hold yet. A temporary ref names the index's tree while it is
@@ -119,7 +95,7 @@ async function carryObjects(
         journal.folder(dirname(log));
         journal.made(log);
       }
-      await fetchInto(project, copy, reading.head, ref);
+      await localFetch(project, copy, [`${reading.head}:${ref}`]);
     }
   }
   // git leaves the temporary refs' folder behind once they go, so it is noted as a folder made.
@@ -131,7 +107,7 @@ async function carryObjects(
   ] as const) {
     const ref = `${temporary}-${name}`;
     if ((await hasRef(project, ref)) !== null) await git(project, ["update-ref", "-d", ref]);
-    await fetchInto(project, copy, object, ref);
+    await localFetch(project, copy, [`${object}:${ref}`]);
     await git(project, ["update-ref", "-d", ref]);
   }
 }

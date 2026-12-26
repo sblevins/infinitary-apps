@@ -36,7 +36,7 @@ export type HomeBrowserAudit = Pick<OrgTelemetry, "audit" | "auditFrom" | "audit
  * the captain reads and drives it from here (docs/task-browser.md, "On
  * another computer"), wherever this Mac keeps task browsers of its own.
  */
-type HomeBrowserOptions = {
+export type HomeBrowserOptions = {
   host: Pick<HostCapabilities, "app" | "browser" | "localDialProcess">;
   paths: AppPaths;
   tasks: Pick<TaskService, "get" | "note" | "listActive" | "onChange">;

@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { accessSync, constants, existsSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { chmod, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
-import { delimiter, join } from "node:path";
-import type { Duplex } from "node:stream";
+import { join } from "node:path";
+import { Duplex } from "node:stream";
 import {
   CONTAINER_RUNTIMES,
   type ContainerRuntime,
@@ -16,7 +16,7 @@ import {
 import { carryServices } from "../../../worker-environments/lib/carry.ts";
 import { type Environment, EnvironmentError } from "../../../worker-environments/lib/protocol.ts";
 import type { AnswerReading, InsideLoopback } from "../browser/pageAnswers";
-import { environmentGitRoute, hostPath } from "../hostEnv";
+import { environmentGitRoute } from "../hostEnv";
 import type { TaskLoad } from "../placed/loadLine";
 import { hostPlatform } from "../platform";
 import type { LeftoverSweep } from "../tasks/leftoverPrograms";
@@ -27,13 +27,12 @@ import type { DriverHost, HostSpec } from "./driverHost";
 import { gitCarrier } from "./gitCarrier";
 import { projectBase } from "./projectBase";
 import { RELAY_MISSING, RelayInside } from "./relayInside";
+import { runtimeFact } from "./runtimeFacts";
 
 /** What the app keeps of a task's container, beside its other files and outside every folder shared with it. */
 type Kept = { runtime: ContainerRuntime; id: string; spec: HostSpec };
 const KEPT_FILE = "environment.json";
 
-/** How long a runtime's own program may take to say how it is before it counts as not answering. */
-const FACT_MS = 10_000;
 const RELAY_READY_MS = 15_000;
 const RELAY_AGAIN_MS = 1_000;
 /** As long as the same question of this computer's own loopback, and the start of the program that asks it. */
@@ -138,29 +137,10 @@ export class TaskEnvironments {
     return host;
   }
 
-  /** What each runtime says of itself now. Asking starts nothing. */
-  async runtimes(): Promise<RuntimeFact[]> {
-    return Promise.all(
-      CONTAINER_RUNTIMES.map(async (runtime): Promise<RuntimeFact> => {
-        if (hostPlatform() === "win32" || !onSearchPath(runtime))
-          return { runtime, state: "missing" };
-        // A driver's own start is kept by its host, so a runtime that did not answer is asked anew.
-        const host = this.#newHost(runtime);
-        let limit: NodeJS.Timeout | undefined;
-        const late = new Promise<"stopped">((resolve) => {
-          limit = setTimeout(() => resolve("stopped"), FACT_MS);
-        });
-        const state = await Promise.race([
-          host.facts().then(
-            () => "ready" as const,
-            () => "stopped" as const,
-          ),
-          late,
-        ]);
-        clearTimeout(limit);
-        return { runtime, state };
-      }),
-    );
+  /** What a runtime here says of itself now (`runtimeFact`). */
+  fact(runtime: ContainerRuntime): Promise<RuntimeFact> {
+    // A driver's own start is kept by its host, so a runtime that did not answer is asked anew.
+    return runtimeFact(runtime, () => this.#newHost(runtime).facts());
   }
 
   #inTurn<T>(taskId: string, work: () => Promise<T>): Promise<T> {
@@ -410,8 +390,8 @@ export class TaskEnvironments {
    * before, so a task that opens meanwhile keeps its own.
    */
   async sweep(isOpen: (taskId: string) => boolean): Promise<void> {
-    for (const { runtime, state } of await this.runtimes()) {
-      if (state !== "ready") continue;
+    for (const runtime of CONTAINER_RUNTIMES) {
+      if ((await this.fact(runtime)).state !== "ready") continue;
       const host = this.#host(runtime);
       for (const { id } of await host.list()) {
         const taskId = id.slice(0, id.lastIndexOf("-"));
@@ -462,19 +442,6 @@ function reads(connection: Duplex): Promise<AnswerReading> {
 function nothingThere(): Duplex {
   const none = new Duplex({ read() {}, write: (_chunk, _encoding, done) => done() });
   return none.destroy(new Error(WORDS.gone));
-}
-
-function onSearchPath(program: string): boolean {
-  return hostPath()
-    .split(delimiter)
-    .some((folder) => {
-      try {
-        accessSync(join(folder, program), constants.X_OK);
-        return folder !== "";
-      } catch {
-        return false;
-      }
-    });
 }
 
 async function found(host: DriverHost, { id, spec }: Kept): Promise<Environment | undefined> {

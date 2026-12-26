@@ -24,7 +24,8 @@ import { TaskPlacement } from "../tasks/taskPlacement";
 import { TaskService } from "../tasks/taskService";
 import { holdsStops, joinedStops, readStops, stopsFile, stopsText } from "../tasks/taskStops";
 import { TaskWriter } from "../tasks/taskWriter";
-import { git } from "../workspace/git";
+import { repositoryAt } from "../workspace/taskClone";
+import { taskCloneAt } from "../workspace/taskCloneFile";
 import { worktreeAdmin } from "../workspace/worktreeLink";
 import { bringTaskFolders, type CopyHandOver, handOverCopy } from "./handOverCopies";
 import type { HandOverJournal } from "./handOverJournal";
@@ -320,13 +321,11 @@ function carryOutbox(folder: string, ledger: string, journal: HandOverJournal): 
   if (lines.length) journal.write(join(ledger, HANDED_OVER_OUTBOX), `${lines.join("\n")}\n`);
 }
 
-/** The clone in the work folder a worktree belongs to, by its path there, or null. */
+/** The clone in the work folder a working copy belongs to, by its path there, or null. */
 async function cloneOf(copy: string): Promise<string | null> {
-  const admin = await worktreeAdmin(copy);
-  if (!admin) return null;
   try {
-    const common = await git(copy, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
-    return realpathSync(basename(common) === ".git" ? dirname(common) : common);
+    if (!taskCloneAt(copy) && !(await worktreeAdmin(copy))) return null;
+    return realpathSync(await repositoryAt(copy));
   } catch {
     return null;
   }

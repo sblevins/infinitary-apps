@@ -88,3 +88,17 @@ export function keptWorkSaid(kept: KeptWork): SaidPart {
       : saidPart("recordNoteHostKeptCommits", { count });
   return kept.dirty ? saidPart("recordNoteHostKeptEdits") : saidPart("recordNoteHostKeptWork");
 }
+
+/**
+ * Where the commits only a task's own clone holds are in the project's
+ * repository (`syncTaskClone`), one ref per commit named by its id, until
+ * the clone goes.
+ */
+export function cloneRefPrefix(taskId: string): string {
+  return `refs/infinitary/clone/${taskId}/`;
+}
+
+/** The tree of a clone's edits while they are being saved (`withTree`). */
+export function cloneTreeRefFor(taskId: string): string {
+  return `refs/infinitary/clone-tree/${taskId}`;
+}

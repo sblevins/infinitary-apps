@@ -70,6 +70,16 @@ import {
   taskBranches,
   taskOfBranch,
 } from "./taskBranches";
+import {
+  bindCloneRemote,
+  forgetTaskClone,
+  giveToClone,
+  makeTaskClone,
+  repositoryAt,
+  syncTaskClone,
+  withTree,
+} from "./taskClone";
+import { taskCloneAt } from "./taskCloneFile";
 import { trackedIntegrationRefs } from "./trackedIntegrationRefs";
 import {
   assertCheckoutRoot,
@@ -196,6 +206,8 @@ export type WorkspaceServiceOptions = {
    * refuses the start.
    */
   workingBranch?: (repoDir: string, taskId?: string) => string | null | undefined;
+  /** Whether the task's commands run in a container, so its working copy is a clone of its own (`makeTaskClone`). */
+  ownClone?: (taskId: string) => boolean;
   /**
    * The hosts on the person's own server the app signs in to (a GitHub
    * Enterprise host): a fetch refused there waits for that host's sign-in,
@@ -301,7 +313,8 @@ export class WorkspaceService {
    * Never throws: a failed install is an outcome the caller records.
    */
   async installDependencies(cwd: string): Promise<DependencyInstall> {
-    if (!existsSync(join(cwd, "pnpm-lock.yaml"))) return { outcome: "skipped" };
+    // What this computer installs is for its own system, and is a command of the task's run outside its container.
+    if (taskCloneAt(cwd) || !existsSync(join(cwd, "pnpm-lock.yaml"))) return { outcome: "skipped" };
     const started = Date.now();
     try {
       if ((await linkOutOf(cwd)) !== null)
@@ -781,6 +794,7 @@ export class WorkspaceService {
     const repo = repoDir ?? (await this.ensureDefaultRepo());
     const cwd = at?.copy || join(this.paths.worktreesDir, taskId);
     const own = resolve(cwd) === resolve(this.paths.worktreesDir, taskId);
+    const ownClone = this.options.ownClone?.(taskId) === true;
     const { branch, mayExist } = await branchForWorktree(
       repo,
       taskId,
@@ -790,6 +804,7 @@ export class WorkspaceService {
     );
     await mkdir(this.paths.worktreesDir, { recursive: true });
     await git(repo, ["worktree", "prune"]);
+    await syncTaskClone(cwd);
     if (at && (await resolveCommit(repo, at.headSha)) !== at.headSha)
       throw new Error(`The assigned commit ${at.headSha} is not in this repository.`);
     const place = await worktreePlace(repo, cwd, branch, at, own);
@@ -803,7 +818,12 @@ export class WorkspaceService {
       );
     if (place.refused === "other")
       throw new Error(`Worktree path ${cwd} exists but is not on ${branch}; refuse to reuse it.`);
-    if (place.place === "reuse") {
+    // A start cut short before its project was set to containers left a worktree, which no container can hold.
+    const standing = place.place === "reuse" && ownClone && !taskCloneAt(cwd);
+    if (standing && (await git(cwd, ["status", "--porcelain"])))
+      throw new Error("The working copy has edits; nothing was replaced.");
+    if (place.place === "reuse" && !standing) {
+      if (place.moveTo) await giveToClone(cwd, [place.moveTo]);
       // Only an idle copy still at its assigned base may move. A checkout reads
       // a file whose details git saved are stale, as a resting pass leaves every
       // file it shares again (`shareFiles`), where `reset --keep` refuses it
@@ -812,6 +832,8 @@ export class WorkspaceService {
       if (place.moveTo) await git(cwd, ["checkout", "--quiet", "-B", branch, place.moveTo]);
       else if (place.attach) await git(cwd, ["checkout", "--quiet", branch]);
       if (remote) await inheritWorktreeRemotes(repo, cwd, remote);
+      await bindCloneRemote(cwd, remote, branch);
+      await syncTaskClone(cwd);
       // A quit between a warm copy's switch and the drop below leaves the pool's ref there.
       if (own) await dropHandoverMark(cwd);
       await markTaskBranch(repo, branch, taskId);
@@ -820,6 +842,7 @@ export class WorkspaceService {
     const leftover = place.place === "take" ? place.source : null;
     const unindexed = place.place === "take" && place.unindexed;
     if (place.place === "clear") await removeInPlace(cwd);
+    await forgetTaskClone(cwd);
     const existing = await branchExists(repo, branch);
     if (existing && !mayExist)
       throw new Error(`The branch ${branch} is taken. Give this task another branch name.`);
@@ -840,6 +863,16 @@ export class WorkspaceService {
                 // A task's own branch, by its id, before the project's working branch.
                 named: fromBranch || this.options.workingBranch?.(repo, taskId) || undefined,
               });
+      if (ownClone) {
+        if (!existing) await git(repo, ["branch", "--no-track", branch, base.sha]);
+        await markTaskBranch(repo, branch, taskId);
+        if (leftover || standing) await this.discardDir(cwd);
+        await git(repo, ["worktree", "prune"]);
+        await makeTaskClone({ cwd, taskId, repoDir: repo, branch });
+        await bindCloneRemote(cwd, remote, branch);
+        const acquired = { source: "new" as const, base, ms: Date.now() - started };
+        return { taskId, cwd, branch, repoDir: repo, acquired };
+      }
       const checkout = existing ? [branch] : ["-b", branch, base.sha];
       const add = existing ? [cwd, branch] : ["-b", branch, cwd, base.sha];
       let source: WorktreeAcquisition["source"] = "new";
@@ -1243,6 +1276,7 @@ export class WorkspaceService {
     beforeDispatch?: (head?: string) => string | undefined,
   ): Promise<{ mode: "fast-forward" | "merge"; into: string; landed?: LocalLanding }> {
     const { repoDir, branch, authored } = workspace;
+    await syncTaskClone(workspace.cwd);
     const head = await git(repoDir, ["rev-parse", `${branch}^{commit}`]);
     const current = await git(repoDir, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(
       () => "",
@@ -1330,6 +1364,7 @@ export class WorkspaceService {
     workspace: TaskWorkspace,
     options: { strict?: boolean; kept?: string | null } = {},
   ): Promise<UnmergedWork> {
+    await syncTaskClone(workspace.cwd);
     let mainLine: string[];
     try {
       mainLine = await trackedIntegrationRefs(
@@ -1400,6 +1435,7 @@ export class WorkspaceService {
     options: { keepAlways?: boolean } = {},
   ): Promise<KeptWork | null> {
     const { cwd, repoDir, branch, taskId } = workspace;
+    await syncTaskClone(cwd);
     const tips = await workTips(workspace);
     const tip = tips[0];
     const dirty =
@@ -1443,17 +1479,21 @@ export class WorkspaceService {
       ]
         .filter(Boolean)
         .join(" and ") || "nothing unlanded";
-    const sha = await git(repoDir, [
-      ...APP_GIT_IDENTITY,
-      "commit-tree",
-      tree,
-      ...parents,
-      "-m",
-      `keep work of task ${taskId}${branch ? ` (${branch})` : ""}`,
-      "-m",
-      `Saved when the task closed and its working copy was removed: ${held}.`,
-    ]);
-    await git(repoDir, ["update-ref", "-m", `keep task ${taskId}`, ref, sha]);
+    const save = async () => {
+      const sha = await git(repoDir, [
+        ...APP_GIT_IDENTITY,
+        "commit-tree",
+        tree,
+        ...parents,
+        "-m",
+        `keep work of task ${taskId}${branch ? ` (${branch})` : ""}`,
+        "-m",
+        `Saved when the task closed and its working copy was removed: ${held}.`,
+      ]);
+      await git(repoDir, ["update-ref", "-m", `keep task ${taskId}`, ref, sha]);
+      return sha;
+    };
+    const sha = dirty ? await withTree(cwd, tree, save) : await save();
     return { ref, sha, dirty, unlandedCommits };
   }
 
@@ -1484,8 +1524,8 @@ export class WorkspaceService {
     const cwd = join(this.paths.worktreesDir, name);
     try {
       await assertCheckoutRoot(cwd);
-      const common = await git(cwd, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
-      const repoDir = basename(common) === ".git" ? dirname(common) : common;
+      await syncTaskClone(cwd);
+      const repoDir = await repositoryAt(cwd);
       let branch = "";
       try {
         const head = await git(cwd, ["symbolic-ref", "--quiet", "--short", "HEAD"]);
@@ -1542,6 +1582,15 @@ export class WorkspaceService {
     await releaseTaskRemote(workspace.repoDir, workspace.branch).catch((error: unknown) => {
       console.warn("[workspace] task remote cleanup was unavailable:", gitFailure(error));
     });
+    if (taskCloneAt(workspace.cwd)) {
+      await this.discardDir(workspace.cwd);
+      await forgetTaskClone(workspace.cwd);
+      if (!options.keepBranch)
+        await git(workspace.repoDir, ["branch", "-D", workspace.branch]).catch(() => {
+          // Branch already gone.
+        });
+      return;
+    }
     if (await this.parkInPool(workspace)) {
       if (options.keepBranch) return;
       try {

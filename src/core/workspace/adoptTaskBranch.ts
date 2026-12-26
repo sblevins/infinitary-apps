@@ -7,6 +7,8 @@ import {
   taskRemoteName,
 } from "./git";
 import { markTaskBranch, TASK_BRANCH_PREFIX, taskOfBranch, unmarkTaskBranch } from "./taskBranches";
+import { bindCloneRemote, moveCloneBranch } from "./taskClone";
+import { taskCloneAt } from "./taskCloneFile";
 
 /**
  * The task's work was rebuilt on `to` (docs/forge.md, "A rebuild on a new
@@ -44,6 +46,8 @@ export async function adoptTaskBranch(input: {
   const checkedOut = await git(cwd, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(() => "");
   if (!input.restore && checkedOut !== to)
     throw new Error(`The working copy has ${checkedOut || "no branch"} checked out, not ${to}.`);
+  // The new branch of a task's own clone reaches the project's repository first, to be marked there.
+  await moveCloneBranch(cwd, to);
   const owner = await taskOfBranch(repoDir, to);
   if (owner && owner !== taskId) throw new Error(`${to} is another task's branch.`);
   // The task's own remote carries the addresses its pushes go to; the new
@@ -54,13 +58,13 @@ export async function adoptTaskBranch(input: {
   await markTaskBranch(repoDir, to, taskId);
   const [origin] = origins;
   if (origin) {
-    await inheritWorktreeRemotes(
-      repoDir,
-      cwd,
-      { origin, ...(pushes[0] ? { pushOrigin: pushes[0] } : {}) },
-      to,
-    );
+    const addresses = { origin, ...(pushes[0] ? { pushOrigin: pushes[0] } : {}) };
+    await inheritWorktreeRemotes(repoDir, cwd, addresses, to);
     await releaseTaskRemote(repoDir, from);
+    if (taskCloneAt(cwd)) {
+      await bindCloneRemote(cwd, addresses, to);
+      await releaseTaskRemote(cwd, from);
+    }
   }
   if ((await taskOfBranch(repoDir, from)) === taskId) await unmarkTaskBranch(repoDir, from);
 }

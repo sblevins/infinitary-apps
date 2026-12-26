@@ -18,11 +18,14 @@ import {
   UNCOMPARED_WAIT,
 } from "@shared/placement";
 import type { Reasoning } from "@shared/reasoning";
+import type { RepoView } from "@shared/repos";
 import { type HostStamp, stampOnto, type WorkShape } from "@shared/routingPolicy";
+import type { RunsIn } from "@shared/runsIn";
 import type { MoveEnding, StayHold, StayTaker } from "@shared/workStay";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
 import { keptWorkSaid } from "../workspace/workspaceRefs";
 import { TaskGraphRefusal } from "./taskGraph";
+import { runsInOf } from "./taskRunsIn";
 import { TaskService } from "./taskService";
 import { type TaskWriter, withShapeKey } from "./taskWriter";
 
@@ -1023,15 +1026,16 @@ export class TaskPlacement {
   }
 
   /**
-   * Where a starting task's commands run, once: a start tried again keeps the
-   * first answer, whatever its project says by then, since its folder and its
-   * container were made for that one.
+   * Where a starting task's commands run, saved with it: once it began it
+   * keeps this answer, whatever its project says by then, since its folder
+   * and its container were made for that one.
    */
-  settleRunsIn(id: string, runsIn: string | null): string | null {
+  settleRunsIn(id: string, repo: Pick<RepoView, "kind" | "runsIn"> | undefined): RunsIn {
     return this.writer.write(() => {
       const record = this.writer.mustGet(id);
-      if (record.worktreeDir || record.sessionFile) return record.runsIn ?? null;
-      this.writer.patch(id, { runsIn, updatedAt: this.writer.now() });
+      const runsIn = runsInOf(record, repo);
+      if (runsIn !== (record.runsIn ?? null))
+        this.writer.patch(id, { runsIn, updatedAt: this.writer.now() });
       return runsIn;
     })();
   }
