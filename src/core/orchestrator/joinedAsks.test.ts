@@ -260,13 +260,15 @@ describe("an asker's waiting calls share one card (INF-18817)", () => {
   });
 
   // docs/integrations.md, "The rules": a card that would read the same keeps its offer.
-  it("keeps the offer of a card with a changed row over a start, so the captain's open reading still answers", async () => {
+  it("keeps the offer of a card with a changed row and a joined one over a start, so the captain's open reading still answers", async () => {
     const h = askers();
     for (const n of [1, 2]) h.ask("firstmate", email(n));
     h.supervisor.integrationAsks.askIntegrationForFirstmate(
       email(1, { id: "ia-new", by: "firstmate", input: JSON.stringify({ subject: "Corrected" }) }),
       "ia-mail-1",
     );
+    // Its Joined mark is only for that revision, so a start draws the card without it and must still see the same card.
+    h.ask("firstmate", email(3));
     const offer = h.cards()[0]?.offerId;
     const again = reboot(
       { paths: h.paths, db: h.db, workspace: h.workspace },
