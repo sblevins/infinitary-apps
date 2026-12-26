@@ -2,6 +2,7 @@ import { said } from "@shared/i18n/said";
 import { type IntegrationApprovalChoice, NOT_ALLOWED_WHY } from "@shared/integrations";
 import { allowanceCovers, type IntegrationAllowance, type WriteAsk } from "@shared/writeAsk";
 import { type IntegrationAskTaken, NOT_NOW_WHY, withRan } from "../integrations";
+import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import type { CrewCore } from "./crewCore";
 import type { WriteAskSent } from "./githubGateway";
@@ -223,11 +224,11 @@ export class CardWriteAsks {
    * as it is and any other unknown, since its call may have gone out. A
    * panel's rows get only their timeline lines: it hears as the click lands.
    * Nothing runs. A message already sent before the stop, or a task closed
-   * since, is told nothing.
+   * since, is told nothing. `cut` is the tasks an earlier run left marked.
    */
-  tellCutPresses(): void {
+  tellCutPresses(cut: readonly TaskRecord[]): void {
     const { tasks, inbox } = this.core.options;
-    for (const record of tasks.delivery.withUntoldPresses()) {
+    for (const record of cut) {
       const asks = [...(record.delivery?.writeAsks ?? [])].reverse();
       for (const press of new Set(asks.flatMap((ask) => ask.untold ?? []))) {
         const took = asks.filter((ask) => ask.untold === press);

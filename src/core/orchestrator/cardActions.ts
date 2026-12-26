@@ -178,8 +178,8 @@ export class CardActions {
   }
 
   /** At start, tell each asker what a stop left untold of a press (`CardWriteAsks.tellCutPresses`). */
-  tellCutPresses(): void {
-    this.writeAsks.tellCutPresses();
+  tellCutPresses(cut: Parameters<CardWriteAsks["tellCutPresses"]>[0]): void {
+    this.writeAsks.tellCutPresses(cut);
   }
 
   finishForgeSignIn(host: string, name?: string, options?: { suppressWake?: boolean }): boolean {
