@@ -26,12 +26,15 @@ type ClaudeTool = ReturnType<typeof claudeCrewmateTools>[number];
 type Schema = { description?: string; properties?: Record<string, Schema> };
 
 /** A JSON Schema without the wrapper keys each library adds on its own. */
-function normalized(schema: unknown): unknown {
-  if (Array.isArray(schema)) return schema.map(normalized);
+function normalized(schema: unknown, names = false): unknown {
+  if (Array.isArray(schema)) return schema.map((member) => normalized(member));
   if (!schema || typeof schema !== "object") return schema;
   const entries = Object.entries(schema as Record<string, unknown>)
-    .filter(([key]) => key !== "$schema" && key !== "additionalProperties")
-    .map(([key, value]) => [key, normalized(value)] as const)
+    // A title is the label a command's template shows; Pi serves no schema's titles.
+    .filter(
+      ([key]) => names || (key !== "$schema" && key !== "additionalProperties" && key !== "title"),
+    )
+    .map(([key, value]) => [key, normalized(value, !names && key === "properties")] as const)
     .sort(([a], [b]) => a.localeCompare(b));
   const out = Object.fromEntries(entries) as Record<string, unknown>;
   // A union of discriminated objects: zod says oneOf, typebox anyOf.
@@ -333,7 +336,7 @@ describe("the crewmate tool spec", () => {
       expect(piTool.description, spec.name).toBe(spec.description);
       expect(piTool.label, spec.name).toBe(spec.label);
       expect(claudeTool.description, spec.name).toBe(spec.description);
-      expect(piTool.parameters, spec.name).toBe(spec.parameters);
+      expect(normalized(piTool.parameters), spec.name).toEqual(normalized(spec.parameters));
       expect(normalized(claudeSchema(claudeTool)), spec.name).toEqual(normalized(spec.parameters));
     });
   });
