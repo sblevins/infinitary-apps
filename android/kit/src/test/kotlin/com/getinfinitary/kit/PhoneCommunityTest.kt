@@ -88,6 +88,7 @@ class PhoneCommunityTest {
      */
     @Test fun aPhoneThatMayOnlyReadOrIsOutOfReachSendsNoAdd() {
         assertEquals(16, cases.size)
+        val wrong = mutableListOf<String>()
         for (one in cases) runTest {
             val h = Harness(this)
             h.reach(one.access, one.sharesLists)
@@ -96,8 +97,9 @@ class PhoneCommunityTest {
             var card: String? = null
             h.answering { card = h.community.add("standup-notes") }
             val goes = one.access == "full" && one.inReach && one.sharesLists
-            assertEquals("$one", if (goes) listOf("standup-notes") else emptyList<String>(), h.adds)
-            assertEquals("$one", if (goes) "card-standup-notes" else null, card)
+            if (h.adds != (if (goes) listOf("standup-notes") else emptyList<String>())) wrong += "$one sent ${h.adds}"
+            if (card != (if (goes) "card-standup-notes" else null)) wrong += "$one answered $card"
         }
+        assertEquals(emptyList<String>(), wrong)
     }
 }
