@@ -105,9 +105,9 @@ extension PhoneJourney {
         _ = try await home("offline")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in !addNotes.isEnabled }, object: nil, timeout: 40), .completed, app.debugDescription)
         settingsShows(settingsPart("community-notice"), "Test Mac mini is out of reach, so nothing can be added now.")
-        for link in ["github", "discord", "x"] { XCTAssertTrue(app.buttons["community-\(link)"].isEnabled, "\(link) opens without the computer") }
-        settingsScroll(to: app.buttons["community-x"])
+        waitForSteadyTarget(addNotes)
         picture("settings-community-away")
+        for link in ["github", "discord", "x"] { XCTAssertTrue(app.buttons["community-\(link)"].isEnabled, "\(link) opens without the computer") }
         _ = try await home("online")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in addNotes.isEnabled }, object: nil, timeout: 40), .completed, app.debugDescription)
 
