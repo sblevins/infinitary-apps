@@ -78,3 +78,46 @@ export function containerCrew(given: {
       return next ? { calls: [next] } : { text: "done" };
     };
 }
+
+export const PLACED_REPORT = "The page is written on the other computer.";
+export const PLACED_COMMIT = "feat: the page written on the other computer";
+
+/** A Claude crewmate's two shell calls and its report: what the first leaves its shell in, the second starts from. */
+export const placedCrew =
+  (answered: string[]): Scenario =>
+  () =>
+  ({ body, isFirstmate, wantsStream }) => {
+    if (isFirstmate || !wantsStream) return undefined;
+    const { readings, pending } = browserShellMessages(providerMessages(body));
+    if (pending) return { text: "" };
+    const finished = readings.filter(({ role }) => role === "tool").map(({ text }) => text);
+    answered.splice(0, Number.POSITIVE_INFINITY, ...finished);
+    const steps: ScriptedCall[] = [
+      {
+        name: "bash",
+        args: {
+          command: [
+            `echo "== os"; uname -s; date +%s%N > ${MARK}`,
+            "mkdir -p pages && cd pages && echo '<p>Written inside</p>' > page.html",
+            "export LEFT_BEHIND=1",
+            'echo "== end"',
+          ].join("\n"),
+        },
+      },
+      {
+        name: "bash",
+        args: {
+          command: [
+            'echo "== folder"; pwd; echo "== setting"; echo "$LEFT_BEHIND"',
+            `git add page.html && git -c user.name=Crew -c user.email=crew@localhost commit -q -m '${PLACED_COMMIT}'`,
+            'echo "== end"',
+          ].join("\n"),
+        },
+      },
+      appCommand(
+        `infinitary-task-axi report --text '${PLACED_REPORT}' --summary '${PLACED_REPORT}'`,
+      ),
+    ];
+    const next = steps[finished.length];
+    return next ? { calls: [next] } : { text: "done" };
+  };

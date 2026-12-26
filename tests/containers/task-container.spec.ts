@@ -82,10 +82,19 @@ test("a crewmate works inside its container, and closing its task removes only t
     await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
     await input.press("Enter");
     const key = await taskKey(page, TITLE);
-    await expect(
-      reportLine(page, key).filter({ hasText: REPORT }),
-      "an app command answers",
-    ).toBeVisible({ timeout: 4 * 60_000 });
+    const reported = reportLine(page, key).filter({ hasText: REPORT });
+    // A start the app refused says why here, where a report that never comes would not.
+    const refusal = () =>
+      page.evaluate(async (key) => {
+        const { tasks } = await window.infinitary.tasks.board();
+        return tasks.find((task) => task.key === key)?.startNotice?.reason ?? "no report yet";
+      }, key);
+    await expect
+      .poll(async () => ((await reported.isVisible()) ? REPORT : refusal()), {
+        message: "an app command answers",
+        timeout: 4 * 60_000,
+      })
+      .toBe(REPORT);
 
     const made = containers().filter((name) => !before.includes(name));
     expect(made).toHaveLength(1);
