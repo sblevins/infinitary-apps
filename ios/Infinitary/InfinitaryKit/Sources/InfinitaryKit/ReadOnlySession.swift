@@ -289,19 +289,6 @@ import Observation
     public private(set) var homeRestartingSince: Date?
     public private(set) var homeNotBack = false
     @ObservationIgnored private var homeRestartTimer: Task<Void, Never>?
-    /// The line under the message box about the computer's update, naming it; nil when there is nothing to say.
-    public var homeUpdateLine: String? {
-        if homeNotBack { return PhoneMessages.viewHomeUpdateNotBack(name: mac.name) }
-        if homeRestartingSince != nil { return PhoneMessages.viewHomeUpdateRestarting(name: mac.name) }
-        guard homeUpdates, contact == "in-reach" else { return nil }
-        return homeUpdate?.line(name: mac.name, checks: homeUpdateChecks, now: Date().timeIntervalSince1970 * 1000,
-                                checkFailed: homeUpdateCheckFailed)
-    }
-    /// The phone reads the update again every few seconds only while it moves on by itself, or while the versions
-    /// differ, when bringing the computer up to date is the way back to changes.
-    public var homeUpdatePolls: Bool {
-        homeUpdates && contact == "in-reach" && (homeUpdate?.underWay == true || access != "full")
-    }
     /// INF-2668, the captain's answer "about 20 s": what the reach line and Settings' value say. A connection
     /// that was in reach keeps saying In reach while it redials, until the computer has been quiet for `patience`;
     /// only then do the words follow `contact`, so a cell pause passes unnoticed and a dead path is named within
