@@ -1,47 +1,92 @@
+import { appTool } from "../axi/appToolWords";
 import { capWithOverflow, MESSAGE_EXCERPT_LIMIT } from "../overflow";
+import { ANSWER_WHOLE_MAX_CHARACTERS } from "../session/answerFiles";
 import type { WriteAskSent } from "./githubGateway";
 
 /** What the file holding one call's whole answer is named by. */
 const CALL_ANSWER_TAG = "call-answer";
 
 /**
- * One click can answer 250 calls and its asker hears of them in one message,
- * so the answers of a message that names several share one excerpt's length,
- * the oldest first. An answer rides whole or not at all: a cut could part a
- * fence's closing mark from the outside words it ends. One left out goes to
- * a file, except words kept only for some days (docs/task-retention.md,
- * "Words from outside"): the pass that deletes them reads conversations,
- * never these files. A single call's answer keeps its place's own limit.
+ * What one message holds of answers its asker could not open a file for:
+ * eight answers, each as long as one tool answer reaches its model whole.
  */
-export function sharedAnswers<T extends { sent: WriteAskSent }>(outcomes: readonly T[]): T[] {
-  let left = MESSAGE_EXCERPT_LIMIT;
+export const UNFILED_ANSWERS_MAX = 8 * ANSWER_WHOLE_MAX_CHARACTERS;
+
+/**
+ * Who a message about one click goes to, by what it can open: a `crewmate`
+ * on the computer that keeps the files, one whose task runs `elsewhere` and
+ * so cannot, an unsafe data `reader`, whose reads are fenced to its working
+ * copy, or the `firstmate`, which has no file reads.
+ */
+export type AnswerAsker = "crewmate" | "elsewhere" | "reader" | "firstmate";
+
+/** The asker a crewmate's task is, from its record. */
+export function askerOf(
+  task:
+    | { deviceId?: string | null; shape?: { unsafe_data_reader?: boolean } | null }
+    | null
+    | undefined,
+): AnswerAsker {
+  if (task?.shape?.unsafe_data_reader === true) return "reader";
+  return task?.deviceId ? "elsewhere" : "crewmate";
+}
+
+/**
+ * One click can answer 250 calls and its asker hears of them in one message,
+ * so the answers of a message that names several share one length, the oldest
+ * first. An answer rides whole or not at all: a cut could part a fence's
+ * closing mark from the outside words it ends. One its asker can open a file
+ * for goes there past a message's excerpt length. Any other stays whole up to
+ * `UNFILED_ANSWERS_MAX`, since asking again could put a call the captain
+ * already approved before them a second time. Words kept only for some days
+ * (docs/task-retention.md, "Words from outside") go to no file: the pass that
+ * deletes them reads conversations, never these files. A single call's answer
+ * keeps its place's own limit.
+ */
+export function sharedAnswers<T extends { sent: WriteAskSent }>(
+  outcomes: readonly T[],
+  asker: AnswerAsker,
+): T[] {
+  let held = 0;
   if (outcomes.length < 2) return [...outcomes];
   return outcomes.map((one) => {
-    const { answer } = one.sent;
+    const { answer, dated } = one.sent;
     if (answer === undefined) return one;
-    if (answer.length <= left) {
-      left -= answer.length;
+    const most = asker === "crewmate" && !dated ? MESSAGE_EXCERPT_LIMIT : UNFILED_ANSWERS_MAX;
+    if (held + answer.length <= most) {
+      held += answer.length;
       return one;
     }
-    return { ...one, sent: { ...one.sent, answer: leftOut(one.sent, answer) } };
+    return { ...one, sent: { ...one.sent, answer: leftOut(one.sent, answer, asker) } };
   });
 }
 
-function leftOut(sent: WriteAskSent, answer: string): string {
+function leftOut(sent: WriteAskSent, answer: string, asker: AnswerAsker): string {
   // i18n-exempt: served to the model that asked for the call, which reads English
   const lead = `Its answer, ${answer.length} characters, is left out: this message already holds as many characters of answers as it takes.`;
-  if (!sent.dated) {
-    let file = "";
-    capWithOverflow(answer, CALL_ANSWER_TAG, {
-      force: true,
-      byContent: true,
-      onFile: (path) => {
-        file = path;
-      },
-    });
-    // i18n-exempt: served to the model that asked for the call, which reads English
-    return `${lead} The whole answer is in ${file}.`;
+  if (!sent.dated && (asker === "crewmate" || asker === "firstmate")) {
+    const file = answerFile(answer);
+    return asker === "crewmate"
+      ? // i18n-exempt: served to the model that asked for the call, which reads English
+        `${lead} The whole answer is in ${file}.`
+      : // i18n-exempt: served to the model that asked for the call, which reads English
+        `${lead} The whole answer is in ${file}, which you cannot open: if you need it, start a crewmate whose brief names that file.`;
   }
+  if (sent.ask?.kind === "web")
+    // i18n-exempt: served to the model that asked for the call, which reads English
+    return `${lead} Read that address with ${appTool("web_read")}, which opens it at once now.`;
   // i18n-exempt: served to the model that asked for the call, which reads English
-  return `${lead} Read ${sent.place} for what you need of it, and never repeat a call that sent or changed something.`;
+  return `${lead} If you still need it, ask ${sent.place} again with a new call that only reads, for less at a time; never repeat a call that sent or changed something.`;
+}
+
+function answerFile(answer: string): string {
+  let file = "";
+  capWithOverflow(answer, CALL_ANSWER_TAG, {
+    force: true,
+    byContent: true,
+    onFile: (path) => {
+      file = path;
+    },
+  });
+  return file;
 }

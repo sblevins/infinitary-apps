@@ -6,6 +6,7 @@
  * the cards, the record, what ran and what the asker heard. The order rule
  * behind them all is `joinedAsks.rule.test.ts`.
  */
+import { readdirSync } from "node:fs";
 import { LAST_QUESTION_ANSWER, OPENED_TEXT_ANSWER } from "@shared/cards";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import { ALLOW_VALUE, allowFieldOf, integrationApprovalsTitle } from "@shared/integrations";
@@ -18,6 +19,8 @@ import {
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { initOverflowDir } from "../overflow";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import { seedTask } from "../tasks/seedTask";
 import { CardChoiceUnavailableError } from "./cardActions";
@@ -52,7 +55,14 @@ function email(n: number, over: Partial<IntegrationAsk> = {}): IntegrationAsk {
   };
 }
 
-function askers(options: { fail?: string; hold?: boolean } = {}) {
+function askers(
+  options: {
+    fail?: string;
+    hold?: boolean;
+    answerOf?: (ask: IntegrationAsk) => string;
+    task?: Partial<Parameters<typeof seedTask>[1]>;
+  } = {},
+) {
   const ran: string[] = [];
   const panelAskAnswered = vi.fn();
   const extras = {
@@ -77,6 +87,7 @@ function askers(options: { fail?: string; hold?: boolean } = {}) {
         call: ask.action,
         place: ask.place,
         outcome: { kind: "ran" as const },
+        ...(options.answerOf ? { answer: options.answerOf(ask) } : {}),
       };
     },
     panelAskAnswered,
@@ -89,7 +100,7 @@ function askers(options: { fail?: string; hold?: boolean } = {}) {
     },
     retryConverse: vi.fn(),
   });
-  seedTask(h.tasks, { id: TASK, title: "Invite the guests", status: "running" });
+  seedTask(h.tasks, { id: TASK, title: "Invite the guests", status: "running", ...options.task });
   const steers = vi.spyOn(h.supervisor.steer, "steerCrewmate");
   const ask = (asker: Asker, given: IntegrationAsk, panel = "guests") => {
     const { integrationAsks } = h.supervisor;
@@ -193,6 +204,41 @@ describe("an asker's waiting calls share one card (INF-18817)", () => {
         );
     },
   );
+
+  // Intent: the approved plan, "The asker hears every outcome in one message.",
+  // and READER_INTEGRATION_ANSWER_MAX's rule that a reader's answer "must reach
+  // its model whole, never as a saved file". Nine letters of 5,000 characters
+  // are past the 10,000 a crewmate beside the files is told in its message.
+  it.each([
+    { who: "the first mate", asker: "firstmate" as const, task: {}, files: 0 },
+    {
+      who: "an unsafe data reader",
+      asker: "crewmate" as const,
+      task: { shape: { unsafe_data_reader: true } },
+      files: 0,
+    },
+    {
+      who: "a crewmate on another computer",
+      asker: "crewmate" as const,
+      task: { deviceId: "studio-mac" },
+      files: 0,
+    },
+    { who: "a crewmate beside the files", asker: "crewmate" as const, task: {}, files: 7 },
+  ])("hands $who nine long answers in a way it can read", async ({ asker, task, files }) => {
+    const dir = scratchDir("infinitary-joined-answers-");
+    initOverflowDir(dir);
+    const letter = (id: string) => `${id}: `.padEnd(5_000, "The hall is booked. ");
+    const h = askers({ task, answerOf: (ask) => letter(ask.id) });
+    for (const n of NINE) h.ask(asker, email(n));
+    const card = h.supervisor.cards.snapshot().find((one) => h.rows(one.id).length === 9);
+    h.press(card?.id ?? "");
+    await tick();
+    expect(h.ran).toEqual(IDS);
+    const body = h.steers.mock.calls[0]?.[1] as Parameters<typeof renderWake>[0];
+    const told = asker === "firstmate" ? (h.wakes()[0] ?? "") : renderWake(body);
+    expect(IDS.filter((id) => !told.includes(letter(id)))).toHaveLength(files);
+    expect(readdirSync(dir)).toHaveLength(files);
+  });
 
   // Intent: AGENTS.md, "Put every user-facing word in the catalog in all
   // languages". The expected words are the German catalog's, typed.

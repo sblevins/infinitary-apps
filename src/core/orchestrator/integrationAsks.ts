@@ -26,7 +26,7 @@ import { offeredAsks, readerApprovalCard, readerAskCall } from "./forgeApprovalC
 import type { WriteAskSent } from "./githubGateway";
 import { integrationAheadCard } from "./integrationAheadCard";
 import { askKey, integrationApprovalCard } from "./integrationApprovalCard";
-import { sharedAnswers } from "./sharedAnswers";
+import { type AnswerAsker, sharedAnswers } from "./sharedAnswers";
 import type { TypedWake } from "./wakes";
 
 /** What the integration asks reach of the supervisor beyond its options. */
@@ -584,7 +584,7 @@ export class IntegrationAsks {
     if (!first) return;
     this.host.notifyOp(
       {
-        facts: { ...writeAnsweredOf(first, rest), to: "firstmate" },
+        facts: { ...writeAnsweredOf(first, rest, "firstmate"), to: "firstmate" },
         once: `write-answered:${first.id}`,
       },
       "agent",
@@ -863,8 +863,9 @@ export function writeAnsweredFacts(askId: string, sent: WriteAskSent): WriteAnsw
 export function writeAnsweredOf(
   first: { id: string; sent: WriteAskSent },
   rest: readonly { id: string; sent: WriteAskSent }[],
+  asker: AnswerAsker,
 ): WriteAnswered {
-  const [head = first, ...others] = sharedAnswers([first, ...rest]);
+  const [head = first, ...others] = sharedAnswers([first, ...rest], asker);
   return {
     ...writeAnsweredFacts(head.id, head.sent),
     ...(others.length > 0

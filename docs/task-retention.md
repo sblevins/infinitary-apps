@@ -477,7 +477,8 @@ command output,
 pasted text,
 message excerpts,
 plan cards and the answers a message about one click on several calls has no room for (`sharedAnswers.ts`),
-except words from outside kept only for some days.
+except words from outside kept only for some days and answers for an unsafe data reader or a crewmate whose task runs on another computer,
+which could not open the file.
 A saved conversation can name such a file at any age, so nothing but the crew status report pass above removes one outside a purge.
 Words from outside in one are replaced in place once due ("Words from outside" below).
 
