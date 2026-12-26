@@ -15,7 +15,7 @@ import {
   writeAnthropicToolUse,
 } from "../../../tests/helpers/anthropicDialect";
 import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
-import { fakeBinding } from "../../../tests/helpers/fakeSession";
+import { fakeBinding, heldTools } from "../../../tests/helpers/fakeSession";
 import {
   catalogLimits,
   piStubRuntime,
@@ -76,10 +76,8 @@ it.each(["pi", "claude"] as const)(
       },
       backend === "pi" ? fakeBinding("test-account") : { backend, accountId: "test-account" },
     );
-    // The folder's own path rides its turns (INF-16001's approved plan, "Move them").
-    expect(session.instructions.base).toContain("Card body folder. Write every card body there");
-    expect(session.instructions.base).not.toContain(dir);
-    const emit = session.tools.find((t) => t.name === "emit_card");
+    expect(session.instructions.base).toContain(`Your card body folder is ${dir}`);
+    const emit = heldTools(session).find((t) => t.name === "emit_card");
     expect(emit).toBeDefined();
     await emit?.run({ title: "Answer", body_file: "answer.html" });
     expect(shown).toEqual([body]);
@@ -240,7 +238,7 @@ it("serves a crewmate on this Mac an answer too long to read whole as a file in 
     },
     { backend: "claude", accountId: "acct_claude" },
   );
-  const read = session.tools.find((tool) => tool.name === "github_read");
+  const read = heldTools(session).find((tool) => tool.name === "github_read");
   const output = await read?.run({ path: "/repos/acme/shop/actions/runs?per_page=100" });
   const [saved] = readdirSync(answersDir(tempDir));
   const path = join(answersDir(tempDir), saved ?? "");
@@ -257,6 +255,7 @@ it("stamps a crewmate's conversation with the prompt and tools it serves, the sa
       paths,
       {
         ...delegate,
+        images: true,
         machineId: LOCAL_MACHINE_ID,
         taskId: "task-1",
         cwd: root,
@@ -270,21 +269,24 @@ it("stamps a crewmate's conversation with the prompt and tools it serves, the sa
   const stamp = stampOf(first);
   expect(stamp).toEqual(crewmateContractStamp(first.instructions.base, first.tools));
   expect(Object.keys(stamp?.tools ?? {})).toEqual(first.tools.map((tool) => tool.name));
+  expect(stamp?.tools?.generate_image).toBeDefined();
   expect(stampOf(open())).toEqual(stamp);
+  // A tool its commands run is stamped through the prompt that lists the command.
   const { onOpenChange: _openChange, ...fewer } = every;
   const shrunk = stampOf(open(fewer));
-  expect(shrunk?.tools?.open_change).toBeUndefined();
-  expect(stamp?.tools?.open_change).toBeDefined();
+  expect(stamp?.tools?.open_change).toBeUndefined();
+  expect(shrunk?.promptSha).not.toBe(stamp?.promptSha);
   for (const [name, sha] of Object.entries(shrunk?.tools ?? {})) {
     expect(stamp?.tools?.[name]).toBe(sha);
   }
   const reworded = first.tools.map((tool) =>
-    tool.name === "emit_card" ? { ...tool, description: `${tool.description} Reworded.` } : tool,
+    tool.name === "generate_image"
+      ? { ...tool, description: `${tool.description} Reworded.` }
+      : tool,
   );
   const changed = crewmateContractStamp(`${first.instructions.base} Reworded.`, reworded);
   expect(changed.promptSha).not.toBe(stamp?.promptSha);
-  expect(changed.tools?.emit_card).not.toBe(stamp?.tools?.emit_card);
-  expect(changed.tools?.report).toBe(stamp?.tools?.report);
+  expect(changed.tools?.generate_image).not.toBe(stamp?.tools?.generate_image);
 });
 
 it("tells a crewmate in a new conversation why, where its record is, and its brief", () => {
@@ -718,7 +720,7 @@ it.each([
     },
     fakeBinding("test-account"),
   );
-  expect(session.tools.some((tool) => tool.name === "generate_image")).toBe(served);
+  expect(heldTools(session).some((tool) => tool.name === "generate_image")).toBe(served);
   expect(session.instructions.base.includes(CREWMATE_PICTURES_LINE)).toBe(served);
 });
 
