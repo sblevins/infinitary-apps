@@ -24,7 +24,7 @@ import {
   reading,
   TITLE,
 } from "./containerCrew";
-import { containers, RUNTIME, readInside, startBystander } from "./runtime";
+import { containers, RUNTIME, readInside, runtimeEnv, startBystander } from "./runtime";
 
 /**
  * A crewmate's work in a local container (docs/worker-environments.md, "In
@@ -66,7 +66,7 @@ test("a crewmate works inside its container, and closing its task removes only t
       containerCrew({ repository: "https://github.com/octo/journey.git", port, answered }),
     ],
     userDataDir,
-    env: { ...github.env, INFINITARY_GIT_UPSTREAM_URL: host.origin },
+    env: { ...github.env, ...runtimeEnv(), INFINITARY_GIT_UPSTREAM_URL: host.origin },
   });
   try {
     const { app, page, mockProvider } = launched;
