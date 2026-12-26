@@ -12,6 +12,7 @@ import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { service } from "../../../tests/helpers/workspaceServices";
 import { adoptTaskBranch } from "./adoptTaskBranch";
+import { followFolder } from "./folderFollow";
 import { git } from "./git";
 import { taskOfBranch } from "./taskBranches";
 import { syncTaskClone } from "./taskClone";
@@ -201,6 +202,17 @@ describe("a task's own clone", () => {
     expect(await taskOfBranch(repo, "inf/rebuilt")).toBe("aabbccdd");
     expect(await taskOfBranch(repo, "inf/first")).toBeNull();
     expect(await git(repo, ["rev-parse", "inf/rebuilt"])).toBe(head);
+  });
+
+  it("brings its commits to the project's folder once that folder moved", async () => {
+    const { repo, copy } = await cloned();
+    const moved = `${repo}-moved`;
+    renameSync(repo, moved);
+    const followed = await followFolder(moved, [{ cwd: copy.cwd, branch: copy.branch }]);
+    expect(followed).not.toHaveProperty("missing");
+    const own = await commit(copy.cwd, "own.txt", "own", "own work");
+    await syncTaskClone(copy.cwd);
+    expect(await git(moved, ["rev-parse", copy.branch])).toBe(own);
   });
 
   it("never reads another repository a command inside put in its place", async () => {
