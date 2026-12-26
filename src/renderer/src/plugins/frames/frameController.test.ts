@@ -1355,7 +1355,7 @@ describe("a card body's form (inline decisions, contract 4.22)", () => {
       answers: [
         ...reading.answers,
         { name: `${OPENED_TEXT_ANSWER}ia-mail-3/1`, values: [], changed: true },
-        { name: LAST_QUESTION_ANSWER, values: [], labels: ["allow_ia-mail-3"], changed: true },
+        { name: LAST_QUESTION_ANSWER, values: [], labels: ["allow_ia-mail-3"], changed: false },
       ],
     };
     controller.receive({ fm: 2, type: "answers", ...opened });

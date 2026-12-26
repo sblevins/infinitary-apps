@@ -548,11 +548,10 @@ export class IntegrationAsks {
     const send = this.options.sendTakenIntegrationAsk;
     if (!send) return;
     const { delivery } = this.options.tasks;
-    const panel = (ask: WriteAsk | undefined) => ask?.kind === "integration" && ask.by === "panel";
     for (const { id, sent } of outcomes)
-      if (panel(sent.ask)) this.options.panelAskAnswered?.(id, true);
+      if (isPanelAsk(sent.ask)) this.options.panelAskAnswered?.(id, true);
     for (const { id, taken: took } of taken)
-      if ("ask" in took && panel(took.ask)) this.options.panelAskAnswered?.(id, declined);
+      if ("ask" in took && isPanelAsk(took.ask)) this.options.panelAskAnswered?.(id, declined);
     const answered = [...outcomes];
     for (const { id, taken: took } of taken) {
       const ask = "ask" in took ? took.ask : undefined;
@@ -573,6 +572,16 @@ export class IntegrationAsks {
       answered.push({ id, sent });
     }
     answered.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+    this.tellHostAnswered(rowId, answered);
+  }
+
+  /**
+   * One press on the first mate's or a panel's card as its row's timeline
+   * lines, and the first mate's one wake; a panel heard as the click landed.
+   */
+  tellHostAnswered(rowId: string, answered: readonly { id: string; sent: WriteAskSent }[]): void {
+    const [first, ...rest] = answered;
+    if (!first) return;
     for (const { sent } of answered)
       if (sent.ask)
         this.options.tasks.note(rowId, writeSentSaid(sent), {
@@ -580,17 +589,26 @@ export class IntegrationAsks {
           feed: true,
           actor: "host",
         });
-    const [first, ...rest] = answered.filter(({ sent }) => !panel(sent.ask));
-    if (!first) return;
-    this.host.notifyOp(
-      {
-        facts: { ...writeAnsweredOf(first, rest, "firstmate"), to: "firstmate" },
-        once: `write-answered:${first.id}`,
-      },
-      "agent",
-      rowId,
-    );
+    if (!isPanelAsk(first.sent.ask))
+      this.host.notifyOp(
+        {
+          facts: { ...writeAnsweredOf(first, rest, "firstmate"), to: "firstmate" },
+          once: writeAnsweredOnce(first.id),
+        },
+        "agent",
+        rowId,
+      );
+    this.options.tasks.delivery.pressTold(rowId, first.id);
   }
+}
+
+function isPanelAsk(ask: WriteAsk | undefined): boolean {
+  return ask?.kind === "integration" && ask.by === "panel";
+}
+
+/** The name one press's `write-answered` is sent under, by the first ask it took. */
+export function writeAnsweredOnce(press: string): string {
+  return `write-answered:${press}`;
 }
 
 /** The task's timeline line for a kept write the captain's click took, in English (`writeSentSaid`). */
@@ -606,8 +624,10 @@ export function writeSentSaid(sent: WriteAskSent): Said {
     return sent.outcome.started
       ? said("feedBuildRowStarted", { title, task: sent.outcome.task })
       : said("feedBuildRowKept", { title, task: sent.outcome.task });
-  if (sent.ask?.kind === "build") return said("feedBuildRowNotFiled", { title });
-  const { call, place } = sent;
+  if (sent.ask?.kind === "build" && sent.outcome.kind !== "unknown")
+    return said("feedBuildRowNotFiled", { title });
+  const { place } = sent;
+  const call = title;
   switch (sent.outcome.kind) {
     case "answered":
       return said("recordNoteMergeWriteAnswered", {
@@ -722,7 +742,7 @@ function inArrival(asks: readonly WriteAsk[] | undefined): WriteAsk[] {
   return [...(asks ?? [])].reverse();
 }
 
-function cardOf(ask: WriteAsk): string {
+export function cardOf(ask: WriteAsk): string {
   return ask.card ?? `integration-ask-${ask.id}`;
 }
 

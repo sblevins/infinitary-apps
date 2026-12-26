@@ -205,7 +205,7 @@ describe("startCardDrafts", () => {
         answers: [
           { name: "allow_ia-mail-3", values: [], changed: true },
           { name: `${OPENED_TEXT_ANSWER}ia-mail-3/1`, values: [], changed: true },
-          { name: LAST_QUESTION_ANSWER, values: [], labels: ["allow_ia-mail-3"], changed: true },
+          { name: LAST_QUESTION_ANSWER, values: [], labels: ["allow_ia-mail-3"], changed: false },
         ],
       }),
     );

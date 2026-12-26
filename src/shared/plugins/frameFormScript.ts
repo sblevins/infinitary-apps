@@ -31,7 +31,8 @@
  * kept open the same way: each reading but a collect names the opened ones
  * beside the questions (`OPENED_TEXT_ANSWER`), so the next version of the
  * card, whose own text keeps its mark, draws it open. The question last used
- * rides there too (`LAST_QUESTION_ANSWER`), so a step goes on from it.
+ * is named there too (`LAST_QUESTION_ANSWER`), for this window alone, so a
+ * step goes on from it.
  *
  * A `data-inf-check-all` checkbox is the bridge's too: it ticks or clears
  * every named checkbox in its own fieldset, and shows ticked once all of
@@ -358,10 +359,12 @@ ${FRAME_QUESTION_SCRIPT}
     return entries;
   }
   // Where the captain is in the body, as entries of the draft beside its
-  // questions: the question last used, then the opened texts.
+  // questions: the question last used, then the opened texts. The question
+  // reads as unchanged, so a window keeps it to fill its own next version and
+  // never sends it: another window's place is not this one's.
   function placeEntries() {
     var entries = openedTexts();
-    if (form.current) entries.unshift({ name: LAST_QUESTION, values: [], labels: [form.current], changed: true });
+    if (form.current) entries.unshift({ name: LAST_QUESTION, values: [], labels: [form.current], changed: false });
     return entries;
   }
   function fillPlace(answers) {

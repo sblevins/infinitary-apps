@@ -374354,10 +374354,12 @@ ${FRAME_QUESTION_SCRIPT}
     return entries;
   }
   // Where the captain is in the body, as entries of the draft beside its
-  // questions: the question last used, then the opened texts.
+  // questions: the question last used, then the opened texts. The question
+  // reads as unchanged, so a window keeps it to fill its own next version and
+  // never sends it: another window's place is not this one's.
   function placeEntries() {
     var entries = openedTexts();
-    if (form.current) entries.unshift({ name: LAST_QUESTION, values: [], labels: [form.current], changed: true });
+    if (form.current) entries.unshift({ name: LAST_QUESTION, values: [], labels: [form.current], changed: false });
     return entries;
   }
   function fillPlace(answers) {
@@ -377974,7 +377976,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-m94wjIXSK+u3+Ue5QbuiOTd1UcTM40xcRM+uXKzoT5M=";
+  const FRAME_BRIDGE_SHA256 = "sha256-MqMJNA/dETQZoInkGfe0nvAz+QWdOobnXBfzi3+/nI8=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

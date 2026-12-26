@@ -804,7 +804,7 @@ A preview's unnamed controls, hidden fields and staged settings are not steps; a
   a step goes on from the one last used,
   by focus,
   a step or a pick,
-  which the card's draft keeps (`LAST_QUESTION_ANSWER`),
+  which this window keeps with its reading of the card (`LAST_QUESTION_ANSWER`) and never sends to another,
   so a revision that redraws the body,
   such as a call joining an approval card,
   keeps the place;

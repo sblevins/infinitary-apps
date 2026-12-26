@@ -1,7 +1,9 @@
 /**
  * The rule every approval card keeps, whoever asked (docs/integrations.md,
  * "The rules"; INF-18817's approved plan): a press runs exactly the ticked
- * rows its card drew, each at most once, and no other ask.
+ * rows its card drew, each at most once, and no other ask; and whoever asked
+ * hears once of every row a press took, a stop part way included (the
+ * captain's choice on that change's review).
  *
  * Every order of `STEPS` below, up to `BOUND` steps after a first call and a
  * look at its card, runs against the real supervisor, cards and record for a
@@ -10,7 +12,7 @@
  */
 import { ALLOW_VALUE, allowFieldOf } from "@shared/integrations";
 import type { IntegrationAsk } from "@shared/writeAsk";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   fakeCrewmate,
   fakeCrewTimersEachTest,
@@ -77,6 +79,21 @@ async function runOrder(asker: Asker, order: readonly Step[]): Promise<void> {
   let app: CrewSupervisor = h.supervisor;
   let { tasks } = h;
   if (asker === "crewmate") seedTask(tasks, { id: TASK, title: "Ask", status: "running" });
+  /** Every row its asker was told of, in every message; a panel hears as the click lands. */
+  const told: string[] = [];
+  const hear = (facts: unknown) => {
+    const one = facts as { kind?: string; ask: string; also?: { ask: string }[] };
+    if (one.kind === "write-answered")
+      told.push(one.ask, ...(one.also ?? []).map((row) => row.ask));
+  };
+  const listen = () => {
+    app.setFirstmateHooks({ notifyOp: (wake) => hear(wake.facts), retryConverse: () => {} });
+    vi.spyOn(app.steer, "steerCrewmate").mockImplementation(async (_task, body) => {
+      hear((body as { facts?: unknown }).facts);
+      return "steered" as never;
+    });
+  };
+  listen();
   const restart = async () => {
     tasks = new TaskService({ db: h.db, strict: true });
     app = reboot(
@@ -84,7 +101,7 @@ async function runOrder(asker: Asker, order: readonly Step[]): Promise<void> {
       async () => fakeCrewmate(),
       options,
     );
-    app.setFirstmateHooks({ notifyOp: () => {}, retryConverse: () => {} });
+    listen();
     await tick();
   };
 
@@ -138,6 +155,7 @@ async function runOrder(asker: Asker, order: readonly Step[]): Promise<void> {
     };
   };
   let gestures = 0;
+  const took: string[] = [];
   const press = async (cut: boolean) => {
     const before = sent.length;
     const looked = seen;
@@ -175,7 +193,10 @@ async function runOrder(asker: Asker, order: readonly Step[]): Promise<void> {
     // A refused press may have been current in words and only older as a drawing, as after a restart.
     const refused = ran.length === 0 && cardUp()?.id === looked?.card;
     if (!refused) expect(ran).toEqual(cut ? expected.slice(0, 1) : expected);
-    if (!refused && current) waiting = [];
+    if (!refused && current) {
+      took.push(...waiting.map((one) => one.id));
+      waiting = [];
+    }
     return { refused, current };
   };
 
@@ -229,6 +250,7 @@ async function runOrder(asker: Asker, order: readonly Step[]): Promise<void> {
   const last = await press(false);
   expect(last.refused && last.current).toBe(false);
   expect(new Set(sent).size).toBe(sent.length);
+  expect([...told].sort()).toEqual(asker === "panel" ? [] : [...took].sort());
 }
 
 describe("a press runs exactly the ticked rows its card drew, each at most once (INF-18817)", () => {

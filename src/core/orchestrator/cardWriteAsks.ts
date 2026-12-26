@@ -1,20 +1,21 @@
 import { said } from "@shared/i18n/said";
 import { type IntegrationApprovalChoice, NOT_ALLOWED_WHY } from "@shared/integrations";
-import { shareCall } from "@shared/listingShare";
-import { allowanceCovers, type IntegrationAllowance } from "@shared/writeAsk";
+import { allowanceCovers, type IntegrationAllowance, type WriteAsk } from "@shared/writeAsk";
 import { type IntegrationAskTaken, NOT_NOW_WHY, withRan } from "../integrations";
 import { TaskService } from "../tasks/taskService";
 import type { CrewCore } from "./crewCore";
 import type { WriteAskSent } from "./githubGateway";
 import {
   askCall,
+  cardOf,
   listedOn,
   type TakenCard,
   waitingIntegrationAsks,
   writeAnsweredOf,
+  writeAnsweredOnce,
   writeSentSaid,
 } from "./integrationAsks";
-import { askerOf } from "./sharedAnswers";
+import { askerOf, lostAnswer } from "./sharedAnswers";
 
 /**
  * The captain's click on a card that answers a crewmate's held write
@@ -74,7 +75,7 @@ export class CardWriteAsks {
     const outcomes: { id: string; sent: WriteAskSent }[] = [];
     const taken: { id: string; taken: IntegrationAskTaken }[] = [];
     for (const id of ids) {
-      const took = delivery.takeWriteAsk(taskId, id);
+      const took = delivery.takeWriteAsk(taskId, id, ids[0]);
       // Not now's turn-down is kept in this same write, not only once an
       // answer runs: a stop before then, or the capped list dropping the
       // taken row first, would lose it, and a decision model could then
@@ -169,13 +170,16 @@ export class CardWriteAsks {
     );
     const more = covered.map((ask) => ({
       id: ask.id,
-      taken: delivery.takeWriteAsk(taskId, ask.id),
+      taken: delivery.takeWriteAsk(taskId, ask.id, ids[0]),
     }));
     for (const card of new Set(covered.map((ask) => ask.card ?? `integration-ask-${ask.id}`)))
       this.core.integrationAsks.showAsks(taskId, card);
     for (const one of more) await run(one.id, one.taken, "once");
     const still = this.core.options.tasks.get(taskId);
-    if (!still || TaskService.isClosed(still)) return;
+    if (!still || TaskService.isClosed(still)) {
+      if (ids[0]) delivery.pressTold(taskId, ids[0]);
+      return;
+    }
     // One line per allowance, however many of the card's asks it covered.
     const named = new Set<string>();
     for (const { sent } of outcomes) {
@@ -213,6 +217,67 @@ export class CardWriteAsks {
     this.tellWriteAnswered(taskId, cardId, outcomes);
   }
 
+  /**
+   * At start, what a stop left untold (`WriteAsk.untold`): each press's asker
+   * hears once of every row it took, a kept outcome as it is and any other
+   * unknown, since its call may have gone out. Nothing runs. A message
+   * already sent before the stop, or a task closed since, is told nothing.
+   */
+  tellCutPresses(): void {
+    const { tasks, inbox } = this.core.options;
+    for (const record of tasks.delivery.withUntoldPresses()) {
+      const asks = [...(record.delivery?.writeAsks ?? [])].reverse();
+      for (const press of new Set(asks.flatMap((ask) => ask.untold ?? []))) {
+        const took = asks.filter((ask) => ask.untold === press);
+        const pressed = took.find((ask) => ask.id === press);
+        const card = pressed && cardOf(pressed);
+        // The card's own rows come first, then those its new allowance ran, as an uncut press tells them.
+        const answered = [
+          ...took.filter((ask) => cardOf(ask) === card),
+          ...took.filter((ask) => cardOf(ask) !== card),
+        ].map((ask) => ({ id: ask.id, sent: this.keptSent(record.id, ask) }));
+        const host = took.some((ask) => ask.kind === "integration" && ask.by !== undefined);
+        if (
+          inbox.woken(record.id, writeAnsweredOnce(press)) ||
+          (!host && TaskService.isClosed(record))
+        ) {
+          tasks.delivery.pressTold(record.id, press);
+          continue;
+        }
+        if (host) {
+          this.core.integrationAsks.tellHostAnswered(record.id, answered);
+          continue;
+        }
+        for (const { sent } of answered)
+          tasks.note(record.id, writeSentSaid(sent), { news: false, feed: true, actor: "host" });
+        this.tellWriteAnswered(record.id, card ?? "", answered);
+      }
+    }
+  }
+
+  /** What the record says came of a taken ask; one with no outcome kept is unknown from here on. */
+  private keptSent(taskId: string, ask: WriteAsk): WriteAskSent {
+    const outcome =
+      ask.outcome ??
+      withRan(ask, {
+        kind: "unknown",
+        // i18n-exempt: the why the asker's model hears
+        why: "The app stopped part way through that click, so this may or may not have run",
+      });
+    if (!ask.outcome)
+      this.core.options.tasks.delivery.recordWriteAskOutcome(taskId, ask.id, outcome);
+    const sent: WriteAskSent = {
+      ok: outcome.kind !== "refused" && outcome.kind !== "unknown",
+      ask,
+      call: askCall(ask),
+      place: ask.place,
+      outcome,
+    };
+    return outcome.kind === "ran" || outcome.kind === "answered"
+      ? { ...sent, answer: lostAnswer(sent) }
+      : sent;
+  }
+
   /** One `write-answered` steer naming every outcome of one click, in its card's order. */
   private tellWriteAnswered(
     taskId: string,
@@ -226,11 +291,12 @@ export class CardWriteAsks {
         taskId,
         {
           facts: writeAnsweredOf(first, rest, askerOf(this.core.options.tasks.get(taskId))),
-          once: `write-answered:${first.id}`,
+          once: writeAnsweredOnce(first.id),
         },
         "captain",
         cardId === undefined ? undefined : { via: "card", cardId },
       )
+      .then(() => this.core.options.tasks.delivery.pressTold(taskId, first.id))
       .catch((caught: unknown) => {
         console.warn("[crew] write outcome not delivered:", caught);
       });

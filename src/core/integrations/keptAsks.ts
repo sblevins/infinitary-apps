@@ -232,6 +232,7 @@ export function confirmAgain(
     always: _always,
     card: _card,
     sentAt: _sent,
+    untold: _untold,
     outcome: _outcome,
     ...asked
   } = answered;

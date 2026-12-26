@@ -177,6 +177,11 @@ export class CardActions {
     });
   }
 
+  /** At start, tell each asker what a stop left untold of a press (`CardWriteAsks.tellCutPresses`). */
+  tellCutPresses(): void {
+    this.writeAsks.tellCutPresses();
+  }
+
   finishForgeSignIn(host: string, name?: string, options?: { suppressWake?: boolean }): boolean {
     return this.forgeSignIns.finish(host, name, options);
   }

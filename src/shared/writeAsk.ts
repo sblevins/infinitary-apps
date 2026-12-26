@@ -89,6 +89,12 @@ export type ForgeWriteAsk = {
   at: number;
   /** When the captain's click took it, set before it was sent: it is never sent again. */
   sentAt?: number;
+  /**
+   * The first ask of the press on an approval card that took it, kept until
+   * its asker was told what came of the press: a start tells what a stop
+   * left untold (`CardWriteAsks.tellCutPresses`).
+   */
+  untold?: string;
   /** What came of the click: the host's answer, an outcome nobody knows, or nothing sent. */
   outcome?: WriteAskOutcome;
 };
@@ -111,6 +117,7 @@ export type WebReadAsk = {
   card?: string;
   at: number;
   sentAt?: number;
+  untold?: string;
   outcome?: WriteAskOutcome;
 };
 
@@ -145,6 +152,7 @@ export type BuildRowAsk = {
   card?: string;
   at: number;
   sentAt?: number;
+  untold?: string;
   outcome?: WriteAskOutcome;
 };
 
@@ -319,6 +327,7 @@ export type IntegrationAsk = {
   };
   at: number;
   sentAt?: number;
+  untold?: string;
   outcome?: WriteAskOutcome;
 };
 
@@ -644,7 +653,8 @@ export function refuseWaiting(
  * A task's kept asks with one more, newest first. Past `WRITE_ASK_CAP` kept
  * asks the oldest answered ones drop; a waiting ask never drops, since the
  * captain has not answered it, nor does one taken whose outcome is not kept
- * yet, since that record is what says it ran or may have. With `replaces`,
+ * yet, since that record is what says it ran or may have, nor one whose
+ * asker was not told of it yet. With `replaces`,
  * the asker changes that waiting ask: the new one takes its place under its
  * id - its spot in the list, its time and its card - with the next
  * `revision`, and the old one is never sent. Undefined when `replaces` names
@@ -672,8 +682,9 @@ export function withWriteAsk(
       )
     : [ask, ...asks.filter((one) => one.id !== ask.id)];
   for (let index = next.length - 1; index >= 0 && next.length > WRITE_ASK_CAP; index--) {
-    const { sentAt, outcome } = next[index] as WriteAsk;
-    if (sentAt !== undefined && outcome !== undefined) next.splice(index, 1);
+    const { sentAt, outcome, untold } = next[index] as WriteAsk;
+    if (sentAt !== undefined && outcome !== undefined && untold === undefined)
+      next.splice(index, 1);
   }
   return next;
 }

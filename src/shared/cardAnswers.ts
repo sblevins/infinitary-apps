@@ -27,10 +27,12 @@ export const CARD_ANSWER_NAME_MAX = 200;
  */
 export const OPENED_TEXT_ANSWER = "inf-opened:";
 /**
- * The draft's one entry for the question the captain last used, so a step
- * from the keyboard goes on from it in the card's next version. The question
- * is named by its one label, never a value, which every screen would count
- * as a pick; it is dropped wherever an opened text is.
+ * A reading's one entry for the question the captain last used in that
+ * window, so a step from the keyboard goes on from it in the card's next
+ * version. The question is named by its one label, never a value, which every
+ * screen would count as a pick, and never as changed, which would send it to
+ * the captain's other windows with the shared draft; it is dropped wherever
+ * an opened text is.
  */
 export const LAST_QUESTION_ANSWER = "inf-last-question";
 /**

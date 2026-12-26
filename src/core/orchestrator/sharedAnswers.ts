@@ -83,11 +83,21 @@ function leftOut(sent: WriteAskSent, answer: string, asker: AnswerAsker): string
       : // i18n-exempt: served to the model that asked for the call, which reads English
         `${lead} The whole answer is in ${file}, which you cannot open: if you need it, start a crewmate whose brief names that file.`;
   }
-  if (sent.ask?.kind === "web")
-    // i18n-exempt: served to the model that asked for the call, which reads English
-    return `${lead} Read that address with ${appTool("web_read")}, which opens it at once now.`;
+  return `${lead} ${askAgain(sent)}`;
+}
+
+/** What stands for the answer of a call that ran before a stop, since only its outcome is kept. */
+export function lostAnswer(sent: WriteAskSent): string {
   // i18n-exempt: served to the model that asked for the call, which reads English
-  return `${lead} If you still need it, ask ${sent.place} again with a new call that only reads, for less at a time; never repeat a call that sent or changed something.`;
+  return `The app stopped before it could pass on its answer, and did not keep it. ${askAgain(sent)}`;
+}
+
+function askAgain(sent: WriteAskSent): string {
+  return sent.ask?.kind === "web"
+    ? // i18n-exempt: served to the model that asked for the call, which reads English
+      `Read that address with ${appTool("web_read")}, which opens it at once now.`
+    : // i18n-exempt: served to the model that asked for the call, which reads English
+      `If you still need it, ask ${sent.place} again with a new call that only reads, for less at a time; never repeat a call that sent or changed something.`;
 }
 
 function answerFile(answer: string): string {

@@ -239,6 +239,18 @@ a steer for a crewmate,
 a wake for the first mate,
 while a panel hears of each of its rows,
 an unticked one as declined (`IntegrationAsks.answerHostCard`).
+A stop part way through a press,
+or after its last call and before the message,
+is told at the next start (`CardWriteAsks.tellCutPresses`):
+the asker hears one `write-answered` that names every row the press took,
+a kept outcome as it is and any other as unknown,
+since its call may have gone out,
+and the timeline gets the same lines.
+Nothing runs again.
+The record keeps outcomes and never answers,
+so the message says an answer is lost and how to read it again.
+Each row the press takes is marked untold until its asker was told (`WriteAsk.untold`),
+so no press is told twice.
 A message that names several outcomes says each one whole,
 while their answers share one length,
 oldest first,

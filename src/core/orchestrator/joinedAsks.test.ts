@@ -58,18 +58,17 @@ function email(n: number, over: Partial<IntegrationAsk> = {}): IntegrationAsk {
 function askers(
   options: {
     fail?: string;
-    hold?: boolean;
+    /** The app stops while this call runs: it never answers. */
+    hold?: string;
     answerOf?: (ask: IntegrationAsk) => string;
     task?: Partial<Parameters<typeof seedTask>[1]>;
   } = {},
 ) {
   const ran: string[] = [];
   const panelAskAnswered = vi.fn();
+  let record: (row: string, ask: string, outcome: { kind: "ran" }) => void = () => {};
   const extras = {
-    sendTakenIntegrationAsk: async (
-      _row: string,
-      taken: { ask: unknown } | { refused: string },
-    ) => {
+    sendTakenIntegrationAsk: async (row: string, taken: { ask: unknown } | { refused: string }) => {
       if (!("ask" in taken))
         return {
           ok: false,
@@ -79,8 +78,10 @@ function askers(
         };
       const ask = taken.ask as IntegrationAsk;
       ran.push(ask.id);
-      if (options.hold) await new Promise(() => {});
+      if (ask.id === options.hold) await new Promise(() => {});
       if (ask.id === options.fail) throw new Error("the mail server hung up");
+      // As the app's own sender does, before it answers (`IntegrationsService.sendTaken`).
+      record(row, ask.id, { kind: "ran" });
       return {
         ok: true,
         ask,
@@ -94,6 +95,7 @@ function askers(
   };
   const crewmate = fakeCrewmate();
   const h = setup(crewmate, extras);
+  record = (row, ask, outcome) => h.tasks.delivery.recordWriteAskOutcome(row, ask, outcome);
   h.supervisor.setFirstmateHooks({
     notifyOp: (wake, origin, ref) => {
       h.inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref);
@@ -214,7 +216,7 @@ describe("an asker's waiting calls share one card (INF-18817)", () => {
     {
       who: "an unsafe data reader",
       asker: "crewmate" as const,
-      task: { shape: { unsafe_data_reader: true } },
+      task: { shape: { kind: "research", deliverable: "answer", unsafe_data_reader: true } },
       files: 0,
     },
     {
@@ -366,7 +368,7 @@ describe("an asker's waiting calls share one card (INF-18817)", () => {
           name: LAST_QUESTION_ANSWER,
           values: [],
           labels: [allowFieldOf("ia-mail-1")],
-          changed: true,
+          changed: false,
         },
       ],
     );
@@ -395,26 +397,82 @@ describe("an asker's waiting calls share one card (INF-18817)", () => {
     expect(h.ran).toEqual(["ia-mail-1"]);
   });
 
-  it.each(ASKERS)(
-    "runs none of a %s's calls again after a stop part way through a press",
-    async (asker) => {
-      const h = askers({ hold: true });
-      for (const n of [1, 2, 3]) h.ask(asker, email(n));
-      h.press(h.cards()[0]?.id ?? "");
+  // Intent: the captain's choice on this change's review, "Tell whoever asked,
+  // once, at the next start". A panel hears of its rows as the click lands.
+  it.each(
+    ASKERS.flatMap((asker) => [
+      {
+        asker,
+        stop: "while the second call runs",
+        hold: "ia-mail-2",
+        unknown: ["ia-mail-2", "ia-mail-3"],
+      },
+      { asker, stop: "after the last call and before the message", hold: undefined, unknown: [] },
+    ]),
+  )(
+    "tells a $asker once at the next start what a press did when the app stops $stop",
+    async ({ asker, hold, unknown }) => {
+      const h = askers({ ...(hold ? { hold } : {}) });
+      const four = [1, 2, 3, 4].map((n) => `ia-mail-${n}`);
+      for (const n of [1, 2, 3, 4]) h.ask(asker, email(n));
+      if (!hold) {
+        // The app is gone before the message is: neither lane takes it.
+        h.supervisor.setFirstmateHooks({
+          notifyOp: () => {
+            throw new Error("the app stopped");
+          },
+          retryConverse: vi.fn(),
+        });
+        h.steers.mockRejectedValueOnce(new Error("the app stopped"));
+      }
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+      h.press(h.cards()[0]?.id ?? "", ["ia-mail-4"]);
       await tick();
-      expect(h.ran).toEqual(["ia-mail-1"]);
-      const again = reboot(
-        { paths: h.paths, db: h.db, workspace: h.workspace },
-        async () => fakeCrewmate(),
-        h.extras,
-      );
-      again.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
-      await tick();
-      expect(h.ran).toEqual(["ia-mail-1"]);
-      expect(
-        again.cards.snapshot().filter((card) => card.id.startsWith("integration-ask-")),
-      ).toEqual([]);
-      await again.disposeAll();
+      const ran = hold ? four.slice(0, 2) : four.slice(0, 3);
+      expect(h.ran).toEqual(ran);
+      expect(h.wakes()).toEqual([]);
+
+      const told: string[] = [];
+      const start = async () => {
+        const app = reboot(
+          { paths: h.paths, db: h.db, workspace: h.workspace },
+          async () => fakeCrewmate(),
+          h.extras,
+        );
+        vi.spyOn(app.steer, "steerCrewmate").mockImplementation(async (_task, body) => {
+          told.push(renderWake(body as Parameters<typeof renderWake>[0]));
+          return "queued" as never;
+        });
+        app.setFirstmateHooks({
+          notifyOp: (wake) => told.push(renderWake(wake as Parameters<typeof renderWake>[0])),
+          retryConverse: vi.fn(),
+        });
+        await tick();
+        expect(
+          app.cards.snapshot().filter((card) => card.id.startsWith("integration-ask-")),
+        ).toEqual([]);
+        await app.disposeAll();
+      };
+      await start();
+      await start();
+      expect(h.ran).toEqual(ran);
+      expect(told).toHaveLength(asker === "panel" ? 0 : 1);
+      if (asker !== "panel") {
+        const rows = (told[0] ?? "").split("\n\n");
+        const saying = (words: string) =>
+          four.filter((id) =>
+            rows.some((row) => row.includes(`ask ${id} `) && row.includes(words)),
+          );
+        expect(saying("is unknown")).toEqual(unknown);
+        expect(saying("it ran")).toEqual(four.slice(0, 3).filter((id) => !unknown.includes(id)));
+        expect(saying("sent nothing")).toEqual(["ia-mail-4"]);
+      }
+      const row = h.tasks
+        .list()
+        .find((task) => task.delivery?.writeAsks?.some((ask) => ask.id === "ia-mail-1"));
+      const lines = h.tasks.timeline(row?.id ?? "").map((event) => event.text ?? "");
+      for (const n of [1, 2, 3, 4])
+        expect(lines.filter((line) => line.includes(`send_email_${n}`)).length).toBeGreaterThan(0);
     },
   );
 });
