@@ -1857,6 +1857,13 @@
 "crewmateClaudeSwitched" = "你已把這項任務移到 Claude 帳號 %1$@；它保留原來的對話";
 "crewmateClosed" = "這項任務已關閉；對話內容保持當時執行的樣子。";
 "crewmateCompacted" = "它的對話已縮短以便容納。";
+"crewmateContainerMissing" = "%1$@ 上沒有安裝 %2$@，而這個任務的指令要在其中執行。請在那台電腦上安裝，然後重新開始任務。";
+"crewmateContainerMissingHere" = "這台電腦上沒有安裝 %1$@，而這個任務的指令要在其中執行。請安裝，然後重新開始任務。";
+"crewmateContainerNoAntigravity" = "Antigravity 直接在電腦上執行指令，而這個任務的指令要在容器中執行。請為它選擇其他模型。";
+"crewmateContainerStopped" = "%1$@ 上的 %2$@ 沒有執行，而這個任務的指令要在其中執行。請在那台電腦上啟動它，然後重試任務。";
+"crewmateContainerStoppedHere" = "這台電腦上的 %1$@ 沒有執行，而這個任務的指令要在其中執行。請啟動它，然後重試任務。";
+"crewmateContainerWindows" = "%1$@ 執行 Windows，Infinitary 還不能在上面開啟容器，而這個任務的指令要在容器中執行。請把任務移到 Mac 或 Linux 電腦上。";
+"crewmateContainerWindowsHere" = "這台電腦執行 Windows，Infinitary 還不能在上面開啟容器，而這個任務的指令要在容器中執行。請把任務移到 Mac 或 Linux 電腦上。";
 "crewmateEffortAskedCaptain" = "你要求在它這一輪結束後把推理改為 %1$@";
 "crewmateEffortAskedFirstmate" = "你的大副要求在它這一輪結束後把推理改為 %1$@";
 "crewmateEffortChangedCaptain" = "你把它的推理從 %1$@ 改為 %2$@";
@@ -8393,7 +8400,10 @@
 "settingsProjectsRowPersonal" = "就地建置";
 "settingsProjectsRowRecommends" = "推薦預設";
 "settingsProjectsRowRuns" = "%1$@執行";
+"settingsProjectsRowRunsIn" = "指令在 %1$@ 中執行";
 "settingsProjectsRunsIn" = "執行環境";
+"settingsProjectsRunsInContainer" = "本機容器";
+"settingsProjectsRunsInDescription" = "船員執行指令的地方。在容器中，指令只能存取網路以及任務自己的副本和資料夾，不能存取電腦上的其他檔案。執行該專案任務的每台電腦都必須安裝並執行容器 App，否則任務不會開始。已開始的任務維持不變。";
 "settingsProjectsRunsInWorkingCopy" = "工作副本";
 "settingsProjectsSaveDetails" = "儲存詳細資料";
 "settingsProjectsScope" = "範圍";

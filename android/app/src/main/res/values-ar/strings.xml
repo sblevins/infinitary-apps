@@ -2556,6 +2556,13 @@
     <string name="crewmateClaudeSwitched">نقلت هذه المهمة إلى حساب Claude %1$s؛ وتحتفظ بمحادثتها</string>
     <string name="crewmateClosed">هذه المهمة مغلقة؛ تُقرأ محادثتها كما جرت.</string>
     <string name="crewmateCompacted">اختُصرت محادثته ليتسع لها المجال.</string>
+    <string name="crewmateContainerMissing">%2$s غير مثبت على %1$s، وأوامر هذه المهمة تعمل داخله. ثبّته هناك، ثم ابدأ المهمة من جديد.</string>
+    <string name="crewmateContainerMissingHere">%1$s غير مثبت على هذا الحاسوب، وأوامر هذه المهمة تعمل داخله. ثبّته، ثم ابدأ المهمة من جديد.</string>
+    <string name="crewmateContainerNoAntigravity">يشغّل Antigravity أوامره على الحاسوب نفسه، وأوامر هذه المهمة تعمل داخل حاوية. اختر لها نموذجًا آخر.</string>
+    <string name="crewmateContainerStopped">%2$s لا يعمل على %1$s، وأوامر هذه المهمة تعمل داخله. شغّله هناك، ثم جرّب المهمة من جديد.</string>
+    <string name="crewmateContainerStoppedHere">%1$s لا يعمل على هذا الحاسوب، وأوامر هذه المهمة تعمل داخله. شغّله، ثم جرّب المهمة من جديد.</string>
+    <string name="crewmateContainerWindows">يعمل %1$s بنظام Windows، ولا يستطيع Infinitary فتح حاوية عليه بعد، وأوامر هذه المهمة تعمل داخل حاوية. انقل المهمة إلى Mac أو حاسوب Linux.</string>
+    <string name="crewmateContainerWindowsHere">يعمل هذا الحاسوب بنظام Windows، ولا يستطيع Infinitary فتح حاوية عليه بعد، وأوامر هذه المهمة تعمل داخل حاوية. انقل المهمة إلى Mac أو حاسوب Linux.</string>
     <plurals name="crewmateCut">
         <item quantity="zero">لا يظهر %1$s حرف إضافي.</item>
         <item quantity="one">لا يظهر حرف إضافي واحد.</item>
@@ -10772,7 +10779,10 @@
     <string name="settingsProjectsRowPersonal">يُبنى في مكانه</string>
     <string name="settingsProjectsRowRecommends">يقترح الافتراضيات</string>
     <string name="settingsProjectsRowRuns">يعمل %1$s</string>
+    <string name="settingsProjectsRowRunsIn">الأوامر داخل %1$s</string>
     <string name="settingsProjectsRunsIn">تعمل داخل</string>
+    <string name="settingsProjectsRunsInContainer">حاوية محلية</string>
+    <string name="settingsProjectsRunsInDescription">المكان الذي يشغّل فيه أفراد الطاقم أوامرهم. داخل الحاوية تصل الأوامر إلى الشبكة وإلى نسخة المهمة ومجلداتها، لا إلى ملفات الحاسوب الأخرى. يجب أن يكون تطبيق الحاويات مثبتًا ويعمل على كل حاسوب يشغّل مهام المشروع، وإلا فلن تبدأ. المهام التي بدأت تبقى على حالها.</string>
     <string name="settingsProjectsRunsInWorkingCopy">نسخة عمل</string>
     <string name="settingsProjectsSaveDetails">حفظ التفاصيل</string>
     <string name="settingsProjectsScope">النطاق</string>

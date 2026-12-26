@@ -210,6 +210,7 @@ export const APPLICATION_SUITES = [
   "request-merge.spec.ts",
   "required-action-row.spec.ts",
   "retrieval-routing.spec.ts",
+  "runs-in.spec.ts",
   "runs-on.spec.ts",
   "saved-data-refusal.spec.ts",
   "multiline-composer.spec.ts",

@@ -152,6 +152,12 @@ Votre équipage ne travaille jamais directement dans le dossier de votre projet.
 Chaque équipier travaille dans sa propre copie de travail de votre projet, sur sa propre branche.
 Vos fichiers restent tels quels jusqu’à ce que vous fusionniez un changement.
 
+Sur la page du projet, dans **Réglages → Projets**, **S’exécute dans** choisit où votre équipage exécute ses commandes : **Copie de travail**, le choix par défaut, ou un conteneur local avec **Docker**, **Podman** ou **Apple container**.
+Dans un conteneur, les commandes atteignent le réseau ainsi que la copie et les dossiers de la tâche, pas les autres fichiers de votre ordinateur.
+Installez vous-même l’app de conteneurs et gardez-la lancée sur chaque ordinateur qui exécute les tâches du projet, sinon ces tâches ne démarrent pas.
+Antigravity exécute ses commandes sur l’ordinateur lui-même, il ne prend donc aucune tâche dans un tel projet.
+Une tâche déjà commencée reste où elle est quand vous changez ce réglage.
+
 ## Se concentrer sur un projet {#focus-on-one-project}
 
 À partir de deux projets, la barre du haut affiche une pastille de projet.

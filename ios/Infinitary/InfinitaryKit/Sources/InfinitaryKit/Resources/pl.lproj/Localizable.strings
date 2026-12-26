@@ -1857,6 +1857,13 @@
 "crewmateClaudeSwitched" = "To zadanie zostało przez ciebie przeniesione na konto Claude %1$@; zachowuje swoją rozmowę";
 "crewmateClosed" = "To zadanie jest zamknięte; jego rozmowa jest pokazana tak, jak przebiegała.";
 "crewmateCompacted" = "Jego rozmowa została skrócona, żeby się zmieścić.";
+"crewmateContainerMissing" = "Na komputerze %1$@ nie ma programu %2$@, w którym działają polecenia tego zadania. Zainstaluj go tam, a potem uruchom zadanie ponownie.";
+"crewmateContainerMissingHere" = "Na tym komputerze nie ma programu %1$@, w którym działają polecenia tego zadania. Zainstaluj go, a potem uruchom zadanie ponownie.";
+"crewmateContainerNoAntigravity" = "Antigravity wykonuje swoje polecenia na samym komputerze, a polecenia tego zadania działają w kontenerze. Wybierz dla niego inny model.";
+"crewmateContainerStopped" = "Na komputerze %1$@ nie działa %2$@, w którym działają polecenia tego zadania. Uruchom go tam, a potem spróbuj ponownie z tym zadaniem.";
+"crewmateContainerStoppedHere" = "Na tym komputerze nie działa %1$@, w którym działają polecenia tego zadania. Uruchom go, a potem spróbuj ponownie z tym zadaniem.";
+"crewmateContainerWindows" = "%1$@ działa w systemie Windows, gdzie Infinitary nie umie jeszcze otworzyć kontenera, a polecenia tego zadania działają w kontenerze. Przenieś zadanie na Maca lub komputer z Linuksem.";
+"crewmateContainerWindowsHere" = "Ten komputer działa w systemie Windows, gdzie Infinitary nie umie jeszcze otworzyć kontenera, a polecenia tego zadania działają w kontenerze. Przenieś zadanie na Maca lub komputer z Linuksem.";
 "crewmateEffortAskedCaptain" = "na twoją prośbę rozumowanie zmieni się na %1$@, gdy skończy się jego tura";
 "crewmateEffortAskedFirstmate" = "na prośbę twojego pierwszego oficera rozumowanie zmieni się na %1$@, gdy skończy się jego tura";
 "crewmateEffortChangedCaptain" = "rozumowanie zmienione przez ciebie z %1$@ na %2$@";
@@ -8393,7 +8400,10 @@
 "settingsProjectsRowPersonal" = "buduje bezpośrednio w folderze";
 "settingsProjectsRowRecommends" = "poleca opcje";
 "settingsProjectsRowRuns" = "działa %1$@";
+"settingsProjectsRowRunsIn" = "polecenia w %1$@";
 "settingsProjectsRunsIn" = "Działa w";
+"settingsProjectsRunsInContainer" = "Lokalny kontener";
+"settingsProjectsRunsInDescription" = "Gdzie członkowie załogi uruchamiają polecenia. W kontenerze polecenia mają dostęp do sieci oraz do własnej kopii i folderów zadania, a nie do innych plików komputera. Aplikacja do kontenerów musi być zainstalowana i uruchomiona na każdym komputerze, na którym działają zadania projektu, inaczej się nie rozpoczną. Rozpoczęte zadania pozostają bez zmian.";
 "settingsProjectsRunsInWorkingCopy" = "Kopia robocza";
 "settingsProjectsSaveDetails" = "Zapisz szczegóły";
 "settingsProjectsScope" = "Zakres";

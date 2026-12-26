@@ -152,6 +152,12 @@ Sua tripulação nunca trabalha direto na pasta do seu projeto.
 Cada tripulante trabalha na própria cópia de trabalho do seu projeto, no próprio branch.
 Seus arquivos ficam como estão até você mesclar uma mudança.
 
+Na página do projeto em **Ajustes → Projetos**, **Roda dentro de** escolhe onde sua tripulação roda os comandos: **Cópia de trabalho**, que é o padrão, ou um contêiner local com **Docker**, **Podman** ou **Apple container**.
+Em um contêiner, os comandos alcançam a rede e a cópia e as pastas da própria tarefa, não os outros arquivos do seu computador.
+Instale o app de contêineres por conta própria e deixe-o aberto em cada computador que roda as tarefas do projeto, ou essas tarefas não começam.
+O Antigravity roda os comandos no próprio computador, então não assume tarefas em um projeto assim.
+Uma tarefa já iniciada fica onde está quando você muda isso.
+
 ## Focar em um projeto {#focus-on-one-project}
 
 Com dois projetos ou mais, a barra do topo mostra uma pílula de projeto.

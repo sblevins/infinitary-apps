@@ -2121,6 +2121,13 @@
     <string name="crewmateClaudeSwitched">Bạn đã chuyển tác vụ này sang tài khoản Claude %1$s; cuộc trò chuyện vẫn được giữ nguyên</string>
     <string name="crewmateClosed">Tác vụ này đã đóng; cuộc trò chuyện của nó được hiển thị đúng như lúc chạy.</string>
     <string name="crewmateCompacted">Cuộc trò chuyện đã được rút gọn cho vừa khung.</string>
+    <string name="crewmateContainerMissing">%2$s chưa được cài trên %1$s, mà các lệnh của tác vụ này chạy trong đó. Hãy cài ở đó rồi bắt đầu lại tác vụ.</string>
+    <string name="crewmateContainerMissingHere">%1$s chưa được cài trên máy tính này, mà các lệnh của tác vụ này chạy trong đó. Hãy cài rồi bắt đầu lại tác vụ.</string>
+    <string name="crewmateContainerNoAntigravity">Antigravity chạy lệnh ngay trên máy tính, còn các lệnh của tác vụ này chạy trong container. Hãy chọn mô hình khác cho tác vụ.</string>
+    <string name="crewmateContainerStopped">%2$s không chạy trên %1$s, mà các lệnh của tác vụ này chạy trong đó. Hãy mở nó ở đó rồi thử lại tác vụ.</string>
+    <string name="crewmateContainerStoppedHere">%1$s không chạy trên máy tính này, mà các lệnh của tác vụ này chạy trong đó. Hãy mở nó rồi thử lại tác vụ.</string>
+    <string name="crewmateContainerWindows">%1$s chạy Windows, nơi Infinitary chưa mở được container, mà các lệnh của tác vụ này chạy trong container. Hãy chuyển tác vụ sang máy Mac hoặc máy tính Linux.</string>
+    <string name="crewmateContainerWindowsHere">Máy tính này chạy Windows, nơi Infinitary chưa mở được container, mà các lệnh của tác vụ này chạy trong container. Hãy chuyển tác vụ sang máy Mac hoặc máy tính Linux.</string>
     <plurals name="crewmateCut">
         <item quantity="other">Còn %1$s ký tự không được hiển thị.</item>
     </plurals>
@@ -9287,7 +9294,10 @@
     <string name="settingsProjectsRowPersonal">xây dựng tại chỗ</string>
     <string name="settingsProjectsRowRecommends">đề xuất mặc định</string>
     <string name="settingsProjectsRowRuns">chạy %1$s</string>
+    <string name="settingsProjectsRowRunsIn">lệnh chạy trong %1$s</string>
     <string name="settingsProjectsRunsIn">Chạy trong</string>
+    <string name="settingsProjectsRunsInContainer">Container cục bộ</string>
+    <string name="settingsProjectsRunsInDescription">Nơi thủy thủ chạy các lệnh. Trong container, lệnh truy cập được mạng cùng bản sao và thư mục riêng của tác vụ, không truy cập các tệp khác của máy tính. Ứng dụng container phải được cài và đang chạy trên mỗi máy tính chạy tác vụ của dự án, nếu không tác vụ sẽ không bắt đầu. Tác vụ đã bắt đầu giữ nguyên.</string>
     <string name="settingsProjectsRunsInWorkingCopy">Bản sao làm việc</string>
     <string name="settingsProjectsSaveDetails">Lưu chi tiết</string>
     <string name="settingsProjectsScope">Phạm vi</string>

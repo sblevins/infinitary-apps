@@ -2382,6 +2382,13 @@
     <string name="crewmateClaudeSwitched">To zadanie zostało przez ciebie przeniesione na konto Claude %1$s; zachowuje swoją rozmowę</string>
     <string name="crewmateClosed">To zadanie jest zamknięte; jego rozmowa jest pokazana tak, jak przebiegała.</string>
     <string name="crewmateCompacted">Jego rozmowa została skrócona, żeby się zmieścić.</string>
+    <string name="crewmateContainerMissing">Na komputerze %1$s nie ma programu %2$s, w którym działają polecenia tego zadania. Zainstaluj go tam, a potem uruchom zadanie ponownie.</string>
+    <string name="crewmateContainerMissingHere">Na tym komputerze nie ma programu %1$s, w którym działają polecenia tego zadania. Zainstaluj go, a potem uruchom zadanie ponownie.</string>
+    <string name="crewmateContainerNoAntigravity">Antigravity wykonuje swoje polecenia na samym komputerze, a polecenia tego zadania działają w kontenerze. Wybierz dla niego inny model.</string>
+    <string name="crewmateContainerStopped">Na komputerze %1$s nie działa %2$s, w którym działają polecenia tego zadania. Uruchom go tam, a potem spróbuj ponownie z tym zadaniem.</string>
+    <string name="crewmateContainerStoppedHere">Na tym komputerze nie działa %1$s, w którym działają polecenia tego zadania. Uruchom go, a potem spróbuj ponownie z tym zadaniem.</string>
+    <string name="crewmateContainerWindows">%1$s działa w systemie Windows, gdzie Infinitary nie umie jeszcze otworzyć kontenera, a polecenia tego zadania działają w kontenerze. Przenieś zadanie na Maca lub komputer z Linuksem.</string>
+    <string name="crewmateContainerWindowsHere">Ten komputer działa w systemie Windows, gdzie Infinitary nie umie jeszcze otworzyć kontenera, a polecenia tego zadania działają w kontenerze. Przenieś zadanie na Maca lub komputer z Linuksem.</string>
     <plurals name="crewmateCut">
         <item quantity="one">%1$s kolejny znak nie jest pokazany.</item>
         <item quantity="few">%1$s kolejne znaki nie są pokazane.</item>
@@ -10178,7 +10185,10 @@
     <string name="settingsProjectsRowPersonal">buduje bezpośrednio w folderze</string>
     <string name="settingsProjectsRowRecommends">poleca opcje</string>
     <string name="settingsProjectsRowRuns">działa %1$s</string>
+    <string name="settingsProjectsRowRunsIn">polecenia w %1$s</string>
     <string name="settingsProjectsRunsIn">Działa w</string>
+    <string name="settingsProjectsRunsInContainer">Lokalny kontener</string>
+    <string name="settingsProjectsRunsInDescription">Gdzie członkowie załogi uruchamiają polecenia. W kontenerze polecenia mają dostęp do sieci oraz do własnej kopii i folderów zadania, a nie do innych plików komputera. Aplikacja do kontenerów musi być zainstalowana i uruchomiona na każdym komputerze, na którym działają zadania projektu, inaczej się nie rozpoczną. Rozpoczęte zadania pozostają bez zmian.</string>
     <string name="settingsProjectsRunsInWorkingCopy">Kopia robocza</string>
     <string name="settingsProjectsSaveDetails">Zapisz szczegóły</string>
     <string name="settingsProjectsScope">Zakres</string>

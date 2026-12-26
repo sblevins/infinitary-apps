@@ -2382,6 +2382,13 @@
     <string name="crewmateClaudeSwitched">Tento úkol byl na váš pokyn přesunut na účet Claude %1$s; jeho konverzace zůstává zachována</string>
     <string name="crewmateClosed">Tento úkol je uzavřený; jeho konverzace se zobrazuje tak, jak probíhala.</string>
     <string name="crewmateCompacted">Jeho konverzace byla zkrácena, aby se vešla.</string>
+    <string name="crewmateContainerMissing">Na počítači %1$s není nainstalován %2$s, ve kterém běží příkazy tohoto úkolu. Nainstalujte ho tam a pak úkol spusťte znovu.</string>
+    <string name="crewmateContainerMissingHere">Na tomto počítači není nainstalován %1$s, ve kterém běží příkazy tohoto úkolu. Nainstalujte ho a pak úkol spusťte znovu.</string>
+    <string name="crewmateContainerNoAntigravity">Antigravity spouští své příkazy přímo na počítači, ale příkazy tohoto úkolu běží v kontejneru. Vyberte pro něj jiný model.</string>
+    <string name="crewmateContainerStopped">Na počítači %1$s neběží %2$s, ve kterém běží příkazy tohoto úkolu. Spusťte ho tam a pak zkuste úkol znovu.</string>
+    <string name="crewmateContainerStoppedHere">Na tomto počítači neběží %1$s, ve kterém běží příkazy tohoto úkolu. Spusťte ho a pak zkuste úkol znovu.</string>
+    <string name="crewmateContainerWindows">Na počítači %1$s běží Windows, kde Infinitary zatím neumí otevřít kontejner, a příkazy tohoto úkolu běží v kontejneru. Přesuňte úkol na Mac nebo počítač s Linuxem.</string>
+    <string name="crewmateContainerWindowsHere">Na tomto počítači běží Windows, kde Infinitary zatím neumí otevřít kontejner, a příkazy tohoto úkolu běží v kontejneru. Přesuňte úkol na Mac nebo počítač s Linuxem.</string>
     <plurals name="crewmateCut">
         <item quantity="one">%1$s další znak se nezobrazuje.</item>
         <item quantity="few">%1$s další znaky se nezobrazují.</item>
@@ -10178,7 +10185,10 @@
     <string name="settingsProjectsRowPersonal">sestavuje přímo ve složce</string>
     <string name="settingsProjectsRowRecommends">doporučuje výchozí volby</string>
     <string name="settingsProjectsRowRuns">běží %1$s</string>
+    <string name="settingsProjectsRowRunsIn">příkazy v %1$s</string>
     <string name="settingsProjectsRunsIn">Běží v</string>
+    <string name="settingsProjectsRunsInContainer">Místní kontejner</string>
+    <string name="settingsProjectsRunsInDescription">Kde členové posádky spouštějí příkazy. V kontejneru se příkazy dostanou k síti a k vlastní kopii a složkám úkolu, ne k ostatním souborům počítače. Aplikace pro kontejnery musí být nainstalovaná a spuštěná na každém počítači, kde běží úkoly projektu, jinak úkoly nezačnou. Už zahájené úkoly zůstanou, jak jsou.</string>
     <string name="settingsProjectsRunsInWorkingCopy">Pracovní kopie</string>
     <string name="settingsProjectsSaveDetails">Uložit podrobnosti</string>
     <string name="settingsProjectsScope">Rozsah</string>

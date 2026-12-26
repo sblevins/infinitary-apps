@@ -1857,6 +1857,13 @@
 "crewmateClaudeSwitched" = "Tento úkol byl na váš pokyn přesunut na účet Claude %1$@; jeho konverzace zůstává zachována";
 "crewmateClosed" = "Tento úkol je uzavřený; jeho konverzace se zobrazuje tak, jak probíhala.";
 "crewmateCompacted" = "Jeho konverzace byla zkrácena, aby se vešla.";
+"crewmateContainerMissing" = "Na počítači %1$@ není nainstalován %2$@, ve kterém běží příkazy tohoto úkolu. Nainstalujte ho tam a pak úkol spusťte znovu.";
+"crewmateContainerMissingHere" = "Na tomto počítači není nainstalován %1$@, ve kterém běží příkazy tohoto úkolu. Nainstalujte ho a pak úkol spusťte znovu.";
+"crewmateContainerNoAntigravity" = "Antigravity spouští své příkazy přímo na počítači, ale příkazy tohoto úkolu běží v kontejneru. Vyberte pro něj jiný model.";
+"crewmateContainerStopped" = "Na počítači %1$@ neběží %2$@, ve kterém běží příkazy tohoto úkolu. Spusťte ho tam a pak zkuste úkol znovu.";
+"crewmateContainerStoppedHere" = "Na tomto počítači neběží %1$@, ve kterém běží příkazy tohoto úkolu. Spusťte ho a pak zkuste úkol znovu.";
+"crewmateContainerWindows" = "Na počítači %1$@ běží Windows, kde Infinitary zatím neumí otevřít kontejner, a příkazy tohoto úkolu běží v kontejneru. Přesuňte úkol na Mac nebo počítač s Linuxem.";
+"crewmateContainerWindowsHere" = "Na tomto počítači běží Windows, kde Infinitary zatím neumí otevřít kontejner, a příkazy tohoto úkolu běží v kontejneru. Přesuňte úkol na Mac nebo počítač s Linuxem.";
 "crewmateEffortAskedCaptain" = "na vaši žádost se po skončení kola změní uvažování na úroveň %1$@";
 "crewmateEffortAskedFirstmate" = "váš první důstojník požádal, aby se po skončení kola změnilo uvažování na úroveň %1$@";
 "crewmateEffortChangedCaptain" = "na váš pokyn změněno uvažování z úrovně %1$@ na úroveň %2$@";
@@ -8393,7 +8400,10 @@
 "settingsProjectsRowPersonal" = "sestavuje přímo ve složce";
 "settingsProjectsRowRecommends" = "doporučuje výchozí volby";
 "settingsProjectsRowRuns" = "běží %1$@";
+"settingsProjectsRowRunsIn" = "příkazy v %1$@";
 "settingsProjectsRunsIn" = "Běží v";
+"settingsProjectsRunsInContainer" = "Místní kontejner";
+"settingsProjectsRunsInDescription" = "Kde členové posádky spouštějí příkazy. V kontejneru se příkazy dostanou k síti a k vlastní kopii a složkám úkolu, ne k ostatním souborům počítače. Aplikace pro kontejnery musí být nainstalovaná a spuštěná na každém počítači, kde běží úkoly projektu, jinak úkoly nezačnou. Už zahájené úkoly zůstanou, jak jsou.";
 "settingsProjectsRunsInWorkingCopy" = "Pracovní kopie";
 "settingsProjectsSaveDetails" = "Uložit podrobnosti";
 "settingsProjectsScope" = "Rozsah";

@@ -1857,6 +1857,13 @@
 "crewmateClaudeSwitched" = "You moved this task to the Claude account %1$@; it keeps its conversation";
 "crewmateClosed" = "This task is closed; its session reads as it ran.";
 "crewmateCompacted" = "Its conversation was shortened to fit.";
+"crewmateContainerMissing" = "%2$@ is not installed on %1$@, and this task’s commands run in it. Install it there, then start the task again.";
+"crewmateContainerMissingHere" = "%1$@ is not installed on this computer, and this task’s commands run in it. Install it, then start the task again.";
+"crewmateContainerNoAntigravity" = "Antigravity runs its commands on the computer itself, and this task’s commands run in a container. Choose another model for it.";
+"crewmateContainerStopped" = "%2$@ is not running on %1$@, and this task’s commands run in it. Start it there, then try the task again.";
+"crewmateContainerStoppedHere" = "%1$@ is not running on this computer, and this task’s commands run in it. Start it, then try the task again.";
+"crewmateContainerWindows" = "%1$@ runs Windows, where Infinitary cannot open a container yet, and this task’s commands run in one. Move the task to a Mac or a Linux computer.";
+"crewmateContainerWindowsHere" = "This computer runs Windows, where Infinitary cannot open a container yet, and this task’s commands run in one. Move the task to a Mac or a Linux computer.";
 "crewmateEffortAskedCaptain" = "you asked for %1$@ reasoning when its turn ends";
 "crewmateEffortAskedFirstmate" = "your first mate asked for %1$@ reasoning when its turn ends";
 "crewmateEffortChangedCaptain" = "you changed its reasoning from %1$@ to %2$@";
@@ -8393,7 +8400,10 @@
 "settingsProjectsRowPersonal" = "builds in place";
 "settingsProjectsRowRecommends" = "recommends defaults";
 "settingsProjectsRowRuns" = "runs %1$@";
+"settingsProjectsRowRunsIn" = "commands in %1$@";
 "settingsProjectsRunsIn" = "Runs in";
+"settingsProjectsRunsInContainer" = "Local container";
+"settingsProjectsRunsInDescription" = "Where its crewmates run their commands. In a container, commands reach the network and the task’s own copy and folders, not the computer’s other files. The container app must be installed and running on each computer that runs its tasks, or they do not start. Tasks already started keep what they have.";
 "settingsProjectsRunsInWorkingCopy" = "Working copy";
 "settingsProjectsSaveDetails" = "Save details";
 "settingsProjectsScope" = "Scope";

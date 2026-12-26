@@ -152,6 +152,12 @@ Your crew never works in your project's folder directly.
 Each crewmate works in its own working copy of your project, on its own branch.
 Your files stay as they are until you merge a change.
 
+On the project's page in **Settings → Projects**, **Runs in** chooses where your crew runs its commands: **Working copy**, which is the default, or a local container on **Docker**, **Podman** or **Apple container**.
+In a container, commands reach the network and the task's own copy and folders, not your computer's other files.
+Install the container app yourself and keep it running on each computer that runs the project's tasks, or those tasks do not start.
+Antigravity runs its commands on the computer itself, so it takes no tasks in such a project.
+A task that has started stays where it is when you change this.
+
 ## Focus on one project
 
 With two projects or more, the top bar shows a project pill.

@@ -82,7 +82,13 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `task-browser.md`: a task's own browser, which its crewmate drives.
 - `files.md`: files on another computer, the files command and how a copy travels.
 - `leftover-programs.md`: programs a task leaves running, registered stops and ending them at a task's close.
-- `worker-environments.md`: the draft standard for the places workers run, the app's driver host, the container driver and its check kit.
+- `worker-environments.md`:
+  the draft standard for the places workers run,
+  the app's driver host,
+  the container driver and its check kit,
+  and a project's Runs in:
+  a task's container,
+  its clone and what crosses.
 - `fseventsd.md`: Mac file change service readings, consent to restart, the opt-in automatic restart and session recovery.
 - `heavy-runs.md`: declared heavy runs and the load line on the computer that runs them.
 - `macos-privacy.md`: the questions macOS asks about a crewmate's program on any Mac that runs work, the watch that shows them, and stopping a crewmate's program that opens the microphone or camera.

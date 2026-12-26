@@ -1949,6 +1949,13 @@ public enum PhoneMessages {
     public static func `crewmateClaudeSwitched`(`account`: String) -> String { PhoneWords.format("crewmateClaudeSwitched", [`account`]) }
     public static func `crewmateClosed`() -> String { PhoneWords.format("crewmateClosed", []) }
     public static func `crewmateCompacted`() -> String { PhoneWords.format("crewmateCompacted", []) }
+    public static func `crewmateContainerMissing`(`computer`: String, `runtime`: String) -> String { PhoneWords.format("crewmateContainerMissing", [`computer`, `runtime`]) }
+    public static func `crewmateContainerMissingHere`(`runtime`: String) -> String { PhoneWords.format("crewmateContainerMissingHere", [`runtime`]) }
+    public static func `crewmateContainerNoAntigravity`() -> String { PhoneWords.format("crewmateContainerNoAntigravity", []) }
+    public static func `crewmateContainerStopped`(`computer`: String, `runtime`: String) -> String { PhoneWords.format("crewmateContainerStopped", [`computer`, `runtime`]) }
+    public static func `crewmateContainerStoppedHere`(`runtime`: String) -> String { PhoneWords.format("crewmateContainerStoppedHere", [`runtime`]) }
+    public static func `crewmateContainerWindows`(`computer`: String) -> String { PhoneWords.format("crewmateContainerWindows", [`computer`]) }
+    public static func `crewmateContainerWindowsHere`() -> String { PhoneWords.format("crewmateContainerWindowsHere", []) }
     public static func `crewmateCut`(`count`: Int) -> String { PhoneWords.format("crewmateCut", [`count`]) }
     public static func `crewmateEarlier`(`count`: Int) -> String { PhoneWords.format("crewmateEarlier", [`count`]) }
     public static func `crewmateEffortAskedCaptain`(`to`: String) -> String { PhoneWords.format("crewmateEffortAskedCaptain", [`to`]) }
@@ -8695,7 +8702,10 @@ public enum PhoneMessages {
     public static func `settingsProjectsRowPersonal`() -> String { PhoneWords.format("settingsProjectsRowPersonal", []) }
     public static func `settingsProjectsRowRecommends`() -> String { PhoneWords.format("settingsProjectsRowRecommends", []) }
     public static func `settingsProjectsRowRuns`(`where`: String) -> String { PhoneWords.format("settingsProjectsRowRuns", [`where`]) }
+    public static func `settingsProjectsRowRunsIn`(`runtime`: String) -> String { PhoneWords.format("settingsProjectsRowRunsIn", [`runtime`]) }
     public static func `settingsProjectsRunsIn`() -> String { PhoneWords.format("settingsProjectsRunsIn", []) }
+    public static func `settingsProjectsRunsInContainer`() -> String { PhoneWords.format("settingsProjectsRunsInContainer", []) }
+    public static func `settingsProjectsRunsInDescription`() -> String { PhoneWords.format("settingsProjectsRunsInDescription", []) }
     public static func `settingsProjectsRunsInWorkingCopy`() -> String { PhoneWords.format("settingsProjectsRunsInWorkingCopy", []) }
     public static func `settingsProjectsSaveDetails`() -> String { PhoneWords.format("settingsProjectsSaveDetails", []) }
     public static func `settingsProjectsScope`() -> String { PhoneWords.format("settingsProjectsScope", []) }
@@ -12808,6 +12818,13 @@ extension PhoneWords {
         "crewmateClaudeSwitched": ["account"],
         "crewmateClosed": [],
         "crewmateCompacted": [],
+        "crewmateContainerMissing": ["computer", "runtime"],
+        "crewmateContainerMissingHere": ["runtime"],
+        "crewmateContainerNoAntigravity": [],
+        "crewmateContainerStopped": ["computer", "runtime"],
+        "crewmateContainerStoppedHere": ["runtime"],
+        "crewmateContainerWindows": ["computer"],
+        "crewmateContainerWindowsHere": [],
         "crewmateCut": ["count"],
         "crewmateEarlier": ["count"],
         "crewmateEffortAskedCaptain": ["to"],
@@ -19554,7 +19571,10 @@ extension PhoneWords {
         "settingsProjectsRowPersonal": [],
         "settingsProjectsRowRecommends": [],
         "settingsProjectsRowRuns": ["where"],
+        "settingsProjectsRowRunsIn": ["runtime"],
         "settingsProjectsRunsIn": [],
+        "settingsProjectsRunsInContainer": [],
+        "settingsProjectsRunsInDescription": [],
         "settingsProjectsRunsInWorkingCopy": [],
         "settingsProjectsSaveDetails": [],
         "settingsProjectsScope": [],

@@ -10527,6 +10527,77 @@ var PhoneSettingsWords = (function(exports) {
     }
     return `runs ${where}`;
   }
+  function settingsProjectsRowRunsIn(input) {
+    const runtime = input.runtime;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأوامر داخل ${runtime}`;
+      case "cs":
+        return `příkazy v ${runtime}`;
+      case "de":
+        return `Befehle in ${runtime}`;
+      case "es":
+        return `comandos en ${runtime}`;
+      case "fr":
+        return `commandes dans ${runtime}`;
+      case "ja":
+        return `コマンドは ${runtime} 内`;
+      case "ko":
+        return `명령은 ${runtime}에서`;
+      case "pl":
+        return `polecenia w ${runtime}`;
+      case "pt-BR":
+        return `comandos no ${runtime}`;
+      case "ru":
+        return `команды в ${runtime}`;
+      case "vi":
+        return `lệnh chạy trong ${runtime}`;
+      case "zh-Hans":
+        return `命令在 ${runtime} 中运行`;
+      case "zh-Hant":
+        return `指令在 ${runtime} 中執行`;
+      case "en-XA":
+        return `[çöɱɱáñðš îñ ${runtime} ~~~~]`;
+      case "ar-XB":
+        return `‮commands in ‬${runtime}`;
+    }
+    return `commands in ${runtime}`;
+  }
+  function settingsProjectsRunsInWorkingCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة عمل`;
+      case "cs":
+        return `Pracovní kopie`;
+      case "de":
+        return `Arbeitskopie`;
+      case "es":
+        return `Copia de trabajo`;
+      case "fr":
+        return `Copie de travail`;
+      case "ja":
+        return `作業コピー`;
+      case "ko":
+        return `작업 사본`;
+      case "pl":
+        return `Kopia robocza`;
+      case "pt-BR":
+        return `Cópia de trabalho`;
+      case "ru":
+        return `Рабочая копия`;
+      case "vi":
+        return `Bản sao làm việc`;
+      case "zh-Hans":
+        return `工作副本`;
+      case "zh-Hant":
+        return `工作副本`;
+      case "en-XA":
+        return `[Ŵöŕķîñĝ çöþý ~~~~]`;
+      case "ar-XB":
+        return `‮Working copy‬`;
+    }
+    return `Working copy`;
+  }
   function settingsProjectsWorkspace() {
     switch (currentLanguage()) {
       case "ar":
@@ -31213,6 +31284,19 @@ ${events}` : prompt;
     }).optional(),
     told: literal(true).optional()
   });
+  const containerRuntimeSchema = _enum(["docker", "podman", "container"]);
+  const runsInSchema = containerRuntimeSchema.nullable();
+  containerRuntimeSchema.options;
+  const RUNTIME_NAMES = {
+    docker: "Docker",
+    podman: "Podman",
+    container: "Apple container"
+  };
+  object({
+    runtime: containerRuntimeSchema,
+    /** `stopped`: installed, and its engine or service does not answer. `unsupported`: a Windows computer. */
+    state: _enum(["ready", "stopped", "missing", "unsupported"])
+  });
   const repoSetupKindSchema = _enum(["clone", "init", "adopt"]);
   const projectKeyChoiceSchema = string().trim().min(1).max(16);
   const projectJoinSchema = string().trim().min(1).max(16);
@@ -31302,6 +31386,12 @@ ${events}` : prompt;
      * note for a merge here that no click of the person's made.
      */
     mergeNotes: boolean().optional(),
+    /**
+     * Settings → Projects' Runs in (docs/worker-environments.md, "In the
+     * app"): what the crew's commands run in for work that starts from now
+     * on. Null is a working copy, a choice of its own and never "unchanged".
+     */
+    runsIn: runsInSchema.optional(),
     rigor: rigorSchema.nullable().optional(),
     costLimit: costLimitSchema.nullable().optional(),
     scope: string().nullable().optional(),
@@ -31351,7 +31441,7 @@ ${events}` : prompt;
     forgeAccount: string().min(1).max(100).nullable().optional()
   }).strict().refine((patch) => Object.values(patch).some((value) => value !== void 0), {
     // i18n-exempt: a tool answer served to the first mate
-    message: "pass delivery, autonomy, decisionCards, mergeNotes, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, forgeAccount, or several"
+    message: "pass delivery, autonomy, decisionCards, mergeNotes, runsIn, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, forgeAccount, or several"
   });
   const noChecksRecordSchema = object({
     at: number(),
@@ -31410,6 +31500,13 @@ ${events}` : prompt;
      * older home, which always leaves one and gets no row.
      */
     mergeNotes: boolean().optional(),
+    /**
+     * What its crew's commands run in, as saved: null for a working copy, or a
+     * container runtime's name, which a newer build may have added. A home with
+     * the setting always sends it; its absence means an older home, which has
+     * working copies alone and gets no Runs in row.
+     */
+    runsIn: string().nullable().optional(),
     /**
      * The repository's standing delivery rigor (delivery rigor phase 3), set
      * by talking or Settings → Projects; null = the host derives it per task
@@ -33967,6 +34064,11 @@ ${events}` : prompt;
     }
     return entries;
   }
+  function runsInLabel(value) {
+    if (value == null) return settingsProjectsRunsInWorkingCopy();
+    const known = containerRuntimeSchema.safeParse(value);
+    return known.success ? RUNTIME_NAMES[known.data] : value;
+  }
   const PROJECT_POLICY_WORDS = {
     /**
      * What "Where changes go" says on every project but the personal
@@ -34086,6 +34188,7 @@ ${events}` : prompt;
     if (repo.noChecks && readsPullRequestChecks(repo)) words.push(PROJECT_ROW_WORDS.noChecks);
     if (runsWhere && repo.runsOn && repo.runsOn !== AUTOMATIC_COMPUTER)
       words.push(PROJECT_ROW_WORDS.runs(runsWhere));
+    if (repo.runsIn) words.push(settingsProjectsRowRunsIn({ runtime: runsInLabel(repo.runsIn) }));
     return words;
   }
   function projectsSummary(repos) {

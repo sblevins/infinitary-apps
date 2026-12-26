@@ -14,6 +14,13 @@
   "crewmateClaudeSwitched": "Du hast diese Aufgabe auf das Claude-Konto {account} verschoben; die Unterhaltung bleibt erhalten",
   "crewmateClosed": "Diese Aufgabe ist geschlossen; die Unterhaltung liest sich, wie sie ablief.",
   "crewmateCompacted": "Seine Unterhaltung wurde gekürzt, damit sie passt.",
+  "crewmateContainerMissing": "{runtime} ist auf {computer} nicht installiert, und die Befehle dieser Aufgabe laufen darin. Installiere es dort und starte die Aufgabe dann erneut.",
+  "crewmateContainerMissingHere": "{runtime} ist auf diesem Computer nicht installiert, und die Befehle dieser Aufgabe laufen darin. Installiere es und starte die Aufgabe dann erneut.",
+  "crewmateContainerNoAntigravity": "Antigravity führt seine Befehle auf dem Computer selbst aus, und die Befehle dieser Aufgabe laufen in einem Container. Wähle ein anderes Modell dafür.",
+  "crewmateContainerStopped": "{runtime} läuft auf {computer} nicht, und die Befehle dieser Aufgabe laufen darin. Starte es dort und versuche die Aufgabe dann erneut.",
+  "crewmateContainerStoppedHere": "{runtime} läuft auf diesem Computer nicht, und die Befehle dieser Aufgabe laufen darin. Starte es und versuche die Aufgabe dann erneut.",
+  "crewmateContainerWindows": "{computer} läuft mit Windows, wo Infinitary noch keinen Container öffnen kann, und die Befehle dieser Aufgabe laufen in einem. Verschiebe die Aufgabe auf einen Mac oder einen Linux-Computer.",
+  "crewmateContainerWindowsHere": "Dieser Computer läuft mit Windows, wo Infinitary noch keinen Container öffnen kann, und die Befehle dieser Aufgabe laufen in einem. Verschiebe die Aufgabe auf einen Mac oder einen Linux-Computer.",
   "crewmateCut": {
     "plural": "count",
     "one": "{count} weiteres Zeichen wird nicht angezeigt.",

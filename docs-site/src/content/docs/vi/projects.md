@@ -152,6 +152,12 @@ Thủy thủ đoàn của bạn không bao giờ làm việc trực tiếp trong
 Mỗi thủy thủ làm việc trong bản sao làm việc riêng của dự án, trên nhánh riêng của mình.
 Các tệp của bạn giữ nguyên cho đến khi bạn gộp một thay đổi.
 
+Trên trang của dự án trong **Cài đặt → Dự án**, **Chạy trong** chọn nơi thủy thủ đoàn của bạn chạy các lệnh: **Bản sao làm việc**, là mặc định, hoặc một container cục bộ trên **Docker**, **Podman** hay **Apple container**.
+Trong container, lệnh truy cập được mạng cùng bản sao và thư mục riêng của tác vụ, không truy cập các tệp khác của máy tính của bạn.
+Hãy tự cài ứng dụng container và giữ nó chạy trên mỗi máy tính chạy tác vụ của dự án, nếu không các tác vụ đó sẽ không bắt đầu.
+Antigravity chạy các lệnh ngay trên máy tính, nên không nhận tác vụ trong dự án như vậy.
+Tác vụ đã bắt đầu vẫn ở nguyên chỗ khi bạn thay đổi mục này.
+
 ## Tập trung vào một dự án {#focus-on-one-project}
 
 Khi có từ hai dự án trở lên, thanh trên cùng hiển thị một nút dự án.

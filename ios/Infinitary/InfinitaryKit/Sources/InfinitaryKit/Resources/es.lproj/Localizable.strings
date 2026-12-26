@@ -1857,6 +1857,13 @@
 "crewmateClaudeSwitched" = "Moviste esta tarea a la cuenta de Claude %1$@; conserva su conversación";
 "crewmateClosed" = "Esta tarea está cerrada; sus notas se leen tal como ocurrieron.";
 "crewmateCompacted" = "Su conversación se acortó para que cupiera.";
+"crewmateContainerMissing" = "%2$@ no está instalado en %1$@, y los comandos de esta tarea se ejecutan dentro. Instálalo ahí y vuelve a iniciar la tarea.";
+"crewmateContainerMissingHere" = "%1$@ no está instalado en esta computadora, y los comandos de esta tarea se ejecutan dentro. Instálalo y vuelve a iniciar la tarea.";
+"crewmateContainerNoAntigravity" = "Antigravity ejecuta sus comandos en la propia computadora, y los comandos de esta tarea se ejecutan en un contenedor. Elige otro modelo para ella.";
+"crewmateContainerStopped" = "%2$@ no está en marcha en %1$@, y los comandos de esta tarea se ejecutan dentro. Inícialo ahí y vuelve a intentar la tarea.";
+"crewmateContainerStoppedHere" = "%1$@ no está en marcha en esta computadora, y los comandos de esta tarea se ejecutan dentro. Inícialo y vuelve a intentar la tarea.";
+"crewmateContainerWindows" = "%1$@ usa Windows, donde Infinitary todavía no puede abrir un contenedor, y los comandos de esta tarea se ejecutan en uno. Mueve la tarea a una Mac o a una computadora con Linux.";
+"crewmateContainerWindowsHere" = "Esta computadora usa Windows, donde Infinitary todavía no puede abrir un contenedor, y los comandos de esta tarea se ejecutan en uno. Mueve la tarea a una Mac o a una computadora con Linux.";
 "crewmateEffortAskedCaptain" = "pediste razonamiento %1$@ cuando termine su turno";
 "crewmateEffortAskedFirstmate" = "tu primer oficial pidió razonamiento %1$@ cuando termine su turno";
 "crewmateEffortChangedCaptain" = "cambiaste su razonamiento de %1$@ a %2$@";
@@ -8393,7 +8400,10 @@
 "settingsProjectsRowPersonal" = "construido en el lugar";
 "settingsProjectsRowRecommends" = "recomienda por defecto";
 "settingsProjectsRowRuns" = "se ejecuta %1$@";
+"settingsProjectsRowRunsIn" = "comandos en %1$@";
 "settingsProjectsRunsIn" = "Se ejecuta dentro de";
+"settingsProjectsRunsInContainer" = "Contenedor local";
+"settingsProjectsRunsInDescription" = "Dónde ejecutan sus comandos los tripulantes. En un contenedor, los comandos llegan a la red y a la copia y las carpetas de la tarea, no a los demás archivos de la computadora. La app de contenedores debe estar instalada y en marcha en cada computadora que ejecute sus tareas; si no, no empiezan. Las tareas ya iniciadas siguen como están.";
 "settingsProjectsRunsInWorkingCopy" = "Copia de trabajo";
 "settingsProjectsSaveDetails" = "Guardar detalles";
 "settingsProjectsScope" = "Alcance";

@@ -1857,6 +1857,13 @@
 "crewmateClaudeSwitched" = "Bạn đã chuyển tác vụ này sang tài khoản Claude %1$@; cuộc trò chuyện vẫn được giữ nguyên";
 "crewmateClosed" = "Tác vụ này đã đóng; cuộc trò chuyện của nó được hiển thị đúng như lúc chạy.";
 "crewmateCompacted" = "Cuộc trò chuyện đã được rút gọn cho vừa khung.";
+"crewmateContainerMissing" = "%2$@ chưa được cài trên %1$@, mà các lệnh của tác vụ này chạy trong đó. Hãy cài ở đó rồi bắt đầu lại tác vụ.";
+"crewmateContainerMissingHere" = "%1$@ chưa được cài trên máy tính này, mà các lệnh của tác vụ này chạy trong đó. Hãy cài rồi bắt đầu lại tác vụ.";
+"crewmateContainerNoAntigravity" = "Antigravity chạy lệnh ngay trên máy tính, còn các lệnh của tác vụ này chạy trong container. Hãy chọn mô hình khác cho tác vụ.";
+"crewmateContainerStopped" = "%2$@ không chạy trên %1$@, mà các lệnh của tác vụ này chạy trong đó. Hãy mở nó ở đó rồi thử lại tác vụ.";
+"crewmateContainerStoppedHere" = "%1$@ không chạy trên máy tính này, mà các lệnh của tác vụ này chạy trong đó. Hãy mở nó rồi thử lại tác vụ.";
+"crewmateContainerWindows" = "%1$@ chạy Windows, nơi Infinitary chưa mở được container, mà các lệnh của tác vụ này chạy trong container. Hãy chuyển tác vụ sang máy Mac hoặc máy tính Linux.";
+"crewmateContainerWindowsHere" = "Máy tính này chạy Windows, nơi Infinitary chưa mở được container, mà các lệnh của tác vụ này chạy trong container. Hãy chuyển tác vụ sang máy Mac hoặc máy tính Linux.";
 "crewmateEffortAskedCaptain" = "bạn đã yêu cầu suy luận %1$@ khi lượt của nó kết thúc";
 "crewmateEffortAskedFirstmate" = "thuyền phó của bạn đã yêu cầu suy luận %1$@ khi lượt của nó kết thúc";
 "crewmateEffortChangedCaptain" = "bạn đã đổi suy luận của nó từ %1$@ sang %2$@";
@@ -8393,7 +8400,10 @@
 "settingsProjectsRowPersonal" = "xây dựng tại chỗ";
 "settingsProjectsRowRecommends" = "đề xuất mặc định";
 "settingsProjectsRowRuns" = "chạy %1$@";
+"settingsProjectsRowRunsIn" = "lệnh chạy trong %1$@";
 "settingsProjectsRunsIn" = "Chạy trong";
+"settingsProjectsRunsInContainer" = "Container cục bộ";
+"settingsProjectsRunsInDescription" = "Nơi thủy thủ chạy các lệnh. Trong container, lệnh truy cập được mạng cùng bản sao và thư mục riêng của tác vụ, không truy cập các tệp khác của máy tính. Ứng dụng container phải được cài và đang chạy trên mỗi máy tính chạy tác vụ của dự án, nếu không tác vụ sẽ không bắt đầu. Tác vụ đã bắt đầu giữ nguyên.";
 "settingsProjectsRunsInWorkingCopy" = "Bản sao làm việc";
 "settingsProjectsSaveDetails" = "Lưu chi tiết";
 "settingsProjectsScope" = "Phạm vi";

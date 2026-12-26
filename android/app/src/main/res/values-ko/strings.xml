@@ -2121,6 +2121,13 @@
     <string name="crewmateClaudeSwitched">이 작업을 Claude 계정 %1$s(으)로 옮겼어요. 대화는 그대로 이어져요</string>
     <string name="crewmateClosed">이 작업은 닫혔어요. 대화는 진행된 그대로 보여요.</string>
     <string name="crewmateCompacted">대화가 맞도록 줄어들었어요.</string>
+    <string name="crewmateContainerMissing">%1$s에 %2$s이(가) 설치되어 있지 않아요. 이 작업의 명령은 그 안에서 실행돼요. 설치한 다음 작업을 다시 시작하세요.</string>
+    <string name="crewmateContainerMissingHere">이 컴퓨터에 %1$s이(가) 설치되어 있지 않아요. 이 작업의 명령은 그 안에서 실행돼요. 설치한 다음 작업을 다시 시작하세요.</string>
+    <string name="crewmateContainerNoAntigravity">Antigravity는 명령을 컴퓨터에서 직접 실행하는데, 이 작업의 명령은 컨테이너 안에서 실행돼요. 다른 모델을 선택하세요.</string>
+    <string name="crewmateContainerStopped">%1$s에서 %2$s이(가) 실행 중이 아니에요. 이 작업의 명령은 그 안에서 실행돼요. 실행한 다음 작업을 다시 시도하세요.</string>
+    <string name="crewmateContainerStoppedHere">이 컴퓨터에서 %1$s이(가) 실행 중이 아니에요. 이 작업의 명령은 그 안에서 실행돼요. 실행한 다음 작업을 다시 시도하세요.</string>
+    <string name="crewmateContainerWindows">%1$s은(는) Windows를 쓰는데, Infinitary는 아직 거기서 컨테이너를 열 수 없어요. 이 작업의 명령은 컨테이너 안에서 실행돼요. 작업을 Mac이나 Linux 컴퓨터로 옮기세요.</string>
+    <string name="crewmateContainerWindowsHere">이 컴퓨터는 Windows를 쓰는데, Infinitary는 아직 거기서 컨테이너를 열 수 없어요. 이 작업의 명령은 컨테이너 안에서 실행돼요. 작업을 Mac이나 Linux 컴퓨터로 옮기세요.</string>
     <plurals name="crewmateCut">
         <item quantity="other">%1$s자가 더 있지만 보이지 않아요.</item>
     </plurals>
@@ -9287,7 +9294,10 @@
     <string name="settingsProjectsRowPersonal">그 자리에서 만듦</string>
     <string name="settingsProjectsRowRecommends">기본값 추천</string>
     <string name="settingsProjectsRowRuns">%1$s 실행</string>
+    <string name="settingsProjectsRowRunsIn">명령은 %1$s에서</string>
     <string name="settingsProjectsRunsIn">실행 환경</string>
+    <string name="settingsProjectsRunsInContainer">로컬 컨테이너</string>
+    <string name="settingsProjectsRunsInDescription">선원이 명령을 실행하는 곳이에요. 컨테이너 안의 명령은 네트워크와 작업 전용 사본 및 폴더에만 닿고, 컴퓨터의 다른 파일에는 닿지 않아요. 작업을 실행하는 컴퓨터마다 컨테이너 앱이 설치되어 실행 중이어야 하며, 그렇지 않으면 작업이 시작되지 않아요. 이미 시작한 작업은 그대로예요.</string>
     <string name="settingsProjectsRunsInWorkingCopy">작업 사본</string>
     <string name="settingsProjectsSaveDetails">세부 정보 저장</string>
     <string name="settingsProjectsScope">범위</string>

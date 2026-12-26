@@ -1857,6 +1857,13 @@
 "crewmateClaudeSwitched" = "このタスクを Claude アカウント %1$@ に移しました。会話はそのまま続きます";
 "crewmateClosed" = "このタスクは終了しています。会話は実行時のまま表示されます。";
 "crewmateCompacted" = "会話は収まるように短縮されました。";
+"crewmateContainerMissing" = "%1$@ に %2$@ がインストールされていません。このタスクのコマンドはその中で実行されます。インストールしてから、タスクをもう一度開始してください。";
+"crewmateContainerMissingHere" = "このコンピューターに %1$@ がインストールされていません。このタスクのコマンドはその中で実行されます。インストールしてから、タスクをもう一度開始してください。";
+"crewmateContainerNoAntigravity" = "Antigravity はコマンドをコンピューター上で直接実行しますが、このタスクのコマンドはコンテナの中で実行されます。別のモデルを選んでください。";
+"crewmateContainerStopped" = "%1$@ で %2$@ が動いていません。このタスクのコマンドはその中で実行されます。起動してから、タスクをもう一度試してください。";
+"crewmateContainerStoppedHere" = "このコンピューターで %1$@ が動いていません。このタスクのコマンドはその中で実行されます。起動してから、タスクをもう一度試してください。";
+"crewmateContainerWindows" = "%1$@ は Windows で動いていて、Infinitary はまだそこでコンテナを開けません。このタスクのコマンドはコンテナの中で実行されます。タスクを Mac か Linux のコンピューターに移してください。";
+"crewmateContainerWindowsHere" = "このコンピューターは Windows で動いていて、Infinitary はまだそこでコンテナを開けません。このタスクのコマンドはコンテナの中で実行されます。タスクを Mac か Linux のコンピューターに移してください。";
 "crewmateEffortAskedCaptain" = "あなたがターン終了後に推論を %1$@ に変えるよう頼みました";
 "crewmateEffortAskedFirstmate" = "一等航海士がターン終了後に推論を %1$@ に変えるよう頼みました";
 "crewmateEffortChangedCaptain" = "あなたが推論を %1$@ から %2$@ に変えました";
@@ -8393,7 +8400,10 @@
 "settingsProjectsRowPersonal" = "その場で作成";
 "settingsProjectsRowRecommends" = "既定をおすすめ";
 "settingsProjectsRowRuns" = "実行は%1$@";
+"settingsProjectsRowRunsIn" = "コマンドは %1$@ 内";
 "settingsProjectsRunsIn" = "実行環境";
+"settingsProjectsRunsInContainer" = "ローカルコンテナ";
+"settingsProjectsRunsInDescription" = "乗組員がコマンドを実行する場所です。コンテナ内のコマンドが触れられるのは、ネットワークとタスク専用のコピーとフォルダだけで、コンピューターのほかのファイルには届きません。タスクを実行する各コンピューターで、コンテナのアプリがインストールされて動いている必要があり、なければタスクは始まりません。すでに始まったタスクはそのままです。";
 "settingsProjectsRunsInWorkingCopy" = "作業コピー";
 "settingsProjectsSaveDetails" = "詳細を保存";
 "settingsProjectsScope" = "範囲";

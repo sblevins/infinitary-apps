@@ -11,6 +11,8 @@ On a Mac, close checks the birth of each recorded disk-paused writer, sends an e
 A writer that cannot be verified or survives is reported with the other leftovers.
 The active pause record is removed only after the process is gone; any unsent notice stays queued.
 
+A task in a container runs its stops inside it, and then the app destroys that container, which ends every program in it (`docs/worker-environments.md`, "Its life").
+
 ## Registering a stop
 
 `infinitary-stops-axi` is in every crewmate's shell that has a task channel (`docs/axi-commands.md`, "The stops command").

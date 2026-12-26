@@ -2295,6 +2295,13 @@
     <string name="crewmateClaudeSwitched">Vous avez déplacé cette tâche vers le compte Claude %1$s ; elle garde sa conversation</string>
     <string name="crewmateClosed">Cette tâche est terminée ; sa conversation se lit telle qu’elle s’est déroulée.</string>
     <string name="crewmateCompacted">Sa conversation a été raccourcie pour tenir.</string>
+    <string name="crewmateContainerMissing">%2$s n’est pas installé sur %1$s, et les commandes de cette tâche s’y exécutent. Installez-le là-bas, puis relancez la tâche.</string>
+    <string name="crewmateContainerMissingHere">%1$s n’est pas installé sur cet ordinateur, et les commandes de cette tâche s’y exécutent. Installez-le, puis relancez la tâche.</string>
+    <string name="crewmateContainerNoAntigravity">Antigravity exécute ses commandes sur l’ordinateur lui-même, et les commandes de cette tâche s’exécutent dans un conteneur. Choisissez un autre modèle pour elle.</string>
+    <string name="crewmateContainerStopped">%2$s n’est pas lancé sur %1$s, et les commandes de cette tâche s’y exécutent. Lancez-le là-bas, puis réessayez la tâche.</string>
+    <string name="crewmateContainerStoppedHere">%1$s n’est pas lancé sur cet ordinateur, et les commandes de cette tâche s’y exécutent. Lancez-le, puis réessayez la tâche.</string>
+    <string name="crewmateContainerWindows">%1$s utilise Windows, où Infinitary ne peut pas encore ouvrir de conteneur, et les commandes de cette tâche s’exécutent dans un conteneur. Déplacez la tâche vers un Mac ou un ordinateur Linux.</string>
+    <string name="crewmateContainerWindowsHere">Cet ordinateur utilise Windows, où Infinitary ne peut pas encore ouvrir de conteneur, et les commandes de cette tâche s’exécutent dans un conteneur. Déplacez la tâche vers un Mac ou un ordinateur Linux.</string>
     <plurals name="crewmateCut">
         <item quantity="one">%1$s caractère de plus n’est pas affiché.</item>
         <item quantity="many">%1$s caractères de plus ne sont pas affichés.</item>
@@ -9881,7 +9888,10 @@
     <string name="settingsProjectsRowPersonal">construit sur place</string>
     <string name="settingsProjectsRowRecommends">propose les choix par défaut</string>
     <string name="settingsProjectsRowRuns">s’exécute %1$s</string>
+    <string name="settingsProjectsRowRunsIn">commandes dans %1$s</string>
     <string name="settingsProjectsRunsIn">S’exécute dans</string>
+    <string name="settingsProjectsRunsInContainer">Conteneur local</string>
+    <string name="settingsProjectsRunsInDescription">Où les équipiers exécutent leurs commandes. Dans un conteneur, les commandes atteignent le réseau ainsi que la copie et les dossiers de la tâche, pas les autres fichiers de l’ordinateur. L’app de conteneurs doit être installée et lancée sur chaque ordinateur qui exécute ses tâches, sinon elles ne démarrent pas. Les tâches déjà commencées restent telles quelles.</string>
     <string name="settingsProjectsRunsInWorkingCopy">Copie de travail</string>
     <string name="settingsProjectsSaveDetails">Enregistrer les détails</string>
     <string name="settingsProjectsScope">Périmètre</string>

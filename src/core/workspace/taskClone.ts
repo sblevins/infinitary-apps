@@ -98,6 +98,7 @@ async function bringHome(cwd: string, { taskId, repoDir, branch }: TaskClone): P
   const gitDir = ownGitDir(cwd);
   const read = (args: string[]) => git(gitDir, args).catch(() => "");
   const heads = new Map(
+    // i18n-exempt: a git format
     (await git(gitDir, ["for-each-ref", "--format=%(refname) %(objectname)", "refs/heads"]))
       .split("\n")
       .filter(Boolean)

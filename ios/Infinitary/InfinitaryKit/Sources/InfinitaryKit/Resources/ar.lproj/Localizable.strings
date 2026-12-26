@@ -1857,6 +1857,13 @@
 "crewmateClaudeSwitched" = "نقلت هذه المهمة إلى حساب Claude %1$@؛ وتحتفظ بمحادثتها";
 "crewmateClosed" = "هذه المهمة مغلقة؛ تُقرأ محادثتها كما جرت.";
 "crewmateCompacted" = "اختُصرت محادثته ليتسع لها المجال.";
+"crewmateContainerMissing" = "%2$@ غير مثبت على %1$@، وأوامر هذه المهمة تعمل داخله. ثبّته هناك، ثم ابدأ المهمة من جديد.";
+"crewmateContainerMissingHere" = "%1$@ غير مثبت على هذا الحاسوب، وأوامر هذه المهمة تعمل داخله. ثبّته، ثم ابدأ المهمة من جديد.";
+"crewmateContainerNoAntigravity" = "يشغّل Antigravity أوامره على الحاسوب نفسه، وأوامر هذه المهمة تعمل داخل حاوية. اختر لها نموذجًا آخر.";
+"crewmateContainerStopped" = "%2$@ لا يعمل على %1$@، وأوامر هذه المهمة تعمل داخله. شغّله هناك، ثم جرّب المهمة من جديد.";
+"crewmateContainerStoppedHere" = "%1$@ لا يعمل على هذا الحاسوب، وأوامر هذه المهمة تعمل داخله. شغّله، ثم جرّب المهمة من جديد.";
+"crewmateContainerWindows" = "يعمل %1$@ بنظام Windows، ولا يستطيع Infinitary فتح حاوية عليه بعد، وأوامر هذه المهمة تعمل داخل حاوية. انقل المهمة إلى Mac أو حاسوب Linux.";
+"crewmateContainerWindowsHere" = "يعمل هذا الحاسوب بنظام Windows، ولا يستطيع Infinitary فتح حاوية عليه بعد، وأوامر هذه المهمة تعمل داخل حاوية. انقل المهمة إلى Mac أو حاسوب Linux.";
 "crewmateEffortAskedCaptain" = "طلبتَ الاستدلال %1$@ عند انتهاء دوره";
 "crewmateEffortAskedFirstmate" = "طلب نائب القبطان الاستدلال %1$@ عند انتهاء دوره";
 "crewmateEffortChangedCaptain" = "غيّرتَ استدلاله من %1$@ إلى %2$@";
@@ -8393,7 +8400,10 @@
 "settingsProjectsRowPersonal" = "يُبنى في مكانه";
 "settingsProjectsRowRecommends" = "يقترح الافتراضيات";
 "settingsProjectsRowRuns" = "يعمل %1$@";
+"settingsProjectsRowRunsIn" = "الأوامر داخل %1$@";
 "settingsProjectsRunsIn" = "تعمل داخل";
+"settingsProjectsRunsInContainer" = "حاوية محلية";
+"settingsProjectsRunsInDescription" = "المكان الذي يشغّل فيه أفراد الطاقم أوامرهم. داخل الحاوية تصل الأوامر إلى الشبكة وإلى نسخة المهمة ومجلداتها، لا إلى ملفات الحاسوب الأخرى. يجب أن يكون تطبيق الحاويات مثبتًا ويعمل على كل حاسوب يشغّل مهام المشروع، وإلا فلن تبدأ. المهام التي بدأت تبقى على حالها.";
 "settingsProjectsRunsInWorkingCopy" = "نسخة عمل";
 "settingsProjectsSaveDetails" = "حفظ التفاصيل";
 "settingsProjectsScope" = "النطاق";

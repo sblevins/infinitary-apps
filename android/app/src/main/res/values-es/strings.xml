@@ -2295,6 +2295,13 @@
     <string name="crewmateClaudeSwitched">Moviste esta tarea a la cuenta de Claude %1$s; conserva su conversación</string>
     <string name="crewmateClosed">Esta tarea está cerrada; sus notas se leen tal como ocurrieron.</string>
     <string name="crewmateCompacted">Su conversación se acortó para que cupiera.</string>
+    <string name="crewmateContainerMissing">%2$s no está instalado en %1$s, y los comandos de esta tarea se ejecutan dentro. Instálalo ahí y vuelve a iniciar la tarea.</string>
+    <string name="crewmateContainerMissingHere">%1$s no está instalado en esta computadora, y los comandos de esta tarea se ejecutan dentro. Instálalo y vuelve a iniciar la tarea.</string>
+    <string name="crewmateContainerNoAntigravity">Antigravity ejecuta sus comandos en la propia computadora, y los comandos de esta tarea se ejecutan en un contenedor. Elige otro modelo para ella.</string>
+    <string name="crewmateContainerStopped">%2$s no está en marcha en %1$s, y los comandos de esta tarea se ejecutan dentro. Inícialo ahí y vuelve a intentar la tarea.</string>
+    <string name="crewmateContainerStoppedHere">%1$s no está en marcha en esta computadora, y los comandos de esta tarea se ejecutan dentro. Inícialo y vuelve a intentar la tarea.</string>
+    <string name="crewmateContainerWindows">%1$s usa Windows, donde Infinitary todavía no puede abrir un contenedor, y los comandos de esta tarea se ejecutan en uno. Mueve la tarea a una Mac o a una computadora con Linux.</string>
+    <string name="crewmateContainerWindowsHere">Esta computadora usa Windows, donde Infinitary todavía no puede abrir un contenedor, y los comandos de esta tarea se ejecutan en uno. Mueve la tarea a una Mac o a una computadora con Linux.</string>
     <plurals name="crewmateCut">
         <item quantity="one">No se muestra %1$s carácter más.</item>
         <item quantity="many">No se muestran %1$s de caracteres más.</item>
@@ -9881,7 +9888,10 @@
     <string name="settingsProjectsRowPersonal">construido en el lugar</string>
     <string name="settingsProjectsRowRecommends">recomienda por defecto</string>
     <string name="settingsProjectsRowRuns">se ejecuta %1$s</string>
+    <string name="settingsProjectsRowRunsIn">comandos en %1$s</string>
     <string name="settingsProjectsRunsIn">Se ejecuta dentro de</string>
+    <string name="settingsProjectsRunsInContainer">Contenedor local</string>
+    <string name="settingsProjectsRunsInDescription">Dónde ejecutan sus comandos los tripulantes. En un contenedor, los comandos llegan a la red y a la copia y las carpetas de la tarea, no a los demás archivos de la computadora. La app de contenedores debe estar instalada y en marcha en cada computadora que ejecute sus tareas; si no, no empiezan. Las tareas ya iniciadas siguen como están.</string>
     <string name="settingsProjectsRunsInWorkingCopy">Copia de trabajo</string>
     <string name="settingsProjectsSaveDetails">Guardar detalles</string>
     <string name="settingsProjectsScope">Alcance</string>

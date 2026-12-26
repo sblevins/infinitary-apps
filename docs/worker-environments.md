@@ -3,16 +3,17 @@
 Infinitary drafts an open standard for the places an agent orchestrator's workers run: containers, virtual machines and cloud sandboxes.
 The standard's own text is `worker-environments/README.md`, and it speaks to every orchestrator, not to this app.
 This page owns how the app holds to it.
-Nothing in the app runs in an environment, and no setting names one.
+A project can keep its crew's commands in a local container (below, "In the app"); virtual machines and cloud sandboxes have no place in the app yet.
 
 ## What is where
 
 - `worker-environments/schemas/`: one JSON schema for each part, which the drivers, the host and the kit all read through `lib/schema.ts`.
 - `worker-environments/lib/`: the protocol's types and rules, both ends of the serve and exec faces, and the outside half of carried services.
-- `worker-environments/helpers/`: the shell scripts an orchestrator copies inside, for the journal and for a carried service.
+- `worker-environments/helpers/`: the shell scripts an orchestrator copies inside, for the journal, for a carried service and for one connection to a port inside.
 - `worker-environments/drivers/container/`: the driver for the `docker`, `podman` and Apple `container` command lines.
 - `worker-environments/kit/`: the checks that run against any driver.
 - `src/core/environments/driverHost.ts`: the one way the app's code reaches a driver.
+- `src/core/environments/taskEnvironments.ts`: the containers of one computer's tasks.
 
 Plain Node starts the driver and the kit from their TypeScript, so everything under `worker-environments/` imports with `.ts` endings and uses no package.
 Nothing there imports the app.
@@ -46,6 +47,99 @@ A runtime's client leaves its command running when the client ends, so the exec 
 
 A runtime inside a virtual machine can mount an empty folder in place of one it was not given.
 The driver puts a file with a random name in a shared workspace, looks for it inside, removes it, and refuses the workspace when it was not there.
+
+## In the app
+
+**Runs in**,
+on a project's page in Settings → Projects (design skill `components/devices/RunsIn`) or set by the first mate on the captain's words (`app_change` `project-settings`),
+is a working copy,
+the default,
+or a local container on Docker,
+Podman or Apple `container`.
+A repository's `.infinitary/settings.json` never sets it, and one that names it is refused (`docs/project-files.md`).
+A task settles its own in the write that begins its start (`TaskStarts.claimForDispatch`),
+and `runsInOf` in `src/core/tasks/taskRunsIn.ts` is the one reader,
+so a later change of the setting moves no started task.
+The personal workspace, a folder repair and a reader of unsafe data never have a container.
+
+### What is inside and what stays out
+
+Only the crew's commands run inside.
+The conversation, the model, the file tools, the app's own commands and every key stay on the computer.
+
+- **Every command enters one way.**
+  `TaskEnvironments` writes `enter/<task>` in the app's own folder, which stands in for `bash`: `enter -c <command>` runs the command inside.
+  Pi's bash tool, the Claude client's shell wrapper, a page start and the task's stops all run it.
+  A session whose container cannot open does not open (`containedOpen`), so no command falls back to the computer.
+- **Variables.**
+  Only the names in `CROSSES` cross: the commit name, and git's own settings.
+- **The Claude client's files.**
+  Its wrapper records the working folder in a file in the task's temporary folder, which is shared, so `cd` carries to the next command.
+  Its snapshot of the person's shell is in a folder that is not shared, so the wrapper goes on without it: aliases, functions and `PATH` inside are the image's own.
+- **The app's commands** come through one tool, `app_command`, since no key or launcher is inside.
+  Those that start a program on the computer are refused by name there: a protected run, a program script, a run in the line of heavy runs and a job kept after the task.
+- **Git** reaches the code host over an exec stream.
+  A relay listens on loopback inside,
+  and `gitCarrier` on the computer adds the task's key and passes each connection to the app's git endpoint,
+  so nothing inside reads a key and the computer opens no port.
+  The relay needs `perl` or BusyBox's `nc` in the image; an image with neither is refused by name.
+- **The browser** of the task reads loopback as the container's: a page started inside opens, and one on the computer's own loopback does not.
+- **Antigravity** runs its commands itself, so such a project refuses its crewmates by name and routing leaves its models out.
+
+### What it is made from
+
+The image is Debian with Node, git and Python, or the `image` of the project's own `devcontainer.json`, whose `hostRequirements` give the size.
+Nothing else of that file is read, since a pull request can change it.
+The network is open.
+
+Its folders are the task's clone and the task's evidence, temporary, card body, hand-over and source card folders, each at its own path.
+The task's own folder is never shared, and neither are its sessions.
+
+The container's processors and memory are counted once in the computer's line of heavy runs, as it starts, so a full computer can make it wait.
+No command inside waits in that line (`docs/heavy-runs.md`).
+
+### The task's clone
+
+A git worktree keeps its objects and settings in the project's folder, which a container would then need whole.
+So the task gets a clone at the place its working copy would have (`src/core/workspace/taskClone.ts`),
+with a note beside it,
+`<folder>.clone.json`,
+naming the task,
+the project's folder and the branch.
+`syncTaskClone` brings the clone's commits to the project's repository after each turn,
+before each app command,
+and before a merge,
+a move or a cleanup reads them;
+the app fetches,
+and the container never writes to the project.
+
+- Git refuses to bring commits to a branch the person has checked out in the project's folder; the commits then wait in the clone.
+- The project's own git hooks are not copied.
+- Dependencies are not installed ahead: what the computer installs can be wrong for the container's system, so the crewmate installs them inside.
+
+### Where it ends
+
+A container is not a promise of safety from hostile code.
+The app reads the clone with the computer's own git, and a command inside can write the clone's git settings.
+The app turns off the file watcher such a setting could start,
+but a filter,
+a text converter,
+an external diff,
+an SSH command or an included file named there can still make the computer's git run a program.
+Files written inside are also the ones a person opens, builds or merges later.
+
+### Its life
+
+One task has one container, made as its conversation opens and found again after a restart from `environment.json` in the task's folder.
+One that stopped, as with its computer, is replaced: the clone and the folders stay, and only what a command installed is lost.
+A close runs the task's stops inside, then destroys that container and no other; a runtime that does not answer keeps the record, and `sweep` destroys what a closed task left once it answers.
+The owner in each container's labels is a hash of the profile's folder, so two profiles on one computer never touch each other's.
+
+A computer whose runtime is missing or stopped refuses the start in words that say what to do, before anything is made.
+Automatic asks each computer for the runtime as a required program (`runtimeTool`), and an older Infinitary answers that it has none.
+A Windows computer has no container, since its folders have no such path inside.
+A task that moves to another computer destroys its container and opens a new one there.
+When the home itself moves onto a computer that already ran one of its tasks, that computer's `environment.json` is not carried, so the old container stays until a person removes it.
 
 ## The kit on every change
 

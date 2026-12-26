@@ -152,6 +152,12 @@ Tu tripulación nunca trabaja directamente en la carpeta de tu proyecto.
 Cada tripulante trabaja en su propia copia de trabajo de tu proyecto, en su propia rama.
 Tus archivos se quedan como están hasta que fusionas un cambio.
 
+En la página del proyecto, en **Configuración → Proyectos**, **Se ejecuta dentro de** elige dónde ejecuta tu tripulación sus comandos: **Copia de trabajo**, que es la opción predeterminada, o un contenedor local con **Docker**, **Podman** o **Apple container**.
+En un contenedor, los comandos llegan a la red y a la copia y las carpetas de la tarea, no a los demás archivos de tu computadora.
+Instala tú la app de contenedores y mantenla en marcha en cada computadora que ejecute las tareas del proyecto; si no, esas tareas no empiezan.
+Antigravity ejecuta sus comandos en la propia computadora, así que no toma tareas en un proyecto así.
+Una tarea ya iniciada se queda donde está cuando cambias esto.
+
 ## Centrarse en un proyecto {#focus-on-one-project}
 
 Con dos proyectos o más, la barra superior muestra una píldora de proyecto.

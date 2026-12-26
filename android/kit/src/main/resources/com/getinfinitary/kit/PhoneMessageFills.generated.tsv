@@ -1943,6 +1943,13 @@ crewmateClaudeRunOutMoveFailed	detail,from
 crewmateClaudeSwitched	account	
 crewmateClosed		
 crewmateCompacted		
+crewmateContainerMissing	computer,runtime	
+crewmateContainerMissingHere	runtime	
+crewmateContainerNoAntigravity		
+crewmateContainerStopped	computer,runtime	
+crewmateContainerStoppedHere	runtime	
+crewmateContainerWindows	computer	
+crewmateContainerWindowsHere		
 crewmateCut	count	count
 crewmateEarlier	count	count
 crewmateEffortAskedCaptain	to	
@@ -8689,7 +8696,10 @@ settingsProjectsRowNoChecks
 settingsProjectsRowPersonal		
 settingsProjectsRowRecommends		
 settingsProjectsRowRuns	where	
+settingsProjectsRowRunsIn	runtime	
 settingsProjectsRunsIn		
+settingsProjectsRunsInContainer		
+settingsProjectsRunsInDescription		
 settingsProjectsRunsInWorkingCopy		
 settingsProjectsSaveDetails		
 settingsProjectsScope		

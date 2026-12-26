@@ -2295,6 +2295,13 @@
     <string name="crewmateClaudeSwitched">Você moveu esta tarefa para a conta do Claude %1$s; ela mantém a conversa</string>
     <string name="crewmateClosed">Esta tarefa foi encerrada; a sessão dela aparece como foi executada.</string>
     <string name="crewmateCompacted">A conversa dele foi encurtada para caber.</string>
+    <string name="crewmateContainerMissing">%2$s não está instalado em %1$s, e os comandos desta tarefa rodam dentro dele. Instale-o lá e inicie a tarefa de novo.</string>
+    <string name="crewmateContainerMissingHere">%1$s não está instalado neste computador, e os comandos desta tarefa rodam dentro dele. Instale-o e inicie a tarefa de novo.</string>
+    <string name="crewmateContainerNoAntigravity">O Antigravity roda seus comandos no próprio computador, e os comandos desta tarefa rodam em um contêiner. Escolha outro modelo para ela.</string>
+    <string name="crewmateContainerStopped">%2$s não está em execução em %1$s, e os comandos desta tarefa rodam dentro dele. Inicie-o lá e tente a tarefa de novo.</string>
+    <string name="crewmateContainerStoppedHere">%1$s não está em execução neste computador, e os comandos desta tarefa rodam dentro dele. Inicie-o e tente a tarefa de novo.</string>
+    <string name="crewmateContainerWindows">%1$s usa Windows, onde o Infinitary ainda não consegue abrir um contêiner, e os comandos desta tarefa rodam em um. Mova a tarefa para um Mac ou um computador com Linux.</string>
+    <string name="crewmateContainerWindowsHere">Este computador usa Windows, onde o Infinitary ainda não consegue abrir um contêiner, e os comandos desta tarefa rodam em um. Mova a tarefa para um Mac ou um computador com Linux.</string>
     <plurals name="crewmateCut">
         <item quantity="one">%1$s caractere a mais não é mostrado.</item>
         <item quantity="many">%1$s caracteres a mais não são mostrados.</item>
@@ -9881,7 +9888,10 @@
     <string name="settingsProjectsRowPersonal">feito no local</string>
     <string name="settingsProjectsRowRecommends">recomenda padrões</string>
     <string name="settingsProjectsRowRuns">roda %1$s</string>
+    <string name="settingsProjectsRowRunsIn">comandos no %1$s</string>
     <string name="settingsProjectsRunsIn">Roda dentro de</string>
+    <string name="settingsProjectsRunsInContainer">Contêiner local</string>
+    <string name="settingsProjectsRunsInDescription">Onde os tripulantes executam seus comandos. Em um contêiner, os comandos alcançam a rede e a cópia e as pastas da própria tarefa, não os outros arquivos do computador. O app de contêineres precisa estar instalado e aberto em cada computador que roda as tarefas do projeto, ou elas não começam. As tarefas já iniciadas ficam como estão.</string>
     <string name="settingsProjectsRunsInWorkingCopy">Cópia de trabalho</string>
     <string name="settingsProjectsSaveDetails">Salvar detalhes</string>
     <string name="settingsProjectsScope">Escopo</string>

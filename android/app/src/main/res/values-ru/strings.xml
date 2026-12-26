@@ -2382,6 +2382,13 @@
     <string name="crewmateClaudeSwitched">Вы перенесли эту задачу в аккаунт Claude %1$s; её разговор сохраняется</string>
     <string name="crewmateClosed">Эта задача закрыта; разговор показан так, как он шёл.</string>
     <string name="crewmateCompacted">Его разговор сокращён, чтобы уместиться.</string>
+    <string name="crewmateContainerMissing">На компьютере %1$s не установлен %2$s, а команды этой задачи выполняются в нём. Установите его там и запустите задачу снова.</string>
+    <string name="crewmateContainerMissingHere">На этом компьютере не установлен %1$s, а команды этой задачи выполняются в нём. Установите его и запустите задачу снова.</string>
+    <string name="crewmateContainerNoAntigravity">Antigravity выполняет свои команды на самом компьютере, а команды этой задачи выполняются в контейнере. Выберите для неё другую модель.</string>
+    <string name="crewmateContainerStopped">На компьютере %1$s не запущен %2$s, а команды этой задачи выполняются в нём. Запустите его там и попробуйте задачу снова.</string>
+    <string name="crewmateContainerStoppedHere">На этом компьютере не запущен %1$s, а команды этой задачи выполняются в нём. Запустите его и попробуйте задачу снова.</string>
+    <string name="crewmateContainerWindows">%1$s работает на Windows, где Infinitary пока не может открыть контейнер, а команды этой задачи выполняются в контейнере. Перенесите задачу на Mac или компьютер с Linux.</string>
+    <string name="crewmateContainerWindowsHere">Этот компьютер работает на Windows, где Infinitary пока не может открыть контейнер, а команды этой задачи выполняются в контейнере. Перенесите задачу на Mac или компьютер с Linux.</string>
     <plurals name="crewmateCut">
         <item quantity="one">Ещё %1$s символ не показан.</item>
         <item quantity="few">Ещё %1$s символа не показаны.</item>
@@ -10178,7 +10185,10 @@
     <string name="settingsProjectsRowPersonal">собирается прямо в папке</string>
     <string name="settingsProjectsRowRecommends">рекомендует варианты</string>
     <string name="settingsProjectsRowRuns">работает %1$s</string>
+    <string name="settingsProjectsRowRunsIn">команды в %1$s</string>
     <string name="settingsProjectsRunsIn">Работает в</string>
+    <string name="settingsProjectsRunsInContainer">Локальный контейнер</string>
+    <string name="settingsProjectsRunsInDescription">Где члены экипажа выполняют команды. В контейнере командам доступны сеть, собственная копия и папки задачи, но не остальные файлы компьютера. Приложение для контейнеров должно быть установлено и запущено на каждом компьютере, где работают задачи проекта, иначе они не начнутся. Уже начатые задачи остаются как есть.</string>
     <string name="settingsProjectsRunsInWorkingCopy">Рабочая копия</string>
     <string name="settingsProjectsSaveDetails">Сохранить подробности</string>
     <string name="settingsProjectsScope">Область</string>

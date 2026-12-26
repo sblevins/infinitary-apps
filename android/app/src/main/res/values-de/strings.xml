@@ -2208,6 +2208,13 @@
     <string name="crewmateClaudeSwitched">Du hast diese Aufgabe auf das Claude-Konto %1$s verschoben; die Unterhaltung bleibt erhalten</string>
     <string name="crewmateClosed">Diese Aufgabe ist geschlossen; die Unterhaltung liest sich, wie sie ablief.</string>
     <string name="crewmateCompacted">Seine Unterhaltung wurde gekürzt, damit sie passt.</string>
+    <string name="crewmateContainerMissing">%2$s ist auf %1$s nicht installiert, und die Befehle dieser Aufgabe laufen darin. Installiere es dort und starte die Aufgabe dann erneut.</string>
+    <string name="crewmateContainerMissingHere">%1$s ist auf diesem Computer nicht installiert, und die Befehle dieser Aufgabe laufen darin. Installiere es und starte die Aufgabe dann erneut.</string>
+    <string name="crewmateContainerNoAntigravity">Antigravity führt seine Befehle auf dem Computer selbst aus, und die Befehle dieser Aufgabe laufen in einem Container. Wähle ein anderes Modell dafür.</string>
+    <string name="crewmateContainerStopped">%2$s läuft auf %1$s nicht, und die Befehle dieser Aufgabe laufen darin. Starte es dort und versuche die Aufgabe dann erneut.</string>
+    <string name="crewmateContainerStoppedHere">%1$s läuft auf diesem Computer nicht, und die Befehle dieser Aufgabe laufen darin. Starte es und versuche die Aufgabe dann erneut.</string>
+    <string name="crewmateContainerWindows">%1$s läuft mit Windows, wo Infinitary noch keinen Container öffnen kann, und die Befehle dieser Aufgabe laufen in einem. Verschiebe die Aufgabe auf einen Mac oder einen Linux-Computer.</string>
+    <string name="crewmateContainerWindowsHere">Dieser Computer läuft mit Windows, wo Infinitary noch keinen Container öffnen kann, und die Befehle dieser Aufgabe laufen in einem. Verschiebe die Aufgabe auf einen Mac oder einen Linux-Computer.</string>
     <plurals name="crewmateCut">
         <item quantity="one">%1$s weiteres Zeichen wird nicht angezeigt.</item>
         <item quantity="other">%1$s weitere Zeichen werden nicht angezeigt.</item>
@@ -9584,7 +9591,10 @@
     <string name="settingsProjectsRowPersonal">baut direkt im Ordner</string>
     <string name="settingsProjectsRowRecommends">schlägt Standards vor</string>
     <string name="settingsProjectsRowRuns">läuft %1$s</string>
+    <string name="settingsProjectsRowRunsIn">Befehle in %1$s</string>
     <string name="settingsProjectsRunsIn">Läuft in</string>
+    <string name="settingsProjectsRunsInContainer">Lokaler Container</string>
+    <string name="settingsProjectsRunsInDescription">Wo die Crewmitglieder ihre Befehle ausführen. In einem Container erreichen Befehle das Netzwerk sowie die eigene Kopie und die Ordner der Aufgabe, nicht die anderen Dateien des Computers. Die Container-App muss auf jedem Computer, der Aufgaben des Projekts ausführt, installiert sein und laufen, sonst starten sie nicht. Bereits gestartete Aufgaben bleiben, wie sie sind.</string>
     <string name="settingsProjectsRunsInWorkingCopy">Arbeitskopie</string>
     <string name="settingsProjectsSaveDetails">Angaben speichern</string>
     <string name="settingsProjectsScope">Umfang</string>

@@ -2121,6 +2121,13 @@
     <string name="crewmateClaudeSwitched">このタスクを Claude アカウント %1$s に移しました。会話はそのまま続きます</string>
     <string name="crewmateClosed">このタスクは終了しています。会話は実行時のまま表示されます。</string>
     <string name="crewmateCompacted">会話は収まるように短縮されました。</string>
+    <string name="crewmateContainerMissing">%1$s に %2$s がインストールされていません。このタスクのコマンドはその中で実行されます。インストールしてから、タスクをもう一度開始してください。</string>
+    <string name="crewmateContainerMissingHere">このコンピューターに %1$s がインストールされていません。このタスクのコマンドはその中で実行されます。インストールしてから、タスクをもう一度開始してください。</string>
+    <string name="crewmateContainerNoAntigravity">Antigravity はコマンドをコンピューター上で直接実行しますが、このタスクのコマンドはコンテナの中で実行されます。別のモデルを選んでください。</string>
+    <string name="crewmateContainerStopped">%1$s で %2$s が動いていません。このタスクのコマンドはその中で実行されます。起動してから、タスクをもう一度試してください。</string>
+    <string name="crewmateContainerStoppedHere">このコンピューターで %1$s が動いていません。このタスクのコマンドはその中で実行されます。起動してから、タスクをもう一度試してください。</string>
+    <string name="crewmateContainerWindows">%1$s は Windows で動いていて、Infinitary はまだそこでコンテナを開けません。このタスクのコマンドはコンテナの中で実行されます。タスクを Mac か Linux のコンピューターに移してください。</string>
+    <string name="crewmateContainerWindowsHere">このコンピューターは Windows で動いていて、Infinitary はまだそこでコンテナを開けません。このタスクのコマンドはコンテナの中で実行されます。タスクを Mac か Linux のコンピューターに移してください。</string>
     <plurals name="crewmateCut">
         <item quantity="other">さらに%1$s文字は表示されていません。</item>
     </plurals>
@@ -9287,7 +9294,10 @@
     <string name="settingsProjectsRowPersonal">その場で作成</string>
     <string name="settingsProjectsRowRecommends">既定をおすすめ</string>
     <string name="settingsProjectsRowRuns">実行は%1$s</string>
+    <string name="settingsProjectsRowRunsIn">コマンドは %1$s 内</string>
     <string name="settingsProjectsRunsIn">実行環境</string>
+    <string name="settingsProjectsRunsInContainer">ローカルコンテナ</string>
+    <string name="settingsProjectsRunsInDescription">乗組員がコマンドを実行する場所です。コンテナ内のコマンドが触れられるのは、ネットワークとタスク専用のコピーとフォルダだけで、コンピューターのほかのファイルには届きません。タスクを実行する各コンピューターで、コンテナのアプリがインストールされて動いている必要があり、なければタスクは始まりません。すでに始まったタスクはそのままです。</string>
     <string name="settingsProjectsRunsInWorkingCopy">作業コピー</string>
     <string name="settingsProjectsSaveDetails">詳細を保存</string>
     <string name="settingsProjectsScope">範囲</string>

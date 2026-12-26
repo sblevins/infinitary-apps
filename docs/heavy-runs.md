@@ -7,6 +7,11 @@ For heavy or possibly heavy work, the caller judges and declares the entire run'
 `LoadLine` (`src/core/placed/loadLine.ts`) is the one writer of declarations, admission and saved group ownership on each computer.
 It answers each run's claims through `LoadClaims` (`src/core/placed/loadClaims.ts`), which changes the line only through it.
 The home owns its local line and each work computer owns its own line.
+A task whose commands run in a container declares nothing:
+the app counts the container's processors and memory once,
+as it starts (`src/core/environments/containerRoom.ts`;
+[worker-environments.md](worker-environments.md),
+"In the app").
 
 ## Asking and running
 

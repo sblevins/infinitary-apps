@@ -14,6 +14,13 @@
   "crewmateClaudeSwitched": "このタスクを Claude アカウント {account} に移しました。会話はそのまま続きます",
   "crewmateClosed": "このタスクは終了しています。会話は実行時のまま表示されます。",
   "crewmateCompacted": "会話は収まるように短縮されました。",
+  "crewmateContainerMissing": "{computer} に {runtime} がインストールされていません。このタスクのコマンドはその中で実行されます。インストールしてから、タスクをもう一度開始してください。",
+  "crewmateContainerMissingHere": "このコンピューターに {runtime} がインストールされていません。このタスクのコマンドはその中で実行されます。インストールしてから、タスクをもう一度開始してください。",
+  "crewmateContainerNoAntigravity": "Antigravity はコマンドをコンピューター上で直接実行しますが、このタスクのコマンドはコンテナの中で実行されます。別のモデルを選んでください。",
+  "crewmateContainerStopped": "{computer} で {runtime} が動いていません。このタスクのコマンドはその中で実行されます。起動してから、タスクをもう一度試してください。",
+  "crewmateContainerStoppedHere": "このコンピューターで {runtime} が動いていません。このタスクのコマンドはその中で実行されます。起動してから、タスクをもう一度試してください。",
+  "crewmateContainerWindows": "{computer} は Windows で動いていて、Infinitary はまだそこでコンテナを開けません。このタスクのコマンドはコンテナの中で実行されます。タスクを Mac か Linux のコンピューターに移してください。",
+  "crewmateContainerWindowsHere": "このコンピューターは Windows で動いていて、Infinitary はまだそこでコンテナを開けません。このタスクのコマンドはコンテナの中で実行されます。タスクを Mac か Linux のコンピューターに移してください。",
   "crewmateCut": {
     "plural": "count",
     "other": "さらに{count}文字は表示されていません。"

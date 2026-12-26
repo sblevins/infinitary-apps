@@ -1,0 +1,7 @@
+# Tasks in a container
+
+`src/core/workspace/taskClone.integration.test.ts` has a budget of 15 s.
+It runs real git over throwaway projects and the clones of their tasks, some thirty git processes a case, at the run's own priority; the slowest case took 1.5 s on a Mac.
+
+`src/core/environments/taskEnvironments.integration.test.ts` keeps the default 5 s.
+It runs the real container scripts and relay over a stand-in runtime whose containers are shells of the computer, and real git through loopback; the slowest case took 0.5 s on a Mac.
