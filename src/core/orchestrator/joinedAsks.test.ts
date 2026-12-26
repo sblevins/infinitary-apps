@@ -55,13 +55,15 @@ function email(n: number, over: Partial<IntegrationAsk> = {}): IntegrationAsk {
   };
 }
 
+type AskerTask = Partial<Parameters<typeof seedTask>[1]>;
+
 function askers(
   options: {
     fail?: string;
     /** The app stops while this call runs: it never answers. */
     hold?: string;
     answerOf?: (ask: IntegrationAsk) => string;
-    task?: Partial<Parameters<typeof seedTask>[1]>;
+    task?: AskerTask;
   } = {},
 ) {
   const ran: string[] = [];
@@ -211,21 +213,21 @@ describe("an asker's waiting calls share one card (INF-18817)", () => {
   // and READER_INTEGRATION_ANSWER_MAX's rule that a reader's answer "must reach
   // its model whole, never as a saved file". Nine letters of 5,000 characters
   // are past the 10,000 a crewmate beside the files is told in its message.
-  it.each([
-    { who: "the first mate", asker: "firstmate" as const, task: {}, files: 0 },
+  it.each<{ who: string; asker: Asker; task: AskerTask; files: number }>([
+    { who: "the first mate", asker: "firstmate", task: {}, files: 0 },
     {
       who: "an unsafe data reader",
-      asker: "crewmate" as const,
+      asker: "crewmate",
       task: { shape: { kind: "research", deliverable: "answer", unsafe_data_reader: true } },
       files: 0,
     },
     {
       who: "a crewmate on another computer",
-      asker: "crewmate" as const,
+      asker: "crewmate",
       task: { deviceId: "studio-mac" },
       files: 0,
     },
-    { who: "a crewmate beside the files", asker: "crewmate" as const, task: {}, files: 7 },
+    { who: "a crewmate beside the files", asker: "crewmate", task: {}, files: 7 },
   ])("hands $who nine long answers in a way it can read", async ({ asker, task, files }) => {
     const dir = scratchDir("infinitary-joined-answers-");
     initOverflowDir(dir);
@@ -399,7 +401,7 @@ describe("an asker's waiting calls share one card (INF-18817)", () => {
 
   // Intent: the captain's choice on this change's review, "Tell whoever asked,
   // once, at the next start". A panel hears of its rows as the click lands.
-  it.each(
+  it.each<{ asker: Asker; stop: string; hold?: string; unknown: string[] }>(
     ASKERS.flatMap((asker) => [
       {
         asker,
@@ -407,7 +409,7 @@ describe("an asker's waiting calls share one card (INF-18817)", () => {
         hold: "ia-mail-2",
         unknown: ["ia-mail-2", "ia-mail-3"],
       },
-      { asker, stop: "after the last call and before the message", hold: undefined, unknown: [] },
+      { asker, stop: "after the last call and before the message", unknown: [] },
     ]),
   )(
     "tells a $asker once at the next start what a press did when the app stops $stop",
