@@ -174,7 +174,7 @@ test("the first mate's nine calls wait on one card that keeps its reader's place
     rowsOf(page, count)
       .nth(2)
       .boundingBox()
-      .then((box) => Math.round(box?.y ?? Number.NaN));
+      .then((box) => box?.y ?? Number.NaN);
   const place = await readRow(8);
   if (EVIDENCE) await regionShot(shownCard(page, before.title), join(EVIDENCE, "joins-before.png"));
 
@@ -191,7 +191,8 @@ test("the first mate's nine calls wait on one card that keeps its reader's place
     await expect(
       shownCard(page, integrationApprovalsTitle(9, CLUB_DESK_NAME)).locator("[data-card-revised]"),
     ).toBeVisible();
-    await expect.poll(() => readRow(9)).toBe(place);
+    // A 2x screen can put the row half a pixel away, since scrolling lands on the screen's own pixels.
+    await expect.poll(async () => Math.abs((await readRow(9)) - place)).toBeLessThanOrEqual(1);
     expect(await waitingRows(page, integrationApprovalsTitle(9, CLUB_DESK_NAME))).toBe(1);
     expect(await waitingRows(page, before.title)).toBe(0);
   });
