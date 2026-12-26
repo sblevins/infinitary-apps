@@ -384,6 +384,11 @@ test("a stop with the card up or while its first call runs leaves no call to run
   await two.close();
 
   const three = await start();
+  // Intent: the captain's choice on this change's review, "Tell whoever asked,
+  // once, at the next start". Words sent sooner can share the telling's turn,
+  // which the script answers only as the telling.
+  await expect.poll(() => seen.wakes.length, { timeout: 60_000 }).toBe(1);
+  expect(seen.wakes[0]?.match(/what came of it is unknown/g)).toHaveLength(2);
   await expect
     .poll(() =>
       three.page.evaluate(
@@ -395,4 +400,5 @@ test("a stop with the card up or while its first call runs leaves no call to run
   // The next call finds no card to join: the pressed one is gone with both its rows.
   await expect.poll(async () => (await approvals(three.page)).length).toBe(1);
   expect(desk.asked()).toEqual([noted(first)]);
+  expect(seen.wakes).toHaveLength(1);
 });
