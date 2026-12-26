@@ -168,7 +168,36 @@ export const FRAME_BASE_STYLE = `
     background: var(--bg-1); border: 1px solid var(--line-1); border-radius: var(--radius-s);
     cursor: zoom-in;
   }
-  .inf-pictures > figcaption { order: 1; flex: 0 0 100%; margin: 0 0 var(--space-2); }
+  /* The strip's pictures each keep --space-2 below them; the caption takes half of it back, to sit --space-1 under them. */
+  .inf-pictures > figcaption { order: 1; flex: 0 0 100%; margin: calc(-1 * var(--space-1)) 0 0; }
+  .inf-pictures:where(:has(> figcaption)) { margin-bottom: var(--space-2); }
+  /* A caption belongs to its own figure: --space-5 before what follows, so its words are never as near the next picture.
+     :where keeps each selector as weak as the margin it replaces, so an author's own sheet still wins. Figures in an
+     .inf-row stand side by side, centered, and uneven margins would set them off that line. */
+  figure:where(:has(> figcaption):not(:last-child, .inf-row > *)),
+  .inf-pictures:where(:has(> figcaption):not(:last-child, .inf-row > *)) { margin-bottom: var(--space-5); }
+  /* A picture offered as an option (docs/card-authoring.md "Pictures offered as options"): one outlined box, opening with
+     its caption as a heading row, the option's number in a neutral square. Every box keeps the same margin, the last of a
+     grid included, so boxes side by side stand equally tall. */
+  .inf-option { margin: 0 0 var(--space-5); border: 1px solid var(--line-1); border-radius: var(--radius-m); overflow: hidden; }
+  body > .inf-option:last-child { margin-bottom: var(--space-2); }
+  /* The words hang beside the number, whose own --space-1 and the space typed after it make up --space-2; a mark wider
+     than its square only pushes the first line along. */
+  .inf-option > figcaption {
+    --inf-option-mark: 22px;
+    max-width: none; margin: 0; padding: var(--space-2); border-bottom: 1px solid var(--line-1); color: var(--fg-1);
+    padding-inline-start: calc(2 * var(--space-2) + var(--inf-option-mark)); text-indent: calc(-1 * (var(--space-2) + var(--inf-option-mark)));
+  }
+  .inf-option > figcaption > b:first-child {
+    display: inline-block; box-sizing: border-box; min-width: var(--inf-option-mark); margin-inline-end: var(--space-1); padding: 0 var(--space-1);
+    text-align: center; text-indent: 0; font-family: var(--font-mono); font-weight: 500; line-height: 20px;
+    background: var(--bg-3); border: 1px solid var(--line-2); border-radius: var(--radius-s);
+  }
+  .inf-option:not(.inf-pictures) > img { margin: 0 auto; }
+  .inf-option > [data-inf-demo-play] { margin: var(--space-2); }
+  .inf-option.inf-pictures > figcaption { order: -3; margin-bottom: var(--space-2); }
+  /* The box clips its corners, and with them a ring drawn on the picture inside it, so the box wears the ring. */
+  .inf-option:has(> :is(img, svg):focus-visible) { box-shadow: var(--focus-ring); }
   /* A Before and After pair (docs/card-authoring.md "Before and After
      pictures"): the bridge draws a marked pair as one picture split by a
      line, under a header of Before, its Slider and Side by side switch and
@@ -177,7 +206,7 @@ export const FRAME_BASE_STYLE = `
      clip and the line's transform read it, so a move lays nothing out. */
   .inf-compare { box-sizing: border-box; min-width: 0; margin: 0 0 var(--space-2); border: 1px solid var(--line-1); border-radius: var(--radius-m); overflow: hidden; }
   [data-inf-compare-cell] { padding: 0; }
-  [data-inf-compare-cell] > .inf-compare { margin: 0; border: 0; border-radius: 0; }
+  :is([data-inf-compare-cell], .inf-option) > .inf-compare { margin: 0; border: 0; border-radius: 0; }
   .inf-compare-head {
     display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-2);
     padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--line-1); color: var(--fg-1); font-weight: 500;
@@ -254,6 +283,7 @@ export const FRAME_BASE_STYLE = `
      its caption; a press plays it in the card's sound strip under the body.
      Nothing in the body plays. */
   figure[data-inf-sound] { margin: var(--space-2) 0; }
+  figure[data-inf-sound]:where(:has(> figcaption):not(:last-child, .inf-row > *)) { margin-bottom: var(--space-5); }
   figure[data-inf-sound] > figcaption { margin-top: var(--space-1); }
   [data-inf-sound-play] {
     display: flex; align-items: center; gap: var(--space-2); width: max-content;
@@ -301,6 +331,8 @@ export const FRAME_BASE_STYLE = `
     font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg-1);
     background: var(--accent-dim); border: 1px solid var(--accent); border-radius: var(--radius-s);
   }
+  /* An option's number holds the first corner. */
+  .inf-option[data-inf-new]::before { inset-inline: auto var(--space-1); }
   /* One picture per theme (the startup note's hero pairs, docs/release-notes.md):
      an element marked data-inf-theme shows only while the frame is in that
      theme, so a dark and a light picture of one view swap when the theme does. */
