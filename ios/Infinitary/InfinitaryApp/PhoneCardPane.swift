@@ -78,7 +78,9 @@ struct PhoneCardPane: View {
     @State var voiceScroll = PhoneVoiceScroll()
     /// Where the card's last version was being read, until this one's body is tall enough to go back there or a finger
     /// moves the card (`keepPlace`).
-    @State var placeToKeep: Double?
+    @State var placeToKeep: PhoneReadPlace?
+    /// Where the words under the head begin in the scroller's content, once laid out.
+    @State var wordsTop: Double?
     /// The back's thread, scrolled by the top bar's leaving and return as the face's words are.
     @State var backPosition = ScrollPosition()
     /// Keep each side's words still while the top bar's leaving or return moves the card's top (`PhoneWordsHold`).
@@ -182,8 +184,8 @@ struct PhoneCardPane: View {
         // The draft is read only to make a body, so a pick on it never draws the view that makes this pane.
         let made = { Self.bodyHost(card, session, card.isPast ? card.value["answers"] : session.cardDrafts.fill(card.id)) }
         _host = State(initialValue: bodies?.body(card, make: made) ?? made())
-        if let place = desk.place, place.offer != card.offerID ?? card.body, place.fromTop > 0 {
-            _placeToKeep = State(initialValue: place.fromTop)
+        if let place = desk.place, place.offer != card.offerID ?? card.body, place.read.fromTop > 0 {
+            _placeToKeep = State(initialValue: place.read)
         }
         // A pane built again while its back shows starts on the back, with no turn.
         let showsBack = desk.side.turned && Self.hasBack(card, Self.messages(card, session))
@@ -541,10 +543,12 @@ struct PhoneCardPane: View {
     /// A row joining an approval card while its words are read is a new version of the card, whose pane starts at its top:
     /// it goes back to where the last version was being read as soon as its body has drawn that far.
     func keepPlace(_ at: PhoneVoiceScroll) {
-        guard let place = placeToKeep else {
-            if !card.isPast { desk.place = (offer, at.offset - at.top) }
+        guard let wordsTop else { return }
+        guard let kept = placeToKeep else {
+            if !card.isPast { desk.place = (offer, PhoneReadPlace(fromTop: at.offset - at.top, wordsTop: wordsTop)) }
             return
         }
+        let place = kept.scroll(wordsTop: wordsTop)
         guard at.end - at.top >= place else { return }
         placeToKeep = nil
         voicePosition.scrollTo(y: place + at.top)
@@ -618,6 +622,9 @@ struct PhoneCardPane: View {
                         PhoneCardHeadRest(pane: self)
                         PhoneCardContent(pane: self).padding([.horizontal], PhoneTheme.space4).padding(.bottom, PhoneTheme.space4)
                             .frame(maxWidth: .infinity, alignment: .leading)
+                            .onGeometryChange(for: Double.self) { $0.frame(in: .named(Self.contentSpace)).minY } action: { top in
+                                wordsTop = top; keepPlace(voiceScroll)
+                            }
                         if hasFoot && !pinsFrame { PhoneCardFoot(pane: self) }
                         Color.clear.frame(height: 0).id(Self.contentEnd)
                             .background { PhoneWordsHoldFinder(hold: frontHold).accessibilityHidden(true) }

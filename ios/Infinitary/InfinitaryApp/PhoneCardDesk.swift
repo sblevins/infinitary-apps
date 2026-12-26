@@ -2,6 +2,16 @@ import InfinitaryKit
 import Observation
 import SwiftUI
 
+/// A place in a card's face, in points down its scroller's content: what stood at the view's top, and where the words under
+/// the head began. A revision can grow the head, as its first "Revised" line does, so a place among the words moves with
+/// them.
+struct PhoneReadPlace: Equatable {
+    var fromTop: Double
+    var wordsTop: Double
+
+    func scroll(wordsTop now: Double) -> Double { fromTop >= wordsTop ? fromTop + now - wordsTop : fromTop }
+}
+
 /// What a card's pane keeps across a revision that builds it again (INF-2565): the side it shows, how much of its thread
 /// the captain has read, and the offer the face last showed, so the back marks a revision that came while it showed.
 /// A Keep that could not finish raises its card again with new passes, which builds the pane again, so the words saying
@@ -22,9 +32,9 @@ struct PhoneCardSide: Equatable {
     /// INF-2565, the captain: "i don't think we should auto flip". A revision gives the card a new offer, so its pane is
     /// built again to draw the new body; the side it shows and the thread it has read live here and outlast that.
     var side = PhoneCardSide()
-    /// How far the face was scrolled from its top, and the offer it showed: a revision builds the pane again, whose face
-    /// goes back to this place once its body is as tall (`PhoneCardPane.keepPlace`). Unobserved: nothing draws from it.
-    @ObservationIgnored var place: (offer: String, fromTop: Double)?
+    /// Where the face was being read, and the offer it showed: a revision builds the pane again, whose face goes back to
+    /// this place once its body is as tall (`PhoneCardPane.keepPlace`). Unobserved: nothing draws from it.
+    @ObservationIgnored var place: (offer: String, read: PhoneReadPlace)?
     /// INF-5608 piece 2: the field's photos, kept here past the pane, so a refused press brings them back to it.
     var photos: [PhonePhoto] = []
     /// How much of the pane is built. The card underneath the deck builds one part at a turn of the run loop, so no turn

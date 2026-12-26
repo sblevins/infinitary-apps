@@ -500,6 +500,7 @@ A revision of the card being read,
 such as another row joining an approval card,
 builds its pane again,
 which goes back to where the last version was being read once its body is that tall,
+the words staying put when the head above them grew (`PhoneReadPlace`),
 unless a finger moves it first (`PhoneCardPane.keepPlace`).
 In an isolated simulator run the pane also publishes `card-settled` while its scroll phase is idle and the keyboard is between frame changes.
 The keyboard journeys check that signal alongside the field's position and keyboard visibility.
