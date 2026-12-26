@@ -3,6 +3,7 @@ import { isRepairAssessment } from "@shared/checkRepair";
 import { CONNECTION_MAX_FRAME_BYTES } from "@shared/connection";
 import type { ResponseRequest } from "@shared/crewResponses";
 import { HERE } from "@shared/deviceNames";
+import { formatDurationShort } from "@shared/durationWords";
 import type { CrewCounts } from "@shared/events";
 import { forgePlace } from "@shared/forge";
 import { holdNames, overrideSpan, standingOverride } from "@shared/holds";
@@ -12,7 +13,6 @@ import type { LocalYesRefusalShape } from "@shared/localYes";
 import type { SpentHold } from "@shared/modelSwitch";
 import { isHostAssessment, isPlanCritique } from "@shared/planCritique";
 import type { RoundLines } from "@shared/provenance";
-import { formatDurationShort } from "@shared/quotaSignals";
 import {
   autonomyForRecord,
   deliveryForRecord,

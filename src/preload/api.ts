@@ -10,10 +10,10 @@ import {
   pushContract,
 } from "@shared/ipc";
 import { readKeepingUnknown } from "@shared/openLists";
+import type { ReadGrant } from "@shared/plugins/frameReads";
 import {
   type ReadArgs,
   type ReadEntry,
-  type ReadGrant,
   type ReadName,
   type ReadResult,
   readCatalog,

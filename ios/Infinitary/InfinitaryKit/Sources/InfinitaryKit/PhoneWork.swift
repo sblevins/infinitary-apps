@@ -471,7 +471,7 @@ public struct PhoneBoard: Decodable, Sendable {
         }
     }
 
-    /// The Mac's `applyTaskBoardDelta` (src/shared/tasks.ts): this board when the delta is older, the next board when
+    /// The Mac's `applyTaskBoardDelta` (src/shared/boardDelta.ts): this board when the delta is older, the next board when
     /// the delta's base is this board's seq, and nil on a gap, which resyncs from a full read (INF-1854: re-reading
     /// a large board on every change stalled the scene).
     public func applying(_ delta: PhoneBoardDelta) -> PhoneBoard? {

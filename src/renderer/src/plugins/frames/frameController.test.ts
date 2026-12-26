@@ -1,9 +1,9 @@
 import { cardNavigationParts } from "@shared/cardParts";
+import type { PersonalStoreChange } from "@shared/personal/manifest";
 import {
   PERSONAL_STORE_VALUE_MAX_BYTES,
-  type PersonalStoreChange,
   type PersonalStoreRequest,
-} from "@shared/personal/manifest";
+} from "@shared/personal/storeRequest";
 import type { FrameAnswers, HostMessage } from "@shared/plugins/bridge";
 import { FRAME_MAX_IN_FLIGHT, FRAME_MAX_SUBSCRIPTIONS } from "@shared/plugins/bridge";
 import type { MediatedFetchResult } from "@shared/plugins/fetch";

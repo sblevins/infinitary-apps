@@ -2,13 +2,7 @@ import { z } from "zod";
 import { sentPictureOwnerSchema, sentPictureReadSchema } from "../attachments";
 import { batchAnswerSchema, batchControlSchema, batchesViewSchema } from "../batches";
 import { cardNotesSchema } from "../cardNotes";
-import {
-  CARD_REPLY_MAX_CHARS,
-  CONVERSE_TEXT_MAX_CHARS,
-  dropTaskReviewSchema,
-  taskLifecycleOpSchema,
-  taskMoveFromSchema,
-} from "../cards";
+import { CARD_REPLY_MAX_CHARS, CONVERSE_TEXT_MAX_CHARS, taskMoveFromSchema } from "../cards";
 import { pastedFilesSchema } from "../composer";
 import { conversationPageRequestSchema, conversationPageSchema } from "../conversation";
 import { crewSendResultSchema } from "../crewTranscript";
@@ -30,6 +24,7 @@ import {
   repoViewSchema,
 } from "../repos";
 import { takeBackRequestSchema, takeBackResultSchema } from "../takeBack";
+import { dropTaskReviewSchema, taskLifecycleOpSchema } from "../taskLifecycleOps";
 import { moveAnswerSchema, moveOptionsSchema } from "../tasks";
 import { commitSchema } from "../workIdentity";
 import { type ChannelDeclaration, okSchema } from "./common";

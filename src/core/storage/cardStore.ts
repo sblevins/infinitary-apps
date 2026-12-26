@@ -1,4 +1,5 @@
 import { sentPicturesOf } from "@shared/attachments";
+import { mergeEffectOf } from "@shared/cardActionEffects";
 import { withPictureSizes } from "@shared/cardPictureSizes";
 import {
   type Card,
@@ -16,7 +17,6 @@ import {
   cardSchema,
   cardWord,
   isMergeDecision,
-  mergeEffectOf,
   oneMergeEffect,
   type PastCard,
   type PastEnding,

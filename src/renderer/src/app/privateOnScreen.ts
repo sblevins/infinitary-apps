@@ -1,4 +1,5 @@
-import { type OnScreenDetail, type OnScreenKind, onScreenDetails } from "@shared/privateDetails";
+import { type OnScreenDetail, onScreenDetails } from "@shared/privateDetails";
+import type { OnScreenKind } from "@shared/screenPatterns";
 import { labelEnter, labelLeave } from "../design/core/iconLabel";
 import { PRIVATE_WORDS } from "./privateWords";
 import "./private.css";

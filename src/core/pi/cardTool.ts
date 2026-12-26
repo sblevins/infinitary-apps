@@ -14,7 +14,7 @@ import {
 import { servedNumber } from "@shared/i18n/format";
 import { integrationSignIn, isIntegrationSignIn } from "@shared/integrations";
 import type { SqlViewName } from "@shared/personal/contracts";
-import { PANEL_READ_NAMES } from "@shared/personal/manifest";
+import { PANEL_READ_NAMES } from "@shared/personal/panelReadNames";
 import { PLAN_PART_GOAL_MAX, type PlanPart } from "@shared/planParts";
 import type { PutOffUntil } from "@shared/putOff";
 import {

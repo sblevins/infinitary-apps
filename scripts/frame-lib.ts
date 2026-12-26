@@ -9,8 +9,8 @@ import {
   BUILTIN_FRAME_PANELS,
   builtinPanelDir,
   builtinPanelSource,
+  FILE_VIEWER_LIB_DIR,
 } from "../src/shared/plugins/frameLib";
-import { FILE_VIEWER_LIB_DIR } from "../src/shared/fileViewer";
 
 /**
  * The frame realm's library, built with the app (one plugin vehicle, Phase A

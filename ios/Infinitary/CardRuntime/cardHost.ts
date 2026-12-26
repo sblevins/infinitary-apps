@@ -1,4 +1,8 @@
-import { type Card, cardAnswersSchema, cardQuestionsSchema, isPlayableBody, splitSettleFacts, takesTaskFacts } from "../../../src/shared/cards";
+import type { Card } from "../../../src/shared/cards";
+import { cardAnswersSchema, cardQuestionsSchema } from "../../../src/shared/cardAnswers";
+import { splitSettleFacts } from "../../../src/shared/settleFacts";
+import { isPlayableBody } from "../../../src/shared/cardBodyShape";
+import { takesTaskFacts } from "../../../src/shared/cardStanding";
 import { decodedPiece, readCardLibraryPieces } from "../../../src/shared/cardLibraryRead";
 import { cardDataName, cardDataNames, cardLibraryName, demoSources, isReadableLogSource, logSources, parseCardLibraryFileName, playableSoundKind, soundSources, viewablePictures } from "../../../src/shared/cardPictures";
 import { ACTION_VALUE_MAX_BYTES, frameMessageSchema, frameRequestSchema, type FrameAnswers, type FrameMessage } from "../../../src/shared/plugins/bridge";
@@ -14,7 +18,7 @@ import { cardNoteParts, type NavigationPart } from "../../../src/shared/cardPart
 import { setCurrentLanguage } from "../../../src/shared/i18n/current";
 import { wordSaidBody } from "../../../src/shared/i18n/said";
 import { appBodyOf } from "../../../src/shared/welcome";
-import { frameReads } from "../../../src/shared/reads";
+import { frameReads } from "../../../src/shared/plugins/frameReads";
 import { type FrameReadDeclaration, type FrameReadRefusal, FrameSubscriptions } from "../../../src/renderer/src/plugins/frames/frameSubscriptions";
 import { cardLinkInputSchema, type CardLinkInput } from "../../../src/shared/cardLinkInput";
 import { FRAME_VOTE_AUTHOR_SCRIPT, FRAME_VOTE_AUTHOR_SHA256, frameVoteMessageSchema } from "../../../src/shared/plugins/frameVoteScript";

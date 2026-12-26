@@ -2,6 +2,7 @@ import { rm } from "node:fs/promises";
 import { basename, dirname, extname } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { allowanceOfferOf } from "@shared/captainAllowances";
+import { mergeEffectOf, settleEffectOf } from "@shared/cardActionEffects";
 import { cardPictureFiles } from "@shared/cardPictures";
 import {
   type Card,
@@ -9,9 +10,7 @@ import {
   isStoryNote,
   MERGE_NOT_NOW_ID,
   type MergeEffect,
-  mergeEffectOf,
   requestWriteEffectOf,
-  settleEffectOf,
 } from "@shared/cards";
 import { type MergeCardRequest, readyPresentation } from "@shared/changePresentation";
 import { currentCheckStatus, failedBatch } from "@shared/checkSnapshot";

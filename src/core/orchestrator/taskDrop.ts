@@ -1,4 +1,3 @@
-import type { DropTaskReview } from "@shared/cards";
 import { TASK_CARD_VIA } from "@shared/provenance";
 import {
   DROP_WORDS,
@@ -7,6 +6,7 @@ import {
   NO_LONGER_WANTED,
   sameDropReview,
 } from "@shared/recordDrop";
+import type { DropTaskReview } from "@shared/taskLifecycleOps";
 import { recordsCopy } from "../computers/recordsCopy";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { ComputerBehindError } from "../connection/contractChanges";

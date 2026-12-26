@@ -423,7 +423,11 @@ The bar says nothing of its own at rest: the status reason beside the pill says 
 The one exception is a start that could not begin: Could not start and its reason sit between Drop task and Try again, never in the title row (`RecordPaneFooter`'s `notice`).
 The shared `recordStartOf` (`src/shared/recordStart.ts`) reads that line and the pill's reason while a start is in flight from the task's typed start fields and the time, for the record and for the phone's record alike.
 It also says, as a typed fact, whether that reason is a start in flight, which the record's title row draws in the plain color rather than the quiet one in every language (`RecordPaneChrome`'s `startInFlight`).
-Its state is read only from the task's typed fields through the shared `recordBarOf` (`src/shared/recordBar.ts`), never its prose; Done records and rows with no button have no bar; eligible dropped work offers Start again in the next slot (`docs/task-record.md`, "Starting dropped work again").
+Its state is read only from the task's typed fields through the shared `recordBarOf` (`src/shared/recordBarRule.ts`),
+never its prose;
+Done records and rows with no button have no bar;
+eligible dropped work offers Start again in the next slot (`docs/task-record.md`,
+"Starting dropped work again").
 The design skill's `TaskRecord` owns the layout and the attention box's words.
 
 | Task (typed, through the shared status) | End slot | Next slot |
@@ -568,7 +572,11 @@ The host's own cards declare none.
 The card keeps both on its row (`cards.live_reads_json`), and a revision passes them again, as it passes its actions.
 A write on someone else's card passes neither: it is refused naming the card's own, which stay (`docs/card-threads.md`, "Shared cards").
 
-The window grants them only while the card is open: the stack passes a card's reads to its body through `openCardGrant` (`src/shared/cardReads.ts`), then `cardFrameSpec` in `PrototypeBody.tsx` through `frameReads` in `src/shared/reads.ts`, the same helper a personal panel's mount uses, and an ended card or a past card passes none.
+The window grants them only while the card is open:
+the stack passes a card's reads to its body through `openCardGrant` (`src/shared/cardReads.ts`),
+then `cardFrameSpec` in `PrototypeBody.tsx` through `frameReads` in `src/shared/plugins/frameReads.ts`,
+the same helper a personal panel's mount uses,
+and an ended card or a past card passes none.
 `tests/card-read-grant.test.ts` runs that path for every declaration of three reads and two views, both authors, open and ended, and every ask.
 When a card's declaration changes under a mounted frame - the card closed, or a revision dropped a read or changed its views - the frame controller ends each subscription the new declaration no longer grants and tells the script's `onError` with `read_not_declared`; the body keeps what it last drew.
 An older desktop view reads a card without the two fields (`liveReads` in `src/core/connection/cardCompatibility.ts`, the `card-live-reads` contract change); the phone's card page answers them through the same executor, catalog and subscription owner (`docs/ios.md`, "Cards on the phone"; `docs/android.md`, "Home").

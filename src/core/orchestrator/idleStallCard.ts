@@ -1,8 +1,8 @@
 import { type Card, cardWord } from "@shared/cards";
+import { formatDurationShort } from "@shared/durationWords";
 import { reportSummary } from "@shared/feed";
 import * as m from "@shared/i18n/messages.generated";
 import { failureProblem } from "@shared/plainProblem";
-import { formatDurationShort } from "@shared/quotaSignals";
 import { withoutDigest, workWaitSchema } from "@shared/recovery";
 import { currentChange } from "../storage/changeProjection";
 import type { InboxStore } from "../storage/inboxStore";

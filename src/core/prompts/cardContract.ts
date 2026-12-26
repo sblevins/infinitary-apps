@@ -1,4 +1,4 @@
-import { PANEL_READ_NAMES } from "@shared/personal/manifest";
+import { PANEL_READ_NAMES } from "@shared/personal/panelReadNames";
 import { RISK_DIMENSIONS, RISK_WHY_MAX, RISK_WORDS } from "@shared/risk";
 import { type AppToolWordsMode, appTool } from "../axi/appToolWords";
 

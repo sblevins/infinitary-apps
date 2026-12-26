@@ -90,10 +90,26 @@ The Lessons runbook supplies the lesson skill and its tested card parts through 
 ### The app's own data: the reads a panel declares
 
 The plan has a personal panel read the app's own data (the task board, the feed, quota) through the read catalog (captain decision Q3).
-Step 4 serves it: `manifest.json` `reads` names any of `quota.snapshot`, `tasks.board`, `feed.recent` and - since git integration PR 1.2 - `forge.changes`, the captain's open proposed changes read with the captain's in-app sign-in (`PANEL_READ_NAMES`, `src/shared/personal/manifest.ts`), the core carries the declaration on the snapshot, and `PersonalPanelBody` hands the panel a `reads` prop (`bindReads`) whose `subscribe` rides the same read executor the built-in frames use - coalesced, pushed on change - for exactly the declared names: an undeclared name, or a catalog entry the panel contract does not list, throws, so the declaration is the grant and nothing else in the catalog (Observe, repos, cards) reaches a panel.
+Step 4 serves it:
+`manifest.json` `reads` names any of `quota.snapshot`,
+`tasks.board`,
+`feed.recent` and - since git integration PR 1.2 - `forge.changes`,
+the captain's open proposed changes read with the captain's in-app sign-in (`PANEL_READ_NAMES`,
+`src/shared/personal/panelReadNames.ts`),
+the core carries the declaration on the snapshot,
+and `PersonalPanelBody` hands the panel a `reads` prop (`bindReads`) whose `subscribe` rides the same read executor the built-in frames use - coalesced,
+pushed on change - for exactly the declared names:
+an undeclared name,
+or a catalog entry the panel contract does not list,
+throws,
+so the declaration is the grant and nothing else in the catalog (Observe,
+repos,
+cards) reaches a panel.
 In every build `reads` may name `knowledge.collections`, `knowledge.graph`, `knowledge.concepts`, `knowledge.findings`, `knowledge.entry`, `knowledge.directions` and `knowledge.direction` (`docs/knowledge.md`, "The browser"), which take arguments as `tasks.detail` does.
 The value types a panel sees are the structural `PanelQuotaSnapshot`, `PanelTaskBoard` and `PanelFeedLine` in `src/shared/personal/contracts.ts` (so `infinitary-env.d.ts` stays self-contained), and `contracts.test.ts` pins that the wire schemas are assignable to them.
-Assignable is not the same as equal, so `quota.snapshot` reaches a panel or a card through `panelQuotaSnapshot` (`src/shared/quota.ts`), which the read executor applies in a desktop window and on the phone alike and which builds `PanelQuotaSnapshot` field by field.
+Assignable is not the same as equal,
+so `quota.snapshot` reaches a panel or a card through `panelQuotaSnapshot` (`src/shared/panelQuota.ts`),
+which the read executor applies in a desktop window and on the phone alike and which builds `PanelQuotaSnapshot` field by field.
 Each account's internal id, the identity the provider reports (an email or an organization), credits, saved resets and the sensor's machine reasons stay on the reading Settings draws, and a field later added to the reading reaches no panel until the panel contract names it.
 A panel's `accountLabel` is the reading's `panelAccountLabel`, which the home lays on every reading it keeps (`stampPanelAccountLabels`, `src/core/quota/panelAccountLabels.ts`): the label the captain gave the account, or for a Claude account, whose label is the sign-in email its client reports, its place among the Claude accounts in the order Settings lists them ("Account 2"), paused ones counted.
 A row the home named nothing gives a panel no account name, and `v_quota_windows_v1` and `v_usage_v1` name accounts by the same field (`docs/ui-plugins.md`, "The record, through SQL (plugin data surface, Phase B)").

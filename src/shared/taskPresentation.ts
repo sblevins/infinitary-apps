@@ -1,9 +1,10 @@
 import { answerWaitWords } from "./cardLeave.ts";
 import { formatDate, formatTime } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
-import { type RequiredActionStatus, stepAsksCaptain, stepWayBackWords } from "./requiredActions.ts";
+import type { RequiredActionStatus } from "./requiredActions.ts";
+import { stepAsksCaptain, stepWayBackWords } from "./stepWaits.ts";
 import type { TaskView } from "./tasks";
-import { workPostureLabel } from "./workPosture";
+import { workPostureLabel } from "./workPostureWords";
 
 export type TaskStatus =
   | "backlog"

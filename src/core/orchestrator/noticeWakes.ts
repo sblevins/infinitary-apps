@@ -18,6 +18,7 @@ import {
 } from "@shared/captainAllowances";
 import { HERE } from "@shared/deviceNames";
 import type { DiskGrowth, DiskPause } from "@shared/diskResources";
+import { formatDurationShort } from "@shared/durationWords";
 import {
   directionOverrideEndedWords,
   directionOverrideWords,
@@ -28,7 +29,6 @@ import {
 import { type LeftoversReport, leftoversKept, leftoversParts } from "@shared/leftoverPrograms";
 import type { PanelFailingRead } from "@shared/personal/manifest";
 import type { PlanCritiqueFinding } from "@shared/planCritique";
-import { formatDurationShort } from "@shared/quotaSignals";
 import type { FseventsdReading } from "@shared/resources";
 import type { AdvisedQuestion } from "@shared/reviewAdvice";
 import type { EffectiveTaskPolicies } from "@shared/taskPolicies";

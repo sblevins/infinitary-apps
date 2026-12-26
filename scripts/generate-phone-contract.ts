@@ -273,7 +273,7 @@ try {
   const outputReportChange = "output-report";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${outputReportChange}.md`))) throw new Error(`No contract change ${outputReportChange}`);
   const { CARD_LINK_ALLOWANCE, HIDDEN_WORDS_MAX, HIDDEN_WORD_MAX } = await runner.import<typeof import("../src/shared/cardLinks.ts")>(join(REPO_ROOT, "src/shared/cardLinks.ts"));
-  const { SHARED_NAME_MAX } = await runner.import<typeof import("../src/shared/share/sharedCard.ts")>(join(REPO_ROOT, "src/shared/share/sharedCard.ts"));
+  const { SHARED_NAME_MAX } = await runner.import<typeof import("../src/shared/share/noteLimits.ts")>(join(REPO_ROOT, "src/shared/share/noteLimits.ts"));
   const cardLinksChange = "card-links";
   const cardLinkInputChange = "card-link-input";
   for (const change of [cardLinksChange, cardLinkInputChange])
@@ -345,8 +345,8 @@ try {
   // The welcome card's title in the phone's language, as the Mac's `wordedTitle` (src/shared/welcome.ts): its body's
   // mark, and the English a saved card keeps, read from the catalog since the marked owner answers marks.
   const { WELCOME_BODY_MARK } = await runner.import<typeof import("../src/shared/welcome.ts")>(join(REPO_ROOT, "src/shared/welcome.ts"));
-  // A merge card whose Merge the Mac holds asks nothing, put aside or not (`mergeHeldOn`, src/shared/cards.ts).
-  const { MERGE_HELD_MARK } = await runner.import<typeof import("../src/shared/cards.ts")>(join(REPO_ROOT, "src/shared/cards.ts"));
+  // A merge card whose Merge the Mac holds asks nothing, put aside or not (`mergeHeldOn`, src/shared/cardStanding.ts).
+  const { MERGE_HELD_MARK } = await runner.import<typeof import("../src/shared/cardStanding.ts")>(join(REPO_ROOT, "src/shared/cardStanding.ts"));
   const { CARD_WORDS_MARK, SAID_LIST, SAID_NOTED, SAID_TALLY } = await runner.import<typeof import("../src/shared/i18n/said.ts")>(join(REPO_ROOT, "src/shared/i18n/said.ts"));
   const welcomeTitle = (JSON.parse(readFileSync(join(REPO_ROOT, "src/shared/i18n/messages/en/welcome.json"), "utf8")) as Record<string, unknown>).welcomeTitle;
   if (typeof welcomeTitle !== "string") throw new Error("The catalog has no welcomeTitle");
@@ -622,7 +622,7 @@ public enum PhoneContract {
   // INF-5531 piece 2: the channels a crewmate card's page may ask, the reads a card may declare (a custom panel's
   // list and the record's views) and the cards its board and task reads are presented against. Never a change, a
   // panel's own store, files or background work.
-  const { PANEL_READ_NAMES } = await runner.import<typeof import("../src/shared/personal/manifest.ts")>(join(REPO_ROOT, "src/shared/personal/manifest.ts"));
+  const { PANEL_READ_NAMES } = await runner.import<typeof import("../src/shared/personal/panelReadNames.ts")>(join(REPO_ROOT, "src/shared/personal/panelReadNames.ts"));
   const readsByName = readCatalog as unknown as Record<string, { channel: string }>;
   const cardReadChannels = [...new Set([...[...PANEL_READ_NAMES, "sql"].map((name) => readsByName[name]!.channel), "inf:cards:list"])].sort();
   for (const channel of cardReadChannels) {

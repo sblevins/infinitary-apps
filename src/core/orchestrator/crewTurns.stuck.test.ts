@@ -7,7 +7,7 @@
  * inbox (tests/helpers/idleLadderHarness.ts), and reads the feed, the
  * status, the first mate's wakes and the prompts the crewmate was sent.
  */
-import { atProviderWords, workPostureLabel } from "@shared/workPosture";
+import { atProviderWords, workPostureLabel } from "@shared/workPostureWords";
 import { describe, expect, it } from "vitest";
 import { endTurn, fakeCrewmate, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import {

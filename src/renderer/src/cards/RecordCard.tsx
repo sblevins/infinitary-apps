@@ -1,14 +1,14 @@
-import type { DropTaskReview, TaskLifecycleOp } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { isSafeCardHref } from "@shared/linkify";
 import type { FrameTheme } from "@shared/plugins/frameDocument";
 import { partsDoTheWork, partsSentenceSpeaks } from "@shared/recordAttention";
-import { recordBarOf } from "@shared/recordBar";
+import { recordBarOf } from "@shared/recordBarRule";
 import { recordOffersCloseDone } from "@shared/recordCloseDone";
 import { recordProofDemo, recordProofPictures } from "@shared/recordProof";
 import { recordStartOf } from "@shared/recordStart";
 import { browserDriverOf } from "@shared/taskBrowser";
 import { taskFactsOf, taskPriorityWords } from "@shared/taskFacts";
+import type { DropTaskReview, TaskLifecycleOp } from "@shared/taskLifecycleOps";
 import type { TaskDetail } from "@shared/tasks";
 import { presentTask } from "@shared/taskWaiting";
 import { taskWaitStatus } from "@shared/taskWaits";

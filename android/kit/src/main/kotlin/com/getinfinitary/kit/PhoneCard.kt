@@ -119,7 +119,7 @@ class PhoneCard private constructor(val value: JsonObject, internal val worded: 
     val minimized: Boolean get() = value["minimized"].flag
 
     /**
-     * A merge card whose Merge the computer holds behind its change, as the Mac's `mergeHeldOn` (src/shared/cards.ts) and
+     * A merge card whose Merge the computer holds behind its change, as the Mac's `mergeHeldOn` (src/shared/cardStanding.ts) and
      * the iPhone's `mergeHeld`: it asks nothing until its crewmate shows the newer version, so its task never waits on the
      * captain for it.
      */

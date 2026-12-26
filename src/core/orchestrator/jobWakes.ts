@@ -9,8 +9,8 @@ import { liveGates } from "../tasks/taskHolds";
  */
 
 import { CAPTURE_DEVICES } from "@shared/captureDevices";
+import { formatDurationShort } from "@shared/durationWords";
 import { LOAD_COMMAND, type LoadRun } from "@shared/load";
-import { formatDurationShort } from "@shared/quotaSignals";
 import { JOB_ID } from "../jobs/jobManager";
 import { capWithOverflow } from "../overflow";
 import type { CaptureStopFacts } from "../placed/captureStopNotices";

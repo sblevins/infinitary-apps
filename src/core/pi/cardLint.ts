@@ -1,4 +1,5 @@
 import { appPartProblem } from "@shared/appParts";
+import { mergeEffectOf, settleEffectOf } from "@shared/cardActionEffects";
 import {
   bodyHeadings,
   COMPLETION_CARD_HEADINGS,
@@ -16,12 +17,7 @@ import {
   optionValue,
   selectOptions,
 } from "@shared/cardQuestions";
-import {
-  ANYTHING_ELSE_ANSWER,
-  type CardAnswer,
-  mergeEffectOf,
-  settleEffectOf,
-} from "@shared/cards";
+import { ANYTHING_ELSE_ANSWER, type CardAnswer } from "@shared/cards";
 import { hasHook } from "@shared/codeNames";
 import { asksSecondRead } from "@shared/reviewAdvice";
 import type { Rigor } from "@shared/rigor";

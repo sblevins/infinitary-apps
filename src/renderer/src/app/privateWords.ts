@@ -1,5 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
-import type { OnScreenKind } from "@shared/privateDetails";
+import type { OnScreenKind } from "@shared/screenPatterns";
 import { thisDesktop } from "../design/core/desktop";
 
 /** The words for details hidden on screen (`privateOnScreen.ts`, docs/private-details.md). */

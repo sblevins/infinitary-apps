@@ -1,7 +1,7 @@
 import type { Card } from "@shared/cards";
 import type { FeedLine } from "@shared/feed";
 import type { StoreValue } from "@shared/personal/contracts";
-import type { PersonalStoreRequest } from "@shared/personal/manifest";
+import type { PersonalStoreRequest } from "@shared/personal/storeRequest";
 import type { HostMessage } from "@shared/plugins/bridge";
 import type { QuotaSnapshotView } from "@shared/quota";
 import type { TaskBoard, TaskView } from "@shared/tasks";

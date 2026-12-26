@@ -8,6 +8,7 @@ import type { FrameAnnotationTarget, FramePicture } from "@shared/plugins/bridge
 import type { FrameTheme } from "@shared/plugins/frameDocument";
 import type { FrameVoteMessage } from "@shared/plugins/frameVoteScript";
 import { cardCarriesScripts } from "@shared/share/cardScripts";
+import { SHARED_NAME_MAX, SHARED_NOTE_MAX } from "@shared/share/noteLimits";
 import {
   fromBase64url,
   type ShareKeys,
@@ -18,8 +19,6 @@ import {
 } from "@shared/share/sealing";
 import {
   readShareLink,
-  SHARED_NAME_MAX,
-  SHARED_NOTE_MAX,
   type SharedCard,
   type SharedNote,
   type SharedPlace,

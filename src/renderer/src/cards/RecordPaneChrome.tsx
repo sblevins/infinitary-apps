@@ -1,5 +1,4 @@
 import { answerDoneRest } from "@shared/cardLeave";
-import type { DropTaskReview, TaskLifecycleOp } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { type Said, wordedLine } from "@shared/i18n/said";
 import {
@@ -7,10 +6,11 @@ import {
   MOVE_LABELS,
   moveDestinationName,
   RECORD_NEXT_LABELS,
-  type RecordBar,
 } from "@shared/recordBar";
+import type { RecordBar } from "@shared/recordBarRule";
 import { closeDoneConfirm, closeDoneLabel } from "@shared/recordCloseDone";
 import { dropQuestionOf, dropRefusalOf } from "@shared/recordDrop";
+import type { DropTaskReview, TaskLifecycleOp } from "@shared/taskLifecycleOps";
 import type { TaskStatusReading } from "@shared/taskPresentation";
 import type {
   ComputerMoveView,

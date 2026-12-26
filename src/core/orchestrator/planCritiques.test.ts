@@ -20,7 +20,7 @@ import {
   type PlanCritiqueVerdict,
 } from "@shared/planCritique";
 import { asksTheSame } from "@shared/quietRevision";
-import { workPostureLabel } from "@shared/workPosture";
+import { workPostureLabel } from "@shared/workPostureWords";
 import { describe, expect, it, vi } from "vitest";
 import {
   askedOn,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type RecordBarInput, recordBarOf } from "./recordBar";
+import { type RecordBarInput, recordBarOf } from "./recordBarRule";
 
 function task(overrides: Partial<RecordBarInput> = {}): RecordBarInput {
   return {

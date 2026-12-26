@@ -28,8 +28,8 @@ import {
   type RequiredActionText,
   requiredActionSchema,
   type StepReceipt,
-  stepWayBackSaid,
 } from "@shared/requiredActions";
+import { stepWayBackSaid } from "@shared/stepWaits";
 import { shortTaskTitle } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
 import {

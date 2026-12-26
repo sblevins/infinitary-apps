@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { isPlayableBody } from "@shared/cardBodyShape";
 import { appDeclineOf, withAppDecline } from "@shared/cardDecline";
 import {
   ANSWER_DONE,
@@ -28,7 +29,6 @@ import {
   cardPresentation,
   cardWord,
   firstmateOwnCard,
-  isPlayableBody,
   onStage,
   type PastCard,
 } from "@shared/cards";

@@ -1,7 +1,11 @@
-import { CARD_QUESTION_LABEL_MAX, CARD_QUESTIONS_MAX_BYTES, CARD_WRITTEN_MAX } from "../cards";
+import {
+  CARD_QUESTION_LABEL_MAX,
+  CARD_QUESTIONS_MAX_BYTES,
+  CARD_WRITTEN_MAX,
+} from "../cardAnswers";
 import { OWN_SPELLING, SPELLINGS } from "../codeNames";
 import { TYPING_CONTROL_SELECTOR } from "../keyboardOffer";
-import { KNOWLEDGE_ID_IN_TEXT } from "../knowledge";
+import { KNOWLEDGE_ID_IN_TEXT } from "../knowledgeReadArgs";
 import { COMPOSER_COUNT_FROM } from "../limitBand";
 import {
   FRAME_LINK_HREF_MAX,

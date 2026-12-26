@@ -1,3 +1,4 @@
+import { isPlayableBody } from "@shared/cardBodyShape";
 import { cardWindowLength } from "@shared/cardSize";
 import {
   ANYTHING_ELSE_ANSWER,
@@ -9,7 +10,6 @@ import {
   type Card,
   type CardAction,
   type CardAnswer,
-  isPlayableBody,
   onStage,
 } from "@shared/cards";
 import { formatTime } from "@shared/i18n/format";

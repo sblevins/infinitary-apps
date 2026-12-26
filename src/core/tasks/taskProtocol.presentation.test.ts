@@ -1,9 +1,9 @@
+import { applyTaskBoardDelta } from "@shared/boardDelta";
 import { DECLINE_ACTION_ID, DECLINE_LABEL } from "@shared/cardLeave";
 import type { Card } from "@shared/cards";
 import { nowGroupOf } from "@shared/nowPanel";
 import { taskMovesOf } from "@shared/taskMoves";
 import {
-  applyTaskBoardDelta,
   BOARD_RECENT_MS,
   type TaskBoard,
   type TaskBoardDelta,

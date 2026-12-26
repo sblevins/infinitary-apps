@@ -1,6 +1,17 @@
 import type { PrivateDetailKind } from "./cardLinks";
 import { KEY_FORMATS } from "./keyFormats";
 import { namedValues } from "./namedValues.ts";
+import {
+  LETTER,
+  LOCAL_SUFFIX,
+  ON_SCREEN_HINT,
+  ON_SCREEN_PATTERNS,
+  type OnScreenKind,
+  V6_BEFORE,
+  V6_GROUPS,
+  V6_SHORT,
+  WHOLE_ADDRESSES,
+} from "./screenPatterns.ts";
 import { plainQuotes } from "./searchText";
 import { AFTER_CODE, TERMINAL_CODE } from "./writtenCodes.ts";
 
@@ -17,7 +28,6 @@ import { AFTER_CODE, TERMINAL_CODE } from "./writtenCodes.ts";
  * card's page read the same patterns.
  */
 
-const LETTER = String.raw`\p{L}\p{N}`;
 const SEGMENT = `[${LETTER}_.@+%-]+`;
 /** A path never ends on the period or comma that ends its sentence. */
 const NO_SENTENCE_END = "(?<![.,;:!?])";
@@ -175,44 +185,18 @@ export const PUBLISHED_HOME_PATHS = {
 /** The characters of an email's name, before its @. */
 const EMAIL_NAME = `[${LETTER}._%+-]`;
 const EMAIL = String.raw`${EMAIL_NAME}+@[${LETTER}.-]+\.\p{L}{2,}`;
-// An octet may carry leading zeros (`192.168.01.20`), as people and some tools write it.
-const OCTET = String.raw`(?:25[0-5]|2[0-4]\d|[01]?\d?\d)`;
-// An IPv6 address stands apart from words: no letter, digit or underscore touches it, so code such as `std::fs` or a
-// style rule's `a::before` is never one. One colon after a word may lead it, as in `addr:fe80::1`; two never do.
-const V6_BEFORE = String.raw`(?:(?<![\p{L}\p{N}_:])|(?<=[\p{L}\p{N}_]:)|${AFTER_CODE})`;
-// A colon may end the sentence's clause after one ("answered on fe80::1: done"), never continue its groups.
-const V6_AFTER = String.raw`(?![\p{L}\p{N}_]|:[\p{L}\p{N}_:])`;
-/** IPv6 groups on either side of the `::` that leaves an address's zeros out. */
-const V6_GROUPS = "[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*";
-const V6_SHORT = `${V6_BEFORE}${V6_GROUPS}::(?:${V6_GROUPS})?${V6_AFTER}`;
-/** Network addresses written as numbers: IPv4, IPv6 with all eight groups and IPv6 written short. */
-const WHOLE_ADDRESSES = [
-  new RegExp(String.raw`(?<![\d.])${OCTET}(?:\.${OCTET}){3}(?![\d.]*\d)`, "gu"),
-  new RegExp(`${V6_BEFORE}(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}${V6_AFTER}`, "gu"),
-];
-const NUMBERED_ADDRESSES = [...WHOLE_ADDRESSES, new RegExp(V6_SHORT, "gu")];
 /**
  * A computer's name on the local network, such as `studio-mac.local`: an address by name, a computer name on screen.
  * It may hold an underscore, as some computers' names and a key's form (`ghp_…`) do.
  */
 const LOCAL_LABELS = String.raw`[${LETTER}_-]+(?:\.[${LETTER}_-]+)*`;
 const LOCAL_NAMES = String.raw`\b${LOCAL_LABELS}\.(?:local|lan|internal|home\.arpa)\b`;
-// The name ends where no letter, hyphen or further label follows; a sentence's period may.
-const LOCAL_SUFFIX = String.raw`\.(?:local|lan|internal|home\.arpa)(?![${LETTER}-]|\.[${LETTER}])`;
 /**
  * A network share's path written with slashes, as in `//nas/team/notes.md`. A computer's name with any other dot is a
  * web address without its scheme (`//cdn.example.com/app.js`).
  */
 const SLASHED_SHARES = new RegExp(
   `(?<![${LETTER}_:/.~%°×+-])//(?:[${LETTER}_.-]+@)?(?:[${LETTER}][${LETTER}_$-]+(?:${LOCAL_SUFFIX})?|(?:\\d{1,3}\\.){3}\\d{1,3})(?=/[${LETTER}_.$])${FORWARD_NAMES.rest}`,
-  "gu",
-);
-/**
- * An email whose domain is no local network's name: `sam@studio-mac.local` is a user name on a computer, which the
- * screen leaves drawn (`SSH_ADDRESS`).
- */
-const SCREEN_EMAIL = new RegExp(
-  String.raw`[${LETTER}._%+-]+@(?![${LETTER}.-]*${LOCAL_SUFFIX})[${LETTER}.-]+\.\p{L}{2,}`,
   "gu",
 );
 /**
@@ -480,33 +464,7 @@ export class PrivateDetailFinder {
   }
 }
 
-/**
- * The kinds the screen hides (the captain's answer on what counts: "only information that when exposed can be used
- * to affect the user. like email, ip address, keys etc."): names, computer names, user names and folder paths stay
- * drawn, as does a network address by its local name.
- */
-export type OnScreenKind = "email" | "address" | "key";
-
 export type OnScreenDetail = { kind: OnScreenKind; start: number; end: number; text: string };
-
-/**
- * The patterns the screen hides, as `onScreenDetails` reads them, finds that overlap hidden as one; a card's page reads
- * the same sources in its bridge (`FRAME_PRIVATE_SCRIPT`). Paths are not among them,
- * so an email or a key inside a path is hidden while the rest of the path stays drawn.
- */
-export const ON_SCREEN_PATTERNS: ReadonlyArray<{ kind: OnScreenKind; pattern: RegExp }> = [
-  ...Object.values(KEY_FORMATS).map((pattern) => ({ kind: "key" as const, pattern })),
-  { kind: "email", pattern: SCREEN_EMAIL },
-  ...NUMBERED_ADDRESSES.map((pattern) => ({ kind: "address" as const, pattern })),
-];
-
-/**
- * Whether `text` may hold a detail the screen hides: every on-screen pattern needs one of these, so text without
- * any is skipped unread, which keeps a long page's pass short. A test plants a sample of every `KEY_FORMATS` name
- * and every other on-screen kind to hold it to `ON_SCREEN_PATTERNS`.
- */
-export const ON_SCREEN_HINT =
-  /@|\d\.\d|[0-9A-Fa-f]:[0-9A-Fa-f:]|sk-|xai-|gh[opusr]_|github_pat_|glpat-|ATATT|-----BEGIN|AKIA|xox[abprs]-|GOCSPX-|AIza/;
 
 /**
  * The details the screen hides in `text`, in the order they appear, none overlapping. The longest of finds hidden as

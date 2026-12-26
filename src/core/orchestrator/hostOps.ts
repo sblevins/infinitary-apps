@@ -1,12 +1,4 @@
-import type {
-  CardAction,
-  CardAnswer,
-  DropTaskReview,
-  HostEffect,
-  ShellEffect,
-  TaskLifecycleOp,
-  TaskMoveFrom,
-} from "@shared/cards";
+import type { CardAction, CardAnswer, HostEffect, ShellEffect, TaskMoveFrom } from "@shared/cards";
 import { softHoldWords } from "@shared/holds";
 import {
   FSEVENTSD_AUTO_OFF_OP,
@@ -17,6 +9,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { type Said, type SaidPart, said, saidLine, saidPart } from "@shared/i18n/said";
 import { slotSchema } from "@shared/modelSlots";
 import { TASK_CARD_VIA } from "@shared/provenance";
+import { isUnstartedWork } from "@shared/recordBarRule";
 import {
   closeDoneClosedRefusal,
   closeDoneMissingRefusal,
@@ -30,13 +23,14 @@ import {
 } from "@shared/recordDrop";
 import { assignedToFirstmate } from "@shared/routingPolicy";
 import { CHANGE_SETTING_OP } from "@shared/settingPress";
+import type { DropTaskReview, TaskLifecycleOp } from "@shared/taskLifecycleOps";
 import type { BacklogStart } from "@shared/taskQueue";
 import {
   queueMissingRefusal,
   queueStartedBacklogRefusal,
   queueStartedRefusal,
 } from "@shared/taskQueue";
-import { type CrewStop, isUnstartedWork } from "@shared/tasks";
+import type { CrewStop } from "@shared/tasks";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";

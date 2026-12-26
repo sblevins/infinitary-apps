@@ -9,7 +9,7 @@
  * kind's words, are in `wakes.ts`.
  */
 
-import { formatDurationShort } from "@shared/quotaSignals";
+import { formatDurationShort } from "@shared/durationWords";
 import type { WorkWait } from "@shared/recovery";
 import type { CrewStop } from "@shared/tasks";
 import { type AppToolWordsMode, appTool, seatTool } from "../axi/appToolWords";

@@ -1,7 +1,9 @@
-import { type Card, mergeEffectOf, TASK_LIFECYCLE_OPS, type TaskLifecycleOp } from "./cards";
+import { mergeEffectOf } from "./cardActionEffects";
+import type { Card } from "./cards";
 import * as m from "./i18n/messages.generated.ts";
-import { type RecordBarInput, recordBarOf } from "./recordBar";
-import { isUnstartedWork, type TaskView } from "./tasks";
+import { isUnstartedWork, type RecordBarInput, recordBarOf } from "./recordBarRule";
+import { TASK_LIFECYCLE_OPS, type TaskLifecycleOp } from "./taskLifecycleOps";
+import type { TaskView } from "./tasks";
 
 /**
  * Which lifecycle moves a task allows now, and why not (FI3-1014 piece 4;
