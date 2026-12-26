@@ -1700,7 +1700,17 @@ a host's owners when the host's own code names it outside its function and the c
 and for the catalog file,
 the owners of each host whose own code names it.
 A message the phone words only from a saved fact, by its name at run time, reaches no part on a request; the phone release runs every part.
-A changed line that names no message, an unreadable diff or a reader nobody owns keeps every owner, except a host's own code (INF-16773): `scripts/generate-phone-cards.ts` records the repository files each host is built from in `scripts/phone-card-modules.generated.json`, and a host's changed code reaches no part when the change edits modules the host carries and none of them is card code (`hostCodeReach` in `scripts/phone-card-modules.ts`, which names card code), since a card break from other code shows at the phone release's run of every part.
+A changed line that names no message, an unreadable diff or a reader nobody owns keeps every owner.
+The hosts carry card code only: what a card or panel page runs, as `scripts/phone-card-modules.ts` lists it.
+`scripts/generate-phone-cards.ts`, which `pnpm check` and `pnpm check:quick` run, refuses a host that would carry a repository file outside that list and names the import chain that brings it in.
+Move what the page needs into a module of its own, or add the file to the list when a page runs it.
+A module holding schemas comes in whole with everything it imports,
+since the bundler cannot prove an unused `z.object(...)` has no effect,
+so a function a page needs lives apart from the schemas around it.
+The generator records the repository files each host is built from in `scripts/phone-card-modules.generated.json`,
+and the chooser reads a host's changed code by the same list (`hostCodeReach`,
+INF-16773):
+a change to card code the host carries keeps every owner of the host.
 A host change that edits no module the host carries, such as one from a dependency, keeps every owner.
 It reads a UI test change by its declarations: each changed line counts for the functions, computed properties, supported top-level structs and enums, or literal constants around it, added lines in the new version and removed ones in the old.
 Each part reaches its test and follows identifier references through bodies and signatures, including function values, helper types and constants; a helper type owns its methods.

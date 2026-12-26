@@ -1460,8 +1460,8 @@ describe("a card or panel host's own code", () => {
   });
 
   it("keeps every owner when the change edits card code a host carries", () => {
-    // abc79d10773 changed src/shared/cards.ts, which a card's face is built from.
-    const { paths } = cases["abc79d10773"]!;
+    // fa1d20d79bc counted and held a long Something else answer: src/shared/cardAnswers.ts and the frame's form script.
+    const { paths } = cases["fa1d20d79bc"]!;
     expect(hostCodeReach(card, paths, modules)).toBeUndefined();
     expect(hostCodeReach(panel, paths, modules)).toBeUndefined();
   });
