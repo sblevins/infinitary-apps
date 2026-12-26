@@ -91,8 +91,9 @@ export type ForgeWriteAsk = {
   sentAt?: number;
   /**
    * The first ask of the press on an approval card that took it, kept until
-   * its asker was told what came of the press: a start tells what a stop
-   * left untold (`CardWriteAsks.tellCutPresses`).
+   * the first mate or crewmate that asked was told what came of the press, or
+   * a panel's rows got their timeline lines: a start tells what a stop left
+   * untold (`CardWriteAsks.tellCutPresses`).
    */
   untold?: string;
   /** What came of the click: the host's answer, an outcome nobody knows, or nothing sent. */

@@ -475,4 +475,33 @@ describe("an asker's waiting calls share one card (INF-18817)", () => {
         expect(lines.filter((line) => line.includes(`send_email_${n}`)).length).toBeGreaterThan(0);
     },
   );
+
+  // Intent: the same choice's "once": the message was saved, and the app
+  // stopped before the record said so.
+  it("tells a crewmate nothing more when its message was saved before the stop", async () => {
+    const h = askers();
+    for (const n of [1, 2]) h.ask("crewmate", email(n));
+    h.steers.mockImplementationOnce((task, body) => {
+      h.inbox.enqueueSteerOnce(task, body as Parameters<typeof h.inbox.enqueueSteerOnce>[1]);
+      return new Promise<never>(() => {});
+    });
+    h.press(h.cards()[0]?.id ?? "", []);
+    await tick();
+    expect(h.ran).toEqual(["ia-mail-1", "ia-mail-2"]);
+    expect(h.steers).toHaveBeenCalledTimes(1);
+    expect(h.tasks.delivery.withUntoldPresses()).toHaveLength(1);
+
+    const app = reboot(
+      { paths: h.paths, db: h.db, workspace: h.workspace },
+      async () => fakeCrewmate(),
+      h.extras,
+    );
+    const again = vi.spyOn(app.steer, "steerCrewmate").mockResolvedValue("queued" as never);
+    app.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+    await tick();
+    expect(again).not.toHaveBeenCalled();
+    expect(h.tasks.delivery.withUntoldPresses()).toEqual([]);
+    expect(h.ran).toEqual(["ia-mail-1", "ia-mail-2"]);
+    await app.disposeAll();
+  });
 });

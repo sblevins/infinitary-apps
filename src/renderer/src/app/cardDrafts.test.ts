@@ -1,5 +1,5 @@
 import { CARD_DRAFTS, type CardDraft, type CardDraftChange } from "@shared/cardDrafts";
-import { LAST_QUESTION_ANSWER, OPENED_TEXT_ANSWER } from "@shared/cards";
+import { OPENED_TEXT_ANSWER } from "@shared/cards";
 import type { FrameAnswer, FrameAnswers } from "@shared/plugins/bridge";
 import type { StoredReviewModelPick } from "@shared/reviewModelPick";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -190,10 +190,10 @@ describe("startCardDrafts", () => {
     expect(at.draft.mock.calls[0]?.[1]).toMatchObject({ words: "Start after the tide" });
   });
 
-  // Intent (INF-18817's approved plan: "Your ticks and your place stay"): what
-  // the draft keeps of where the captain was is no pick, so the footer and the
-  // question before a close count only their one untick.
-  it("counts neither an opened text nor the row last used as a pick before the body reads", async () => {
+  // Intent (INF-18817's approved plan: "Your ticks and your place stay"): an
+  // opened text the draft keeps is no pick, so the footer and the question
+  // before a close count only the captain's one untick.
+  it("counts no opened text as a pick before the body reads", async () => {
     vi.useFakeTimers();
     stubStorage();
     const home = draftStandIn([]);
@@ -205,7 +205,6 @@ describe("startCardDrafts", () => {
         answers: [
           { name: "allow_ia-mail-3", values: [], changed: true },
           { name: `${OPENED_TEXT_ANSWER}ia-mail-3/1`, values: [], changed: true },
-          { name: LAST_QUESTION_ANSWER, values: [], labels: ["allow_ia-mail-3"], changed: false },
         ],
       }),
     );

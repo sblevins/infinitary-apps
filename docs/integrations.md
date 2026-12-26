@@ -242,10 +242,12 @@ an unticked one as declined (`IntegrationAsks.answerHostCard`).
 A stop part way through a press,
 or after its last call and before the message,
 is told at the next start (`CardWriteAsks.tellCutPresses`):
-the asker hears one `write-answered` that names every row the press took,
+the first mate or the crewmate that asked hears one `write-answered` that names every row the press took,
 a kept outcome as it is and any other as unknown,
 since its call may have gone out,
 and the timeline gets the same lines.
+A panel's rows get only those lines,
+since a panel hears as the click lands.
 Nothing runs again.
 The record keeps outcomes and never answers,
 so the message says an answer is lost and how to read it again.
@@ -1329,14 +1331,16 @@ a failed row stopping no other,
 an older offer refused,
 a changed call,
 and a stop part way.
-`src/core/orchestrator/joinedAsks.rule.test.ts` checks the rule on the real code over every order of asks,
+`src/core/orchestrator/joinedAsks.rule.test.ts` checks two rules on the real code over every order of asks,
 changes,
 ticks,
 looks,
 presses and restarts up to a bound (`JOINED_ASKS_BOUND` widens it):
 a press runs exactly the ticked rows its card drew,
 each at most once,
-and no other ask.
+and no other ask;
+and the first mate or crewmate that asked hears once of every row a press took,
+a stop part way included.
 `src/core/orchestrator/callInput.test.ts` holds the one drawing of a call's input.
 `tests/e2e/integration-joined-asks.spec.ts` has the first mate ask for calls of several shapes on one stand-in server,
 a made-up tool with nested fields among them,

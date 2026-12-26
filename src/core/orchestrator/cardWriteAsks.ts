@@ -218,10 +218,12 @@ export class CardWriteAsks {
   }
 
   /**
-   * At start, what a stop left untold (`WriteAsk.untold`): each press's asker
-   * hears once of every row it took, a kept outcome as it is and any other
-   * unknown, since its call may have gone out. Nothing runs. A message
-   * already sent before the stop, or a task closed since, is told nothing.
+   * At start, what a stop left untold (`WriteAsk.untold`): the first mate or
+   * crewmate whose rows a press took hears once of every one, a kept outcome
+   * as it is and any other unknown, since its call may have gone out. A
+   * panel's rows get only their timeline lines: it hears as the click lands.
+   * Nothing runs. A message already sent before the stop, or a task closed
+   * since, is told nothing.
    */
   tellCutPresses(): void {
     const { tasks, inbox } = this.core.options;
