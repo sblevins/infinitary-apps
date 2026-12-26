@@ -9584,6 +9584,8 @@
     <string name="settingsProjectsRowPersonal">builds in place</string>
     <string name="settingsProjectsRowRecommends">recommends defaults</string>
     <string name="settingsProjectsRowRuns">runs %1$s</string>
+    <string name="settingsProjectsRunsIn">Runs in</string>
+    <string name="settingsProjectsRunsInWorkingCopy">Working copy</string>
     <string name="settingsProjectsSaveDetails">Save details</string>
     <string name="settingsProjectsScope">Scope</string>
     <string name="settingsProjectsScopeDescription">What work belongs in this project. Your first mate reads it to choose where new work goes.</string>

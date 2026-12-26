@@ -15,11 +15,13 @@ import {
 } from "@shared/providers";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { isFolderRepair } from "@shared/routingPolicy";
+import { savedRunsIn } from "@shared/runsIn";
 import { type StayActor, StayRefused } from "@shared/stayDoors";
 import { planOf, type TaskPlan } from "@shared/taskPlan";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
 import { computerBehind, contractChange } from "../connection/contractChanges";
-import { crewmateSessionsDir } from "../paths";
+import { containedOpen } from "../environments/containedOpen";
+import { containedFolders, crewmateSessionsDir } from "../paths";
 import { NeedsNewConversation, NothingOpenedThere } from "../placed/crewMachines";
 import { parseAccountKey } from "../placed/placedAccounts";
 import { PERSISTENT_REASONING, sameModel } from "../placed/placedSpecs";
@@ -317,6 +319,9 @@ export class CrewSessions {
         sessionPolicy({ approval: crewApproval(crewmate.machineId) }, ownPolicy()).approval;
     if (runbookSkills && !spec.fenced) spec.runbookSkills = runbookSkills;
     if (servedRunbooks) spec.runbooks = servedRunbooks;
+    // A reader runs no command, so nothing of it needs a container.
+    const runsIn = savedRunsIn(this.core.options.tasks.get(task.id)?.runsIn);
+    if (runsIn && !spec.fenced) spec.runsIn = runsIn;
     // A computer that runs work resolves its own (`SessionHost`); a fenced
     // session has no shell to commit from.
     const commitName = this.core.options.commitName;
@@ -325,7 +330,15 @@ export class CrewSessions {
     if (this.core.disposed()) throw new Error("This computer is stopping.");
     spec.projectFilesSkipped = (files) => noteSkippedProjectFiles(this.core, task.id, files);
     beforeOpen?.(spec.model);
-    const session = await factory.open(spec);
+    const session = await factory.open(
+      crewmate.machineId === LOCAL_MACHINE_ID
+        ? await containedOpen(
+            this.core.options.environments,
+            spec,
+            containedFolders(this.core.options.paths, task.id),
+          )
+        : spec,
+    );
     if (spec.personalResources)
       await notePersonalRead(this.core, task.id, crewmate.machineId, !spec.noClaudePluginSkills);
     // Unopenable: the backend could not take the recorded conversation, or

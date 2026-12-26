@@ -1023,6 +1023,20 @@ export class TaskPlacement {
   }
 
   /**
+   * Where a starting task's commands run, once: a start tried again keeps the
+   * first answer, whatever its project says by then, since its folder and its
+   * container were made for that one.
+   */
+  settleRunsIn(id: string, runsIn: string | null): string | null {
+    return this.writer.write(() => {
+      const record = this.writer.mustGet(id);
+      if (record.worktreeDir || record.sessionFile) return record.runsIn ?? null;
+      this.writer.patch(id, { runsIn, updatedAt: this.writer.now() });
+      return runsIn;
+    })();
+  }
+
+  /**
    * A computer that runs work is being removed: each live task's own Runs
    * on that names it is forgotten, as each project's moves home
    * (docs/helper.md, "A task's own Runs on"). Answers their ids.

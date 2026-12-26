@@ -10178,6 +10178,8 @@
     <string name="settingsProjectsRowPersonal">buduje bezpośrednio w folderze</string>
     <string name="settingsProjectsRowRecommends">poleca opcje</string>
     <string name="settingsProjectsRowRuns">działa %1$s</string>
+    <string name="settingsProjectsRunsIn">Działa w</string>
+    <string name="settingsProjectsRunsInWorkingCopy">Kopia robocza</string>
     <string name="settingsProjectsSaveDetails">Zapisz szczegóły</string>
     <string name="settingsProjectsScope">Zakres</string>
     <string name="settingsProjectsScopeDescription">Jaka praca należy do tego projektu. Twój pierwszy oficer czyta ten opis, żeby wybrać, dokąd trafi nowa praca.</string>

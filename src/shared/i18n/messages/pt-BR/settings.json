@@ -2411,6 +2411,8 @@
   "settingsProjectsRowPersonal": "feito no local",
   "settingsProjectsRowRecommends": "recomenda padrões",
   "settingsProjectsRowRuns": "roda {where}",
+  "settingsProjectsRunsIn": "Roda dentro de",
+  "settingsProjectsRunsInWorkingCopy": "Cópia de trabalho",
   "settingsProjectsSaveDetails": "Salvar detalhes",
   "settingsProjectsScope": "Escopo",
   "settingsProjectsScopeDescription": "Que trabalho pertence a este projeto. Seu imediato lê isso para escolher para onde vai o trabalho novo.",

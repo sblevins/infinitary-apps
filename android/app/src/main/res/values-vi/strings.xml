@@ -9287,6 +9287,8 @@
     <string name="settingsProjectsRowPersonal">xây dựng tại chỗ</string>
     <string name="settingsProjectsRowRecommends">đề xuất mặc định</string>
     <string name="settingsProjectsRowRuns">chạy %1$s</string>
+    <string name="settingsProjectsRunsIn">Chạy trong</string>
+    <string name="settingsProjectsRunsInWorkingCopy">Bản sao làm việc</string>
     <string name="settingsProjectsSaveDetails">Lưu chi tiết</string>
     <string name="settingsProjectsScope">Phạm vi</string>
     <string name="settingsProjectsScopeDescription">Những loại công việc thuộc về dự án này. Thuyền phó đọc mục này để chọn nơi giao công việc mới.</string>

@@ -8393,6 +8393,8 @@
 "settingsProjectsRowPersonal" = "xây dựng tại chỗ";
 "settingsProjectsRowRecommends" = "đề xuất mặc định";
 "settingsProjectsRowRuns" = "chạy %1$@";
+"settingsProjectsRunsIn" = "Chạy trong";
+"settingsProjectsRunsInWorkingCopy" = "Bản sao làm việc";
 "settingsProjectsSaveDetails" = "Lưu chi tiết";
 "settingsProjectsScope" = "Phạm vi";
 "settingsProjectsScopeDescription" = "Những loại công việc thuộc về dự án này. Thuyền phó đọc mục này để chọn nơi giao công việc mới.";

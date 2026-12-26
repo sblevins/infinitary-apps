@@ -2462,6 +2462,8 @@
   "settingsProjectsRowPersonal": "собирается прямо в папке",
   "settingsProjectsRowRecommends": "рекомендует варианты",
   "settingsProjectsRowRuns": "работает {where}",
+  "settingsProjectsRunsIn": "Работает в",
+  "settingsProjectsRunsInWorkingCopy": "Рабочая копия",
   "settingsProjectsSaveDetails": "Сохранить подробности",
   "settingsProjectsScope": "Область",
   "settingsProjectsScopeDescription": "Какая работа относится к этому проекту. Ваш старпом читает это, чтобы решить, куда направить новую работу.",

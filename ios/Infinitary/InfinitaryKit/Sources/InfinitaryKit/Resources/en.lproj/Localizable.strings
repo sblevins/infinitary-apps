@@ -8393,6 +8393,8 @@
 "settingsProjectsRowPersonal" = "builds in place";
 "settingsProjectsRowRecommends" = "recommends defaults";
 "settingsProjectsRowRuns" = "runs %1$@";
+"settingsProjectsRunsIn" = "Runs in";
+"settingsProjectsRunsInWorkingCopy" = "Working copy";
 "settingsProjectsSaveDetails" = "Save details";
 "settingsProjectsScope" = "Scope";
 "settingsProjectsScopeDescription" = "What work belongs in this project. Your first mate reads it to choose where new work goes.";

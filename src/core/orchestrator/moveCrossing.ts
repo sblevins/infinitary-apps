@@ -563,6 +563,8 @@ export const NOT_ABOUT_A_STAY = {
   recoveryAt: "the task's recovery ladder, which a new conversation reads again",
   startNotice: "the words its start said",
   backlogSince: "whether it waits in the backlog, wherever it runs",
+  runsIn:
+    "what its commands run in, on whichever computer it is: a move opens a new container there",
 } as const satisfies Partial<Record<StayField, string>>;
 
 /** Fails the build when `T` names anything: each name is a record field with no row. */

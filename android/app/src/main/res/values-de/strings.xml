@@ -9584,6 +9584,8 @@
     <string name="settingsProjectsRowPersonal">baut direkt im Ordner</string>
     <string name="settingsProjectsRowRecommends">schlägt Standards vor</string>
     <string name="settingsProjectsRowRuns">läuft %1$s</string>
+    <string name="settingsProjectsRunsIn">Läuft in</string>
+    <string name="settingsProjectsRunsInWorkingCopy">Arbeitskopie</string>
     <string name="settingsProjectsSaveDetails">Angaben speichern</string>
     <string name="settingsProjectsScope">Umfang</string>
     <string name="settingsProjectsScopeDescription">Welche Arbeit in dieses Projekt gehört. Dein erster Offizier liest das, um zu entscheiden, wohin neue Arbeit kommt.</string>

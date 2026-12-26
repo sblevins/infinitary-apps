@@ -26,6 +26,7 @@ export function holdRoom(
   load: Pick<TaskLoad, "claim">,
   demand: LoadDemand,
 ): ContainerRoom {
+  // i18n-exempt: a shell command
   const holder = spawn("/bin/sh", ["-c", "read -r _"], {
     env: hostEnv(),
     detached: true,

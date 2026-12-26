@@ -47,6 +47,7 @@ export function startHomeBrowsers({
   emit: CoreEventSink;
   /** The audit stream's sender (docs/audit-stream.md). */
   audit?: HomeBrowserAudit;
+  environments: HomeBrowserOptions["environments"];
 }) {
   const browserDisabled = (taskId: string) => {
     const device = tasks.get(taskId)?.deviceId;
@@ -70,6 +71,7 @@ export function startHomeBrowsers({
     browserPolicyReported: (device: string) => saidPolicies.reportedInContact(device),
     legacyGrant: (task: string) => placed.legacyBrowserGrant(task),
     audit,
+    environments,
   };
   const browserData = createHomeBrowserStores(browserOptions);
   // Every window and phone hears the list whole, as a card's plain http links follow it.

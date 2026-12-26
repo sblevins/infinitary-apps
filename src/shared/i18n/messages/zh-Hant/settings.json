@@ -2309,6 +2309,8 @@
   "settingsProjectsRowPersonal": "就地建置",
   "settingsProjectsRowRecommends": "推薦預設",
   "settingsProjectsRowRuns": "{where}執行",
+  "settingsProjectsRunsIn": "執行環境",
+  "settingsProjectsRunsInWorkingCopy": "工作副本",
   "settingsProjectsSaveDetails": "儲存詳細資料",
   "settingsProjectsScope": "範圍",
   "settingsProjectsScopeDescription": "哪些工作屬於這個專案。你的大副會讀它來決定新工作要放在哪裡。",

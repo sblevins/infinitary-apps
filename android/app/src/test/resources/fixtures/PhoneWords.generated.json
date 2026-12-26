@@ -7934,6 +7934,8 @@
   {"said":{"m":"settingsProjectsRowPersonal"},"words":"builds in place"},
   {"said":{"m":"settingsProjectsRowRecommends"},"words":"recommends defaults"},
   {"said":{"m":"settingsProjectsRowRuns","a":{"where":"‹where›"}},"words":"runs ‹where›"},
+  {"said":{"m":"settingsProjectsRunsIn"},"words":"Runs in"},
+  {"said":{"m":"settingsProjectsRunsInWorkingCopy"},"words":"Working copy"},
   {"said":{"m":"settingsProjectsSaveDetails"},"words":"Save details"},
   {"said":{"m":"settingsProjectsScope"},"words":"Scope"},
   {"said":{"m":"settingsProjectsScopeDescription"},"words":"What work belongs in this project. Your first mate reads it to choose where new work goes."},

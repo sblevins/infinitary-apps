@@ -9881,6 +9881,8 @@
     <string name="settingsProjectsRowPersonal">construit sur place</string>
     <string name="settingsProjectsRowRecommends">propose les choix par défaut</string>
     <string name="settingsProjectsRowRuns">s’exécute %1$s</string>
+    <string name="settingsProjectsRunsIn">S’exécute dans</string>
+    <string name="settingsProjectsRunsInWorkingCopy">Copie de travail</string>
     <string name="settingsProjectsSaveDetails">Enregistrer les détails</string>
     <string name="settingsProjectsScope">Périmètre</string>
     <string name="settingsProjectsScopeDescription">Le travail qui relève de ce projet. Votre second le lit pour choisir où va le nouveau travail.</string>

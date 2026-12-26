@@ -9287,6 +9287,8 @@
     <string name="settingsProjectsRowPersonal">その場で作成</string>
     <string name="settingsProjectsRowRecommends">既定をおすすめ</string>
     <string name="settingsProjectsRowRuns">実行は%1$s</string>
+    <string name="settingsProjectsRunsIn">実行環境</string>
+    <string name="settingsProjectsRunsInWorkingCopy">作業コピー</string>
     <string name="settingsProjectsSaveDetails">詳細を保存</string>
     <string name="settingsProjectsScope">範囲</string>
     <string name="settingsProjectsScopeDescription">このプロジェクトに含める作業です。一等航海士はこれを読んで、新しい作業の行き先を選びます。</string>

@@ -29,6 +29,7 @@ import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
 import { homeDeviceServices, startHomeDevices } from "./devices/homeDevices";
 import { homeSourceOf, ownSourceLocation, starterBuild } from "./devices/sourceArchive";
+import { computerEnvironments } from "./environments/computerEnvironments";
 import { createEventSeam } from "./eventSeam";
 import type { CoreEventSink } from "./events";
 import { startHomeFeedback } from "./feedback/feedbackHost";
@@ -758,6 +759,14 @@ async function buildServices(
     recordUsage,
     broadcastEvent,
   });
+  // The containers of the tasks here whose project runs in one (docs/worker-environments.md).
+  const environments = computerEnvironments({
+    dataDir: paths.userData,
+    resourcesDir: host.app.packaged ? host.app.resourcesDir : host.app.appDir,
+    folderOf: (taskId) => join(paths.crewmatesDir, taskId),
+    load: loadLine,
+    log: (line) => console.warn(`[environments] ${line}`),
+  });
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
     host,
     paths,
@@ -771,6 +780,7 @@ async function buildServices(
     placed,
     emit,
     audit: org.telemetry,
+    environments,
   });
   browsersThere = browserData?.there;
   const taskCommands = await openTaskChannel({
@@ -826,6 +836,7 @@ async function buildServices(
     devices,
     homeName,
     runs: () => loadLine.snapshot().runs,
+    environments,
   });
   // Where the captain's input comes from, for a crewmate's card that needs
   // them at a named computer (docs/devices.md, "Where the captain is").
@@ -963,6 +974,7 @@ async function buildServices(
     leftBehind,
     loadLine,
     loadScheduler,
+    environments,
     files,
     availableModels,
     quota,
@@ -1107,6 +1119,12 @@ async function buildServices(
     },
   });
   sweepAtBoot({ supervisor, workspace, now: ticker.now, version: host.app.version });
+  void environments
+    .sweep((taskId) => {
+      const status = tasks.get(taskId)?.status;
+      return status === "open" || status === "active";
+    })
+    .catch((error: unknown) => console.warn("[environments] sweep failed:", error));
   // What a closed task left on disk goes on its owners' clocks (docs/task-retention.md).
   const keptFiles = startHomeTaskFiles(homeDevices, homeName, supervisor, jobs, {
     paths,
@@ -1568,7 +1586,11 @@ async function buildServices(
     },
     stopWorkPresentation: () => workPresentation.dispose(),
     stopStartReads: startReads.stop,
-    stopGitRoute: () => gitRoute.close(),
+    stopGitRoute: () => {
+      // Each container's relay carries to that endpoint, so it goes first.
+      environments.dispose();
+      return gitRoute.close();
+    },
     supervisor,
     tasks,
     taskProtocol,

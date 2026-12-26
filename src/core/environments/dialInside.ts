@@ -3,8 +3,8 @@ import type { Exec } from "../../../worker-environments/lib/client.ts";
 
 /**
  * A connection to a port on loopback inside a container, over the exec stream
- * of the helper that joins it (`RelayInside.dial`). Like a socket it emits `connect` once something there answered,
- * and `error` when nothing did.
+ * of the helper that joins it (`RelayInside.dial`). Like a socket it emits
+ * `connect` once something there answered, and `error` when nothing did.
  */
 export function dialInside(started: Promise<Exec>, port: number): Duplex {
   let end: (() => void) | undefined;
@@ -57,8 +57,13 @@ export function dialInside(started: Promise<Exec>, port: number): Duplex {
       output.on("end", () => {
         if (open) socket.push(null);
       });
-      void ended.then(() => {
-        if (!open) socket.destroy(new Error(`nothing answers on port ${port} inside`));
+      void ended.then(({ failure }) => {
+        if (open) return;
+        // A failure of the runtime itself says nothing of the port.
+        const refused = failure ? {} : { code: "ECONNREFUSED" };
+        // i18n-exempt: a refused connection's message, read by the browser's own code
+        const why = failure?.message ?? `nothing answers on port ${port} inside`;
+        socket.destroy(Object.assign(new Error(why), refused));
       });
     },
     (error: Error) => socket.destroy(error),

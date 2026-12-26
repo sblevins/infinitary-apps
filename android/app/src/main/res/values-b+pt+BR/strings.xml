@@ -9881,6 +9881,8 @@
     <string name="settingsProjectsRowPersonal">feito no local</string>
     <string name="settingsProjectsRowRecommends">recomenda padrões</string>
     <string name="settingsProjectsRowRuns">roda %1$s</string>
+    <string name="settingsProjectsRunsIn">Roda dentro de</string>
+    <string name="settingsProjectsRunsInWorkingCopy">Cópia de trabalho</string>
     <string name="settingsProjectsSaveDetails">Salvar detalhes</string>
     <string name="settingsProjectsScope">Escopo</string>
     <string name="settingsProjectsScopeDescription">Que trabalho pertence a este projeto. Seu imediato lê isso para escolher para onde vai o trabalho novo.</string>

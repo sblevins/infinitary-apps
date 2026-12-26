@@ -10178,6 +10178,8 @@
     <string name="settingsProjectsRowPersonal">sestavuje přímo ve složce</string>
     <string name="settingsProjectsRowRecommends">doporučuje výchozí volby</string>
     <string name="settingsProjectsRowRuns">běží %1$s</string>
+    <string name="settingsProjectsRunsIn">Běží v</string>
+    <string name="settingsProjectsRunsInWorkingCopy">Pracovní kopie</string>
     <string name="settingsProjectsSaveDetails">Uložit podrobnosti</string>
     <string name="settingsProjectsScope">Rozsah</string>
     <string name="settingsProjectsScopeDescription">Jaká práce patří do tohoto projektu. Váš první důstojník podle toho rozhoduje, kam zařadit novou práci.</string>

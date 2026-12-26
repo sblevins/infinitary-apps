@@ -10178,6 +10178,8 @@
     <string name="settingsProjectsRowPersonal">собирается прямо в папке</string>
     <string name="settingsProjectsRowRecommends">рекомендует варианты</string>
     <string name="settingsProjectsRowRuns">работает %1$s</string>
+    <string name="settingsProjectsRunsIn">Работает в</string>
+    <string name="settingsProjectsRunsInWorkingCopy">Рабочая копия</string>
     <string name="settingsProjectsSaveDetails">Сохранить подробности</string>
     <string name="settingsProjectsScope">Область</string>
     <string name="settingsProjectsScopeDescription">Какая работа относится к этому проекту. Ваш старпом читает это, чтобы решить, куда направить новую работу.</string>

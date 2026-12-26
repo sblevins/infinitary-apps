@@ -19,7 +19,12 @@ import { processRoots } from "../placed/processRoots";
 import { hostPlatform } from "../platform";
 import { asTaskProgram } from "../taskPrograms";
 import { atUtilityQos } from "../utilityQos";
-import { type AnswerProbe, type AnswerTarget, probeLoopback } from "./pageAnswers";
+import {
+  type AnswerProbe,
+  type AnswerTarget,
+  answerProbeOf,
+  type InsideLoopback,
+} from "./pageAnswers";
 
 /**
  * The command that starts a task's page, as its crewmate saved it with
@@ -79,6 +84,8 @@ export type PageStartsOptions = {
   probe?: AnswerProbe;
   /** Runs a task's commands in its container (`TaskShell.enter`); none for a task in a working copy. */
   enterOf?: (taskId: string) => string | undefined;
+  /** The loopback of a task's container, where its page answers. */
+  inside?: (taskId: string) => InsideLoopback | undefined;
   /** The system it runs on (tests); absent reads this computer's. */
   platform?: NodeJS.Platform;
 };
@@ -177,7 +184,7 @@ export class PageStarts {
       return Promise.resolve({ kind: "failed", exit: null, log });
     }
     const release = child.pid ? processRoots.add(child.pid, taskId, true) : () => undefined;
-    const probe = this.options.probe ?? probeLoopback;
+    const probe = answerProbeOf(this.options, taskId);
     const run: Running = {
       child,
       windows,

@@ -98,6 +98,7 @@ function environments(more: Partial<TaskEnvironmentsOptions> = {}): TaskEnvironm
     stateDir,
     scriptsDir: join(root, "scripts"),
     owner: "this-app",
+    folderOf: (taskId) => join(root, taskId),
     hostOf: () => {
       const driver = new ContainerDriver(computer.runtime("app"), computer.ledger());
       const exec = join(root, "scripts/drivers/container/exec.sh");
@@ -119,7 +120,7 @@ function task(taskId: string) {
   const cwd = join(taskFolder, "working copy");
   const temp = join(taskFolder, "it's temporary");
   for (const folder of [cwd, temp]) mkdirSync(folder, { recursive: true });
-  return { taskId, runtime: RUNTIME, taskFolder, cwd, folders: [temp] };
+  return { taskId, runtime: RUNTIME, cwd, folders: [temp] };
 }
 
 async function run(
@@ -229,7 +230,7 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
     });
     const kept = [...computer.containers.keys()].filter((name) => name !== gone);
 
-    await here.close("t1", mine.taskFolder);
+    await here.close("t1");
 
     expect([...computer.containers.keys()]).toEqual(kept);
     expect(here.enterOf("t1")).toBeUndefined();
@@ -295,7 +296,7 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
     await run(enter, "true", one.cwd);
     expect(claims).toHaveLength(1);
     expect([...computer.containers.values()][0]?.image).toBe("mcr.example.com/base:1");
-    await here.close("t1", one.taskFolder);
+    await here.close("t1");
     await expect.poll(holder).toBeUndefined();
   });
 
@@ -310,7 +311,7 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
       }),
     });
     const opening = expect(here.open(one)).rejects.toThrow();
-    await here.close("t1", one.taskFolder);
+    await here.close("t1");
     await opening;
     expect(computer.events).toEqual([]);
   });

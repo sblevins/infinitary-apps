@@ -8393,6 +8393,8 @@
 "settingsProjectsRowPersonal" = "construido en el lugar";
 "settingsProjectsRowRecommends" = "recomienda por defecto";
 "settingsProjectsRowRuns" = "se ejecuta %1$@";
+"settingsProjectsRunsIn" = "Se ejecuta dentro de";
+"settingsProjectsRunsInWorkingCopy" = "Copia de trabajo";
 "settingsProjectsSaveDetails" = "Guardar detalles";
 "settingsProjectsScope" = "Alcance";
 "settingsProjectsScopeDescription" = "Qué trabajo pertenece a este proyecto. Tu primer oficial lo lee para elegir adónde va el trabajo nuevo.";

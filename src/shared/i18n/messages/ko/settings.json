@@ -2303,6 +2303,8 @@
   "settingsProjectsRowPersonal": "그 자리에서 만듦",
   "settingsProjectsRowRecommends": "기본값 추천",
   "settingsProjectsRowRuns": "{where} 실행",
+  "settingsProjectsRunsIn": "실행 환경",
+  "settingsProjectsRunsInWorkingCopy": "작업 사본",
   "settingsProjectsSaveDetails": "세부 정보 저장",
   "settingsProjectsScope": "범위",
   "settingsProjectsScopeDescription": "이 프로젝트에 속하는 작업이에요. 일등항해사는 이것을 읽고 새 작업을 어디에 둘지 정해요.",

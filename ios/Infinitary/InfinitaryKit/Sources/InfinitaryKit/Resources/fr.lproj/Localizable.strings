@@ -8393,6 +8393,8 @@
 "settingsProjectsRowPersonal" = "construit sur place";
 "settingsProjectsRowRecommends" = "propose les choix par défaut";
 "settingsProjectsRowRuns" = "s’exécute %1$@";
+"settingsProjectsRunsIn" = "S’exécute dans";
+"settingsProjectsRunsInWorkingCopy" = "Copie de travail";
 "settingsProjectsSaveDetails" = "Enregistrer les détails";
 "settingsProjectsScope" = "Périmètre";
 "settingsProjectsScopeDescription" = "Le travail qui relève de ce projet. Votre second le lit pour choisir où va le nouveau travail.";

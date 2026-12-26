@@ -88,6 +88,8 @@ export type StartHelperOptions = {
    * protected run may never name (docs/secrets.md, "The crew's pre-check").
    */
   commandFolders?: string[];
+  /** The folder the app's own shipped scripts are in; absent, no task here runs in a container. */
+  resourcesDir?: string;
   /**
    * This Mac's saved passwords, where Claude Code keeps its login: a Claude
    * sign-in looks there for the login already here, and its allowance is

@@ -9287,6 +9287,8 @@
     <string name="settingsProjectsRowPersonal">그 자리에서 만듦</string>
     <string name="settingsProjectsRowRecommends">기본값 추천</string>
     <string name="settingsProjectsRowRuns">%1$s 실행</string>
+    <string name="settingsProjectsRunsIn">실행 환경</string>
+    <string name="settingsProjectsRunsInWorkingCopy">작업 사본</string>
     <string name="settingsProjectsSaveDetails">세부 정보 저장</string>
     <string name="settingsProjectsScope">범위</string>
     <string name="settingsProjectsScopeDescription">이 프로젝트에 속하는 작업이에요. 일등항해사는 이것을 읽고 새 작업을 어디에 둘지 정해요.</string>

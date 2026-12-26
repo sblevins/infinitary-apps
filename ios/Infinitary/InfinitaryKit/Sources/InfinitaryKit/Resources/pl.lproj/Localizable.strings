@@ -8393,6 +8393,8 @@
 "settingsProjectsRowPersonal" = "buduje bezpośrednio w folderze";
 "settingsProjectsRowRecommends" = "poleca opcje";
 "settingsProjectsRowRuns" = "działa %1$@";
+"settingsProjectsRunsIn" = "Działa w";
+"settingsProjectsRunsInWorkingCopy" = "Kopia robocza";
 "settingsProjectsSaveDetails" = "Zapisz szczegóły";
 "settingsProjectsScope" = "Zakres";
 "settingsProjectsScopeDescription" = "Jaka praca należy do tego projektu. Twój pierwszy oficer czyta ten opis, żeby wybrać, dokąd trafi nowa praca.";

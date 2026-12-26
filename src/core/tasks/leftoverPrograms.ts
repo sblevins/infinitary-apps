@@ -284,6 +284,11 @@ export function ownedByOtherTask(
   };
 }
 
+/** The containers of a computer's tasks (`TaskEnvironments`), as a close reads them. */
+export type ClosingEnvironments = {
+  closing(taskId: string): Promise<LeftoverSweep["environment"]>;
+};
+
 /** What a computer that runs work keeps of its tasks that the sweep reads (`PlacedTasks`). */
 export type PlacedTasksPart = {
   folders(task: string): { root: string; work: string; temp: string };
@@ -299,7 +304,15 @@ export type PlacedTasksPart = {
  */
 export function placedLeftovers(
   tasks: PlacedTasksPart,
-  timing: { stopTimeMs?: number; graceMs?: number; pauses?: DiskPauses } = {},
+  {
+    environments,
+    ...timing
+  }: {
+    stopTimeMs?: number;
+    graceMs?: number;
+    pauses?: DiskPauses;
+    environments?: ClosingEnvironments;
+  } = {},
 ): (
   task: string,
   close: {
@@ -308,10 +321,12 @@ export function placedLeftovers(
     keeps?: "keep" | "remove";
   },
 ) => Promise<LeftoversReport> {
-  return (task, { carriedTo, startedAt, keeps }) => {
+  return async (task, { carriedTo, startedAt, keeps }) => {
     const folders = tasks.folders(task);
+    const environment = await environments?.closing(task);
     return sweepLeftovers({
       taskFolder: folders.root,
+      ...(environment ? { environment } : {}),
       ...(timing.pauses
         ? { endDiskPauses: () => timing.pauses?.end(task, timing.graceMs) ?? Promise.resolve([]) }
         : {}),
@@ -376,6 +391,7 @@ export type LeftoverProgramsOptions = {
    */
   removeKept?: (job: KeptJob, say: (text: string) => void) => Promise<{ removed: boolean }>;
   pauses?: DiskPauses;
+  environments?: ClosingEnvironments;
   tasks: TasksPart;
   stopTimeMs?: number;
   graceMs?: number;
@@ -501,8 +517,13 @@ export class LeftoverPrograms {
             : []),
           join(taskFolder, TEMP_DIR_NAME),
         ];
+    // One on another computer has its container there.
+    const environment = record.deviceId
+      ? undefined
+      : await this.options.environments?.closing(taskId);
     const report = await sweepLeftovers({
       taskFolder,
+      ...(environment ? { environment } : {}),
       ...(this.options.pauses
         ? {
             endDiskPauses: () =>
@@ -625,11 +646,13 @@ export function leftoverProgramsAt(
   keptJobs: KeptJobs,
   tasks: LeftoverProgramsOptions["tasks"],
   removeKept: NonNullable<LeftoverProgramsOptions["removeKept"]>,
+  environments: ClosingEnvironments,
 ): LeftoverPrograms {
   return new LeftoverPrograms({
     crewmatesDir,
     keptJobs,
     removeKept,
+    environments,
     pauses: diskPausesAt(dirname(crewmatesDir)),
     tasks,
     log: (line) => console.warn(`[leftovers] ${line}`),

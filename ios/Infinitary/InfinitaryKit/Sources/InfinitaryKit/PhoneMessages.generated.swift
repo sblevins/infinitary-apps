@@ -8695,6 +8695,8 @@ public enum PhoneMessages {
     public static func `settingsProjectsRowPersonal`() -> String { PhoneWords.format("settingsProjectsRowPersonal", []) }
     public static func `settingsProjectsRowRecommends`() -> String { PhoneWords.format("settingsProjectsRowRecommends", []) }
     public static func `settingsProjectsRowRuns`(`where`: String) -> String { PhoneWords.format("settingsProjectsRowRuns", [`where`]) }
+    public static func `settingsProjectsRunsIn`() -> String { PhoneWords.format("settingsProjectsRunsIn", []) }
+    public static func `settingsProjectsRunsInWorkingCopy`() -> String { PhoneWords.format("settingsProjectsRunsInWorkingCopy", []) }
     public static func `settingsProjectsSaveDetails`() -> String { PhoneWords.format("settingsProjectsSaveDetails", []) }
     public static func `settingsProjectsScope`() -> String { PhoneWords.format("settingsProjectsScope", []) }
     public static func `settingsProjectsScopeDescription`() -> String { PhoneWords.format("settingsProjectsScopeDescription", []) }
@@ -19552,6 +19554,8 @@ extension PhoneWords {
         "settingsProjectsRowPersonal": [],
         "settingsProjectsRowRecommends": [],
         "settingsProjectsRowRuns": ["where"],
+        "settingsProjectsRunsIn": [],
+        "settingsProjectsRunsInWorkingCopy": [],
         "settingsProjectsSaveDetails": [],
         "settingsProjectsScope": [],
         "settingsProjectsScopeDescription": [],

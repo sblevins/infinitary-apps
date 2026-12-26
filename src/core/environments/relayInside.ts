@@ -5,6 +5,7 @@ import { join } from "node:path";
 export const RELAY_MISSING = 3;
 
 /** Perl first: Debian's smallest image has it, and only BusyBox's nc can hand a connection to a program. */
+// i18n-exempt: a shell script
 const RELAY = `if command -v perl >/dev/null 2>&1; then exec perl -e "$1" "$3" "$4"; fi
 if nc --help 2>&1 | grep -q BusyBox; then exec sh -c "$2" relay "$3" "$4"; fi
 exit ${RELAY_MISSING}`;

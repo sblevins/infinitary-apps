@@ -8393,6 +8393,8 @@
 "settingsProjectsRowPersonal" = "يُبنى في مكانه";
 "settingsProjectsRowRecommends" = "يقترح الافتراضيات";
 "settingsProjectsRowRuns" = "يعمل %1$@";
+"settingsProjectsRunsIn" = "تعمل داخل";
+"settingsProjectsRunsInWorkingCopy" = "نسخة عمل";
 "settingsProjectsSaveDetails" = "حفظ التفاصيل";
 "settingsProjectsScope" = "النطاق";
 "settingsProjectsScopeDescription" = "ما العمل الذي ينتمي إلى هذا المشروع. يقرؤه نائب القبطان ليختار أين يذهب العمل الجديد.";

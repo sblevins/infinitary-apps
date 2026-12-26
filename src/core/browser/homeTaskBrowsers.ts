@@ -6,6 +6,7 @@ import { browserRuleValues, type ManagedPolicy } from "@shared/managedPolicy";
 import { canOpenAgain } from "@shared/taskBrowser";
 import { AxiChannel } from "../axi/channel";
 import type { DevicePairing } from "../devices/pairing";
+import type { TaskEnvironments } from "../environments/taskEnvironments";
 import type { HostCapabilities } from "../host";
 import type { JobManager } from "../jobs/jobManager";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
@@ -59,6 +60,8 @@ type HomeBrowserOptions = {
    */
   audit?: HomeBrowserAudit;
   stores?: HomeBrowsers;
+  /** The containers of this computer's tasks, where their pages are served. */
+  environments?: Pick<TaskEnvironments, "enterOf" | "loopback">;
 };
 
 export function startTaskBrowsers(options: HomeBrowserOptions): HomeBrowsers | undefined {
@@ -114,7 +117,12 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     // A stopped page is kept in its task's folder, so a restart can open it again.
     kept: keptPagesIn((taskId) => join(paths.crewmatesDir, taskId)),
     // A page's saved start, beside it, run when nothing answers there.
-    starts: new PageStarts({ folderOf: (taskId) => join(paths.crewmatesDir, taskId) }),
+    starts: new PageStarts({
+      folderOf: (taskId) => join(paths.crewmatesDir, taskId),
+      enterOf: (taskId) => options.environments?.enterOf(taskId),
+      inside: (taskId) => options.environments?.loopback(taskId),
+    }),
+    inside: (taskId) => options.environments?.loopback(taskId),
     // The signed-in sites this Mac keeps (docs/task-browser.md, "Signed-in sites").
     signIns: webSignIns,
     privateSites: () => privateSites.list(),

@@ -2462,6 +2462,8 @@
   "settingsProjectsRowPersonal": "sestavuje přímo ve složce",
   "settingsProjectsRowRecommends": "doporučuje výchozí volby",
   "settingsProjectsRowRuns": "běží {where}",
+  "settingsProjectsRunsIn": "Běží v",
+  "settingsProjectsRunsInWorkingCopy": "Pracovní kopie",
   "settingsProjectsSaveDetails": "Uložit podrobnosti",
   "settingsProjectsScope": "Rozsah",
   "settingsProjectsScopeDescription": "Jaká práce patří do tohoto projektu. Váš první důstojník podle toho rozhoduje, kam zařadit novou práci.",

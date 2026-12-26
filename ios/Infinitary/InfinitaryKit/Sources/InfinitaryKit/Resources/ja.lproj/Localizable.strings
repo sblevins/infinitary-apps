@@ -8393,6 +8393,8 @@
 "settingsProjectsRowPersonal" = "その場で作成";
 "settingsProjectsRowRecommends" = "既定をおすすめ";
 "settingsProjectsRowRuns" = "実行は%1$@";
+"settingsProjectsRunsIn" = "実行環境";
+"settingsProjectsRunsInWorkingCopy" = "作業コピー";
 "settingsProjectsSaveDetails" = "詳細を保存";
 "settingsProjectsScope" = "範囲";
 "settingsProjectsScopeDescription" = "このプロジェクトに含める作業です。一等航海士はこれを読んで、新しい作業の行き先を選びます。";

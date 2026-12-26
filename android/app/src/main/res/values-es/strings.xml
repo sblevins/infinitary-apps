@@ -9881,6 +9881,8 @@
     <string name="settingsProjectsRowPersonal">construido en el lugar</string>
     <string name="settingsProjectsRowRecommends">recomienda por defecto</string>
     <string name="settingsProjectsRowRuns">se ejecuta %1$s</string>
+    <string name="settingsProjectsRunsIn">Se ejecuta dentro de</string>
+    <string name="settingsProjectsRunsInWorkingCopy">Copia de trabajo</string>
     <string name="settingsProjectsSaveDetails">Guardar detalles</string>
     <string name="settingsProjectsScope">Alcance</string>
     <string name="settingsProjectsScopeDescription">Qué trabajo pertenece a este proyecto. Tu primer oficial lo lee para elegir adónde va el trabajo nuevo.</string>

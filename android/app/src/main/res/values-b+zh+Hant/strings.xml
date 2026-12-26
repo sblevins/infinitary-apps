@@ -9287,6 +9287,8 @@
     <string name="settingsProjectsRowPersonal">就地建置</string>
     <string name="settingsProjectsRowRecommends">推薦預設</string>
     <string name="settingsProjectsRowRuns">%1$s執行</string>
+    <string name="settingsProjectsRunsIn">執行環境</string>
+    <string name="settingsProjectsRunsInWorkingCopy">工作副本</string>
     <string name="settingsProjectsSaveDetails">儲存詳細資料</string>
     <string name="settingsProjectsScope">範圍</string>
     <string name="settingsProjectsScopeDescription">哪些工作屬於這個專案。你的大副會讀它來決定新工作要放在哪裡。</string>

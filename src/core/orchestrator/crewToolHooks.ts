@@ -450,7 +450,9 @@ export class CrewToolHooks {
       share,
     } = this.core.options;
     const browsers = this.core.options.browserDisabled?.(task.id) ? undefined : availableBrowsers;
-    const hasLoad = load?.available(machine) === true;
+    // A container is counted in the line once, as it starts, and no command in it waits there.
+    const hasLoad =
+      load?.available(machine) === true && !this.core.options.tasks.get(task.id)?.runsIn;
     // The command stays for cancel; its words on declaring a run come only with the line on.
     const schedulerOff = hasLoad && load?.scheduled?.(machine) === false;
     if (machine !== LOCAL_MACHINE_ID) {

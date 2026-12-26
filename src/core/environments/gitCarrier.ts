@@ -26,6 +26,7 @@ export function gitCarrier(route: { port: number; keyFile: string }): {
           port: route.port,
           method: incoming.method,
           path: incoming.url,
+          // i18n-exempt: an HTTP header
           headers: { ...incoming.headers, authorization: `Basic ${basic}` },
         },
         (answer) => {

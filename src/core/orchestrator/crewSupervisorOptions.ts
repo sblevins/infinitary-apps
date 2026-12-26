@@ -993,6 +993,8 @@ export type CrewSupervisorOptions = {
      */
     scheduled?: (machine: string) => boolean;
   };
+  /** This computer's task containers; absent, a task whose commands run in one is refused here. */
+  environments?: Pick<import("../environments/taskEnvironments").TaskEnvironments, "open">;
   /**
    * The task channel (docs/axi-commands.md): a task granted its browser gets
    * `infinitary-browser-axi` in its shell. Absent, no crewmate has a browser.

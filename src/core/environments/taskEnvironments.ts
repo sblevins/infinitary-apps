@@ -15,6 +15,7 @@ import {
 } from "../../../worker-environments/drivers/container/driver.ts";
 import { carryServices } from "../../../worker-environments/lib/carry.ts";
 import { type Environment, EnvironmentError } from "../../../worker-environments/lib/protocol.ts";
+import type { AnswerReading, InsideLoopback } from "../browser/pageAnswers";
 import { environmentGitRoute, hostPath } from "../hostEnv";
 import type { TaskLoad } from "../placed/loadLine";
 import { hostPlatform } from "../platform";
@@ -35,6 +36,8 @@ const KEPT_FILE = "environment.json";
 const FACT_MS = 10_000;
 const RELAY_READY_MS = 15_000;
 const RELAY_AGAIN_MS = 1_000;
+/** As long as the same question of this computer's own loopback, and the start of the program that asks it. */
+const PROBE_MS = 5_000;
 
 /** What crosses into a command's variables, when the caller has it. Never a key, a sign-in or a path. */
 const CROSSES = [
@@ -66,6 +69,8 @@ export type TaskEnvironmentsOptions = {
   scriptsDir: string;
   /** This app profile, so that two of them on one computer never touch each other's containers. */
   owner: string;
+  /** A task's own folder on this computer. Nothing directly in it is shared. */
+  folderOf: (taskId: string) => string;
   /** The computer's line of heavy runs, which counts each container once; none where it has no line. */
   load?: (taskId: string) => Pick<TaskLoad, "claim"> | undefined;
   log?: (line: string) => void;
@@ -76,8 +81,6 @@ export type TaskEnvironmentsOptions = {
 export type OpenTask = {
   taskId: string;
   runtime: ContainerRuntime;
-  /** The task's own folder on this computer. Nothing directly in it is shared. */
-  taskFolder: string;
   /** Its clone, where every command starts. */
   cwd: string;
   /** The task's folders beside the clone, each shared at its own path. */
@@ -104,6 +107,7 @@ export class TaskEnvironments {
   readonly #live = new Map<string, Live>();
   readonly #rooms = new Map<string, ContainerRoom>();
   readonly #closing = new Set<string>();
+  readonly #probes = new Map<string, Promise<AnswerReading>>();
   /** One open or close at a time for each task, so that a close never leaves what an open was making. */
   readonly #turns = new Map<string, Promise<unknown>>();
 
@@ -201,7 +205,7 @@ export class TaskEnvironments {
     if (!route) throw new Error(WORDS.noGitRoute);
     this.#letGo(task.taskId);
     const host = this.#host(task.runtime);
-    const file = join(task.taskFolder, KEPT_FILE);
+    const file = this.#keptFile(task.taskId);
     let kept = await readKept(file);
     let environment = kept?.runtime === task.runtime ? await found(host, kept) : undefined;
     if (kept && environment) {
@@ -231,6 +235,10 @@ export class TaskEnvironments {
     const live = { runtime: task.runtime, enter, size: environment.size, host, id, stopRelay };
     this.#live.set(task.taskId, live);
     return { runtime: live.runtime, enter, size: live.size };
+  }
+
+  #keptFile(taskId: string): string {
+    return join(this.#options.folderOf(taskId), KEPT_FILE);
   }
 
   #enterPath(taskId: string): string {
@@ -275,6 +283,7 @@ export class TaskEnvironments {
         running = child;
         if (stopped) child.kill("SIGTERM");
         child.stderr?.setEncoding("utf8").on("data", (text: string) => {
+          // i18n-exempt: a log line
           this.#options.log?.(`git relay: ${text.trim()}`);
         });
         if (child.stdout && child.stdin)
@@ -290,6 +299,7 @@ export class TaskEnvironments {
       }
     };
     const holding = hold().catch((error: unknown) => {
+      // i18n-exempt: a log line
       this.#options.log?.(`git relay: ${error instanceof Error ? error.message : String(error)}`);
     });
     const stop = () => {
@@ -312,24 +322,19 @@ export class TaskEnvironments {
     );
   }
 
-  /** Whether this task's commands run in a container here now. */
-  holds(taskId: string): boolean {
-    return this.#live.has(taskId);
-  }
-
   /**
    * What a task's close does with its container, or nothing for a task in a
    * working copy. It reads the task's own record, so one whose conversation
    * was never opened since a restart is closed the same way.
    */
-  async closing(taskId: string, taskFolder: string): Promise<LeftoverSweep["environment"]> {
-    const kept = await readKept(join(taskFolder, KEPT_FILE));
+  async closing(taskId: string): Promise<LeftoverSweep["environment"]> {
+    const kept = await readKept(this.#keptFile(taskId));
     if (!kept) return undefined;
     const enter = this.#enterPath(taskId);
     return {
       name: RUNTIME_NAMES[kept.runtime],
       ...(existsSync(enter) ? { enter } : {}),
-      close: () => this.close(taskId, taskFolder),
+      close: () => this.close(taskId),
     };
   }
 
@@ -338,11 +343,29 @@ export class TaskEnvironments {
     return this.#live.get(taskId)?.enter;
   }
 
-  /** A connection to a port on loopback inside the task's container. */
-  dial(taskId: string, port: number): Duplex {
-    const live = this.#live.get(taskId);
-    if (!live) throw new Error(WORDS.gone);
-    return this.#dial(live.host, live.id, port);
+  /**
+   * The loopback the task's browser reaches in place of this computer's, or
+   * nothing for a task in a working copy. A container that is not open now
+   * answers nothing, and is never replaced by whatever listens on that port
+   * here, so this reads the task's own record and not only what is open.
+   */
+  loopback(taskId: string): InsideLoopback | undefined {
+    if (!this.#live.has(taskId) && !existsSync(this.#keptFile(taskId))) return undefined;
+    const connect = (port: number): Duplex => {
+      const live = this.#live.get(taskId);
+      return live ? this.#dial(live.host, live.id, port) : nothingThere();
+    };
+    return {
+      connect,
+      // A wait for a page asks several times a second, and each ask starts a program inside.
+      probe: (_host, port) => {
+        const key = `${taskId}:${port}`;
+        const asked = this.#probes.get(key) ?? reads(connect(port));
+        this.#probes.set(key, asked);
+        void asked.then(() => this.#probes.delete(key));
+        return asked;
+      },
+    };
   }
 
   #dial(host: DriverHost, id: string, port: number): Duplex {
@@ -365,14 +388,14 @@ export class TaskEnvironments {
    * cleanup. A runtime that does not answer throws, and the record stays for
    * a later close.
    */
-  close(taskId: string, taskFolder: string): Promise<void> {
+  close(taskId: string): Promise<void> {
     // An open still waiting for room would otherwise hold this close's turn.
     this.#closing.add(taskId);
     this.#rooms.get(taskId)?.free();
     return this.#inTurn(taskId, async () => {
       this.#closing.delete(taskId);
       this.#letGo(taskId);
-      const file = join(taskFolder, KEPT_FILE);
+      const file = this.#keptFile(taskId);
       const kept = await readKept(file);
       if (!kept) return;
       await this.#host(kept.runtime).destroy(kept.id);
@@ -418,6 +441,27 @@ export function answersInside(connection: Duplex): Promise<boolean> {
     connection.once("error", () => resolve(false));
     connection.once("close", () => resolve(false));
   });
+}
+
+/** What a connection's own end says of the port it was for; it is closed either way. */
+function reads(connection: Duplex): Promise<AnswerReading> {
+  return new Promise((resolve) => {
+    const late = setTimeout(() => done("unknown"), PROBE_MS);
+    const done = (reading: AnswerReading) => {
+      clearTimeout(late);
+      resolve(reading);
+      connection.destroy();
+    };
+    connection.once("connect", () => done("answered"));
+    connection.once("error", (error: NodeJS.ErrnoException) =>
+      done(error.code === "ECONNREFUSED" ? "refused" : "unknown"),
+    );
+  });
+}
+
+function nothingThere(): Duplex {
+  const none = new Duplex({ read() {}, write: (_chunk, _encoding, done) => done() });
+  return none.destroy(new Error(WORDS.gone));
 }
 
 function onSearchPath(program: string): boolean {
@@ -471,6 +515,7 @@ function enterScript(of: {
   id: string;
   parameters: readonly string[];
 }): string {
+  // i18n-exempt: a shell script
   const inside = [
     // A folder that is not shared is not there; the command then starts in the clone.
     'cd -- "$1" 2>/dev/null',

@@ -10772,6 +10772,8 @@
     <string name="settingsProjectsRowPersonal">يُبنى في مكانه</string>
     <string name="settingsProjectsRowRecommends">يقترح الافتراضيات</string>
     <string name="settingsProjectsRowRuns">يعمل %1$s</string>
+    <string name="settingsProjectsRunsIn">تعمل داخل</string>
+    <string name="settingsProjectsRunsInWorkingCopy">نسخة عمل</string>
     <string name="settingsProjectsSaveDetails">حفظ التفاصيل</string>
     <string name="settingsProjectsScope">النطاق</string>
     <string name="settingsProjectsScopeDescription">ما العمل الذي ينتمي إلى هذا المشروع. يقرؤه نائب القبطان ليختار أين يذهب العمل الجديد.</string>

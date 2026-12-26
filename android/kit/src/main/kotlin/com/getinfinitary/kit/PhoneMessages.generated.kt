@@ -8695,6 +8695,8 @@ object PhoneMessages {
     fun `settingsProjectsRowPersonal`(): String = PhoneWords.format("settingsProjectsRowPersonal", listOf())
     fun `settingsProjectsRowRecommends`(): String = PhoneWords.format("settingsProjectsRowRecommends", listOf())
     fun `settingsProjectsRowRuns`(`where`: String): String = PhoneWords.format("settingsProjectsRowRuns", listOf(`where`))
+    fun `settingsProjectsRunsIn`(): String = PhoneWords.format("settingsProjectsRunsIn", listOf())
+    fun `settingsProjectsRunsInWorkingCopy`(): String = PhoneWords.format("settingsProjectsRunsInWorkingCopy", listOf())
     fun `settingsProjectsSaveDetails`(): String = PhoneWords.format("settingsProjectsSaveDetails", listOf())
     fun `settingsProjectsScope`(): String = PhoneWords.format("settingsProjectsScope", listOf())
     fun `settingsProjectsScopeDescription`(): String = PhoneWords.format("settingsProjectsScopeDescription", listOf())
