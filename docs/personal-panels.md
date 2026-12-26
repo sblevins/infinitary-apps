@@ -728,6 +728,8 @@ the repository link opens the listed commit's folder,
 and Report opens the issue form with the item and version filled in (`listingReportPage`,
 `src/shared/releaseTracking.ts`).
 
+The iPhone, iPad and Android apps have the same page without an item's details, and no Update or Remove (`docs/ios.md`, "Community").
+
 ### What is checked across cases
 
 Two rules are checked across cases against the real installer, and the order of what is found against the real search.

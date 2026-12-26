@@ -857,7 +857,7 @@ An iPad on its side moves the box to the top of the stage column beside the side
 The placement is held only while the app runs, never saved or sent to the computer.
 Settings is this phone's own sheet, `PhoneSettingsSheet`, which shows one of two sides at a time under a switch at its top (INF-14041, the captain's approved plan): **First mate**, the computer's settings, and **This phone** (**This iPad** on a tablet), this device's own.
 The switch, like every segmented choice on the phone (the tab strip, the wide layout's sidebar, the Conversation's Show and the pills on Settings' pages), is Apple's segmented control drawn through UIKit (`PhoneSegmentedControl`), never SwiftUI's segmented Picker, which reports a press a moment after the finger lifts: a redraw anywhere in the window in that moment, such as a computer's cards arriving behind Settings, makes the Picker report the choice already shown, and the press is lost (INF-15275, INF-16280).
-First mate opens first: the computer's row (`PhoneComputerPage`, "Several computers"), then Projects, Intelligence, Runbooks, Usage, Automation and Integrations, the desktop's names in the desktop's order.
+First mate opens first: the computer's row (`PhoneComputerPage`, "Several computers"), then Projects, Intelligence, Runbooks, Usage, Automation, Integrations and Community, the desktop's names in the desktop's order.
 This phone holds Notifications, Appearance, Secrets approvals and About.
 The left and right arrows move between the sides, mirrored in a right-to-left language, and put the ring on the side's first row.
 The names, the sheet's own Settings title and Back are the catalog's messages, never words typed into the sheet (`docs/i18n.md`, "On the phone").
@@ -870,7 +870,7 @@ Each row has its name, one current-state line and a chevron, with no icon save t
 The computer's row says its reach and, while the phone keeps other computers, how many (`phoneSettingsMoreComputers`); Notifications says On or Off, and Secrets approvals On, Off, Confirm on the computer or Set up approvals again.
 The computer's page holds, under its computers, what this phone can do there and that the conversation stays on the computer, then Infinitary on the computer with its update, then Tailscale in this app.
 Appearance holds Theme, Text size, Language, Swipe to decide, Group crew animation and, on a device that folds, Split at the fold, each this device's own; Integrations holds Google on the computer it controls (below); Secrets approvals holds the existing Approves secret uses switch while the computer offers it.
-Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages ("Settings pages in the computer's words", below).
+Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages ("Settings pages in the computer's words", below), and Community is the shared list and the project's links ("Community", below).
 Back goes one page back, from a page under a section to that section and from a section to the list on that section's side, Command-[ presses Back, Done closes from any page, and Command-Comma opens the list.
 The sheet keeps its own Command-Comma, since the bar's behind it does not answer while the sheet shows.
 A request that reaches Settings while it shows or slides in, such as a held Command-Comma's repeat, moves the open sheet to the list, the asked page or Your computer in place (`PhoneSettingsRequest`), since a new sheet would slide the open one away first and a tap made during that slide is lost.
@@ -1817,6 +1817,21 @@ Writing a runbook and opening its folder stay on the computer.
 
 Every row and control on these pages is a keyboard stop (`PhoneStopsPage`): the up and down arrows and Tab walk them and keep the one under the ring in view, Return or Space presses it, the left and right arrows step a choice, and Esc or Command-[ goes back one page.
 `tests/phone-settings-pages.test.ts` builds every page from a stand-in computer's answers, read as a paired phone reads them, with the committed script; `phonePages.test.ts` owns the grouping by computer; and the settings-pages part of the phone check drives the pages on a home that holds accounts, rules, usage, projects and runbooks (`tests/helpers/phoneSettings.ts`).
+
+## Community
+
+Community is the last row under First mate: the runbooks and panels people share, then GitHub, Discord and X (`docs/personal-panels.md`, "In Community").
+Its rows and words come from the same script as the pages above (`communityPage`, `phonePages.ts`), which reads them from the computer's own word owner, `communityWords.ts`.
+The page answers each part whole and on its own: one section for each kind, a notice and the links, so a view may place them anywhere (`PhoneSharedSection`, `PhoneCommunityLinks`).
+`PhoneCommunity` (the kit) holds it: it asks for the list only once the page opens, since that ask reaches the public list on GitHub from the computer, and reads the computer's kept copy again when what it holds changes.
+A row says the item's name, author, version and one line, with Add, or Added, or that the organization blocks it.
+Add sends `inf:settings:listings:add`, and the computer raises the consent card every add raises; Settings closes on that card on Home, unless the person left the page first.
+An add the computer refuses says why on its row.
+An item's files, licence, repository and report stay in a computer's window, and so do Update and Remove for a panel the person added, since the phone's Settings has no Panels page; the first mate does both when asked.
+A computer older than `community-lists` in its welcome is asked for neither the list nor an add, and the page says to update it.
+Out of reach the rows last read stay under a line that says why nothing can be added, and a phone the computer lets only read shows them with Add off; neither sends an add (`PhoneCommunityTests`).
+The links are fixed addresses the phone opens in its own browser, so they need no computer and show on the sample too.
+The GitHub row reads the star (`inf:star:get`) and a press there records nothing, as What's new's ask on a phone records nothing (`docs/release-notes.md`, "The star ask").
 
 ## Installing on a phone
 
