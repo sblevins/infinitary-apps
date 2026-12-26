@@ -1722,7 +1722,8 @@ describe("the Crewmate tab's transcript", () => {
       ]),
     );
     const { lines } = transcripts.of(task(), [], false);
-    expect(lines.filter((line) => line.kind !== "sent")).toMatchObject([
+    expect(lines).toMatchObject([
+      { kind: "brief" },
       {
         kind: "plan",
         text: "Fixing it's sort",
