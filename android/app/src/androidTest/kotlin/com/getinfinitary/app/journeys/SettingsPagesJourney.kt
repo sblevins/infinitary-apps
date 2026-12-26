@@ -30,7 +30,8 @@ import java.util.regex.Pattern
  *
  * Data: the test home starts on the Settings data (`tests/helpers/phoneSettings.ts`): four accounts, the allowance
  * readings of three, two projects, a few weeks of recorded usage and four automations, each written by the app's own
- * writers, and reads a public list of one runbook and two panels from its own loopback address. Completion: each page shows what the computer holds; each change made here is the computer's own afterwards
+ * writers, and reads a public list of one runbook and two panels from its own loopback address. Completion: each page
+ * shows what the computer holds; each change made here is the computer's own afterwards
  * (`settings-state`); a new allowance reading reaches the open page, after the sandbox the script runs in has died; the
  * arrows, Tab and Enter reach and press every row; a phone that may only read, or that lost its computer, keeps the last
  * reading with its buttons off; and the script built the same page in the sandbox as in the web view, in the app's
@@ -65,8 +66,14 @@ class SettingsPagesJourney : TalkJourney() {
         fact("The list shows the computer's sections in the computer's order") {
             for (row in rows) settingsReveal(row, "the $row row", 30_000)
             settingsToTop()
-            val tops = rows.map { settingsReveal(it, "$it").visibleBounds.top }
-            requireThat(tops == tops.sorted(), "The rows stand in the order ${names.zip(tops)}")
+            // The list is longer than a small screen and moves as a lower row is shown, so each row is held against the
+            // one over it in a single place of the list.
+            for ((above, below) in rows.zipWithNext()) {
+                val lower = settingsReveal(below, "$below").visibleBounds.top
+                val upper = requireVisible(above, "$above, over $below").visibleBounds.top
+                requireThat(upper < lower, "$below stands at $lower, over $above at $upper")
+            }
+            settingsToTop()
             requireThat(!exists(By.res("settings-appearance")), "Appearance shows on the First mate side")
         }
         rowSays("projects", "2 projects")
