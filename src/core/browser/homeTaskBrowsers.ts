@@ -120,9 +120,9 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     starts: new PageStarts({
       folderOf: (taskId) => join(paths.crewmatesDir, taskId),
       enterOf: (taskId) => options.environments?.enterOf(taskId),
-      inside: (taskId) => options.environments?.loopback(taskId),
+      inside: async (taskId) => options.environments?.loopback(taskId),
     }),
-    inside: (taskId) => options.environments?.loopback(taskId),
+    inside: async (taskId) => options.environments?.loopback(taskId),
     // The signed-in sites this Mac keeps (docs/task-browser.md, "Signed-in sites").
     signIns: webSignIns,
     privateSites: () => privateSites.list(),

@@ -19,7 +19,7 @@ function world() {
   const h = harness({
     signIns: new WebSignIns(scratchDir("infinitary-contained-sign-ins-"), () => 1_000),
     now: () => 1_000,
-    inside: (taskId) =>
+    inside: async (taskId) =>
       taskId === "t-contained"
         ? {
             probe: async () => "refused",

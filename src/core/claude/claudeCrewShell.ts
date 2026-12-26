@@ -67,7 +67,7 @@ const NO_WAY_IN =
 
 /** Refuses a container's task a client whose managed policy runs its commands through a program of its own. */
 export function refusePolicyPrefix(
-  shell: Pick<TaskShell, "enter"> | undefined,
+  shell: Pick<TaskShell, "path" | "enter"> | undefined,
   policy: Pick<ClaudeModePolicy, "shellPrefix">,
 ): void {
   if (shell?.enter && policy.shellPrefix) throw new Error(POLICY_PREFIX);

@@ -29,7 +29,7 @@ async function started(runsIn: "docker" | null, state: "ready" | "missing" = "re
       fact: async (runtime) => ({ runtime, state }),
       open: async ({ cwd, runtime }) => {
         opened.push({ cwd, runtime });
-        return { runtime, enter: ENTER, size: {} };
+        return { runtime, enter: ENTER, size: { cpus: 2, memoryMiB: 4096 } };
       },
       close: async () => {},
     },
@@ -46,7 +46,7 @@ async function started(runsIn: "docker" | null, state: "ready" | "missing" = "re
     intent: intentOf("chart the tides"),
     repoId: "tides",
   });
-  await start.catch(() => undefined);
+  await start?.catch(() => undefined);
   return { h, opened, crewmate, spec: h.sessionSpecs.at(-1), task: () => h.tasks.get(taskId) };
 }
 

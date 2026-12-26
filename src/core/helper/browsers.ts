@@ -204,7 +204,7 @@ export class ComputerBrowsers {
       max: taskBrowserLimit(options.size ?? thisComputerSize()),
       disabled,
       installedOnly: (task) => this.installedOnly(task),
-      inside: (task) => options.environments?.loopback(task),
+      inside: async (task) => options.environments?.loopback(task),
       // The organization's browser rules here are the strictest of this
       // computer's own and its home's (docs/managed-policy.md).
       rules: () =>
@@ -276,7 +276,7 @@ export class ComputerBrowsers {
             starts: new PageStarts({
               folderOf: options.taskFolder,
               enterOf: (task) => options.environments?.enterOf(task),
-              inside: (task) => options.environments?.loopback(task),
+              inside: async (task) => options.environments?.loopback(task),
             }),
           }
         : {}),

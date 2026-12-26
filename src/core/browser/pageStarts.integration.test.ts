@@ -122,7 +122,7 @@ describe("a page's saved start", () => {
       enterOf: (taskId) => (taskId === "t1" ? enter : undefined),
       // This computer's own port answers, which must not count for the container's page.
       probe: async () => "answered",
-      inside: (taskId) =>
+      inside: async (taskId) =>
         taskId === "t1"
           ? {
               probe: async (_host, port) => {
