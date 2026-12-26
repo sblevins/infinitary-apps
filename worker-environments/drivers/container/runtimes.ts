@@ -55,9 +55,16 @@ export interface Runtime {
 
 export type Output = { code: number; stdout: string; stderr: string };
 
-export function call(command: string, args: readonly string[]): Promise<Output> {
+/** The environment the runtime's own program runs in; absent, this process's. */
+export type RuntimeEnv = () => NodeJS.ProcessEnv;
+
+function call(command: string, args: readonly string[], env?: RuntimeEnv): Promise<Output> {
   return new Promise((resolve, reject) => {
-    const child = spawn(command, args, { stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
+    const child = spawn(command, args, {
+      stdio: ["ignore", "pipe", "pipe"],
+      windowsHide: true,
+      ...(env && { env: env() }),
+    });
     let stdout = "";
     let stderr = "";
     child.stdout.setEncoding("utf8").on("data", (text) => (stdout += text));
@@ -75,15 +82,24 @@ const NO_IMAGE =
 
 abstract class CommandLine {
   abstract readonly name: RuntimeName;
+  readonly #env: RuntimeEnv | undefined;
+
+  constructor(env?: RuntimeEnv) {
+    this.#env = env;
+  }
+
+  protected call(args: readonly string[]): Promise<Output> {
+    return call(this.name, args, this.#env);
+  }
 
   protected async must(args: readonly string[]): Promise<string> {
-    const { code, stdout, stderr } = await call(this.name, args);
+    const { code, stdout, stderr } = await this.call(args);
     if (code !== 0) throw providerFailed(`${this.name} ${args[0]}: ${lastLine(stderr)}`, true);
     return stdout;
   }
 
   protected async inspected<T>(name: string): Promise<T | undefined> {
-    const { code, stdout, stderr } = await call(this.name, ["inspect", name]);
+    const { code, stdout, stderr } = await this.call(["inspect", name]);
     if (code === 0) return (JSON.parse(stdout) as T[])[0];
     if (ABSENT.test(stderr)) return undefined;
     throw providerFailed(`${this.name} inspect: ${lastLine(stderr)}`, true);
@@ -111,21 +127,21 @@ abstract class CommandLine {
       container.image,
       ...["-c", container.script, "workenv", ...container.args],
     ];
-    const { code, stderr } = await call(this.name, args);
+    const { code, stderr } = await this.call(args);
     if (code === 0) return;
     if (NO_IMAGE.test(stderr)) throw refused("base.image", lastLine(stderr));
     throw providerFailed(`${this.name} create: ${lastLine(stderr)}`, true);
   }
 
   async start(handle: string): Promise<void> {
-    const { code, stderr } = await call(this.name, ["start", handle]);
+    const { code, stderr } = await this.call(["start", handle]);
     if (code === 0) return;
     if (stderr.includes("/bin/sh")) throw refused("base.image", "the image has no /bin/sh");
     throw providerFailed(`${this.name} start: ${lastLine(stderr)}`, true);
   }
 
   run(handle: string, script: string, args: readonly string[] = []): Promise<Output> {
-    return call(this.name, ["exec", handle, "/bin/sh", "-c", script, "workenv", ...args]);
+    return this.call(["exec", handle, "/bin/sh", "-c", script, "workenv", ...args]);
   }
 }
 
@@ -278,8 +294,8 @@ class AppleContainers extends CommandLine {
   }
 }
 
-export const RUNTIMES: Record<RuntimeName, () => Runtime> = {
-  docker: () => new Docker(),
-  podman: () => new Podman(),
-  container: () => new AppleContainers(),
+export const RUNTIMES: Record<RuntimeName, (env?: RuntimeEnv) => Runtime> = {
+  docker: (env) => new Docker(env),
+  podman: (env) => new Podman(env),
+  container: (env) => new AppleContainers(env),
 };

@@ -317,7 +317,7 @@ An orchestrator that cannot deliver a grant as asked must refuse the task, and m
 Conformance is a kit of checks that run against a driver, not a reading of this text.
 
 ```sh
-node kit/run.ts -- node drivers/container/main.ts --runtime docker
+node kit/run.ts -- node "$PWD/drivers/container/main.ts" --runtime docker
 ```
 
 The driver's command follows `--`.

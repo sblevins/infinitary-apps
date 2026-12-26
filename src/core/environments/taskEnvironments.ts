@@ -1,0 +1,498 @@
+import { randomUUID } from "node:crypto";
+import { accessSync, constants, existsSync } from "node:fs";
+import { chmod, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { delimiter, join } from "node:path";
+import type { Duplex } from "node:stream";
+import {
+  CONTAINER_RUNTIMES,
+  type ContainerRuntime,
+  RUNTIME_NAMES,
+  type RuntimeFact,
+} from "@shared/runsIn";
+import {
+  DEFAULT_CPUS,
+  DEFAULT_MEMORY_MIB,
+} from "../../../worker-environments/drivers/container/driver.ts";
+import { carryServices } from "../../../worker-environments/lib/carry.ts";
+import { type Environment, EnvironmentError } from "../../../worker-environments/lib/protocol.ts";
+import { environmentGitRoute, hostPath } from "../hostEnv";
+import type { TaskLoad } from "../placed/loadLine";
+import { hostPlatform } from "../platform";
+import type { LeftoverSweep } from "../tasks/leftoverPrograms";
+import { containerHost } from "./containerDriver";
+import { type ContainerRoom, holdRoom } from "./containerRoom";
+import { dialInside } from "./dialInside";
+import type { DriverHost, HostSpec } from "./driverHost";
+import { gitCarrier } from "./gitCarrier";
+import { projectBase } from "./projectBase";
+import { RELAY_MISSING, RelayInside } from "./relayInside";
+
+/** What the app keeps of a task's container, beside its other files and outside every folder shared with it. */
+type Kept = { runtime: ContainerRuntime; id: string; spec: HostSpec };
+const KEPT_FILE = "environment.json";
+
+/** How long a runtime's own program may take to say how it is before it counts as not answering. */
+const FACT_MS = 10_000;
+const RELAY_READY_MS = 15_000;
+const RELAY_AGAIN_MS = 1_000;
+
+/** What crosses into a command's variables, when the caller has it. Never a key, a sign-in or a path. */
+const CROSSES = [
+  "GIT_AUTHOR_NAME",
+  "GIT_AUTHOR_EMAIL",
+  "GIT_COMMITTER_NAME",
+  "GIT_COMMITTER_EMAIL",
+  "GIT_EDITOR",
+  "GIT_TERMINAL_PROMPT",
+  "GIT_CONFIG_PARAMETERS",
+  "CARGO_NET_GIT_FETCH_WITH_CLI",
+] as const;
+
+// i18n-exempt: said to the first mate and an agent beside a failure's kind and field
+const WORDS = {
+  windows:
+    "A container cannot hold a Windows computer's folders at their own paths, so its projects run in a working copy or on another computer",
+  gone: "This task's container is gone",
+  closed: "This task has closed",
+  noRelay:
+    "The container's image has neither perl nor BusyBox's nc, and git inside needs one of them to reach the code host",
+  noGitRoute: "Infinitary's git endpoint is not open",
+};
+
+export type TaskEnvironmentsOptions = {
+  /** The app's own folder for the driver's record, one for each profile. */
+  stateDir: string;
+  /** The `worker-environments` folder, outside the app's archive so that a shell can read it. */
+  scriptsDir: string;
+  /** This app profile, so that two of them on one computer never touch each other's containers. */
+  owner: string;
+  /** The computer's line of heavy runs, which counts each container once; none where it has no line. */
+  load?: (taskId: string) => Pick<TaskLoad, "claim"> | undefined;
+  log?: (line: string) => void;
+  /** Stands in for the driver host in a test. */
+  hostOf?: (runtime: ContainerRuntime) => DriverHost;
+};
+
+export type OpenTask = {
+  taskId: string;
+  runtime: ContainerRuntime;
+  /** The task's own folder on this computer. Nothing directly in it is shared. */
+  taskFolder: string;
+  /** Its clone, where every command starts. */
+  cwd: string;
+  /** The task's folders beside the clone, each shared at its own path. */
+  folders: readonly string[];
+};
+
+/** A task's open container. `enter` stands in for `bash`: `enter -c <command>` runs the command inside. */
+export type TaskEnvironment = {
+  runtime: ContainerRuntime;
+  enter: string;
+  size: Environment["size"];
+};
+
+type Live = TaskEnvironment & { host: DriverHost; id: string; stopRelay: () => void };
+
+/**
+ * The containers of this computer's tasks (docs/worker-environments.md). One
+ * task has one, made when its conversation opens and destroyed when the task
+ * closes. The conversation, the app's commands and every key stay outside.
+ */
+export class TaskEnvironments {
+  readonly #options: TaskEnvironmentsOptions;
+  readonly #hosts = new Map<ContainerRuntime, DriverHost>();
+  readonly #live = new Map<string, Live>();
+  readonly #rooms = new Map<string, ContainerRoom>();
+  readonly #closing = new Set<string>();
+  /** One open or close at a time for each task, so that a close never leaves what an open was making. */
+  readonly #turns = new Map<string, Promise<unknown>>();
+
+  readonly #inside: RelayInside;
+  readonly #execScript: string;
+
+  constructor(options: TaskEnvironmentsOptions) {
+    this.#options = options;
+    this.#inside = new RelayInside(join(options.scriptsDir, "helpers"));
+    this.#execScript = join(options.scriptsDir, "drivers", "container", "exec.sh");
+  }
+
+  #newHost(runtime: ContainerRuntime): DriverHost {
+    const { stateDir, owner, log, hostOf } = this.#options;
+    const execScript = this.#execScript;
+    return (
+      hostOf?.(runtime) ??
+      containerHost({ runtime, stateDir, execScript, owner, ...(log ? { log } : {}) })
+    );
+  }
+
+  #host(runtime: ContainerRuntime): DriverHost {
+    let host = this.#hosts.get(runtime);
+    if (!host) {
+      host = this.#newHost(runtime);
+      this.#hosts.set(runtime, host);
+    }
+    return host;
+  }
+
+  /** What each runtime says of itself now. Asking starts nothing. */
+  async runtimes(): Promise<RuntimeFact[]> {
+    return Promise.all(
+      CONTAINER_RUNTIMES.map(async (runtime): Promise<RuntimeFact> => {
+        if (hostPlatform() === "win32" || !onSearchPath(runtime))
+          return { runtime, state: "missing" };
+        // A driver's own start is kept by its host, so a runtime that did not answer is asked anew.
+        const host = this.#newHost(runtime);
+        let limit: NodeJS.Timeout | undefined;
+        const late = new Promise<"stopped">((resolve) => {
+          limit = setTimeout(() => resolve("stopped"), FACT_MS);
+        });
+        const state = await Promise.race([
+          host.facts().then(
+            () => "ready" as const,
+            () => "stopped" as const,
+          ),
+          late,
+        ]);
+        clearTimeout(limit);
+        return { runtime, state };
+      }),
+    );
+  }
+
+  #inTurn<T>(taskId: string, work: () => Promise<T>): Promise<T> {
+    const before = this.#turns.get(taskId) ?? Promise.resolve();
+    const turn = before.then(work, work);
+    const settled = turn.catch(() => undefined);
+    this.#turns.set(taskId, settled);
+    void settled.then(() => {
+      if (this.#turns.get(taskId) === settled) this.#turns.delete(taskId);
+    });
+    return turn;
+  }
+
+  /**
+   * The task's container, made now or found again after a restart. One that
+   * stopped, as with its computer, is replaced: the clone and the task's
+   * folders are outside it, and only what a command installed is lost.
+   */
+  open(task: OpenTask): Promise<TaskEnvironment> {
+    return this.#inTurn(task.taskId, async () => {
+      try {
+        return await this.#open(task);
+      } catch (error) {
+        this.#letGo(task.taskId);
+        throw error;
+      }
+    });
+  }
+
+  #takeRoom(taskId: string, { resources }: HostSpec): ContainerRoom | undefined {
+    const load = this.#options.load?.(taskId);
+    if (!load) return undefined;
+    const { cpus = DEFAULT_CPUS, memoryMiB = DEFAULT_MEMORY_MIB } = resources ?? {};
+    const room = holdRoom(taskId, load, { cpu: cpus, memoryBytes: memoryMiB * 2 ** 20 });
+    this.#rooms.set(taskId, room);
+    return room;
+  }
+
+  async #open(task: OpenTask): Promise<TaskEnvironment> {
+    if (hostPlatform() === "win32") throw new Error(WORDS.windows);
+    const route = environmentGitRoute(task.taskId);
+    if (!route) throw new Error(WORDS.noGitRoute);
+    this.#letGo(task.taskId);
+    const host = this.#host(task.runtime);
+    const file = join(task.taskFolder, KEPT_FILE);
+    let kept = await readKept(file);
+    let environment = kept?.runtime === task.runtime ? await found(host, kept) : undefined;
+    if (kept && environment) {
+      // It already has its processors and memory, so it takes its place in the line and waits for nothing.
+      this.#takeRoom(task.taskId, kept.spec);
+    } else {
+      if (kept) await this.#host(kept.runtime).destroy(kept.id);
+      const spec: HostSpec = {
+        ...(await projectBase(task.cwd)),
+        network: { egress: "open" },
+        workspace: { mode: "shared", path: task.cwd, source: task.cwd },
+        folders: task.folders.map((folder) => ({ path: folder, source: folder })),
+        labels: { task: task.taskId },
+      };
+      const room = this.#takeRoom(task.taskId, spec);
+      // A close that came first found no place in line to give up.
+      if (this.#closing.has(task.taskId)) throw new Error(WORDS.closed);
+      await room?.given;
+      kept = { runtime: task.runtime, id: `${task.taskId}-${randomUUID().slice(0, 8)}`, spec };
+      // Written first: a container made just before the app ends is still found by its close.
+      await writeKept(file, kept);
+      environment = await host.create(kept.id, kept.spec);
+    }
+    const { id } = kept;
+    const enter = await this.#writeEnter(task, id, route.parameters);
+    const stopRelay = await this.#carryGit(host, id, route);
+    const live = { runtime: task.runtime, enter, size: environment.size, host, id, stopRelay };
+    this.#live.set(task.taskId, live);
+    return { runtime: live.runtime, enter, size: live.size };
+  }
+
+  #enterPath(taskId: string): string {
+    return join(this.#options.stateDir, "enter", taskId);
+  }
+
+  /**
+   * The one way a command enters: a file outside every shared folder, so that
+   * no command inside can change what the computer runs.
+   */
+  async #writeEnter(task: OpenTask, id: string, parameters: readonly string[]): Promise<string> {
+    const path = this.#enterPath(task.taskId);
+    await mkdir(join(this.#options.stateDir, "enter"), { recursive: true, mode: 0o700 });
+    const text = enterScript({
+      execScript: this.#execScript,
+      runtime: task.runtime,
+      ledger: join(this.#options.stateDir, task.runtime),
+      id,
+      // The clone is the person's, and a command inside can run as root.
+      parameters: [...parameters, "'safe.directory=*'"],
+    });
+    const draft = `${path}.${randomUUID().slice(0, 8)}`;
+    await writeFile(draft, text, { mode: 0o700 });
+    await chmod(draft, 0o700);
+    await rename(draft, path);
+    return path;
+  }
+
+  /** Holds the exec stream git's connections cross, and starts it again when it ends by itself. */
+  async #carryGit(
+    host: DriverHost,
+    id: string,
+    route: { port: number; keyFile: string },
+  ): Promise<() => void> {
+    const carrier = gitCarrier(route);
+    let stopped = false;
+    let running: { kill: (signal: NodeJS.Signals) => boolean } | undefined;
+    let last: number | null | undefined;
+    const hold = async () => {
+      while (!stopped) {
+        const { child, ended } = await host.exec(id, await this.#inside.carry("git", route.port));
+        running = child;
+        if (stopped) child.kill("SIGTERM");
+        child.stderr?.setEncoding("utf8").on("data", (text: string) => {
+          this.#options.log?.(`git relay: ${text.trim()}`);
+        });
+        if (child.stdout && child.stdin)
+          await carryServices(
+            { output: child.stdout, input: child.stdin },
+            { git: carrier.connect },
+          );
+        const end = await ended;
+        last = end.code;
+        // No environment left, or an image that has nothing to relay with: trying again changes neither.
+        if ((end.failure && end.failure.retry !== true) || end.code === RELAY_MISSING) return;
+        await pause(RELAY_AGAIN_MS);
+      }
+    };
+    const holding = hold().catch((error: unknown) => {
+      this.#options.log?.(`git relay: ${error instanceof Error ? error.message : String(error)}`);
+    });
+    const stop = () => {
+      stopped = true;
+      running?.kill("SIGTERM");
+      carrier.close();
+    };
+    const deadline = Date.now() + RELAY_READY_MS;
+    let over = false;
+    void holding.then(() => {
+      over = true;
+    });
+    while (!over && Date.now() < deadline) {
+      if (await answersInside(this.#dial(host, id, route.port))) return stop;
+      await pause(100);
+    }
+    stop();
+    throw new Error(
+      last === RELAY_MISSING ? WORDS.noRelay : `${WORDS.gone}, or its git relay did not start`,
+    );
+  }
+
+  /** Whether this task's commands run in a container here now. */
+  holds(taskId: string): boolean {
+    return this.#live.has(taskId);
+  }
+
+  /**
+   * What a task's close does with its container, or nothing for a task in a
+   * working copy. It reads the task's own record, so one whose conversation
+   * was never opened since a restart is closed the same way.
+   */
+  async closing(taskId: string, taskFolder: string): Promise<LeftoverSweep["environment"]> {
+    const kept = await readKept(join(taskFolder, KEPT_FILE));
+    if (!kept) return undefined;
+    const enter = this.#enterPath(taskId);
+    return {
+      name: RUNTIME_NAMES[kept.runtime],
+      ...(existsSync(enter) ? { enter } : {}),
+      close: () => this.close(taskId, taskFolder),
+    };
+  }
+
+  /** The program that runs this task's commands inside, for a command the app starts itself. */
+  enterOf(taskId: string): string | undefined {
+    return this.#live.get(taskId)?.enter;
+  }
+
+  /** A connection to a port on loopback inside the task's container. */
+  dial(taskId: string, port: number): Duplex {
+    const live = this.#live.get(taskId);
+    if (!live) throw new Error(WORDS.gone);
+    return this.#dial(live.host, live.id, port);
+  }
+
+  #dial(host: DriverHost, id: string, port: number): Duplex {
+    return dialInside(
+      this.#inside.dial(port).then((words) => host.exec(id, words)),
+      port,
+    );
+  }
+
+  #letGo(taskId: string): void {
+    this.#live.get(taskId)?.stopRelay();
+    this.#live.delete(taskId);
+    this.#rooms.get(taskId)?.free();
+    this.#rooms.delete(taskId);
+  }
+
+  /**
+   * Destroys the task's container, if it has one, and nothing else. The
+   * task's stops have run by then, and its folders stay for their own
+   * cleanup. A runtime that does not answer throws, and the record stays for
+   * a later close.
+   */
+  close(taskId: string, taskFolder: string): Promise<void> {
+    // An open still waiting for room would otherwise hold this close's turn.
+    this.#closing.add(taskId);
+    this.#rooms.get(taskId)?.free();
+    return this.#inTurn(taskId, async () => {
+      this.#closing.delete(taskId);
+      this.#letGo(taskId);
+      const file = join(taskFolder, KEPT_FILE);
+      const kept = await readKept(file);
+      if (!kept) return;
+      await this.#host(kept.runtime).destroy(kept.id);
+      await rm(file, { force: true });
+      await rm(this.#enterPath(taskId), { force: true });
+    });
+  }
+
+  /**
+   * Destroys what this app's closed tasks left, such as a container whose
+   * runtime did not answer its close. `isOpen` is asked for each one just
+   * before, so a task that opens meanwhile keeps its own.
+   */
+  async sweep(isOpen: (taskId: string) => boolean): Promise<void> {
+    for (const { runtime, state } of await this.runtimes()) {
+      if (state !== "ready") continue;
+      const host = this.#host(runtime);
+      for (const { id } of await host.list()) {
+        const taskId = id.slice(0, id.lastIndexOf("-"));
+        await this.#inTurn(taskId, async () => {
+          if (!isOpen(taskId)) await host.destroy(id);
+        });
+      }
+    }
+  }
+
+  /** Lets every relay go when the app quits. Containers stay, for their tasks to find again. */
+  dispose(): void {
+    for (const taskId of new Set([...this.#live.keys(), ...this.#rooms.keys()]))
+      this.#letGo(taskId);
+  }
+}
+
+const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/** Whether a connection opened; it is closed either way. */
+export function answersInside(connection: Duplex): Promise<boolean> {
+  return new Promise((resolve) => {
+    connection.once("connect", () => {
+      resolve(true);
+      connection.destroy();
+    });
+    connection.once("error", () => resolve(false));
+    connection.once("close", () => resolve(false));
+  });
+}
+
+function onSearchPath(program: string): boolean {
+  return hostPath()
+    .split(delimiter)
+    .some((folder) => {
+      try {
+        accessSync(join(folder, program), constants.X_OK);
+        return folder !== "";
+      } catch {
+        return false;
+      }
+    });
+}
+
+async function found(host: DriverHost, { id, spec }: Kept): Promise<Environment | undefined> {
+  try {
+    // Creating again finishes what an app that ended in between had begun.
+    const environment = await host.create(id, spec);
+    return environment.state === "ready" ? environment : undefined;
+  } catch (error) {
+    // Its own runtime not answering is no reason to give up a container that may hold work.
+    if (error instanceof EnvironmentError && error.failure.retry === true) throw error;
+    return undefined;
+  }
+}
+
+async function readKept(file: string): Promise<Kept | undefined> {
+  let text: string;
+  try {
+    text = await readFile(file, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    throw error;
+  }
+  return JSON.parse(text) as Kept;
+}
+
+async function writeKept(file: string, kept: Kept): Promise<void> {
+  const draft = `${file}.${randomUUID().slice(0, 8)}`;
+  await writeFile(draft, JSON.stringify(kept), { mode: 0o600 });
+  await rename(draft, file);
+}
+
+const quoted = (word: string) => `'${word.replaceAll("'", "'\\''")}'`;
+
+function enterScript(of: {
+  execScript: string;
+  runtime: ContainerRuntime;
+  ledger: string;
+  id: string;
+  parameters: readonly string[];
+}): string {
+  const inside = [
+    // A folder that is not shared is not there; the command then starts in the clone.
+    'cd -- "$1" 2>/dev/null',
+    'if command -v bash >/dev/null 2>&1; then exec bash -c "$2"; fi',
+    'exec sh -c "$2"',
+  ].join("\n");
+  return `#!/bin/sh
+# Written by Infinitary: runs a command in this task's container, as bash -c
+# would on the computer. enter -c <command>
+if [ "$1" != -c ] || [ $# -ne 2 ]; then
+  echo "enter -c <command>" >&2
+  exit 64
+fi
+command=$2
+GIT_TERMINAL_PROMPT=0
+GIT_CONFIG_PARAMETERS=${quoted(of.parameters.join(" "))}
+export GIT_TERMINAL_PROMPT GIT_CONFIG_PARAMETERS
+set --
+for name in ${CROSSES.join(" ")}; do
+  eval "[ -z \\"\\\${$name+set}\\" ]" || set -- "$@" --env "$name"
+done
+exec /bin/sh ${quoted(of.execScript)} ${of.runtime} ${quoted(of.ledger)} exec "$@" ${quoted(of.id)} -- \\
+  /bin/sh -c ${quoted(inside)} workenv "$PWD" "$command"
+`;
+}

@@ -239,7 +239,16 @@ export type SessionBounds = {
 };
 
 /** Variables, and folders to put first on the search path, that a session's shell carries. */
-export type TaskShell = { env: Readonly<Record<string, string>>; path: readonly string[] };
+export type TaskShell = {
+  env: Readonly<Record<string, string>>;
+  path: readonly string[];
+  /**
+   * The program that stands in for `bash` when the task's commands run in an
+   * environment of its own: `enter -c <command>` (`TaskEnvironments`). With
+   * it, no command of the session starts on the computer itself.
+   */
+  enter?: string;
+};
 
 /**
  * `maxContextTokens` is a ceiling; `belowPriceStep` summarizes before a

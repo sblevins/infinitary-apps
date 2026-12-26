@@ -98,6 +98,7 @@ export async function sessionCommitName(
  */
 export function withCommitName(shell: TaskShell | undefined, commit: CommitName): TaskShell {
   return {
+    ...shell,
     env: {
       ...shell?.env,
       GIT_AUTHOR_NAME: commit.name,

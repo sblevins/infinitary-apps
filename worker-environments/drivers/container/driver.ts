@@ -23,8 +23,9 @@ export const DRIVER_VERSION = "0.1.0";
 
 const OWNER = "workenv.owner";
 const FACTS = "workenv.facts";
-const DEFAULT_CPUS = 2;
-const DEFAULT_MEMORY_MIB = 4096;
+/** The size of an environment whose spec names none, or the runtime's own where it has less. */
+export const DEFAULT_CPUS = 2;
+export const DEFAULT_MEMORY_MIB = 4096;
 const REMOVAL_PAUSE_MS = 100;
 const REMOVAL_LOOKS = 100;
 

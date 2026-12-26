@@ -1,11 +1,15 @@
 # The container driver's exec face:
-#   sh exec.sh <runtime> <state folder> [--env NAME]... [--failure-file PATH] <id> -- <command> [argument]...
+#   sh exec.sh <runtime> <state folder> exec [--env NAME]... [--failure-file PATH] <id> -- <command> [argument]...
 # A shell script, so that an orchestrator needs no Node program for each
 # command it runs. This process's own streams become the command's, and its
 # exit code comes back.
 runtime=$1
 state=$2
-shift 2
+if [ "$3" != exec ]; then
+  echo "sh exec.sh <runtime> <state folder> exec ..." >&2
+  exit 64
+fi
+shift 3
 failure_file=
 names=
 

@@ -46,6 +46,13 @@ export type LeftoverSweep = {
   taskFolder: string;
   /** The folders whose holders are its leftovers: its working copy and temporary folder. */
   folders: readonly string[];
+  /**
+   * The container its commands ran in, when it had one. Its stops run inside
+   * and then it goes, with every program in it. The folders' holders are not
+   * looked for: a runtime's own virtual machine holds them for every task's
+   * container, and ending it would end the others.
+   */
+  environment?: { name: string; enter?: string; close: () => Promise<void> };
   /** The task that carries its work on, on this same computer: its folder and key. */
   handTo?: { folder: string; key: string };
   /**
@@ -66,7 +73,12 @@ export type LeftoverSweep = {
  * commands run and the stop was written (`windowsBash`), and one that runs
  * past its time ends with every program under it (`taskkill /T`).
  */
-export function runStop(stop: TaskStop, fallbackCwd: string, timeMs: number): Promise<StopOutcome> {
+export function runStop(
+  stop: TaskStop,
+  fallbackCwd: string,
+  timeMs: number,
+  enter?: string,
+): Promise<StopOutcome> {
   const cwd = stop.cwd && existsSync(stop.cwd) ? stop.cwd : fallbackCwd;
   const windows = hostPlatform() === "win32";
   const ownGroup = !windows;
@@ -81,8 +93,9 @@ export function runStop(stop: TaskStop, fallbackCwd: string, timeMs: number): Pr
     };
     let child: ReturnType<typeof spawn>;
     try {
-      child = spawn(bash ?? stop.command, bash ? ["-c", stop.command] : [], {
-        shell: !bash,
+      const shell = enter ?? bash;
+      child = spawn(shell ?? stop.command, shell ? ["-c", stop.command] : [], {
+        shell: !shell,
         cwd: existsSync(cwd) ? cwd : undefined,
         env: hostEnv(),
         stdio: "ignore",
@@ -148,6 +161,7 @@ export function leftBehindHere(
 }
 
 export async function sweepLeftovers(input: LeftoverSweep): Promise<LeftoversReport> {
+  if (input.environment) return closeEnvironment(input, input.environment);
   const paused = (await input.endDiskPauses?.()) ?? [];
   // A task carried on hands its stops and keeps to the task that goes on, and runs none.
   const handed = input.handTo
@@ -236,6 +250,24 @@ export async function sweepLeftovers(input: LeftoverSweep): Promise<LeftoversRep
     ...keepsReport,
     ...(keptInFile ? { keptInFile } : {}),
   };
+}
+
+/**
+ * The sweep of a task whose commands ran in a container. Its stops run even
+ * when another task carries its work on, since what they stop is in this
+ * container, and none is kept for later, since it goes. A container that could
+ * not be destroyed stays in its own record, for the next start to destroy.
+ */
+async function closeEnvironment(
+  input: LeftoverSweep,
+  { name, enter, close }: NonNullable<LeftoverSweep["environment"]>,
+): Promise<LeftoversReport> {
+  const paused = (await input.endDiskPauses?.()) ?? [];
+  const stops: StopOutcome[] = [];
+  for (const stop of enter ? takeStops(input.taskFolder) : [])
+    stops.push(await runStop(stop, input.taskFolder, input.stopTimeMs ?? STOP_TIME_MS, enter));
+  await close().catch(() => stops.push({ label: name, outcome: "failed" }));
+  return { stops, programs: paused, holders: "checked" };
 }
 
 /**

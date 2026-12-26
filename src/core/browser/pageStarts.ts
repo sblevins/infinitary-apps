@@ -77,6 +77,8 @@ export type PageStartsOptions = {
   folderOf: (taskId: string) => string | undefined;
   /** Tries a loopback port; the real connection attempt when absent. */
   probe?: AnswerProbe;
+  /** Runs a task's commands in its container (`TaskShell.enter`); none for a task in a working copy. */
+  enterOf?: (taskId: string) => string | undefined;
   /** The system it runs on (tests); absent reads this computer's. */
   platform?: NodeJS.Platform;
 };
@@ -146,7 +148,7 @@ export class PageStarts {
     if (!log) return Promise.resolve({ kind: "failed", exit: null, log: "" });
     const platform = this.options.platform ?? hostPlatform();
     const windows = platform === "win32";
-    const sh = windows ? windowsBash() : "/bin/sh";
+    const sh = this.options.enterOf?.(taskId) ?? (windows ? windowsBash() : "/bin/sh");
     if (!sh) return Promise.resolve({ kind: "failed", exit: 127, log });
     let child: ChildProcess;
     try {

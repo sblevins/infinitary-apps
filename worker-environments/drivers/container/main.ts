@@ -22,7 +22,7 @@ const driver = new ContainerDriver(runtime, new FileLedger(folder));
 if (face === "serve") await serve(driver.handlers(), process.stdin, process.stdout);
 else if (face === "exec") {
   const script = fileURLToPath(new URL("exec.sh", import.meta.url));
-  const child = spawn("sh", [script, name, folder, ...rest], { stdio: "inherit" });
+  const child = spawn("sh", [script, name, folder, face, ...rest], { stdio: "inherit" });
   for (const signal of ["SIGTERM", "SIGINT", "SIGHUP"] as const) {
     process.on(signal, () => child.kill(signal));
   }
