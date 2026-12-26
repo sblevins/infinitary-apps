@@ -222,6 +222,8 @@ export type StartHelperOptions = {
     /** This computer's own session factories, each failed turn heard (`OrgTelemetry.factories`). */
     watchFactories?: (factories: Partial<SessionFactories>) => Partial<SessionFactories>;
     load?: LoadLine;
+    /** Takes a resource reading here, for a task container waiting in that line. */
+    sample?: () => Promise<unknown>;
     leftBehind?: LeftBehindHere;
     /** Where the crew's shells here are kept, which the yes door refuses (`ShellGroups`). */
     shellGroups?: ShellGroups;

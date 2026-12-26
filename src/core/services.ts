@@ -541,6 +541,7 @@ async function buildServices(
   const {
     work: workDevices,
     loadLine,
+    sampleHere,
     scheduler: loadScheduler,
     computerLoads,
     pairing: devices,
@@ -770,6 +771,7 @@ async function buildServices(
     resourcesDir: host.app.packaged ? host.app.resourcesDir : host.app.appDir,
     folderOf: (taskId) => join(paths.crewmatesDir, taskId),
     load: loadLine,
+    sample: sampleHere,
     log: (line) => console.warn(`[environments] ${line}`),
   });
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({

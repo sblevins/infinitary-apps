@@ -277,6 +277,8 @@ export async function startConversations(options: {
   /** This computer's own session factories, each failed turn heard (`OrgTelemetry.factories`). */
   watchFactories?: (factories: Partial<SessionFactories>) => Partial<SessionFactories>;
   load?: import("../placed/loadLine").LoadLine;
+  /** Takes a resource reading here, for a task container waiting in that line (`computerEnvironments`). */
+  sample?: () => Promise<unknown>;
   /** Where the crew's shells here are kept (`ShellGroups`), which the yes door refuses. */
   shellGroups?: import("../placed/shellGroups").ShellGroups;
   /** What this computer's finished tasks left, which a cleanup look acts on (docs/leftover-programs.md). */
@@ -386,6 +388,7 @@ export async function startConversations(options: {
         resourcesDir: options.resourcesDir,
         folderOf: (task) => tasks.folders(task).root,
         ...(options.load ? { load: options.load } : {}),
+        ...(options.sample ? { sample: options.sample } : {}),
         log: (line) => log(`environments: ${line}`),
       })
     : undefined;

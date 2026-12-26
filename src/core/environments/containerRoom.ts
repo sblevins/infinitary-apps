@@ -20,11 +20,17 @@ export type ContainerRoom = {
  * The line keeps a hold for a living process group, and a container's own
  * programs are in none this computer can see, so a program that only waits
  * for its input to close stands for them. It ends with the app too.
+ *
+ * `reading` asks this computer for a resource reading while the container
+ * waits. The home reads a computer while a window shows it or crew work there,
+ * and a task whose container is still opening counts as neither, so a lone
+ * container on a quiet computer would otherwise wait for a reading forever.
  */
 export function holdRoom(
   taskId: string,
   load: Pick<TaskLoad, "claim">,
   demand: LoadDemand,
+  reading: () => void = () => {},
 ): ContainerRoom {
   // i18n-exempt: a shell command
   const holder = spawn("/bin/sh", ["-c", "read -r _"], {
@@ -40,6 +46,8 @@ export function holdRoom(
     release();
     over.abort();
   });
+  reading();
+  const asking = setInterval(reading, AGAIN_MS);
   const given = (async () => {
     while (holder.pid && !over.signal.aborted) {
       const answer = await load.claim({ pid: holder.pid, demand }, { signal: over.signal });
@@ -55,6 +63,7 @@ export function holdRoom(
     // i18n-exempt: said to the first mate
     throw new Error("This task's container left the line before it started");
   })();
-  given.catch(() => {});
+  const settled = () => clearInterval(asking);
+  given.then(settled, settled);
   return { given, free: () => void holder.stdin.end() };
 }

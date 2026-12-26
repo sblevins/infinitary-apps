@@ -92,10 +92,11 @@ The image is Debian with Node, git and Python, or the `image` of the project's o
 Nothing else of that file is read, since a pull request can change it.
 The network is open.
 
-Its folders are the task's clone and the task's evidence, temporary, card body, hand-over and source card folders, each at its own path.
+Its folders are the task's clone and the task's evidence, temporary, card body, hand-over and source card folders, each at its own path, and at its real path too where a link leads to it.
 The task's own folder is never shared, and neither are its sessions.
 
 The container's processors and memory are counted once in the computer's line of heavy runs, as it starts, so a full computer can make it wait.
+While it waits, its own computer takes the resource readings the line needs, whenever nothing else there asks for one.
 No command inside waits in that line (`docs/heavy-runs.md`).
 
 ### The task's clone
@@ -156,6 +157,8 @@ The kit makes its environments under an owner of its own, and destroys them when
 
 The same workflow runs `tests/containers/task-container.spec.ts` on Docker and on Podman:
 the real app opens a crewmate's container, its command, commit, push, page and stop run inside, and closing its task removes that container and no other.
+`tests/containers/placed-container.spec.ts` does the same with the app as another computer that runs work:
+Claude's client works in a container there, the task's commit comes home as it closes, and a runtime that does not answer there refuses the task by that computer's name.
 The journey suite's machines have no container runtime, so it has a configuration of its own, and `INFINITARY_CONTAINER_RUNTIME` names the runtime.
 A change to the container driver also runs it on Apple `container`, after `pnpm build`:
 

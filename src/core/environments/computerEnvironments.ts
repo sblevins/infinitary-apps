@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import type { LoadLine } from "../placed/loadLine";
-import { TaskEnvironments } from "./taskEnvironments";
+import { TaskEnvironments, type TaskEnvironmentsOptions } from "./taskEnvironments";
 
 /**
  * This computer's task containers, on the home and on every computer that
@@ -14,15 +14,28 @@ export function computerEnvironments(options: {
   resourcesDir: string;
   folderOf: (taskId: string) => string;
   load?: LoadLine;
+  /** Takes a resource reading here, which the line then hears (`ResourceSampler.readAgain`). */
+  sample?: () => Promise<unknown>;
   log: (line: string) => void;
+  hostOf?: TaskEnvironmentsOptions["hostOf"];
 }): TaskEnvironments {
-  const { dataDir, resourcesDir, folderOf, load, log } = options;
+  const { dataDir, resourcesDir, folderOf, load, sample, log, hostOf } = options;
   return new TaskEnvironments({
     stateDir: join(dataDir, "environments"),
     scriptsDir: join(resourcesDir, "worker-environments"),
     owner: `infinitary-${createHash("sha256").update(dataDir).digest("hex").slice(0, 12)}`,
     folderOf,
     ...(load ? { load: (taskId: string) => load.forTask(taskId) } : {}),
+    // A reading someone else asked for serves the line too, so none is taken beside it.
+    ...(load && sample
+      ? {
+          reading: () => {
+            if (load.unread)
+              sample().catch((error: unknown) => log(`no resource reading: ${String(error)}`));
+          },
+        }
+      : {}),
     log,
+    ...(hostOf ? { hostOf } : {}),
   });
 }

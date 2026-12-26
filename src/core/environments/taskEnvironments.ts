@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { chmod, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { Duplex } from "node:stream";
 import {
@@ -72,6 +72,8 @@ export type TaskEnvironmentsOptions = {
   folderOf: (taskId: string) => string;
   /** The computer's line of heavy runs, which counts each container once; none where it has no line. */
   load?: (taskId: string) => Pick<TaskLoad, "claim"> | undefined;
+  /** Asks this computer for the reading a waiting container's place needs (`holdRoom`). */
+  reading?: () => void;
   log?: (line: string) => void;
   /** Stands in for the driver host in a test. */
   hostOf?: (runtime: ContainerRuntime) => DriverHost;
@@ -174,7 +176,8 @@ export class TaskEnvironments {
     const load = this.#options.load?.(taskId);
     if (!load) return undefined;
     const { cpus = DEFAULT_CPUS, memoryMiB = DEFAULT_MEMORY_MIB } = resources ?? {};
-    const room = holdRoom(taskId, load, { cpu: cpus, memoryBytes: memoryMiB * 2 ** 20 });
+    const demand = { cpu: cpus, memoryBytes: memoryMiB * 2 ** 20 };
+    const room = holdRoom(taskId, load, demand, this.#options.reading);
     this.#rooms.set(taskId, room);
     return room;
   }
@@ -197,7 +200,7 @@ export class TaskEnvironments {
         ...(await projectBase(task.cwd)),
         network: { egress: "open" },
         workspace: { mode: "shared", path: task.cwd, source: task.cwd },
-        folders: task.folders.map((folder) => ({ path: folder, source: folder })),
+        folders: await sharedFolders(task),
         labels: { task: task.taskId },
       };
       const room = this.#takeRoom(task.taskId, spec);
@@ -445,6 +448,19 @@ function reads(connection: Duplex): Promise<AnswerReading> {
 function nothingThere(): Duplex {
   const none = new Duplex({ read() {}, write: (_chunk, _encoding, done) => done() });
   return none.destroy(new Error(WORDS.gone));
+}
+
+/**
+ * The task's folders at their own paths, and behind a link at the real one
+ * too: Claude's client writes the folder a command left its shell in to its
+ * scratch folder's real path, and a `cd` would otherwise end with its command.
+ */
+async function sharedFolders({ cwd, folders }: OpenTask): Promise<HostSpec["folders"]> {
+  const own = folders.map((folder) => ({ path: folder, source: folder }));
+  const real = await Promise.all(
+    [cwd, ...folders].map(async (folder) => ({ path: await realpath(folder), source: folder })),
+  );
+  return [...own, ...real.filter(({ path, source }) => path !== source)];
 }
 
 async function found(host: DriverHost, { id, spec }: Kept): Promise<Environment | undefined> {

@@ -506,6 +506,11 @@ export class LoadLine {
     this.front.levelsArrived();
   }
 
+  /** Whether the line has no reading recent enough to admit anything by. */
+  get unread(): boolean {
+    return this.observation() === undefined;
+  }
+
   get active(): boolean {
     return this.held.length > 0;
   }

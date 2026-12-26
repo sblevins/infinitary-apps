@@ -249,6 +249,7 @@ A computer added later starts off.
 ## Capacity and pressure
 
 Admission consumes the existing completed resource sample, not another CPU sampling loop.
+A task's container asks for a reading while it waits and the line has none recent enough (`src/core/environments/containerRoom.ts`), since its task is not yet the crew work that keeps readings coming.
 The observation's age starts before sampling and must remain within the existing freshness allowance.
 Missing or stale readings admit nothing.
 The shared `resourceCapacity` owner retains the existing placement margins: 80 percent of observed idle processor capacity, and available memory minus the greater of 512 MiB or 10 percent of installed memory.

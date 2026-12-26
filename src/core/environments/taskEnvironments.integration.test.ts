@@ -11,7 +11,7 @@ import {
 } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { type AddressInfo, connect } from "node:net";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { text } from "node:stream/consumers";
 import type { LoadDemand } from "@shared/load";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -20,7 +20,9 @@ import { MemoryComputer } from "../../../tests/worker-environments/memoryRuntime
 import { ContainerDriver } from "../../../worker-environments/drivers/container/driver.ts";
 import { carryServices } from "../../../worker-environments/lib/carry.ts";
 import { configureGitRoute } from "../hostEnv";
+import { LoadLine } from "../placed/loadLine";
 import { readProcesses } from "../placed/processResources";
+import { computerEnvironments } from "./computerEnvironments";
 import { inProcess } from "./containerDriver";
 import { DriverHost } from "./driverHost";
 import { gitCarrier } from "./gitCarrier";
@@ -92,6 +94,17 @@ async function freePort(): Promise<number> {
 
 const RUNTIME = "docker" as const;
 
+/** The real driver over the runtime in memory, for the app `owner`. */
+const hostOf = (stateDir: string, owner: string) => () => {
+  const driver = new ContainerDriver(computer.runtime("app"), computer.ledger());
+  const exec = join(root, "scripts/drivers/container/exec.sh");
+  return new DriverHost({
+    driver: { command: "/bin/sh", args: [exec, RUNTIME, join(stateDir, RUNTIME)] },
+    owner,
+    connect: () => inProcess(driver),
+  });
+};
+
 function environments(more: Partial<TaskEnvironmentsOptions> = {}): TaskEnvironments {
   const stateDir = join(root, "state");
   const made = new TaskEnvironments({
@@ -99,15 +112,7 @@ function environments(more: Partial<TaskEnvironmentsOptions> = {}): TaskEnvironm
     scriptsDir: join(root, "scripts"),
     owner: "this-app",
     folderOf: (taskId) => join(root, taskId),
-    hostOf: () => {
-      const driver = new ContainerDriver(computer.runtime("app"), computer.ledger());
-      const exec = join(root, "scripts/drivers/container/exec.sh");
-      return new DriverHost({
-        driver: { command: "/bin/sh", args: [exec, RUNTIME, join(stateDir, RUNTIME)] },
-        owner: "this-app",
-        connect: () => inProcess(driver),
-      });
-    },
+    hostOf: hostOf(stateDir, "this-app"),
     ...more,
   });
   opened.push(made);
@@ -324,6 +329,55 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
     await expect.poll(holder).toBeUndefined();
   });
 
+  // INF-18976: a container opens before its task counts as crew work, so no reading came
+  // for it on a computer nothing else was reading, and it waited in the line for good.
+  // INF-18976 asks that the client's record of its working folder keeps working; the client
+  // names its scratch folder by its real path, as on a Mac whose temporary folder is a link.
+  it("shares a folder behind a link at both of its paths", async () => {
+    const linked = join(root, "linked");
+    symlinkSync(root, linked);
+    const { cwd, folders, ...rest } = task("t1");
+    const through = (folder: string) => join(linked, relative(root, folder));
+    const temp = folders[0] as string;
+    await environments().open({ ...rest, cwd: through(cwd), folders: [through(temp)] });
+    const [made] = computer.containers.values();
+    expect(made?.mounts).toEqual([
+      { path: through(cwd), source: through(cwd) },
+      { path: through(temp), source: through(temp) },
+      { path: cwd, source: through(cwd) },
+      { path: temp, source: through(temp) },
+    ]);
+  });
+
+  it("gets its room on a computer nothing else is reading", async () => {
+    const line = new LoadLine({ stateFile: join(root, "holds.json") });
+    let readings = 0;
+    try {
+      symlinkSync(join(root, "scripts"), join(root, "worker-environments"));
+      const here = computerEnvironments({
+        dataDir: join(root, "app"),
+        resourcesDir: root,
+        folderOf: (taskId) => join(root, taskId),
+        load: line,
+        sample: async () => {
+          readings += 1;
+          line.observe({ ...QUIET, sequence: readings }, await readProcesses());
+        },
+        log: () => {},
+        hostOf: hostOf(join(root, "app/environments"), "this-app"),
+      });
+      opened.push(here);
+      const { enter } = await here.open(task("t1"));
+      expect(line.snapshot().runs).toMatchObject([{ taskId: "t1", state: "running" }]);
+      expect((await run(enter, "echo inside", root)).out).toBe("inside\n");
+      // Later openings use the reading the line still has.
+      await here.open(task("t2"));
+      expect(readings).toBe(1);
+    } finally {
+      line.dispose();
+    }
+  });
+
   it("never starts for a task that closes while it waits for room", async () => {
     const one = task("t1");
     const here = environments({
@@ -361,6 +415,20 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
     expect(await relayAnswers(relayPort)).toBe(false);
   });
 });
+
+/** A quiet 14-processor Mac's reading, as `loadLine.test.ts` records one. */
+const QUIET = {
+  epoch: "4f0c2a8e-6b1d-4c3e-9a57-2d8f1e0b7c64",
+  status: "sampled",
+  sampleMs: 2000,
+  cpu: { logicalCpus: 14, idleFraction: 0.9 },
+  memory: {
+    totalBytes: 24 * 1024 ** 3,
+    freeBytes: 16 * 1024 ** 3,
+    availableBytes: 16 * 1024 ** 3,
+    memoryPressure: "normal",
+  },
+} as const;
 
 describe.skipIf(process.platform === "win32")("a container's git", () => {
   it("reaches the endpoint with the task's key added outside, whatever a command inside sends", async () => {
