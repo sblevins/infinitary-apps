@@ -325,20 +325,16 @@ export class CrewSessions {
     // A computer that runs work resolves its own (`SessionHost`); a fenced
     // session has no shell to commit from.
     const commitName = this.core.options.commitName;
-    if (crewmate.machineId === LOCAL_MACHINE_ID && !spec.fenced)
+    let opening = async () => spec;
+    if (crewmate.machineId === LOCAL_MACHINE_ID && !spec.fenced) {
       spec.shell = await this.core.toolHooks.homeShell(task.id, spec, commitName);
+      const { environments, paths } = this.core.options;
+      opening = () => containedOpen(environments, spec, containedFolders(paths, task.id));
+    }
     if (this.core.disposed()) throw new Error("This computer is stopping.");
     spec.projectFilesSkipped = (files) => noteSkippedProjectFiles(this.core, task.id, files);
     beforeOpen?.(spec.model);
-    const session = await factory.open(
-      crewmate.machineId === LOCAL_MACHINE_ID
-        ? await containedOpen(
-            this.core.options.environments,
-            spec,
-            containedFolders(this.core.options.paths, task.id),
-          )
-        : spec,
-    );
+    const session = await factory.open(await opening());
     if (spec.personalResources)
       await notePersonalRead(this.core, task.id, crewmate.machineId, !spec.noClaudePluginSkills);
     // Unopenable: the backend could not take the recorded conversation, or

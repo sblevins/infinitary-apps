@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto";
-import { existsSync } from "node:fs";
 import { chmod, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { Duplex } from "node:stream";
@@ -20,6 +19,7 @@ import { environmentGitRoute } from "../hostEnv";
 import type { TaskLoad } from "../placed/loadLine";
 import { hostPlatform } from "../platform";
 import type { LeftoverSweep } from "../tasks/leftoverPrograms";
+import { pathExists } from "../workspace/worktreeLink";
 import { containerHost } from "./containerDriver";
 import { type ContainerRoom, holdRoom } from "./containerRoom";
 import { dialInside } from "./dialInside";
@@ -313,7 +313,7 @@ export class TaskEnvironments {
     const enter = this.#enterPath(taskId);
     return {
       name: RUNTIME_NAMES[kept.runtime],
-      ...(existsSync(enter) ? { enter } : {}),
+      ...((await pathExists(enter)) ? { enter } : {}),
       close: () => this.close(taskId),
     };
   }
@@ -329,8 +329,8 @@ export class TaskEnvironments {
    * answers nothing, and is never replaced by whatever listens on that port
    * here, so this reads the task's own record and not only what is open.
    */
-  loopback(taskId: string): InsideLoopback | undefined {
-    if (!this.#live.has(taskId) && !existsSync(this.#keptFile(taskId))) return undefined;
+  async loopback(taskId: string): Promise<InsideLoopback | undefined> {
+    if (!this.#live.has(taskId) && !(await pathExists(this.#keptFile(taskId)))) return undefined;
     const connect = (port: number): Duplex => {
       const live = this.#live.get(taskId);
       return live ? this.#dial(live.host, live.id, port) : nothingThere();
@@ -393,7 +393,7 @@ export class TaskEnvironments {
    */
   async sweep(isOpen: (taskId: string) => boolean): Promise<void> {
     for (const runtime of CONTAINER_RUNTIMES) {
-      if (!existsSync(join(this.#options.stateDir, runtime))) continue;
+      if (!(await pathExists(join(this.#options.stateDir, runtime)))) continue;
       if ((await this.fact(runtime)).state !== "ready") continue;
       const host = this.#host(runtime);
       for (const { id } of await host.list()) {

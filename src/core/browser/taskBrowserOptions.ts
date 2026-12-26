@@ -125,7 +125,7 @@ export type TaskBrowsersOptions = {
    * The loopback of a task's container, which its pages reach in place of
    * this computer's; none for a task in a working copy.
    */
-  inside?: (taskId: string) => InsideLoopback | undefined;
+  inside?: (taskId: string) => Promise<InsideLoopback | undefined>;
   /**
    * Nothing answers at the loopback address the captain opened a task's
    * page on, and he waits there (docs/task-browser.md, "When nothing

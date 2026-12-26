@@ -15,7 +15,12 @@ export function taskCloneFile(cwd: string): string {
   return `${resolve(cwd)}.clone.json`;
 }
 
-/** The clone noted for the folder `cwd`; null for every other folder. An unreadable note throws. */
+/**
+ * The clone noted for the folder `cwd`; null for every other folder. An
+ * unreadable note throws. Read on this thread: `git()` asks before each
+ * command it starts, and a wait there would reorder every caller's steps
+ * for a file most folders do not have.
+ */
 export function taskCloneAt(cwd: string): TaskClone | null {
   if (!cwd) return null;
   let text: string;

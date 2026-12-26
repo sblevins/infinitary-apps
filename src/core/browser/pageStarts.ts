@@ -85,7 +85,7 @@ export type PageStartsOptions = {
   /** Runs a task's commands in its container (`TaskShell.enter`); none for a task in a working copy. */
   enterOf?: (taskId: string) => string | undefined;
   /** The loopback of a task's container, where its page answers. */
-  inside?: (taskId: string) => InsideLoopback | undefined;
+  inside?: (taskId: string) => Promise<InsideLoopback | undefined>;
   /** The system it runs on (tests); absent reads this computer's. */
   platform?: NodeJS.Platform;
 };

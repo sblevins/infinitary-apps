@@ -335,6 +335,22 @@ export const MOVE_CROSSING = {
       told: "the stops you registered there, which run once that computer is back",
     },
   },
+  container: {
+    store: "The container its commands run in",
+    where: { taskFolder: ["environment.json"] },
+    computer: {
+      madeAgain:
+        "a new one is opened where it lands; the close of the old copy there destroys the old one, and what a command installed outside the task's folders goes with it",
+    },
+    home: {
+      madeAgain:
+        "a new one is opened where it lands; the old copy's retire on the first mate's computer destroys the old one, and what a command installed outside the task's folders goes with it",
+    },
+    away: {
+      madeAgain:
+        "a new one is opened where it lands; the close of the kept copy destroys the old one once that computer is back, and what a command installed outside the task's folders goes with it",
+    },
+  },
   keptJobs: {
     store: "Jobs the captain asked to keep",
     where: {

@@ -1,11 +1,11 @@
-import { copyFileSync, existsSync, lstatSync, realpathSync } from "node:fs";
-import { mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { copyFile, lstat, mkdir, realpath, rename, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import { KeyedTurns } from "../keyedTurns";
 import { git, inheritWorktreeRemotes, taskRemoteName } from "./git";
 import { lacking, localFetch } from "./localFetch";
 import { type TaskClone, taskCloneAt, taskCloneFile } from "./taskCloneFile";
 import { cloneRefPrefix, cloneTreeRefFor } from "./workspaceRefs";
+import { pathExists } from "./worktreeLink";
 
 /**
  * The clone a task gets when its commands run in a container
@@ -44,7 +44,7 @@ export async function makeTaskClone(input: TaskClone & { cwd: string }): Promise
     const gitDir = join(making, ".git");
     // A hard link would let the container change the project's own objects, and
     // objects borrowed from another folder are not there inside it.
-    const borrows = existsSync(await gitFile(repoDir, "objects/info/alternates"));
+    const borrows = await pathExists(await gitFile(repoDir, "objects/info/alternates"));
     await git(dirname(cwd), [
       "clone",
       "--quiet",
@@ -61,9 +61,9 @@ export async function makeTaskClone(input: TaskClone & { cwd: string }): Promise
     await carryOriginHead(repoDir, gitDir);
     await carrySettings(repoDir, gitDir);
     const exclude = await gitFile(repoDir, "info/exclude");
-    if (existsSync(exclude)) {
+    if (await pathExists(exclude)) {
       await mkdir(join(gitDir, "info"), { recursive: true });
-      copyFileSync(exclude, join(gitDir, "info", "exclude"));
+      await copyFile(exclude, join(gitDir, "info", "exclude"));
     }
     await git(gitDir, ["symbolic-ref", "HEAD", `refs/heads/${branch}`]);
     await git(gitDir, ["config", "core.bare", "false"]);
@@ -85,17 +85,16 @@ export async function makeTaskClone(input: TaskClone & { cwd: string }): Promise
  * and a clone whose folder is gone, has nothing to bring.
  */
 export function syncTaskClone(cwd: string): Promise<void> {
-  const clone = taskCloneAt(cwd);
-  if (!clone || !existsSync(cwd)) return Promise.resolve();
+  if (!taskCloneAt(cwd)) return Promise.resolve();
   return turns.run(resolve(cwd), async () => {
     // Read again: a move to another branch may have been queued before this.
     const now = taskCloneAt(cwd);
-    if (now) await bringHome(cwd, now);
+    if (now && (await pathExists(cwd))) await bringHome(cwd, now);
   });
 }
 
 async function bringHome(cwd: string, { taskId, repoDir, branch }: TaskClone): Promise<void> {
-  const gitDir = ownGitDir(cwd);
+  const gitDir = await ownGitDir(cwd);
   const read = (args: string[]) => git(gitDir, args).catch(() => "");
   const heads = new Map(
     // i18n-exempt: a git format
@@ -159,7 +158,7 @@ export async function withTree<T>(cwd: string, tree: string, use: () => Promise<
   const clone = taskCloneAt(cwd);
   if (!clone) return use();
   const ref = cloneTreeRefFor(clone.taskId);
-  await localFetch(clone.repoDir, ownGitDir(cwd), [`+${tree}:${ref}`]);
+  await localFetch(clone.repoDir, await ownGitDir(cwd), [`+${tree}:${ref}`]);
   try {
     return await use();
   } finally {
@@ -186,7 +185,7 @@ export async function giveToClone(cwd: string, names: readonly string[]): Promis
         given.push(`+${ref}:${ref}`);
     }
   }
-  await localFetch(ownGitDir(cwd), clone.repoDir, given);
+  await localFetch(await ownGitDir(cwd), clone.repoDir, given);
 }
 
 function holds(repoDir: string, ref: string): Promise<boolean> {
@@ -243,11 +242,11 @@ export async function forgetTaskClone(cwd: string): Promise<void> {
  * a link or a file in its place, which a command inside can leave, would
  * have the app read some other repository as the task's.
  */
-function ownGitDir(cwd: string): string {
+async function ownGitDir(cwd: string): Promise<string> {
   const gitDir = join(cwd, ".git");
-  if (!existsSync(gitDir) || !lstatSync(gitDir).isDirectory())
-    throw new Error(`${cwd} no longer holds a git repository of its own.`);
-  return realpathSync(gitDir);
+  const own = await lstat(gitDir).catch(() => undefined);
+  if (!own?.isDirectory()) throw new Error(`${cwd} no longer holds a git repository of its own.`);
+  return realpath(gitDir);
 }
 
 async function gitFile(repoDir: string, path: string): Promise<string> {

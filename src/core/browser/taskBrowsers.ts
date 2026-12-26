@@ -1117,6 +1117,7 @@ export class TaskBrowsers {
     claim: { held: boolean },
     cancelled: () => boolean,
   ): Promise<Browser | undefined> {
+    const inside = await this.options.inside?.(taskId);
     const allowed = this.allowanceOf(taskId);
     // A page the captain's own click opens is his, signed in to nothing of the task's.
     const saved = options.captains ? new Map<string, string>() : allowed;
@@ -1124,7 +1125,7 @@ export class TaskBrowsers {
     const browser: Browser = {
       pages: [first],
       size: this.pageSize(taskId),
-      ...(this.options.inside?.(taskId) ? { contained: true as const } : {}),
+      ...(inside ? { contained: true as const } : {}),
       current: first,
       guard: undefined as unknown as ConnectionGuardHandle,
       firstUrl: url,
@@ -1160,8 +1161,7 @@ export class TaskBrowsers {
         // crewmate opened, a live-reload socket on the same port included.
         local: (host, port) => reachesOrigin(browser, host, port),
         insecure: (host, port) => allowsHttp(browser, host, port),
-        inside: (port) =>
-          servesPort(browser, port) ? undefined : this.options.inside?.(taskId)?.connect(port),
+        inside: (port) => (servesPort(browser, port) ? undefined : inside?.connect(port)),
       });
     } catch {
       return undefined;

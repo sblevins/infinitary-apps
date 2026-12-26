@@ -47,10 +47,16 @@ export type InsideLoopback = {
 
 /** Where a task's pages answer: its container's loopback when it has one. */
 export function answerProbeOf(
-  options: { probe?: AnswerProbe; inside?: (taskId: string) => InsideLoopback | undefined },
+  options: {
+    probe?: AnswerProbe;
+    inside?: (taskId: string) => Promise<InsideLoopback | undefined>;
+  },
   taskId: string,
 ): AnswerProbe {
-  return options.inside?.(taskId)?.probe ?? options.probe ?? probeLoopback;
+  return async (...ask) => {
+    const inside = await options.inside?.(taskId);
+    return (inside?.probe ?? options.probe ?? probeLoopback)(...ask);
+  };
 }
 
 export type AnswerTarget = { origin: string; host: string; port: number };

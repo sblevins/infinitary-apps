@@ -57,6 +57,7 @@ import { defaultTaskBranch } from "../workspace/taskBranches";
 import { syncTaskClone } from "../workspace/taskClone";
 import { type MovedFolders, packHomeCopy, packWork, unpackWork } from "../workspace/workMove";
 import type { DependencyInstall } from "../workspace/workspaceService";
+import { pathExists } from "../workspace/worktreeLink";
 import { ANSWER_BOUND, ComputerMoveEligibility } from "./computerMoveEligibility";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { type MovePath, outcomeKind } from "./moveCrossing";
@@ -749,9 +750,10 @@ export class ComputerMoves {
             );
           out = { head: home.head, branch: home.branch, repoDir: home.repoDir };
         } else if (move.from === RUNS_ON_THIS_MAC) {
-          await syncTaskClone(record.worktreeDir || "");
+          const cwd = record.worktreeDir || "";
+          await syncTaskClone(cwd);
           const { manifest } = await packWork(
-            record.worktreeDir || "",
+            cwd,
             record.branch || "",
             this.localMoveFolders(taskId),
             pack,
@@ -1213,7 +1215,7 @@ export class ComputerMoves {
     try {
       if (move.from === RUNS_ON_THIS_MAC) {
         await this.options.environments?.close(taskId);
-        if (move.fromDir && existsSync(move.fromDir))
+        if (move.fromDir && (await pathExists(move.fromDir)))
           await this.options.workspace.removeTaskWorktree({
             taskId,
             cwd: move.fromDir,

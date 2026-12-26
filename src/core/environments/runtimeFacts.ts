@@ -1,11 +1,6 @@
 import { providerEntersContainers } from "@shared/providers";
 import { servedProviderOf } from "@shared/quota";
-import {
-  CONTAINER_RUNTIMES,
-  type ContainerRuntime,
-  RUNTIME_NAMES,
-  type RuntimeFact,
-} from "@shared/runsIn";
+import { type ContainerRuntime, RUNTIME_NAMES, type RuntimeFact } from "@shared/runsIn";
 import { RUNTIMES } from "../../../worker-environments/drivers/container/runtimes.ts";
 import { type SaidPart, saidPart } from "../../shared/i18n/said";
 import { SaidError } from "../../shared/i18n/saidError";
@@ -16,7 +11,7 @@ import { onSearchPath } from "../userBin";
 /** How long a runtime's own program may take to say how it is before it counts as not answering. */
 const FACT_MS = 10_000;
 
-/** What a container runtime of this computer says of itself now. Asking starts nothing. */
+/** What a container runtime of this computer says of itself now. Podman's first answer in a home makes its store there. */
 export async function runtimeFact(
   runtime: ContainerRuntime,
   ask: () => Promise<unknown> = () => RUNTIMES[runtime](() => hostEnv()).host(),
@@ -36,10 +31,6 @@ export async function runtimeFact(
   ]);
   clearTimeout(limit);
   return { runtime, state };
-}
-
-export function runtimeFacts(): Promise<RuntimeFact[]> {
-  return Promise.all(CONTAINER_RUNTIMES.map((runtime) => runtimeFact(runtime)));
 }
 
 /**

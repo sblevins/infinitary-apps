@@ -38,7 +38,6 @@ import { TaskGraph } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
 import { isAncestor, resolveCommit } from "../workspace/changeReading";
 import { giveToClone } from "../workspace/taskClone";
-import { taskCloneAt } from "../workspace/taskCloneFile";
 import { checkedOutRefFor, keptRefFor } from "../workspace/workspaceService";
 import { decisionCardsBriefLine } from "./automaticChoice";
 import type { CardService } from "./cardService";
@@ -417,7 +416,7 @@ export class CrewBrief {
 
   /** A ref or commit of this Mac's project that a brief names, given to a task here whose copy is a clone of its own. */
   private async giveHere(record: TaskRecord | undefined, ref: string): Promise<void> {
-    if (record?.worktreeDir) await giveToClone(record.worktreeDir, [ref]);
+    await giveToClone(record?.worktreeDir ?? "", [ref]);
   }
 
   /**
@@ -435,19 +434,18 @@ export class CrewBrief {
     const from = record?.shape?.escalation?.from;
     if (!record || !from) return brief;
     const machine = this.host.machineOf(taskId);
-    if (machine === LOCAL_MACHINE_ID && !taskCloneAt(record.worktreeDir ?? "")) return brief;
     const previous = this.options.tasks.resolve(from);
     if (!previous) return brief;
     const kept = keptRefFor(previous.id);
     if (!brief.includes(kept)) return brief;
-    const repoDir = record.repoId
-      ? this.options.repos.get(record.repoId)?.path
-      : await this.options.workspace.ensureDefaultRepo();
-    if (!repoDir || !(await resolveCommit(repoDir, kept))) return brief;
     if (machine === LOCAL_MACHINE_ID) {
       await this.giveHere(record, kept);
       return brief;
     }
+    const repoDir = record.repoId
+      ? this.options.repos.get(record.repoId)?.path
+      : await this.options.workspace.ensureDefaultRepo();
+    if (!repoDir || !(await resolveCommit(repoDir, kept))) return brief;
     const machines = this.options.machines;
     if (!machines?.sourceRef)
       throw new Error("Update Infinitary on the work computer to carry starting work.");
