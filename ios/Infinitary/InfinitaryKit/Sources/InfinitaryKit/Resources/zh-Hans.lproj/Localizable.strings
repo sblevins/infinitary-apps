@@ -1718,6 +1718,8 @@
 "communityAddedNoPanels" = "你还没有添加面板。";
 "communityAddedNoRunbooks" = "你还没有添加操作手册。";
 "communityAllKinds" = "全部";
+"communityAwayAdd" = "%1$@ 无法连接，现在无法添加任何内容。";
+"communityAwayRead" = "%1$@ 无法连接。它恢复连接后，会显示大家分享的内容。";
 "communityBy" = "作者 %1$@ · v%2$@";
 "communityDoorPanels" = "大家分享的面板";
 "communityDoorPanelsLine" = "查找别人制作的面板并添加。";
@@ -1761,6 +1763,8 @@
 "communityRunbooksPlace" = "分享的操作手册";
 "communityShareNewVersion" = "分享新版本";
 "communityShareNewVersionNamed" = "分享 %1$@ 的新版本";
+"communityShared" = "大家分享的操作手册和面板";
+"communityShowMore" = "显示更多";
 "communityTabFind" = "查找";
 "communityTabMine" = "我的";
 "communityTabsUpdateThere" = "请更新 %1$@ 上的 Infinitary，以查看你添加和制作的内容。";

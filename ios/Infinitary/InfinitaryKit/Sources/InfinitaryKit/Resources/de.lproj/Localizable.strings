@@ -1718,6 +1718,8 @@
 "communityAddedNoPanels" = "Du hast noch keine Panels hinzugefügt.";
 "communityAddedNoRunbooks" = "Du hast noch keine Leitfäden hinzugefügt.";
 "communityAllKinds" = "Alle";
+"communityAwayAdd" = "%1$@ ist außer Reichweite, daher kann gerade nichts hinzugefügt werden.";
+"communityAwayRead" = "%1$@ ist außer Reichweite. Was andere teilen, erscheint, sobald er wieder erreichbar ist.";
 "communityBy" = "von %1$@ · v%2$@";
 "communityDoorPanels" = "Panels, die andere teilen";
 "communityDoorPanelsLine" = "Finde ein Panel, das jemand erstellt hat, und füge es hinzu.";
@@ -1761,6 +1763,8 @@
 "communityRunbooksPlace" = "Geteilte Leitfäden";
 "communityShareNewVersion" = "Neue Version teilen";
 "communityShareNewVersionNamed" = "Neue Version von %1$@ teilen";
+"communityShared" = "Leitfäden und Panels, die andere teilen";
+"communityShowMore" = "Mehr anzeigen";
 "communityTabFind" = "Suchen";
 "communityTabMine" = "Von mir";
 "communityTabsUpdateThere" = "Aktualisiere Infinitary auf %1$@, um zu sehen, was du hinzugefügt und erstellt hast.";

@@ -2237,6 +2237,8 @@
     <string name="communityAddedNoPanels">Вы пока не добавили ни одной панели.</string>
     <string name="communityAddedNoRunbooks">Вы пока не добавили ни одного руководства.</string>
     <string name="communityAllKinds">Все</string>
+    <string name="communityAwayAdd">Компьютер %1$s вне досягаемости, поэтому сейчас ничего нельзя добавить.</string>
+    <string name="communityAwayRead">Компьютер %1$s вне досягаемости. То, чем делятся люди, появится, когда он снова будет на связи.</string>
     <string name="communityBy">автор %1$s · v%2$s</string>
     <string name="communityDoorPanels">Панели, которыми делятся люди</string>
     <string name="communityDoorPanelsLine">Найдите панель, которую кто-то сделал, и добавьте её.</string>
@@ -2304,6 +2306,7 @@
     <string name="communityRunbooksPlace">Общие руководства</string>
     <string name="communityShareNewVersion">Опубликовать новую версию</string>
     <string name="communityShareNewVersionNamed">Опубликовать новую версию: %1$s</string>
+    <string name="communityShared">Руководства и панели, которыми делятся люди</string>
     <plurals name="communityShowAllPanels">
         <item quantity="one">Показать %1$s панель</item>
         <item quantity="few">Показать все %1$s панели</item>
@@ -2316,6 +2319,7 @@
         <item quantity="many">Показать все %1$s руководств</item>
         <item quantity="other">Показать все %1$s руководства</item>
     </plurals>
+    <string name="communityShowMore">Показать больше</string>
     <plurals name="communityShowMoreCount">
         <item quantity="one">Показать ещё %1$s</item>
         <item quantity="few">Показать ещё %1$s</item>

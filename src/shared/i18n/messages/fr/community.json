@@ -5,6 +5,8 @@
   "communityAddedNoPanels": "Vous n’avez encore ajouté aucun panneau.",
   "communityAddedNoRunbooks": "Vous n’avez encore ajouté aucune procédure.",
   "communityAllKinds": "Tout",
+  "communityAwayAdd": "{computer} est hors de portée : rien ne peut être ajouté pour le moment.",
+  "communityAwayRead": "{computer} est hors de portée. Ce que les autres partagent s’affichera dès son retour.",
   "communityBy": "par {author} · v{version}",
   "communityDoorPanels": "Panneaux partagés par d’autres",
   "communityDoorPanelsLine": "Trouvez un panneau créé par quelqu’un et ajoutez-le.",
@@ -72,6 +74,7 @@
   "communityRunbooksPlace": "Procédures partagées",
   "communityShareNewVersion": "Partager une nouvelle version",
   "communityShareNewVersionNamed": "Partager une nouvelle version de {name}",
+  "communityShared": "Procédures et panneaux partagés par d’autres",
   "communityShowAllPanels": {
     "plural": "count",
     "one": "Afficher {count} panneau",
@@ -84,6 +87,7 @@
     "many": "Afficher les {count} procédures",
     "other": "Afficher les {count} procédures"
   },
+  "communityShowMore": "Afficher plus",
   "communityShowMoreCount": {
     "plural": "count",
     "one": "Afficher {count} de plus",

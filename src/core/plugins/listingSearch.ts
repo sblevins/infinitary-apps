@@ -1,10 +1,5 @@
-import {
-  LISTED_EACH_ROWS,
-  LISTED_ROWS,
-  type ListedAsk,
-  type Listing,
-  newestListed,
-} from "@shared/listings";
+import { LISTED_EACH_ROWS, LISTED_ROWS, type ListedAsk, type Listing } from "@shared/listings";
+import { newestListed } from "@shared/newestListed";
 
 /**
  * The one search of the public list (docs/personal-panels.md, "Finding one"):

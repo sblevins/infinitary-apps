@@ -2409,6 +2409,8 @@
     <string name="communityAddedNoPanels">لم تُضف أي لوحات بعد.</string>
     <string name="communityAddedNoRunbooks">لم تُضف أي أدلة تشغيل بعد.</string>
     <string name="communityAllKinds">الكل</string>
+    <string name="communityAwayAdd">%1$s خارج المتناول، لذا لا يمكن إضافة أي شيء الآن.</string>
+    <string name="communityAwayRead">%1$s خارج المتناول. سيظهر ما يشاركه الآخرون عند عودته.</string>
     <string name="communityBy">من %1$s · v%2$s</string>
     <string name="communityDoorPanels">لوحات يشاركها الآخرون</string>
     <string name="communityDoorPanelsLine">ابحث عن لوحة صنعها شخص آخر وأضفها.</string>
@@ -2484,6 +2486,7 @@
     <string name="communityRunbooksPlace">أدلة التشغيل المشتركة</string>
     <string name="communityShareNewVersion">مشاركة نسخة جديدة</string>
     <string name="communityShareNewVersionNamed">مشاركة نسخة جديدة من %1$s</string>
+    <string name="communityShared">أدلة تشغيل ولوحات يشاركها الآخرون</string>
     <plurals name="communityShowAllPanels">
         <item quantity="zero">عرض %1$s لوحة</item>
         <item quantity="one">عرض %1$s لوحة</item>
@@ -2500,6 +2503,7 @@
         <item quantity="many">عرض كل أدلة التشغيل (%1$s)</item>
         <item quantity="other">عرض كل أدلة التشغيل (%1$s)</item>
     </plurals>
+    <string name="communityShowMore">عرض المزيد</string>
     <plurals name="communityShowMoreCount">
         <item quantity="zero">عرض %1$s أخرى</item>
         <item quantity="one">عرض %1$s أخرى</item>

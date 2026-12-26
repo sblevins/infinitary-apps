@@ -122,11 +122,6 @@ export function readListingIndex(value: unknown): Listing[] | null {
   return read.filter(({ id }) => claims.get(id) === 1);
 }
 
-/** The version an add takes: the registry only ever adds one after the last (scripts/registry/rules.mjs). */
-export function newestListed(listing: Listing): Listing["versions"][number] {
-  return listing.versions[listing.versions.length - 1] as Listing["versions"][number];
-}
-
 /**
  * The newest version listed after `version`, or undefined when that is the newest. An index that
  * does not hold `version` is older than the add that took it, so nothing in it is newer.

@@ -1718,6 +1718,8 @@
 "communityAddedNoPanels" = "아직 추가한 패널이 없어요.";
 "communityAddedNoRunbooks" = "아직 추가한 런북이 없어요.";
 "communityAllKinds" = "전체";
+"communityAwayAdd" = "%1$@에 연결할 수 없어서 지금은 아무것도 추가할 수 없어요.";
+"communityAwayRead" = "%1$@에 연결할 수 없어요. 다시 연결되면 사람들이 공유한 항목이 표시돼요.";
 "communityBy" = "%1$@ 제작 · v%2$@";
 "communityDoorPanels" = "사람들이 공유한 패널";
 "communityDoorPanelsLine" = "누군가 만든 패널을 찾아 추가하세요.";
@@ -1761,6 +1763,8 @@
 "communityRunbooksPlace" = "공유 런북";
 "communityShareNewVersion" = "새 버전 공유";
 "communityShareNewVersionNamed" = "%1$@ 새 버전 공유";
+"communityShared" = "사람들이 공유한 런북과 패널";
+"communityShowMore" = "더 보기";
 "communityTabFind" = "찾기";
 "communityTabMine" = "만든 항목";
 "communityTabsUpdateThere" = "추가하고 만든 항목을 보려면 %1$@에서 Infinitary를 업데이트하세요.";

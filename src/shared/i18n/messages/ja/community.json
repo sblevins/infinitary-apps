@@ -5,6 +5,8 @@
   "communityAddedNoPanels": "追加したパネルはまだありません。",
   "communityAddedNoRunbooks": "追加したランブックはまだありません。",
   "communityAllKinds": "すべて",
+  "communityAwayAdd": "{computer} と連絡がつかないため、今は何も追加できません。",
+  "communityAwayRead": "{computer} と連絡がつきません。連絡がついたら、みんなが共有しているものが表示されます。",
   "communityBy": "作者 {author} · v{version}",
   "communityDoorPanels": "みんなが共有しているパネル",
   "communityDoorPanelsLine": "誰かが作ったパネルを探して追加できます。",
@@ -64,6 +66,7 @@
   "communityRunbooksPlace": "共有ランブック",
   "communityShareNewVersion": "新しいバージョンを共有",
   "communityShareNewVersionNamed": "{name} の新しいバージョンを共有",
+  "communityShared": "みんなが共有しているランブックとパネル",
   "communityShowAllPanels": {
     "plural": "count",
     "other": "{count}件のパネルをすべて表示"
@@ -72,6 +75,7 @@
     "plural": "count",
     "other": "{count}件のランブックをすべて表示"
   },
+  "communityShowMore": "さらに表示",
   "communityShowMoreCount": {
     "plural": "count",
     "other": "さらに{count}件表示"

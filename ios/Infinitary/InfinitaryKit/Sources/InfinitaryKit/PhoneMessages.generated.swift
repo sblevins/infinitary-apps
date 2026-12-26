@@ -1809,6 +1809,8 @@ public enum PhoneMessages {
     public static func `communityAddedNoPanels`() -> String { PhoneWords.format("communityAddedNoPanels", []) }
     public static func `communityAddedNoRunbooks`() -> String { PhoneWords.format("communityAddedNoRunbooks", []) }
     public static func `communityAllKinds`() -> String { PhoneWords.format("communityAllKinds", []) }
+    public static func `communityAwayAdd`(`computer`: String) -> String { PhoneWords.format("communityAwayAdd", [`computer`]) }
+    public static func `communityAwayRead`(`computer`: String) -> String { PhoneWords.format("communityAwayRead", [`computer`]) }
     public static func `communityBy`(`author`: String, `version`: String) -> String { PhoneWords.format("communityBy", [`author`, `version`]) }
     public static func `communityDoorPanels`() -> String { PhoneWords.format("communityDoorPanels", []) }
     public static func `communityDoorPanelsLine`() -> String { PhoneWords.format("communityDoorPanelsLine", []) }
@@ -1856,8 +1858,10 @@ public enum PhoneMessages {
     public static func `communityRunbooksPlace`() -> String { PhoneWords.format("communityRunbooksPlace", []) }
     public static func `communityShareNewVersion`() -> String { PhoneWords.format("communityShareNewVersion", []) }
     public static func `communityShareNewVersionNamed`(`name`: String) -> String { PhoneWords.format("communityShareNewVersionNamed", [`name`]) }
+    public static func `communityShared`() -> String { PhoneWords.format("communityShared", []) }
     public static func `communityShowAllPanels`(`count`: Int) -> String { PhoneWords.format("communityShowAllPanels", [`count`]) }
     public static func `communityShowAllRunbooks`(`count`: Int) -> String { PhoneWords.format("communityShowAllRunbooks", [`count`]) }
+    public static func `communityShowMore`() -> String { PhoneWords.format("communityShowMore", []) }
     public static func `communityShowMoreCount`(`count`: Int) -> String { PhoneWords.format("communityShowMoreCount", [`count`]) }
     public static func `communityTabFind`() -> String { PhoneWords.format("communityTabFind", []) }
     public static func `communityTabMine`() -> String { PhoneWords.format("communityTabMine", []) }
@@ -12693,6 +12697,8 @@ extension PhoneWords {
         "communityAddedNoPanels": [],
         "communityAddedNoRunbooks": [],
         "communityAllKinds": [],
+        "communityAwayAdd": ["computer"],
+        "communityAwayRead": ["computer"],
         "communityBy": ["author", "version"],
         "communityDoorPanels": [],
         "communityDoorPanelsLine": [],
@@ -12740,8 +12746,10 @@ extension PhoneWords {
         "communityRunbooksPlace": [],
         "communityShareNewVersion": [],
         "communityShareNewVersionNamed": ["name"],
+        "communityShared": [],
         "communityShowAllPanels": ["count"],
         "communityShowAllRunbooks": ["count"],
+        "communityShowMore": [],
         "communityShowMoreCount": ["count"],
         "communityTabFind": [],
         "communityTabMine": [],

@@ -1,10 +1,5 @@
-import {
-  type ListedAsk,
-  type ListedFound,
-  type ListedRow,
-  type Listing,
-  newestListed,
-} from "@shared/listings";
+import type { ListedAsk, ListedFound, ListedRow, Listing } from "@shared/listings";
+import { newestListed } from "@shared/newestListed";
 import { listedRow, searchListed } from "../../src/core/plugins/listingSearch";
 
 /** The public list as a home holds it, with what it knows of this person's copies. */

@@ -1718,6 +1718,8 @@
 "communityAddedNoPanels" = "لم تُضف أي لوحات بعد.";
 "communityAddedNoRunbooks" = "لم تُضف أي أدلة تشغيل بعد.";
 "communityAllKinds" = "الكل";
+"communityAwayAdd" = "%1$@ خارج المتناول، لذا لا يمكن إضافة أي شيء الآن.";
+"communityAwayRead" = "%1$@ خارج المتناول. سيظهر ما يشاركه الآخرون عند عودته.";
 "communityBy" = "من %1$@ · v%2$@";
 "communityDoorPanels" = "لوحات يشاركها الآخرون";
 "communityDoorPanelsLine" = "ابحث عن لوحة صنعها شخص آخر وأضفها.";
@@ -1761,6 +1763,8 @@
 "communityRunbooksPlace" = "أدلة التشغيل المشتركة";
 "communityShareNewVersion" = "مشاركة نسخة جديدة";
 "communityShareNewVersionNamed" = "مشاركة نسخة جديدة من %1$@";
+"communityShared" = "أدلة تشغيل ولوحات يشاركها الآخرون";
+"communityShowMore" = "عرض المزيد";
 "communityTabFind" = "بحث";
 "communityTabMine" = "من صنعي";
 "communityTabsUpdateThere" = "حدّث Infinitary على %1$@ لرؤية ما أضفته وما صنعته.";

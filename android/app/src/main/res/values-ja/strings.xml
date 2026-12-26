@@ -1979,6 +1979,8 @@
     <string name="communityAddedNoPanels">追加したパネルはまだありません。</string>
     <string name="communityAddedNoRunbooks">追加したランブックはまだありません。</string>
     <string name="communityAllKinds">すべて</string>
+    <string name="communityAwayAdd">%1$s と連絡がつかないため、今は何も追加できません。</string>
+    <string name="communityAwayRead">%1$s と連絡がつきません。連絡がついたら、みんなが共有しているものが表示されます。</string>
     <string name="communityBy">作者 %1$s · v%2$s</string>
     <string name="communityDoorPanels">みんなが共有しているパネル</string>
     <string name="communityDoorPanelsLine">誰かが作ったパネルを探して追加できます。</string>
@@ -2034,12 +2036,14 @@
     <string name="communityRunbooksPlace">共有ランブック</string>
     <string name="communityShareNewVersion">新しいバージョンを共有</string>
     <string name="communityShareNewVersionNamed">%1$s の新しいバージョンを共有</string>
+    <string name="communityShared">みんなが共有しているランブックとパネル</string>
     <plurals name="communityShowAllPanels">
         <item quantity="other">%1$s件のパネルをすべて表示</item>
     </plurals>
     <plurals name="communityShowAllRunbooks">
         <item quantity="other">%1$s件のランブックをすべて表示</item>
     </plurals>
+    <string name="communityShowMore">さらに表示</string>
     <plurals name="communityShowMoreCount">
         <item quantity="other">さらに%1$s件表示</item>
     </plurals>

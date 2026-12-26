@@ -63276,6 +63276,78 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `All`;
   }
+  function communityAwayAdd(input) {
+    const computer = input.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${computer} خارج المتناول، لذا لا يمكن إضافة أي شيء الآن.`;
+      case "cs":
+        return `Počítač ${computer} je mimo dosah, takže teď nelze nic přidat.`;
+      case "de":
+        return `${computer} ist außer Reichweite, daher kann gerade nichts hinzugefügt werden.`;
+      case "es":
+        return `${computer} está fuera de alcance, así que ahora no se puede agregar nada.`;
+      case "fr":
+        return `${computer} est hors de portée : rien ne peut être ajouté pour le moment.`;
+      case "ja":
+        return `${computer} と連絡がつかないため、今は何も追加できません。`;
+      case "ko":
+        return `${computer}에 연결할 수 없어서 지금은 아무것도 추가할 수 없어요.`;
+      case "pl":
+        return `Komputer ${computer} jest poza zasięgiem, więc teraz nie można niczego dodać.`;
+      case "pt-BR":
+        return `${computer} está fora de alcance, então nada pode ser adicionado agora.`;
+      case "ru":
+        return `Компьютер ${computer} вне досягаемости, поэтому сейчас ничего нельзя добавить.`;
+      case "vi":
+        return `${computer} đang ngoài tầm với nên hiện chưa thể thêm gì.`;
+      case "zh-Hans":
+        return `${computer} 无法连接，现在无法添加任何内容。`;
+      case "zh-Hant":
+        return `無法連上 ${computer}，現在無法新增任何內容。`;
+      case "en-XA":
+        return `[${computer} îš öûţ öƒ ŕéáçĥ, šö ñöţĥîñĝ çáñ ƀé áððéð ñöŵ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ is out of reach, so nothing can be added now.‬`;
+    }
+    return `${computer} is out of reach, so nothing can be added now.`;
+  }
+  function communityAwayRead(input) {
+    const computer = input.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${computer} خارج المتناول. سيظهر ما يشاركه الآخرون عند عودته.`;
+      case "cs":
+        return `Počítač ${computer} je mimo dosah. Co lidé sdílejí, se zobrazí, až bude zpět.`;
+      case "de":
+        return `${computer} ist außer Reichweite. Was andere teilen, erscheint, sobald er wieder erreichbar ist.`;
+      case "es":
+        return `${computer} está fuera de alcance. Lo que comparte la gente aparecerá cuando vuelva.`;
+      case "fr":
+        return `${computer} est hors de portée. Ce que les autres partagent s’affichera dès son retour.`;
+      case "ja":
+        return `${computer} と連絡がつきません。連絡がついたら、みんなが共有しているものが表示されます。`;
+      case "ko":
+        return `${computer}에 연결할 수 없어요. 다시 연결되면 사람들이 공유한 항목이 표시돼요.`;
+      case "pl":
+        return `Komputer ${computer} jest poza zasięgiem. To, co udostępniają inni, pojawi się, gdy wróci.`;
+      case "pt-BR":
+        return `${computer} está fora de alcance. O que as pessoas compartilham aparecerá quando ele voltar.`;
+      case "ru":
+        return `Компьютер ${computer} вне досягаемости. То, чем делятся люди, появится, когда он снова будет на связи.`;
+      case "vi":
+        return `${computer} đang ngoài tầm với. Những gì mọi người chia sẻ sẽ hiện khi máy trở lại.`;
+      case "zh-Hans":
+        return `${computer} 无法连接。它恢复连接后，会显示大家分享的内容。`;
+      case "zh-Hant":
+        return `無法連上 ${computer}。它恢復連線後，會顯示大家分享的內容。`;
+      case "en-XA":
+        return `[${computer} îš öûţ öƒ ŕéáçĥ. Ŵĥáţ þéöþļé šĥáŕé šĥöŵš öñçé îţ îš ƀáçķ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ is out of reach. What people share shows once it is back.‬`;
+    }
+    return `${computer} is out of reach. What people share shows once it is back.`;
+  }
   function communityBy(input) {
     const author = input.author;
     const version = input.version;
@@ -65319,6 +65391,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Share a new version of ${name}`;
   }
+  function communityShared() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدلة تشغيل ولوحات يشاركها الآخرون`;
+      case "cs":
+        return `Postupy a panely, které lidé sdílejí`;
+      case "de":
+        return `Leitfäden und Panels, die andere teilen`;
+      case "es":
+        return `Manuales y paneles que comparte la gente`;
+      case "fr":
+        return `Procédures et panneaux partagés par d’autres`;
+      case "ja":
+        return `みんなが共有しているランブックとパネル`;
+      case "ko":
+        return `사람들이 공유한 런북과 패널`;
+      case "pl":
+        return `Procedury i panele udostępniane przez innych`;
+      case "pt-BR":
+        return `Manuais e painéis que as pessoas compartilham`;
+      case "ru":
+        return `Руководства и панели, которыми делятся люди`;
+      case "vi":
+        return `Quy trình và bảng mọi người chia sẻ`;
+      case "zh-Hans":
+        return `大家分享的操作手册和面板`;
+      case "zh-Hant":
+        return `大家分享的作業手冊和面板`;
+      case "en-XA":
+        return `[Ŕûñƀööķš áñð þáñéļš þéöþļé šĥáŕé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runbooks and panels people share‬`;
+    }
+    return `Runbooks and panels people share`;
+  }
   function communityShowAllPanels(input) {
     const count = formatNumber(input.count);
     switch (currentLanguage()) {
@@ -65582,6 +65689,41 @@ var PhoneCardCatalog = (function(exports) {
       default:
         return `Show all ${count} runbooks`;
     }
+  }
+  function communityShowMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض المزيد`;
+      case "cs":
+        return `Zobrazit více`;
+      case "de":
+        return `Mehr anzeigen`;
+      case "es":
+        return `Mostrar más`;
+      case "fr":
+        return `Afficher plus`;
+      case "ja":
+        return `さらに表示`;
+      case "ko":
+        return `더 보기`;
+      case "pl":
+        return `Pokaż więcej`;
+      case "pt-BR":
+        return `Mostrar mais`;
+      case "ru":
+        return `Показать больше`;
+      case "vi":
+        return `Xem thêm`;
+      case "zh-Hans":
+        return `显示更多`;
+      case "zh-Hant":
+        return `顯示更多`;
+      case "en-XA":
+        return `[Šĥöŵ ɱöŕé ~~~]`;
+      case "ar-XB":
+        return `‮Show more‬`;
+    }
+    return `Show more`;
   }
   function communityShowMoreCount(input) {
     const count = formatNumber(input.count);
@@ -366157,6 +366299,8 @@ var PhoneCardCatalog = (function(exports) {
     communityAddedNoPanels,
     communityAddedNoRunbooks,
     communityAllKinds,
+    communityAwayAdd,
+    communityAwayRead,
     communityBy,
     communityDoorPanels,
     communityDoorPanelsLine,
@@ -366204,8 +366348,10 @@ var PhoneCardCatalog = (function(exports) {
     communityRunbooksPlace,
     communityShareNewVersion,
     communityShareNewVersionNamed,
+    communityShared,
     communityShowAllPanels,
     communityShowAllRunbooks,
+    communityShowMore,
     communityShowMoreCount,
     communityTabFind,
     communityTabMine,
@@ -375640,6 +375786,8 @@ var PhoneCardCatalog = (function(exports) {
     "communityAddedNoPanels": [],
     "communityAddedNoRunbooks": [],
     "communityAllKinds": [],
+    "communityAwayAdd": ["computer"],
+    "communityAwayRead": ["computer"],
     "communityBy": ["author", "version"],
     "communityDoorPanels": [],
     "communityDoorPanelsLine": [],
@@ -375687,8 +375835,10 @@ var PhoneCardCatalog = (function(exports) {
     "communityRunbooksPlace": [],
     "communityShareNewVersion": [],
     "communityShareNewVersionNamed": ["name"],
+    "communityShared": [],
     "communityShowAllPanels": ["count"],
     "communityShowAllRunbooks": ["count"],
+    "communityShowMore": [],
     "communityShowMoreCount": ["count"],
     "communityTabFind": [],
     "communityTabMine": [],
@@ -385128,6 +385278,8 @@ var PhoneCardCatalog = (function(exports) {
     communityAddedNoPanels,
     communityAddedNoRunbooks,
     communityAllKinds,
+    communityAwayAdd,
+    communityAwayRead,
     communityBy,
     communityDoorPanels,
     communityDoorPanelsLine,
@@ -385175,8 +385327,10 @@ var PhoneCardCatalog = (function(exports) {
     communityRunbooksPlace,
     communityShareNewVersion,
     communityShareNewVersionNamed,
+    communityShared,
     communityShowAllPanels,
     communityShowAllRunbooks,
+    communityShowMore,
     communityShowMoreCount,
     communityTabFind,
     communityTabMine,

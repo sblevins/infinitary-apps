@@ -55,6 +55,9 @@ const requests = {
   runbookApply: "inf:settings:runbooks:apply",
   // An added runbook's Remove, Update and Turn back on, as its row on the computer has them (docs/personal-panels.md, "Updates and withdrawals").
   runbookRemove: "inf:settings:runbooks:remove", addedUpdate: "inf:settings:added:update", addedTurnOn: "inf:settings:added:turn-on",
+  // INF-17153's plan, part phone-community: the public list and its Add, and whether the person's star shows
+  // (docs/personal-panels.md, "In Community"). A phone never sends `inf:star:opened`, so its visits record nothing.
+  listings: "inf:settings:listings:get", listingAdd: "inf:settings:listings:add", star: "inf:star:get",
   // INF-4012's direction 1: the computer's own update, read and started from the phone on any major (src/shared/homeUpdate.ts).
   homeUpdate: "inf:home-update:status", homeUpdateInstall: "inf:home-update:install", homeUpdateLater: "inf:home-update:later",
   // INF-14651's plan, part 2: Check for updates reads the computer's release source now (`home-update-check.md`).
@@ -255,6 +258,9 @@ try {
   // The phone names a rule's id beside its schedule in a preview only to a home that lists it.
   const automationPreviewRuleChange = "automation-preview-rule";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${automationPreviewRuleChange}.md`))) throw new Error(`No contract change ${automationPreviewRuleChange}`);
+  // The phone reads the shared runbooks and panels, and adds one, only through a home that lists it.
+  const communityListsChange = "community-lists";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${communityListsChange}.md`))) throw new Error(`No contract change ${communityListsChange}`);
   // The phone lists it, so its home sends the rules a repository's own files declare, with Apply (docs/project-files.md).
   const projectFileRulesChange = "project-file-rules";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${projectFileRulesChange}.md`))) throw new Error(`No contract change ${projectFileRulesChange}`);
@@ -443,6 +449,7 @@ public enum PhoneContract {
     public static let crewGroupingNone = ${JSON.stringify(crewGroupingNoneChange)}
     public static let automationSeveralTimes = ${JSON.stringify(automationSeveralTimesChange)}
     public static let automationPreviewRule = ${JSON.stringify(automationPreviewRuleChange)}
+    public static let communityLists = ${JSON.stringify(communityListsChange)}
     public static let projectFileRules = ${JSON.stringify(projectFileRulesChange)}
     public static let integrationUseOn = ${JSON.stringify(integrationUseOnChange)}
     public static let sentPictures = ${JSON.stringify(sentPicturesChange)}
@@ -714,6 +721,7 @@ public enum PhoneContract {
       callVoiceHeldPresses: callVoiceHeldPressesChange, callOutput: callOutputChange, callVoiceCardIds: callVoiceCardIdsChange, callBetweenParts: callBetweenPartsChange, callTurns: callTurnsChange, callTurnsKept: CALL_TURNS_KEPT, callLive, callAudioInRate: CALL_AUDIO_IN_RATE, callAudioOutRate: CALL_AUDIO_OUT_RATE,
       takeBackMessage: takeBackChange, ownThemesWorked: ownThemesChange, crewGrouping: crewGroupingChange, crewGroupingNone: crewGroupingNoneChange,
       automationSeveralTimes: automationSeveralTimesChange, automationPreviewRule: automationPreviewRuleChange,
+      communityLists: communityListsChange,
       projectFileRules: projectFileRulesChange, integrationUseOn: integrationUseOnChange,
       sentPictures: sentPicturesChange, sentFiles: sentFilesChange,
       pictureSets: pictureSetsChange, crewmateTabFiles: crewmateTabFilesChange,

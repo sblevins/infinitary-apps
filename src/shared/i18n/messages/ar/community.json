@@ -5,6 +5,8 @@
   "communityAddedNoPanels": "لم تُضف أي لوحات بعد.",
   "communityAddedNoRunbooks": "لم تُضف أي أدلة تشغيل بعد.",
   "communityAllKinds": "الكل",
+  "communityAwayAdd": "{computer} خارج المتناول، لذا لا يمكن إضافة أي شيء الآن.",
+  "communityAwayRead": "{computer} خارج المتناول. سيظهر ما يشاركه الآخرون عند عودته.",
   "communityBy": "من {author} · v{version}",
   "communityDoorPanels": "لوحات يشاركها الآخرون",
   "communityDoorPanelsLine": "ابحث عن لوحة صنعها شخص آخر وأضفها.",
@@ -84,6 +86,7 @@
   "communityRunbooksPlace": "أدلة التشغيل المشتركة",
   "communityShareNewVersion": "مشاركة نسخة جديدة",
   "communityShareNewVersionNamed": "مشاركة نسخة جديدة من {name}",
+  "communityShared": "أدلة تشغيل ولوحات يشاركها الآخرون",
   "communityShowAllPanels": {
     "plural": "count",
     "zero": "عرض {count} لوحة",
@@ -102,6 +105,7 @@
     "many": "عرض كل أدلة التشغيل ({count})",
     "other": "عرض كل أدلة التشغيل ({count})"
   },
+  "communityShowMore": "عرض المزيد",
   "communityShowMoreCount": {
     "plural": "count",
     "zero": "عرض {count} أخرى",

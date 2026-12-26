@@ -1718,6 +1718,8 @@
 "communityAddedNoPanels" = "Bạn chưa thêm bảng nào.";
 "communityAddedNoRunbooks" = "Bạn chưa thêm quy trình nào.";
 "communityAllKinds" = "Tất cả";
+"communityAwayAdd" = "%1$@ đang ngoài tầm với nên hiện chưa thể thêm gì.";
+"communityAwayRead" = "%1$@ đang ngoài tầm với. Những gì mọi người chia sẻ sẽ hiện khi máy trở lại.";
 "communityBy" = "của %1$@ · v%2$@";
 "communityDoorPanels" = "Bảng mọi người chia sẻ";
 "communityDoorPanelsLine" = "Tìm một bảng người khác đã tạo và thêm vào.";
@@ -1761,6 +1763,8 @@
 "communityRunbooksPlace" = "Quy trình được chia sẻ";
 "communityShareNewVersion" = "Chia sẻ phiên bản mới";
 "communityShareNewVersionNamed" = "Chia sẻ phiên bản mới của %1$@";
+"communityShared" = "Quy trình và bảng mọi người chia sẻ";
+"communityShowMore" = "Xem thêm";
 "communityTabFind" = "Tìm";
 "communityTabMine" = "Của tôi";
 "communityTabsUpdateThere" = "Cập nhật Infinitary trên %1$@ để xem những gì bạn đã thêm và tạo.";

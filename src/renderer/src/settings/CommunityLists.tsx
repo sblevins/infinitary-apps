@@ -7,12 +7,10 @@ import {
   LISTED_ROWS,
   LISTED_WORDS_MAX,
   type ListedLook,
-  type ListedRefusal,
   type ListedRow,
   listedFilesPage,
 } from "@shared/listings";
 import { isPanelChange, panelChangeLabel } from "@shared/panelChanges";
-import { agoShown } from "@shared/recordBar";
 import { listingReportPage } from "@shared/releaseTracking";
 import { readsSaid } from "@shared/vocabulary";
 import type React from "react";
@@ -26,6 +24,13 @@ import { focusWithRing } from "../design/focus";
 import { changesOff, changesOffWords, isView } from "../devices/viewWords";
 import { updateAdded } from "./AddedItemRow";
 import { AddressLink, openPage } from "./AddressLink";
+import {
+  noSharedItems,
+  refusalWords,
+  type SharedKind,
+  sharedKindName,
+  staleListWords,
+} from "./communityWords";
 import { PolicyLockedValue } from "./policyLock";
 import { FileButtons } from "./RunbookFiles";
 import {
@@ -46,8 +51,6 @@ import "./communityLists.css";
  * asking the first mate raises, so nothing here adds anything itself.
  */
 
-type Kind = ListedRow["kind"];
-
 export function CommunityLists({ community }: { community: Community }) {
   const { find, listsOlder, panels: addedPanels, runbooks: addedBooks } = community;
   const { question, answered, asking } = find;
@@ -63,7 +66,7 @@ export function CommunityLists({ community }: { community: Community }) {
     void addedPanels.refresh();
     void addedBooks.refresh();
   };
-  const choose = (next: Kind) => {
+  const choose = (next: SharedKind) => {
     find.ask({ ...question, kind: next });
     field.current?.scrollIntoView({ block: "nearest" });
     const pill = pills.current?.querySelector<HTMLElement>(`input[value="${next}"]`);
@@ -71,8 +74,8 @@ export function CommunityLists({ community }: { community: Community }) {
   };
   const long = found && Math.max(found.shared.runbook, found.shared.panel) > LISTED_EACH_ROWS;
   const nothing = words !== "" && found && found.found.runbook + found.found.panel === 0;
-  const kinds: Kind[] = kind ? [kind] : ["runbook", "panel"];
-  const listOf = (one: Kind) => (
+  const kinds: SharedKind[] = kind ? [kind] : ["runbook", "panel"];
+  const listOf = (one: SharedKind) => (
     <SharedList
       kind={one}
       rows={found?.rows.filter((row) => row.kind === one) ?? []}
@@ -84,15 +87,7 @@ export function CommunityLists({ community }: { community: Community }) {
       onChanged={changed}
       onAll={() => choose(one)}
       onMore={() => void find.more()}
-      empty={
-        !found || found.readAt === null
-          ? asking
-            ? m.communityReading()
-            : m.communityNotRead()
-          : one === "runbook"
-            ? m.communityNoRunbooks()
-            : m.communityNoPanels()
-      }
+      empty={noSharedItems(one, !found || found.readAt === null, asking)}
     />
   );
   return (
@@ -190,21 +185,15 @@ export function CommunityNotice({
   if (listsOlder !== null) return null;
   const { answered, failed, asking } = find;
   const state = failed ? "out-of-reach" : answered?.found.state;
-  if (state !== "out-of-reach" && state !== "unreadable") return null;
-  const readAt = answered?.found.readAt ?? null;
+  const words = staleListWords(state, answered?.found.readAt ?? null, Date.now());
+  if (words === null) return null;
   return (
     <div
       role="status"
       data-community-notice={state}
       style={{ ...LINE, display: "flex", flexWrap: "wrap", alignItems: "center", gap: ROW_GAP }}
     >
-      <span style={{ flex: "1 1 240px" }}>
-        {state === "unreadable"
-          ? m.communityUnreadable()
-          : readAt === null
-            ? m.communityOutOfReachNever()
-            : m.communityOutOfReach({ ago: agoShown(readAt, Date.now()) })}
-      </span>
+      <span style={{ flex: "1 1 240px" }}>{words}</span>
       <Button
         size="sm"
         variant="secondary"
@@ -235,7 +224,7 @@ function SharedList({
   onMore,
   empty,
 }: {
-  kind: Kind;
+  kind: SharedKind;
   rows: ListedRow[];
   /** How many of this kind are found, drawn or not. */
   total: number;
@@ -258,7 +247,7 @@ function SharedList({
     drawnBefore.current = null;
     if (door) focusWithRing(door);
   });
-  const name = kind === "runbook" ? m.communityRunbooks() : m.communityPanels();
+  const name = sharedKindName(kind);
   const left = total - rows.length;
   return (
     <section ref={box} aria-label={name}>
@@ -316,7 +305,7 @@ function headingOf({
   alone,
   searched,
 }: {
-  kind: Kind;
+  kind: SharedKind;
   total: number;
   alone: boolean;
   searched: boolean;
@@ -490,29 +479,6 @@ async function bringForward(cardId: string): Promise<void> {
   if (shell().focusCard(cardId)) return;
   await readCardsAgain(shell);
   shell().focusCard(cardId);
-}
-
-/** Why an item is not shown or added, in the window's words. */
-function refusalWords(why: ListedRefusal): string {
-  switch (why) {
-    case "out-of-reach":
-      return m.communityOutOfReachNever();
-    case "unreadable":
-      return m.communityUnreadable();
-    case "unlisted":
-    case "withdrawn":
-      return m.communityWhyGone();
-    case "moved":
-      return m.communityWhyMoved();
-    case "blocked":
-      return m.settingsPolicyBlocked();
-    case "unfetched":
-      return m.communityWhyUnfetched();
-    case "taken":
-      return m.communityWhyTaken();
-    case "unusable":
-      return m.communityWhyUnusable();
-  }
 }
 
 function Details({

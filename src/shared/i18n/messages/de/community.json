@@ -5,6 +5,8 @@
   "communityAddedNoPanels": "Du hast noch keine Panels hinzugefügt.",
   "communityAddedNoRunbooks": "Du hast noch keine Leitfäden hinzugefügt.",
   "communityAllKinds": "Alle",
+  "communityAwayAdd": "{computer} ist außer Reichweite, daher kann gerade nichts hinzugefügt werden.",
+  "communityAwayRead": "{computer} ist außer Reichweite. Was andere teilen, erscheint, sobald er wieder erreichbar ist.",
   "communityBy": "von {author} · v{version}",
   "communityDoorPanels": "Panels, die andere teilen",
   "communityDoorPanelsLine": "Finde ein Panel, das jemand erstellt hat, und füge es hinzu.",
@@ -68,6 +70,7 @@
   "communityRunbooksPlace": "Geteilte Leitfäden",
   "communityShareNewVersion": "Neue Version teilen",
   "communityShareNewVersionNamed": "Neue Version von {name} teilen",
+  "communityShared": "Leitfäden und Panels, die andere teilen",
   "communityShowAllPanels": {
     "plural": "count",
     "one": "{count} Panel anzeigen",
@@ -78,6 +81,7 @@
     "one": "{count} Leitfaden anzeigen",
     "other": "Alle {count} Leitfäden anzeigen"
   },
+  "communityShowMore": "Mehr anzeigen",
   "communityShowMoreCount": {
     "plural": "count",
     "one": "{count} weitere anzeigen",

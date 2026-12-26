@@ -1718,6 +1718,8 @@
 "communityAddedNoPanels" = "Aún no has agregado paneles.";
 "communityAddedNoRunbooks" = "Aún no has agregado manuales.";
 "communityAllKinds" = "Todo";
+"communityAwayAdd" = "%1$@ está fuera de alcance, así que ahora no se puede agregar nada.";
+"communityAwayRead" = "%1$@ está fuera de alcance. Lo que comparte la gente aparecerá cuando vuelva.";
 "communityBy" = "por %1$@ · v%2$@";
 "communityDoorPanels" = "Paneles que comparte la gente";
 "communityDoorPanelsLine" = "Encuentra un panel que alguien hizo y agrégalo.";
@@ -1761,6 +1763,8 @@
 "communityRunbooksPlace" = "Manuales compartidos";
 "communityShareNewVersion" = "Compartir versión nueva";
 "communityShareNewVersionNamed" = "Compartir una versión nueva de %1$@";
+"communityShared" = "Manuales y paneles que comparte la gente";
+"communityShowMore" = "Mostrar más";
 "communityTabFind" = "Buscar";
 "communityTabMine" = "Míos";
 "communityTabsUpdateThere" = "Actualiza Infinitary en %1$@ para ver lo que agregaste y creaste.";

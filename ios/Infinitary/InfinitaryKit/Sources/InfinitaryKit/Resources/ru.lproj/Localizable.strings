@@ -1718,6 +1718,8 @@
 "communityAddedNoPanels" = "Вы пока не добавили ни одной панели.";
 "communityAddedNoRunbooks" = "Вы пока не добавили ни одного руководства.";
 "communityAllKinds" = "Все";
+"communityAwayAdd" = "Компьютер %1$@ вне досягаемости, поэтому сейчас ничего нельзя добавить.";
+"communityAwayRead" = "Компьютер %1$@ вне досягаемости. То, чем делятся люди, появится, когда он снова будет на связи.";
 "communityBy" = "автор %1$@ · v%2$@";
 "communityDoorPanels" = "Панели, которыми делятся люди";
 "communityDoorPanelsLine" = "Найдите панель, которую кто-то сделал, и добавьте её.";
@@ -1761,6 +1763,8 @@
 "communityRunbooksPlace" = "Общие руководства";
 "communityShareNewVersion" = "Опубликовать новую версию";
 "communityShareNewVersionNamed" = "Опубликовать новую версию: %1$@";
+"communityShared" = "Руководства и панели, которыми делятся люди";
+"communityShowMore" = "Показать больше";
 "communityTabFind" = "Найти";
 "communityTabMine" = "Мои";
 "communityTabsUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы увидеть, что вы добавили и создали.";

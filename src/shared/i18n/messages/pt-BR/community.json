@@ -5,6 +5,8 @@
   "communityAddedNoPanels": "Você ainda não adicionou painéis.",
   "communityAddedNoRunbooks": "Você ainda não adicionou manuais.",
   "communityAllKinds": "Tudo",
+  "communityAwayAdd": "{computer} está fora de alcance, então nada pode ser adicionado agora.",
+  "communityAwayRead": "{computer} está fora de alcance. O que as pessoas compartilham aparecerá quando ele voltar.",
   "communityBy": "por {author} · v{version}",
   "communityDoorPanels": "Painéis que as pessoas compartilham",
   "communityDoorPanelsLine": "Encontre um painel que alguém fez e adicione-o.",
@@ -72,6 +74,7 @@
   "communityRunbooksPlace": "Manuais compartilhados",
   "communityShareNewVersion": "Compartilhar nova versão",
   "communityShareNewVersionNamed": "Compartilhar uma nova versão de {name}",
+  "communityShared": "Manuais e painéis que as pessoas compartilham",
   "communityShowAllPanels": {
     "plural": "count",
     "one": "Mostrar {count} painel",
@@ -84,6 +87,7 @@
     "many": "Mostrar todos os {count} manuais",
     "other": "Mostrar todos os {count} manuais"
   },
+  "communityShowMore": "Mostrar mais",
   "communityShowMoreCount": {
     "plural": "count",
     "one": "Mostrar mais {count}",

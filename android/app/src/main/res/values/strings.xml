@@ -2065,6 +2065,8 @@
     <string name="communityAddedNoPanels">You added no panels yet.</string>
     <string name="communityAddedNoRunbooks">You added no runbooks yet.</string>
     <string name="communityAllKinds">All</string>
+    <string name="communityAwayAdd">%1$s is out of reach, so nothing can be added now.</string>
+    <string name="communityAwayRead">%1$s is out of reach. What people share shows once it is back.</string>
     <string name="communityBy">by %1$s · v%2$s</string>
     <string name="communityDoorPanels">Panels people share</string>
     <string name="communityDoorPanelsLine">Find a panel someone made and add it.</string>
@@ -2124,6 +2126,7 @@
     <string name="communityRunbooksPlace">Shared runbooks</string>
     <string name="communityShareNewVersion">Share new version</string>
     <string name="communityShareNewVersionNamed">Share a new version of %1$s</string>
+    <string name="communityShared">Runbooks and panels people share</string>
     <plurals name="communityShowAllPanels">
         <item quantity="one">Show %1$s panel</item>
         <item quantity="other">Show all %1$s panels</item>
@@ -2132,6 +2135,7 @@
         <item quantity="one">Show %1$s runbook</item>
         <item quantity="other">Show all %1$s runbooks</item>
     </plurals>
+    <string name="communityShowMore">Show more</string>
     <plurals name="communityShowMoreCount">
         <item quantity="one">Show %1$s more</item>
         <item quantity="other">Show %1$s more</item>

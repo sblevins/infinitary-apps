@@ -1979,6 +1979,8 @@
     <string name="communityAddedNoPanels">你还没有添加面板。</string>
     <string name="communityAddedNoRunbooks">你还没有添加操作手册。</string>
     <string name="communityAllKinds">全部</string>
+    <string name="communityAwayAdd">%1$s 无法连接，现在无法添加任何内容。</string>
+    <string name="communityAwayRead">%1$s 无法连接。它恢复连接后，会显示大家分享的内容。</string>
     <string name="communityBy">作者 %1$s · v%2$s</string>
     <string name="communityDoorPanels">大家分享的面板</string>
     <string name="communityDoorPanelsLine">查找别人制作的面板并添加。</string>
@@ -2034,12 +2036,14 @@
     <string name="communityRunbooksPlace">分享的操作手册</string>
     <string name="communityShareNewVersion">分享新版本</string>
     <string name="communityShareNewVersionNamed">分享 %1$s 的新版本</string>
+    <string name="communityShared">大家分享的操作手册和面板</string>
     <plurals name="communityShowAllPanels">
         <item quantity="other">显示全部 %1$s 个面板</item>
     </plurals>
     <plurals name="communityShowAllRunbooks">
         <item quantity="other">显示全部 %1$s 个操作手册</item>
     </plurals>
+    <string name="communityShowMore">显示更多</string>
     <plurals name="communityShowMoreCount">
         <item quantity="other">再显示 %1$s 个</item>
     </plurals>

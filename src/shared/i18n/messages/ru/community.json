@@ -5,6 +5,8 @@
   "communityAddedNoPanels": "Вы пока не добавили ни одной панели.",
   "communityAddedNoRunbooks": "Вы пока не добавили ни одного руководства.",
   "communityAllKinds": "Все",
+  "communityAwayAdd": "Компьютер {computer} вне досягаемости, поэтому сейчас ничего нельзя добавить.",
+  "communityAwayRead": "Компьютер {computer} вне досягаемости. То, чем делятся люди, появится, когда он снова будет на связи.",
   "communityBy": "автор {author} · v{version}",
   "communityDoorPanels": "Панели, которыми делятся люди",
   "communityDoorPanelsLine": "Найдите панель, которую кто-то сделал, и добавьте её.",
@@ -76,6 +78,7 @@
   "communityRunbooksPlace": "Общие руководства",
   "communityShareNewVersion": "Опубликовать новую версию",
   "communityShareNewVersionNamed": "Опубликовать новую версию: {name}",
+  "communityShared": "Руководства и панели, которыми делятся люди",
   "communityShowAllPanels": {
     "plural": "count",
     "one": "Показать {count} панель",
@@ -90,6 +93,7 @@
     "many": "Показать все {count} руководств",
     "other": "Показать все {count} руководства"
   },
+  "communityShowMore": "Показать больше",
   "communityShowMoreCount": {
     "plural": "count",
     "one": "Показать ещё {count}",

@@ -308,6 +308,12 @@ class PhoneSession(
     var homePreviewsRule = false; private set
 
     /**
+     * Whether the computer reads the public list of shared runbooks and panels and adds from it (`community-lists`);
+     * Community asks an older one for neither.
+     */
+    var homeSharesLists = false; private set
+
+    /**
      * A sign-in page the computer would open for its view, heard live, and a sign-in there that stopped waiting, heard
      * live or replayed (docs/android.md, "Google in Settings").
      */
@@ -927,6 +933,7 @@ class PhoneSession(
         _homeTakesChoiceAttachments.value = PhoneContract.choiceAttachments in changes
         _homeWorksOwnThemes.value = PhoneContract.ownThemesWorked in changes
         homePreviewsRule = PhoneContract.automationPreviewRule in changes
+        homeSharesLists = PhoneContract.communityLists in changes
         panels.welcomed(changes, folded, reload = catchUp == "reload", full = _access.value == "full")
         homeTakesSignInReturn = folded || PhoneGoogleWords.signInReturn in changes
         update.welcomed(frame["protocolVersion"].text, changes)

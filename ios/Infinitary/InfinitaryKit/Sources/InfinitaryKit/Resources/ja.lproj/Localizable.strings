@@ -1718,6 +1718,8 @@
 "communityAddedNoPanels" = "追加したパネルはまだありません。";
 "communityAddedNoRunbooks" = "追加したランブックはまだありません。";
 "communityAllKinds" = "すべて";
+"communityAwayAdd" = "%1$@ と連絡がつかないため、今は何も追加できません。";
+"communityAwayRead" = "%1$@ と連絡がつきません。連絡がついたら、みんなが共有しているものが表示されます。";
 "communityBy" = "作者 %1$@ · v%2$@";
 "communityDoorPanels" = "みんなが共有しているパネル";
 "communityDoorPanelsLine" = "誰かが作ったパネルを探して追加できます。";
@@ -1761,6 +1763,8 @@
 "communityRunbooksPlace" = "共有ランブック";
 "communityShareNewVersion" = "新しいバージョンを共有";
 "communityShareNewVersionNamed" = "%1$@ の新しいバージョンを共有";
+"communityShared" = "みんなが共有しているランブックとパネル";
+"communityShowMore" = "さらに表示";
 "communityTabFind" = "検索";
 "communityTabMine" = "自作";
 "communityTabsUpdateThere" = "追加したものと作ったものを見るには、%1$@ の Infinitary をアップデートしてください。";

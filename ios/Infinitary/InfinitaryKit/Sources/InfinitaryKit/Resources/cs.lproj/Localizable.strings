@@ -1718,6 +1718,8 @@
 "communityAddedNoPanels" = "Zatím jste nepřidali žádné panely.";
 "communityAddedNoRunbooks" = "Zatím jste nepřidali žádné postupy.";
 "communityAllKinds" = "Vše";
+"communityAwayAdd" = "Počítač %1$@ je mimo dosah, takže teď nelze nic přidat.";
+"communityAwayRead" = "Počítač %1$@ je mimo dosah. Co lidé sdílejí, se zobrazí, až bude zpět.";
 "communityBy" = "od %1$@ · v%2$@";
 "communityDoorPanels" = "Panely, které lidé sdílejí";
 "communityDoorPanelsLine" = "Najděte panel, který někdo vytvořil, a přidejte si ho.";
@@ -1761,6 +1763,8 @@
 "communityRunbooksPlace" = "Sdílené postupy";
 "communityShareNewVersion" = "Sdílet novou verzi";
 "communityShareNewVersionNamed" = "Sdílet novou verzi: %1$@";
+"communityShared" = "Postupy a panely, které lidé sdílejí";
+"communityShowMore" = "Zobrazit více";
 "communityTabFind" = "Najít";
 "communityTabMine" = "Moje";
 "communityTabsUpdateThere" = "Aktualizujte Infinitary na počítači %1$@, abyste viděli, co jste přidali a vytvořili.";

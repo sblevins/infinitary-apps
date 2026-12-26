@@ -1967,6 +1967,924 @@ var PhoneSettingsWords = (function(exports) {
     }
     return `${days} at ${times}`;
   }
+  function communityAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة`;
+      case "cs":
+        return `Přidat`;
+      case "de":
+        return `Hinzufügen`;
+      case "es":
+        return `Agregar`;
+      case "fr":
+        return `Ajouter`;
+      case "ja":
+        return `追加`;
+      case "ko":
+        return `추가`;
+      case "pl":
+        return `Dodaj`;
+      case "pt-BR":
+        return `Adicionar`;
+      case "ru":
+        return `Добавить`;
+      case "vi":
+        return `Thêm`;
+      case "zh-Hans":
+        return `添加`;
+      case "zh-Hant":
+        return `新增`;
+      case "en-XA":
+        return `[Åðð ~]`;
+      case "ar-XB":
+        return `‮Add‬`;
+    }
+    return `Add`;
+  }
+  function communityAddNamed(input) {
+    const name = input.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة ${name}`;
+      case "cs":
+        return `Přidat ${name}`;
+      case "de":
+        return `${name} hinzufügen`;
+      case "es":
+        return `Agregar ${name}`;
+      case "fr":
+        return `Ajouter ${name}`;
+      case "ja":
+        return `${name} を追加`;
+      case "ko":
+        return `${name} 추가`;
+      case "pl":
+        return `Dodaj ${name}`;
+      case "pt-BR":
+        return `Adicionar ${name}`;
+      case "ru":
+        return `Добавить ${name}`;
+      case "vi":
+        return `Thêm ${name}`;
+      case "zh-Hans":
+        return `添加 ${name}`;
+      case "zh-Hant":
+        return `新增 ${name}`;
+      case "en-XA":
+        return `[Åðð ${name} ~~]`;
+      case "ar-XB":
+        return `‮Add ‬${name}`;
+    }
+    return `Add ${name}`;
+  }
+  function communityAdded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مضاف`;
+      case "cs":
+        return `Přidáno`;
+      case "de":
+        return `Hinzugefügt`;
+      case "es":
+        return `Agregado`;
+      case "fr":
+        return `Ajouté`;
+      case "ja":
+        return `追加済み`;
+      case "ko":
+        return `추가됨`;
+      case "pl":
+        return `Dodano`;
+      case "pt-BR":
+        return `Adicionado`;
+      case "ru":
+        return `Добавлено`;
+      case "vi":
+        return `Đã thêm`;
+      case "zh-Hans":
+        return `已添加`;
+      case "zh-Hant":
+        return `已新增`;
+      case "en-XA":
+        return `[Åððéð ~~]`;
+      case "ar-XB":
+        return `‮Added‬`;
+    }
+    return `Added`;
+  }
+  function communityAwayAdd(input) {
+    const computer = input.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return ledRightToLeft(`${computer} خارج المتناول، لذا لا يمكن إضافة أي شيء الآن.`);
+      case "cs":
+        return `Počítač ${computer} je mimo dosah, takže teď nelze nic přidat.`;
+      case "de":
+        return `${computer} ist außer Reichweite, daher kann gerade nichts hinzugefügt werden.`;
+      case "es":
+        return `${computer} está fuera de alcance, así que ahora no se puede agregar nada.`;
+      case "fr":
+        return `${computer} est hors de portée : rien ne peut être ajouté pour le moment.`;
+      case "ja":
+        return `${computer} と連絡がつかないため、今は何も追加できません。`;
+      case "ko":
+        return `${computer}에 연결할 수 없어서 지금은 아무것도 추가할 수 없어요.`;
+      case "pl":
+        return `Komputer ${computer} jest poza zasięgiem, więc teraz nie można niczego dodać.`;
+      case "pt-BR":
+        return `${computer} está fora de alcance, então nada pode ser adicionado agora.`;
+      case "ru":
+        return `Компьютер ${computer} вне досягаемости, поэтому сейчас ничего нельзя добавить.`;
+      case "vi":
+        return `${computer} đang ngoài tầm với nên hiện chưa thể thêm gì.`;
+      case "zh-Hans":
+        return `${computer} 无法连接，现在无法添加任何内容。`;
+      case "zh-Hant":
+        return `無法連上 ${computer}，現在無法新增任何內容。`;
+      case "en-XA":
+        return `[${computer} îš öûţ öƒ ŕéáçĥ, šö ñöţĥîñĝ çáñ ƀé áððéð ñöŵ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ is out of reach, so nothing can be added now.‬`;
+    }
+    return `${computer} is out of reach, so nothing can be added now.`;
+  }
+  function communityAwayRead(input) {
+    const computer = input.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return ledRightToLeft(`${computer} خارج المتناول. سيظهر ما يشاركه الآخرون عند عودته.`);
+      case "cs":
+        return `Počítač ${computer} je mimo dosah. Co lidé sdílejí, se zobrazí, až bude zpět.`;
+      case "de":
+        return `${computer} ist außer Reichweite. Was andere teilen, erscheint, sobald er wieder erreichbar ist.`;
+      case "es":
+        return `${computer} está fuera de alcance. Lo que comparte la gente aparecerá cuando vuelva.`;
+      case "fr":
+        return `${computer} est hors de portée. Ce que les autres partagent s’affichera dès son retour.`;
+      case "ja":
+        return `${computer} と連絡がつきません。連絡がついたら、みんなが共有しているものが表示されます。`;
+      case "ko":
+        return `${computer}에 연결할 수 없어요. 다시 연결되면 사람들이 공유한 항목이 표시돼요.`;
+      case "pl":
+        return `Komputer ${computer} jest poza zasięgiem. To, co udostępniają inni, pojawi się, gdy wróci.`;
+      case "pt-BR":
+        return `${computer} está fora de alcance. O que as pessoas compartilham aparecerá quando ele voltar.`;
+      case "ru":
+        return `Компьютер ${computer} вне досягаемости. То, чем делятся люди, появится, когда он снова будет на связи.`;
+      case "vi":
+        return `${computer} đang ngoài tầm với. Những gì mọi người chia sẻ sẽ hiện khi máy trở lại.`;
+      case "zh-Hans":
+        return `${computer} 无法连接。它恢复连接后，会显示大家分享的内容。`;
+      case "zh-Hant":
+        return `無法連上 ${computer}。它恢復連線後，會顯示大家分享的內容。`;
+      case "en-XA":
+        return `[${computer} îš öûţ öƒ ŕéáçĥ. Ŵĥáţ þéöþļé šĥáŕé šĥöŵš öñçé îţ îš ƀáçķ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ is out of reach. What people share shows once it is back.‬`;
+    }
+    return `${computer} is out of reach. What people share shows once it is back.`;
+  }
+  function communityBy(input) {
+    const author = input.author;
+    const version2 = input.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `من ${author} · v${version2}`;
+      case "cs":
+        return `od ${author} · v${version2}`;
+      case "de":
+        return `von ${author} · v${version2}`;
+      case "es":
+        return `por ${author} · v${version2}`;
+      case "fr":
+        return `par ${author} · v${version2}`;
+      case "ja":
+        return `作者 ${author} · v${version2}`;
+      case "ko":
+        return `${author} 제작 · v${version2}`;
+      case "pl":
+        return `od ${author} · v${version2}`;
+      case "pt-BR":
+        return `por ${author} · v${version2}`;
+      case "ru":
+        return `автор ${author} · v${version2}`;
+      case "vi":
+        return `của ${author} · v${version2}`;
+      case "zh-Hans":
+        return `作者 ${author} · v${version2}`;
+      case "zh-Hant":
+        return `作者 ${author} · v${version2}`;
+      case "en-XA":
+        return `[ƀý ${author} · ṽ${version2} ~~~]`;
+      case "ar-XB":
+        return `‮by ‬${author}‮ · v‬${version2}`;
+    }
+    return `by ${author} · v${version2}`;
+  }
+  function communityFind() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث عن دليل تشغيل أو لوحة`;
+      case "cs":
+        return `Najít postup nebo panel`;
+      case "de":
+        return `Leitfaden oder Panel suchen`;
+      case "es":
+        return `Buscar un manual o panel`;
+      case "fr":
+        return `Rechercher une procédure ou un panneau`;
+      case "ja":
+        return `ランブックやパネルを検索`;
+      case "ko":
+        return `런북 또는 패널 찾기`;
+      case "pl":
+        return `Znajdź procedurę lub panel`;
+      case "pt-BR":
+        return `Buscar um manual ou painel`;
+      case "ru":
+        return `Найти руководство или панель`;
+      case "vi":
+        return `Tìm quy trình hoặc bảng`;
+      case "zh-Hans":
+        return `查找操作手册或面板`;
+      case "zh-Hant":
+        return `尋找作業手冊或面板`;
+      case "en-XA":
+        return `[Ƒîñð á ŕûñƀööķ öŕ þáñéļ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Find a runbook or panel‬`;
+    }
+    return `Find a runbook or panel`;
+  }
+  function communityNoMatch(input) {
+    const words = input.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء مما يشاركه الآخرون يطابق «${words}».`;
+      case "cs":
+        return `Nic sdíleného neodpovídá hledání „${words}“.`;
+      case "de":
+        return `Nichts Geteiltes passt zu „${words}“.`;
+      case "es":
+        return `Nada de lo compartido coincide con «${words}».`;
+      case "fr":
+        return `Aucun élément partagé ne correspond à « ${words} ».`;
+      case "ja":
+        return `「${words}」に一致する共有項目はありません。`;
+      case "ko":
+        return `“${words}”와 일치하는 공유 항목이 없어요.`;
+      case "pl":
+        return `Nic z udostępnionych nie pasuje do „${words}”.`;
+      case "pt-BR":
+        return `Nada compartilhado corresponde a "${words}".`;
+      case "ru":
+        return `Среди общего ничего не найдено по запросу «${words}».`;
+      case "vi":
+        return `Không có mục nào được chia sẻ khớp với "${words}".`;
+      case "zh-Hans":
+        return `没有与“${words}”匹配的分享内容。`;
+      case "zh-Hant":
+        return `沒有符合「${words}」的分享內容。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ šĥáŕéð ɱáţçĥéš “${words}”. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing shared matches “‬${words}‮”.‬`;
+    }
+    return `Nothing shared matches “${words}”.`;
+  }
+  function communityNoPanels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُشارَك أي لوحات بعد.`;
+      case "cs":
+        return `Zatím nejsou sdíleny žádné panely.`;
+      case "de":
+        return `Noch wurden keine Panels geteilt.`;
+      case "es":
+        return `Aún no hay paneles compartidos.`;
+      case "fr":
+        return `Aucun panneau n’est encore partagé.`;
+      case "ja":
+        return `共有されているパネルはまだありません。`;
+      case "ko":
+        return `아직 공유된 패널이 없어요.`;
+      case "pl":
+        return `Nie udostępniono jeszcze żadnych paneli.`;
+      case "pt-BR":
+        return `Ainda não há painéis compartilhados.`;
+      case "ru":
+        return `Панелями пока никто не поделился.`;
+      case "vi":
+        return `Chưa có bảng nào được chia sẻ.`;
+      case "zh-Hans":
+        return `还没有人分享面板。`;
+      case "zh-Hant":
+        return `還沒有人分享面板。`;
+      case "en-XA":
+        return `[Ñö þáñéļš áŕé šĥáŕéð ýéţ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No panels are shared yet.‬`;
+    }
+    return `No panels are shared yet.`;
+  }
+  function communityNoRunbooks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُشارَك أي أدلة تشغيل بعد.`;
+      case "cs":
+        return `Zatím nejsou sdíleny žádné postupy.`;
+      case "de":
+        return `Noch wurden keine Leitfäden geteilt.`;
+      case "es":
+        return `Aún no hay manuales compartidos.`;
+      case "fr":
+        return `Aucune procédure n’est encore partagée.`;
+      case "ja":
+        return `共有されているランブックはまだありません。`;
+      case "ko":
+        return `아직 공유된 런북이 없어요.`;
+      case "pl":
+        return `Nie udostępniono jeszcze żadnych procedur.`;
+      case "pt-BR":
+        return `Ainda não há manuais compartilhados.`;
+      case "ru":
+        return `Руководствами пока никто не поделился.`;
+      case "vi":
+        return `Chưa có quy trình nào được chia sẻ.`;
+      case "zh-Hans":
+        return `还没有人分享操作手册。`;
+      case "zh-Hant":
+        return `還沒有人分享作業手冊。`;
+      case "en-XA":
+        return `[Ñö ŕûñƀööķš áŕé šĥáŕéð ýéţ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No runbooks are shared yet.‬`;
+    }
+    return `No runbooks are shared yet.`;
+  }
+  function communityNotRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُقرأ بعد.`;
+      case "cs":
+        return `Zatím nenačteno.`;
+      case "de":
+        return `Noch nicht gelesen.`;
+      case "es":
+        return `Aún no se ha leído.`;
+      case "fr":
+        return `Pas encore lu.`;
+      case "ja":
+        return `まだ読み取っていません。`;
+      case "ko":
+        return `아직 읽지 않았어요.`;
+      case "pl":
+        return `Jeszcze nie odczytano.`;
+      case "pt-BR":
+        return `Ainda não lido.`;
+      case "ru":
+        return `Ещё не прочитано.`;
+      case "vi":
+        return `Chưa đọc.`;
+      case "zh-Hans":
+        return `尚未读取。`;
+      case "zh-Hant":
+        return `尚未讀取。`;
+      case "en-XA":
+        return `[Ñöţ ŕéáð ýéţ. ~~~~~]`;
+      case "ar-XB":
+        return `‮Not read yet.‬`;
+    }
+    return `Not read yet.`;
+  }
+  function communityOutOfReach(input) {
+    const ago = input.ago;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الوصول إلى القائمة. آخر قراءة: ${ago}.`;
+      case "cs":
+        return `Seznam není dostupný. Naposledy načteno: ${ago}.`;
+      case "de":
+        return `Die Liste ist nicht erreichbar. Zuletzt gelesen: ${ago}.`;
+      case "es":
+        return `No se pudo acceder a la lista. Última lectura: ${ago}.`;
+      case "fr":
+        return `Impossible d’accéder à la liste. Dernière lecture : ${ago}.`;
+      case "ja":
+        return `一覧に接続できませんでした。前回の読み取り：${ago}。`;
+      case "ko":
+        return `목록에 연결하지 못했어요. 마지막으로 읽은 때: ${ago}.`;
+      case "pl":
+        return `Nie można połączyć się z listą. Ostatni odczyt: ${ago}.`;
+      case "pt-BR":
+        return `Não foi possível acessar a lista. Última leitura: ${ago}.`;
+      case "ru":
+        return `Список недоступен. Последнее чтение: ${ago}.`;
+      case "vi":
+        return `Không truy cập được danh sách. Lần đọc gần nhất: ${ago}.`;
+      case "zh-Hans":
+        return `无法访问列表。上次读取：${ago}。`;
+      case "zh-Hant":
+        return `無法存取清單。上次讀取：${ago}。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ŕéáçĥ ţĥé ļîšţ. Ļášţ ŕéáð: ${ago}. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not reach the list. Last read: ‬${ago}‮.‬`;
+    }
+    return `Could not reach the list. Last read: ${ago}.`;
+  }
+  function communityOutOfReachNever() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الوصول إلى القائمة. تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Seznam není dostupný. Zkontrolujte připojení k internetu a zkuste to znovu.`;
+      case "de":
+        return `Die Liste ist nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.`;
+      case "es":
+        return `No se pudo acceder a la lista. Revisa la conexión a internet e inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible d’accéder à la liste. Vérifiez la connexion internet, puis réessayez.`;
+      case "ja":
+        return `一覧に接続できませんでした。インターネット接続を確認して、もう一度お試しください。`;
+      case "ko":
+        return `목록에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 보세요.`;
+      case "pl":
+        return `Nie można połączyć się z listą. Sprawdź połączenie z internetem i spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não foi possível acessar a lista. Verifique a conexão com a internet e tente de novo.`;
+      case "ru":
+        return `Список недоступен. Проверьте подключение к интернету и повторите попытку.`;
+      case "vi":
+        return `Không truy cập được danh sách. Hãy kiểm tra kết nối internet rồi thử lại.`;
+      case "zh-Hans":
+        return `无法访问列表。请检查网络连接，然后重试。`;
+      case "zh-Hant":
+        return `無法存取清單。請檢查網路連線，然後再試一次。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ŕéáçĥ ţĥé ļîšţ. Çĥéçķ ţĥé îñţéŕñéţ çöññéçţîöñ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not reach the list. Check the internet connection, then try again.‬`;
+    }
+    return `Could not reach the list. Check the internet connection, then try again.`;
+  }
+  function communityPanels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللوحات`;
+      case "cs":
+        return `Panely`;
+      case "de":
+        return `Panels`;
+      case "es":
+        return `Paneles`;
+      case "fr":
+        return `Panneaux`;
+      case "ja":
+        return `パネル`;
+      case "ko":
+        return `패널`;
+      case "pl":
+        return `Panele`;
+      case "pt-BR":
+        return `Painéis`;
+      case "ru":
+        return `Панели`;
+      case "vi":
+        return `Bảng`;
+      case "zh-Hans":
+        return `面板`;
+      case "zh-Hant":
+        return `面板`;
+      case "en-XA":
+        return `[Þáñéļš ~~]`;
+      case "ar-XB":
+        return `‮Panels‬`;
+    }
+    return `Panels`;
+  }
+  function communityReading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ قراءة القائمة…`;
+      case "cs":
+        return `Načítání seznamu…`;
+      case "de":
+        return `Die Liste wird gelesen …`;
+      case "es":
+        return `Leyendo la lista…`;
+      case "fr":
+        return `Lecture de la liste…`;
+      case "ja":
+        return `一覧を読み取り中…`;
+      case "ko":
+        return `목록 읽는 중…`;
+      case "pl":
+        return `Odczytywanie listy…`;
+      case "pt-BR":
+        return `Lendo a lista…`;
+      case "ru":
+        return `Чтение списка…`;
+      case "vi":
+        return `Đang đọc danh sách…`;
+      case "zh-Hans":
+        return `正在读取列表…`;
+      case "zh-Hant":
+        return `正在讀取清單…`;
+      case "en-XA":
+        return `[Ŕéáðîñĝ ţĥé ļîšţ… ~~~~~~]`;
+      case "ar-XB":
+        return `‮Reading the list…‬`;
+    }
+    return `Reading the list…`;
+  }
+  function communityRunbooks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدلة التشغيل`;
+      case "cs":
+        return `Postupy`;
+      case "de":
+        return `Leitfäden`;
+      case "es":
+        return `Manuales`;
+      case "fr":
+        return `Procédures`;
+      case "ja":
+        return `ランブック`;
+      case "ko":
+        return `런북`;
+      case "pl":
+        return `Procedury`;
+      case "pt-BR":
+        return `Manuais`;
+      case "ru":
+        return `Руководства`;
+      case "vi":
+        return `Quy trình`;
+      case "zh-Hans":
+        return `操作手册`;
+      case "zh-Hant":
+        return `作業手冊`;
+      case "en-XA":
+        return `[Ŕûñƀööķš ~~~]`;
+      case "ar-XB":
+        return `‮Runbooks‬`;
+    }
+    return `Runbooks`;
+  }
+  function communityShared() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدلة تشغيل ولوحات يشاركها الآخرون`;
+      case "cs":
+        return `Postupy a panely, které lidé sdílejí`;
+      case "de":
+        return `Leitfäden und Panels, die andere teilen`;
+      case "es":
+        return `Manuales y paneles que comparte la gente`;
+      case "fr":
+        return `Procédures et panneaux partagés par d’autres`;
+      case "ja":
+        return `みんなが共有しているランブックとパネル`;
+      case "ko":
+        return `사람들이 공유한 런북과 패널`;
+      case "pl":
+        return `Procedury i panele udostępniane przez innych`;
+      case "pt-BR":
+        return `Manuais e painéis que as pessoas compartilham`;
+      case "ru":
+        return `Руководства и панели, которыми делятся люди`;
+      case "vi":
+        return `Quy trình và bảng mọi người chia sẻ`;
+      case "zh-Hans":
+        return `大家分享的操作手册和面板`;
+      case "zh-Hant":
+        return `大家分享的作業手冊和面板`;
+      case "en-XA":
+        return `[Ŕûñƀööķš áñð þáñéļš þéöþļé šĥáŕé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runbooks and panels people share‬`;
+    }
+    return `Runbooks and panels people share`;
+  }
+  function communityShowMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض المزيد`;
+      case "cs":
+        return `Zobrazit více`;
+      case "de":
+        return `Mehr anzeigen`;
+      case "es":
+        return `Mostrar más`;
+      case "fr":
+        return `Afficher plus`;
+      case "ja":
+        return `さらに表示`;
+      case "ko":
+        return `더 보기`;
+      case "pl":
+        return `Pokaż więcej`;
+      case "pt-BR":
+        return `Mostrar mais`;
+      case "ru":
+        return `Показать больше`;
+      case "vi":
+        return `Xem thêm`;
+      case "zh-Hans":
+        return `显示更多`;
+      case "zh-Hant":
+        return `顯示更多`;
+      case "en-XA":
+        return `[Šĥöŵ ɱöŕé ~~~]`;
+      case "ar-XB":
+        return `‮Show more‬`;
+    }
+    return `Show more`;
+  }
+  function communityTryAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحاولة مجددًا`;
+      case "cs":
+        return `Zkusit znovu`;
+      case "de":
+        return `Erneut versuchen`;
+      case "es":
+        return `Volver a intentar`;
+      case "fr":
+        return `Réessayer`;
+      case "ja":
+        return `再試行`;
+      case "ko":
+        return `다시 시도`;
+      case "pl":
+        return `Spróbuj ponownie`;
+      case "pt-BR":
+        return `Tentar de novo`;
+      case "ru":
+        return `Повторить`;
+      case "vi":
+        return `Thử lại`;
+      case "zh-Hans":
+        return `重试`;
+      case "zh-Hant":
+        return `再試一次`;
+      case "en-XA":
+        return `[Ţŕý áĝáîñ ~~~]`;
+      case "ar-XB":
+        return `‮Try again‬`;
+    }
+    return `Try again`;
+  }
+  function communityUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تستطيع هذه النسخة من Infinitary قراءة أحدث قائمة. حدّث Infinitary لرؤيتها.`;
+      case "cs":
+        return `Tato verze Infinitary neumí načíst nejnovější seznam. Aktualizujte Infinitary, abyste ho viděli.`;
+      case "de":
+        return `Diese Version von Infinitary kann die neueste Liste nicht lesen. Aktualisiere Infinitary, um sie zu sehen.`;
+      case "es":
+        return `Esta versión de Infinitary no puede leer la lista más reciente. Actualiza Infinitary para verla.`;
+      case "fr":
+        return `Cette version d’Infinitary ne peut pas lire la liste la plus récente. Mettez Infinitary à jour pour la voir.`;
+      case "ja":
+        return `このバージョンの Infinitary では最新の一覧を読み取れません。表示するには Infinitary をアップデートしてください。`;
+      case "ko":
+        return `이 버전의 Infinitary는 최신 목록을 읽을 수 없어요. 보려면 Infinitary를 업데이트하세요.`;
+      case "pl":
+        return `Ta wersja Infinitary nie może odczytać najnowszej listy. Zaktualizuj Infinitary, aby ją zobaczyć.`;
+      case "pt-BR":
+        return `Esta versão do Infinitary não consegue ler a lista mais recente. Atualize o Infinitary para vê-la.`;
+      case "ru":
+        return `Эта версия Infinitary не может прочитать новейший список. Обновите Infinitary, чтобы увидеть его.`;
+      case "vi":
+        return `Phiên bản Infinitary này không đọc được danh sách mới nhất. Hãy cập nhật Infinitary để xem.`;
+      case "zh-Hans":
+        return `此版本的 Infinitary 无法读取最新列表。请更新 Infinitary 后查看。`;
+      case "zh-Hant":
+        return `此版本的 Infinitary 無法讀取最新清單。請更新 Infinitary 後檢視。`;
+      case "en-XA":
+        return `[Ţĥîš ṽéŕšîöñ öƒ Îñƒîñîţáŕý çáññöţ ŕéáð ţĥé ñéŵéšţ ļîšţ. Ûþðáţé Îñƒîñîţáŕý ţö šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This version of Infinitary cannot read the newest list. Update Infinitary to see it.‬`;
+    }
+    return `This version of Infinitary cannot read the newest list. Update Infinitary to see it.`;
+  }
+  function communityUpdateThere(input) {
+    const computer = input.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${computer} لرؤية ما يشاركه الآخرون.`;
+      case "cs":
+        return `Aktualizujte Infinitary na počítači ${computer}, abyste viděli, co lidé sdílejí.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${computer}, um zu sehen, was andere teilen.`;
+      case "es":
+        return `Actualiza Infinitary en ${computer} para ver lo que comparte la gente.`;
+      case "fr":
+        return `Mettez à jour Infinitary sur ${computer} pour voir ce que les autres partagent.`;
+      case "ja":
+        return `みんなが共有しているものを見るには、${computer} の Infinitary をアップデートしてください。`;
+      case "ko":
+        return `사람들이 공유한 항목을 보려면 ${computer}에서 Infinitary를 업데이트하세요.`;
+      case "pl":
+        return `Zaktualizuj Infinitary na komputerze ${computer}, aby zobaczyć, co udostępniają inni.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${computer} para ver o que as pessoas compartilham.`;
+      case "ru":
+        return `Обновите Infinitary на компьютере ${computer}, чтобы увидеть, чем делятся люди.`;
+      case "vi":
+        return `Cập nhật Infinitary trên ${computer} để xem những gì mọi người chia sẻ.`;
+      case "zh-Hans":
+        return `请更新 ${computer} 上的 Infinitary，以查看大家分享的内容。`;
+      case "zh-Hant":
+        return `請更新 ${computer} 上的 Infinitary，以檢視大家分享的內容。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${computer} ţö šéé ŵĥáţ þéöþļé šĥáŕé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${computer}‮ to see what people share.‬`;
+    }
+    return `Update Infinitary on ${computer} to see what people share.`;
+  }
+  function communityWhyGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد مشاركًا.`;
+      case "cs":
+        return `Už se nesdílí.`;
+      case "de":
+        return `Das wird nicht mehr geteilt.`;
+      case "es":
+        return `Ya no se comparte.`;
+      case "fr":
+        return `Cet élément n’est plus partagé.`;
+      case "ja":
+        return `もう共有されていません。`;
+      case "ko":
+        return `더 이상 공유되지 않아요.`;
+      case "pl":
+        return `Nie jest już udostępniane.`;
+      case "pt-BR":
+        return `Não está mais compartilhado.`;
+      case "ru":
+        return `Этим больше не делятся.`;
+      case "vi":
+        return `Mục này không còn được chia sẻ.`;
+      case "zh-Hans":
+        return `它已不再分享。`;
+      case "zh-Hant":
+        return `它已不再分享。`;
+      case "en-XA":
+        return `[Îţ îš ñö ļöñĝéŕ šĥáŕéð. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is no longer shared.‬`;
+    }
+    return `It is no longer shared.`;
+  }
+  function communityWhyMoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تذكر القائمة الآن ملفات أخرى لهذه النسخة، لذا لا يمكن إضافتها.`;
+      case "cs":
+        return `Seznam teď pro tuto verzi uvádí jiné soubory, takže ji nelze přidat.`;
+      case "de":
+        return `Die Liste nennt für diese Version jetzt andere Dateien, daher lässt sie sich nicht hinzufügen.`;
+      case "es":
+        return `La lista ahora indica otros archivos para esta versión, así que no se puede agregar.`;
+      case "fr":
+        return `La liste indique désormais d’autres fichiers pour cette version ; elle ne peut donc pas être ajoutée.`;
+      case "ja":
+        return `一覧に記載されたこのバージョンのファイルが変わったため、追加できません。`;
+      case "ko":
+        return `목록에 적힌 이 버전의 파일이 바뀌어서 추가할 수 없어요.`;
+      case "pl":
+        return `Lista wskazuje teraz inne pliki dla tej wersji, więc nie można jej dodać.`;
+      case "pt-BR":
+        return `A lista agora indica outros arquivos para esta versão, então ela não pode ser adicionada.`;
+      case "ru":
+        return `Теперь в списке для этой версии указаны другие файлы, поэтому её нельзя добавить.`;
+      case "vi":
+        return `Danh sách hiện nêu các tệp khác cho phiên bản này nên không thể thêm.`;
+      case "zh-Hans":
+        return `列表中此版本对应的文件已改变，因此无法添加。`;
+      case "zh-Hant":
+        return `清單中此版本對應的檔案已改變，因此無法新增。`;
+      case "en-XA":
+        return `[Ţĥé ļîšţ ñöŵ ñáɱéš öţĥéŕ ƒîļéš ƒöŕ ţĥîš ṽéŕšîöñ, šö îţ çáññöţ ƀé áððéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The list now names other files for this version, so it cannot be added.‬`;
+    }
+    return `The list now names other files for this version, so it cannot be added.`;
+  }
+  function communityWhyTaken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يوجد هنا عنصر بهذا الاسم. أزله أولًا ثم أضف هذا.`;
+      case "cs":
+        return `Něco s tímto názvem tu už je. Nejdřív to odeberte a pak přidejte toto.`;
+      case "de":
+        return `Etwas mit diesem Namen ist schon hier. Entferne es zuerst und füge dann dieses hinzu.`;
+      case "es":
+        return `Ya hay algo con este nombre. Quítalo primero y luego agrega este.`;
+      case "fr":
+        return `Un élément portant ce nom existe déjà ici. Retirez-le d’abord, puis ajoutez celui-ci.`;
+      case "ja":
+        return `同じ名前のものがすでにあります。先にそれを削除してから追加してください。`;
+      case "ko":
+        return `같은 이름의 항목이 이미 있어요. 먼저 제거한 다음 추가하세요.`;
+      case "pl":
+        return `Coś o tej nazwie już tu jest. Najpierw to usuń, a potem dodaj tę pozycję.`;
+      case "pt-BR":
+        return `Já existe algo com este nome aqui. Remova-o primeiro e depois adicione este.`;
+      case "ru":
+        return `Здесь уже есть что-то с таким названием. Сначала удалите его, затем добавьте это.`;
+      case "vi":
+        return `Đã có mục trùng tên ở đây. Hãy xóa mục đó trước rồi thêm mục này.`;
+      case "zh-Hans":
+        return `这里已有同名的内容。请先移除它，再添加此项。`;
+      case "zh-Hant":
+        return `這裡已有同名的內容。請先移除它，再新增此項。`;
+      case "en-XA":
+        return `[Šöɱéţĥîñĝ ŵîţĥ ţĥîš ñáɱé îš áļŕéáðý ĥéŕé. Ŕéɱöṽé îţ ƒîŕšţ, ţĥéñ áðð ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Something with this name is already here. Remove it first, then add this one.‬`;
+    }
+    return `Something with this name is already here. Remove it first, then add this one.`;
+  }
+  function communityWhyUnfetched() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر جلب ملفاته. حاول مرة أخرى لاحقًا.`;
+      case "cs":
+        return `Soubory se nepodařilo stáhnout. Zkuste to později.`;
+      case "de":
+        return `Die Dateien konnten nicht abgerufen werden. Versuche es später noch einmal.`;
+      case "es":
+        return `No se pudieron obtener sus archivos. Inténtalo más tarde.`;
+      case "fr":
+        return `Impossible de récupérer ses fichiers. Réessayez plus tard.`;
+      case "ja":
+        return `ファイルを取得できませんでした。後でもう一度お試しください。`;
+      case "ko":
+        return `파일을 가져오지 못했어요. 나중에 다시 시도해 보세요.`;
+      case "pl":
+        return `Nie udało się pobrać plików. Spróbuj ponownie później.`;
+      case "pt-BR":
+        return `Não foi possível obter os arquivos. Tente de novo mais tarde.`;
+      case "ru":
+        return `Не удалось получить файлы. Повторите попытку позже.`;
+      case "vi":
+        return `Không lấy được các tệp. Hãy thử lại sau.`;
+      case "zh-Hans":
+        return `无法获取它的文件。请稍后重试。`;
+      case "zh-Hant":
+        return `無法取得它的檔案。請稍後再試。`;
+      case "en-XA":
+        return `[Îţš ƒîļéš çöûļð ñöţ ƀé ƒéţçĥéð. Ţŕý áĝáîñ ļáţéŕ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its files could not be fetched. Try again later.‬`;
+    }
+    return `Its files could not be fetched. Try again later.`;
+  }
+  function communityWhyUnusable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تستطيع هذه النسخة من Infinitary إضافته.`;
+      case "cs":
+        return `Tato verze Infinitary to neumí přidat.`;
+      case "de":
+        return `Diese Version von Infinitary kann das nicht hinzufügen.`;
+      case "es":
+        return `Esta versión de Infinitary no puede agregarlo.`;
+      case "fr":
+        return `Cette version d’Infinitary ne peut pas l’ajouter.`;
+      case "ja":
+        return `このバージョンの Infinitary では追加できません。`;
+      case "ko":
+        return `이 버전의 Infinitary에서는 추가할 수 없어요.`;
+      case "pl":
+        return `Ta wersja Infinitary nie może tego dodać.`;
+      case "pt-BR":
+        return `Esta versão do Infinitary não consegue adicioná-lo.`;
+      case "ru":
+        return `Эта версия Infinitary не может это добавить.`;
+      case "vi":
+        return `Phiên bản Infinitary này không thể thêm mục đó.`;
+      case "zh-Hans":
+        return `此版本的 Infinitary 无法添加它。`;
+      case "zh-Hant":
+        return `此版本的 Infinitary 無法新增它。`;
+      case "en-XA":
+        return `[Ţĥîš ṽéŕšîöñ öƒ Îñƒîñîţáŕý çáññöţ áðð îţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This version of Infinitary cannot add it.‬`;
+    }
+    return `This version of Infinitary cannot add it.`;
+  }
   function devicesAwayRestarting() {
     switch (currentLanguage()) {
       case "ar":
@@ -2677,6 +3595,437 @@ var PhoneSettingsWords = (function(exports) {
         return `‮From ‬${file}‮ at ‬${commit}`;
     }
     return `From ${file} at ${commit}`;
+  }
+  function recordAgeDays(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `قبل ${count} يوم`;
+          case "one":
+            return `قبل ${count} يوم`;
+          case "two":
+            return `قبل ${count} يومين`;
+          case "few":
+            return `قبل ${count} أيام`;
+          case "many":
+            return `قبل ${count} يومًا`;
+          default:
+            return `قبل ${count} يوم`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `před ${count} dnem`;
+          case "few":
+            return `před ${count} dny`;
+          case "many":
+            return `před ${count} dne`;
+          default:
+            return `před ${count} dny`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `vor ${count} Tag`;
+          default:
+            return `vor ${count} Tagen`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `hace ${count} día`;
+          case "many":
+            return `hace ${count} de días`;
+          default:
+            return `hace ${count} días`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `il y a ${count} jour`;
+          case "many":
+            return `il y a ${count} jours`;
+          default:
+            return `il y a ${count} jours`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}日前`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}일 전`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} dzień temu`;
+          case "few":
+            return `${count} dni temu`;
+          case "many":
+            return `${count} dni temu`;
+          default:
+            return `${count} dnia temu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `há ${count} dia`;
+          case "many":
+            return `há ${count} dias`;
+          default:
+            return `há ${count} dias`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} день назад`;
+          case "few":
+            return `${count} дня назад`;
+          case "many":
+            return `${count} дней назад`;
+          default:
+            return `${count} дня назад`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} ngày trước`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 天前`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 天前`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[${count} ðáý áĝö ~~~]`;
+          default:
+            return `[${count} ðáýš áĝö ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `${count}‮ day ago‬`;
+          default:
+            return `${count}‮ days ago‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `${count} day ago`;
+      default:
+        return `${count} days ago`;
+    }
+  }
+  function recordAgeJustNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبل لحظات`;
+      case "cs":
+        return `právě teď`;
+      case "de":
+        return `gerade eben`;
+      case "es":
+        return `justo ahora`;
+      case "fr":
+        return `à l’instant`;
+      case "ja":
+        return `たった今`;
+      case "ko":
+        return `방금`;
+      case "pl":
+        return `przed chwilą`;
+      case "pt-BR":
+        return `agora mesmo`;
+      case "ru":
+        return `только что`;
+      case "vi":
+        return `vừa xong`;
+      case "zh-Hans":
+        return `刚刚`;
+      case "zh-Hant":
+        return `剛剛`;
+      case "en-XA":
+        return `[ĵûšţ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮just now‬`;
+    }
+    return `just now`;
+  }
+  function recordMoveHoursAgo(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `قبل ${count} ساعة`;
+          case "one":
+            return `قبل ${count} ساعة`;
+          case "two":
+            return `قبل ${count} ساعتين`;
+          case "few":
+            return `قبل ${count} ساعات`;
+          case "many":
+            return `قبل ${count} ساعةً`;
+          default:
+            return `قبل ${count} ساعة`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `před ${count} hodinou`;
+          case "few":
+            return `před ${count} hodinami`;
+          case "many":
+            return `před ${count} hodiny`;
+          default:
+            return `před ${count} hodinami`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `vor ${count} Stunde`;
+          default:
+            return `vor ${count} Stunden`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `hace ${count} hora`;
+          case "many":
+            return `hace ${count} de horas`;
+          default:
+            return `hace ${count} horas`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `il y a ${count} heure`;
+          case "many":
+            return `il y a ${count} heures`;
+          default:
+            return `il y a ${count} heures`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}時間前`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}시간 전`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} godzinę temu`;
+          case "few":
+            return `${count} godziny temu`;
+          case "many":
+            return `${count} godzin temu`;
+          default:
+            return `${count} godziny temu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `há ${count} hora`;
+          case "many":
+            return `há ${count} horas`;
+          default:
+            return `há ${count} horas`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} час назад`;
+          case "few":
+            return `${count} часа назад`;
+          case "many":
+            return `${count} часов назад`;
+          default:
+            return `${count} часа назад`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} giờ trước`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 小时前`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 小時前`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[${count} ĥöûŕ áĝö ~~~]`;
+          default:
+            return `[${count} ĥöûŕš áĝö ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `${count}‮ hour ago‬`;
+          default:
+            return `${count}‮ hours ago‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `${count} hour ago`;
+      default:
+        return `${count} hours ago`;
+    }
+  }
+  function recordMoveMinutesAgo(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `قبل ${count} دقيقة`;
+          case "one":
+            return `قبل ${count} دقيقة`;
+          case "two":
+            return `قبل ${count} دقيقتين`;
+          case "few":
+            return `قبل ${count} دقائق`;
+          case "many":
+            return `قبل ${count} دقيقةً`;
+          default:
+            return `قبل ${count} دقيقة`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `před ${count} minutou`;
+          case "few":
+            return `před ${count} minutami`;
+          case "many":
+            return `před ${count} minuty`;
+          default:
+            return `před ${count} minutami`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `vor ${count} Minute`;
+          default:
+            return `vor ${count} Minuten`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `hace ${count} minuto`;
+          case "many":
+            return `hace ${count} de minutos`;
+          default:
+            return `hace ${count} minutos`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `il y a ${count} minute`;
+          case "many":
+            return `il y a ${count} minutes`;
+          default:
+            return `il y a ${count} minutes`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}分前`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}분 전`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} minutę temu`;
+          case "few":
+            return `${count} minuty temu`;
+          case "many":
+            return `${count} minut temu`;
+          default:
+            return `${count} minuty temu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `há ${count} minuto`;
+          case "many":
+            return `há ${count} minutos`;
+          default:
+            return `há ${count} minutos`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} минуту назад`;
+          case "few":
+            return `${count} минуты назад`;
+          case "many":
+            return `${count} минут назад`;
+          default:
+            return `${count} минуты назад`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} phút trước`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 分钟前`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 分鐘前`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[${count} ɱîñûţé áĝö ~~~~]`;
+          default:
+            return `[${count} ɱîñûţéš áĝö ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `${count}‮ minute ago‬`;
+          default:
+            return `${count}‮ minutes ago‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `${count} minute ago`;
+      default:
+        return `${count} minutes ago`;
+    }
   }
   function settingsAccountsCount(input) {
     const count = formatNumber(input.count);
@@ -6879,6 +8228,426 @@ var PhoneSettingsWords = (function(exports) {
     }
     return `Runs at this time in the zone you pick. Automation runs on ${where}, only while Infinitary is open there and it is awake; a run missed meanwhile happens once when it returns.`;
   }
+  function settingsCommunityDiscord() {
+    switch (currentLanguage()) {
+      case "ar":
+        return ledRightToLeft(`Discord`);
+      case "cs":
+        return `Discord`;
+      case "de":
+        return `Discord`;
+      case "es":
+        return `Discord`;
+      case "fr":
+        return `Discord`;
+      case "ja":
+        return `Discord`;
+      case "ko":
+        return `Discord`;
+      case "pl":
+        return `Discord`;
+      case "pt-BR":
+        return `Discord`;
+      case "ru":
+        return `Discord`;
+      case "vi":
+        return `Discord`;
+      case "zh-Hans":
+        return `Discord`;
+      case "zh-Hant":
+        return `Discord`;
+      case "en-XA":
+        return `[Ðîšçöŕð ~~~]`;
+      case "ar-XB":
+        return `‮Discord‬`;
+    }
+    return `Discord`;
+  }
+  function settingsCommunityDiscordLine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انضم لطرح الأسئلة ورؤية ما يبنيه الناس.`;
+      case "cs":
+        return `Připojte se, ptejte se a podívejte se, co lidé tvoří.`;
+      case "de":
+        return `Tritt bei, um Fragen zu stellen und zu sehen, was andere bauen.`;
+      case "es":
+        return `Únete para hacer preguntas y ver lo que crea la gente.`;
+      case "fr":
+        return `Rejoignez le serveur pour poser des questions et voir ce que les gens construisent.`;
+      case "ja":
+        return `参加して質問したり、みんなが作っているものを見たりできます。`;
+      case "ko":
+        return `참여해서 질문하고 사람들이 만드는 것을 구경하세요.`;
+      case "pl":
+        return `Dołącz, aby zadawać pytania i zobaczyć, co ludzie tworzą.`;
+      case "pt-BR":
+        return `Entre para fazer perguntas e ver o que as pessoas criam.`;
+      case "ru":
+        return `Присоединяйтесь, чтобы задавать вопросы и видеть, что создают люди.`;
+      case "vi":
+        return `Tham gia để đặt câu hỏi và xem những gì mọi người tạo ra.`;
+      case "zh-Hans":
+        return `加入后可以提问，看看大家在做什么。`;
+      case "zh-Hant":
+        return `加入後可以提問，看看大家在做什麼。`;
+      case "en-XA":
+        return `[Ĵöîñ ţö ášķ ǫûéšţîöñš áñð šéé ŵĥáţ þéöþļé ƀûîļð. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Join to ask questions and see what people build.‬`;
+    }
+    return `Join to ask questions and see what people build.`;
+  }
+  function settingsCommunityDiscordOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح Discord`;
+      case "cs":
+        return `Otevřít Discord`;
+      case "de":
+        return `Discord öffnen`;
+      case "es":
+        return `Abrir Discord`;
+      case "fr":
+        return `Ouvrir Discord`;
+      case "ja":
+        return `Discord を開く`;
+      case "ko":
+        return `Discord 열기`;
+      case "pl":
+        return `Otwórz Discord`;
+      case "pt-BR":
+        return `Abrir Discord`;
+      case "ru":
+        return `Открыть Discord`;
+      case "vi":
+        return `Mở Discord`;
+      case "zh-Hans":
+        return `打开 Discord`;
+      case "zh-Hant":
+        return `開啟 Discord`;
+      case "en-XA":
+        return `[Öþéñ Ðîšçöŕð ~~~~]`;
+      case "ar-XB":
+        return `‮Open Discord‬`;
+    }
+    return `Open Discord`;
+  }
+  function settingsCommunityGitHub() {
+    switch (currentLanguage()) {
+      case "ar":
+        return ledRightToLeft(`Infinitary على GitHub`);
+      case "cs":
+        return `Infinitary na GitHubu`;
+      case "de":
+        return `Infinitary auf GitHub`;
+      case "es":
+        return `Infinitary en GitHub`;
+      case "fr":
+        return `Infinitary sur GitHub`;
+      case "ja":
+        return `GitHub の Infinitary`;
+      case "ko":
+        return `GitHub의 Infinitary`;
+      case "pl":
+        return `Infinitary na GitHubie`;
+      case "pt-BR":
+        return `Infinitary no GitHub`;
+      case "ru":
+        return `Infinitary на GitHub`;
+      case "vi":
+        return `Infinitary trên GitHub`;
+      case "zh-Hans":
+        return `GitHub 上的 Infinitary`;
+      case "zh-Hant":
+        return `GitHub 上的 Infinitary`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý öñ ĜîţĤûƀ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary on GitHub‬`;
+    }
+    return `Infinitary on GitHub`;
+  }
+  function settingsCommunityGitHubAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضع نجمة للمشروع لمساعدة الآخرين على العثور عليه.`;
+      case "cs":
+        return `Dejte projektu hvězdičku a pomozte ostatním ho najít.`;
+      case "de":
+        return `Markiere das Projekt mit einem Stern und hilf anderen, es zu finden.`;
+      case "es":
+        return `Dale una estrella al proyecto para ayudar a otras personas a encontrarlo.`;
+      case "fr":
+        return `Ajoutez une étoile au projet pour aider d’autres personnes à le trouver.`;
+      case "ja":
+        return `プロジェクトにスターを付けると、ほかの人が見つけやすくなります。`;
+      case "ko":
+        return `프로젝트에 별을 눌러 다른 사람이 찾도록 도와주세요.`;
+      case "pl":
+        return `Dodaj projektowi gwiazdkę, aby pomóc innym go znaleźć.`;
+      case "pt-BR":
+        return `Dê uma estrela ao projeto para ajudar outras pessoas a encontrá-lo.`;
+      case "ru":
+        return `Поставьте проекту звезду, чтобы помочь другим его найти.`;
+      case "vi":
+        return `Tặng sao cho dự án để giúp người khác tìm thấy nó.`;
+      case "zh-Hans":
+        return `给项目点一颗星，帮助其他人发现它。`;
+      case "zh-Hant":
+        return `給專案點一顆星，幫助其他人發現它。`;
+      case "en-XA":
+        return `[Šţáŕ ţĥé þŕöĵéçţ ţö ĥéļþ öţĥéŕ þéöþļé ƒîñð îţ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Star the project to help other people find it.‬`;
+    }
+    return `Star the project to help other people find it.`;
+  }
+  function settingsCommunityGitHubOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح GitHub`;
+      case "cs":
+        return `Otevřít GitHub`;
+      case "de":
+        return `GitHub öffnen`;
+      case "es":
+        return `Abrir GitHub`;
+      case "fr":
+        return `Ouvrir GitHub`;
+      case "ja":
+        return `GitHub を開く`;
+      case "ko":
+        return `GitHub 열기`;
+      case "pl":
+        return `Otwórz GitHub`;
+      case "pt-BR":
+        return `Abrir GitHub`;
+      case "ru":
+        return `Открыть GitHub`;
+      case "vi":
+        return `Mở GitHub`;
+      case "zh-Hans":
+        return `打开 GitHub`;
+      case "zh-Hant":
+        return `開啟 GitHub`;
+      case "en-XA":
+        return `[Öþéñ ĜîţĤûƀ ~~~~]`;
+      case "ar-XB":
+        return `‮Open GitHub‬`;
+    }
+    return `Open GitHub`;
+  }
+  function settingsCommunityGitHubStarred() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لقد وضعت له نجمة. شكرًا لك.`;
+      case "cs":
+        return `Hvězdička od vás už tam je. Děkujeme.`;
+      case "de":
+        return `Du hast es mit einem Stern markiert. Danke.`;
+      case "es":
+        return `Ya le diste una estrella. Gracias.`;
+      case "fr":
+        return `Vous lui avez donné une étoile. Merci.`;
+      case "ja":
+        return `スターを付けていただきました。ありがとうございます。`;
+      case "ko":
+        return `별을 눌러 주셨어요. 고마워요.`;
+      case "pl":
+        return `Gwiazdka od ciebie już tam jest. Dziękujemy.`;
+      case "pt-BR":
+        return `Você já deu uma estrela. Agradecemos.`;
+      case "ru":
+        return `Вы поставили звезду. Спасибо.`;
+      case "vi":
+        return `Bạn đã tặng sao. Cảm ơn bạn.`;
+      case "zh-Hans":
+        return `你已经点了星。谢谢你。`;
+      case "zh-Hant":
+        return `你已經點了星。謝謝你。`;
+      case "en-XA":
+        return `[Ýöû šţáŕŕéð îţ. Ţĥáñķ ýöû. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You starred it. Thank you.‬`;
+    }
+    return `You starred it. Thank you.`;
+  }
+  function settingsCommunityGroup() {
+    switch (currentLanguage()) {
+      case "ar":
+        return ledRightToLeft(`GitHub وDiscord وX`);
+      case "cs":
+        return `GitHub, Discord a X`;
+      case "de":
+        return `GitHub, Discord und X`;
+      case "es":
+        return `GitHub, Discord y X`;
+      case "fr":
+        return `GitHub, Discord et X`;
+      case "ja":
+        return `GitHub、Discord、X`;
+      case "ko":
+        return `GitHub, Discord, X`;
+      case "pl":
+        return `GitHub, Discord i X`;
+      case "pt-BR":
+        return `GitHub, Discord e X`;
+      case "ru":
+        return `GitHub, Discord и X`;
+      case "vi":
+        return `GitHub, Discord và X`;
+      case "zh-Hans":
+        return `GitHub、Discord 和 X`;
+      case "zh-Hant":
+        return `GitHub、Discord 和 X`;
+      case "en-XA":
+        return `[ĜîţĤûƀ, Ðîšçöŕð áñð Ẋ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮GitHub, Discord and X‬`;
+    }
+    return `GitHub, Discord and X`;
+  }
+  function settingsCommunityOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح`;
+      case "cs":
+        return `Otevřít`;
+      case "de":
+        return `Öffnen`;
+      case "es":
+        return `Abrir`;
+      case "fr":
+        return `Ouvrir`;
+      case "ja":
+        return `開く`;
+      case "ko":
+        return `열기`;
+      case "pl":
+        return `Otwórz`;
+      case "pt-BR":
+        return `Abrir`;
+      case "ru":
+        return `Открыть`;
+      case "vi":
+        return `Mở`;
+      case "zh-Hans":
+        return `打开`;
+      case "zh-Hant":
+        return `開啟`;
+      case "en-XA":
+        return `[Öþéñ ~~]`;
+      case "ar-XB":
+        return `‮Open‬`;
+    }
+    return `Open`;
+  }
+  function settingsCommunityX() {
+    switch (currentLanguage()) {
+      case "ar":
+        return ledRightToLeft(`X`);
+      case "cs":
+        return `X`;
+      case "de":
+        return `X`;
+      case "es":
+        return `X`;
+      case "fr":
+        return `X`;
+      case "ja":
+        return `X`;
+      case "ko":
+        return `X`;
+      case "pl":
+        return `X`;
+      case "pt-BR":
+        return `X`;
+      case "ru":
+        return `X`;
+      case "vi":
+        return `X`;
+      case "zh-Hans":
+        return `X`;
+      case "zh-Hant":
+        return `X`;
+      case "en-XA":
+        return `[Ẋ ~]`;
+      case "ar-XB":
+        return `‮X‬`;
+    }
+    return `X`;
+  }
+  function settingsCommunityXLine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تابع الحساب لمعرفة الأخبار والإصدارات الجديدة.`;
+      case "cs":
+        return `Sledujte novinky a nová vydání.`;
+      case "de":
+        return `Folge dem Konto für Neuigkeiten und neue Releases.`;
+      case "es":
+        return `Sigue la cuenta para enterarte de las novedades y las nuevas versiones.`;
+      case "fr":
+        return `Suivez le compte pour l’actualité et les nouvelles versions.`;
+      case "ja":
+        return `フォローすると、ニュースや新しいリリースがわかります。`;
+      case "ko":
+        return `팔로우하고 소식과 새 릴리스를 받아 보세요.`;
+      case "pl":
+        return `Obserwuj, aby śledzić nowości i nowe wydania.`;
+      case "pt-BR":
+        return `Siga a conta para receber novidades e novas versões.`;
+      case "ru":
+        return `Подпишитесь, чтобы следить за новостями и новыми версиями.`;
+      case "vi":
+        return `Theo dõi để nhận tin tức và các bản phát hành mới.`;
+      case "zh-Hans":
+        return `关注以获取最新消息和新版本。`;
+      case "zh-Hant":
+        return `追蹤以取得最新消息和新版本。`;
+      case "en-XA":
+        return `[Ƒöļļöŵ ƒöŕ ñéŵš áñð ñéŵ ŕéļéášéš. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Follow for news and new releases.‬`;
+    }
+    return `Follow for news and new releases.`;
+  }
+  function settingsCommunityXOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح X`;
+      case "cs":
+        return `Otevřít X`;
+      case "de":
+        return `X öffnen`;
+      case "es":
+        return `Abrir X`;
+      case "fr":
+        return `Ouvrir X`;
+      case "ja":
+        return `X を開く`;
+      case "ko":
+        return `X 열기`;
+      case "pl":
+        return `Otwórz X`;
+      case "pt-BR":
+        return `Abrir X`;
+      case "ru":
+        return `Открыть X`;
+      case "vi":
+        return `Mở X`;
+      case "zh-Hans":
+        return `打开 X`;
+      case "zh-Hant":
+        return `開啟 X`;
+      case "en-XA":
+        return `[Öþéñ Ẋ ~~]`;
+      case "ar-XB":
+        return `‮Open X‬`;
+    }
+    return `Open X`;
+  }
   function settingsDevicesSignInsAsOf(input) {
     const time2 = input.time;
     switch (currentLanguage()) {
@@ -8396,6 +10165,41 @@ var PhoneSettingsWords = (function(exports) {
         return `‮Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Integrations on ‬${home}‮.‬`;
     }
     return `Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Integrations on ${home}.`;
+  }
+  function settingsPolicyBlocked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محظور من مؤسستك`;
+      case "cs":
+        return `Zablokováno vaší organizací`;
+      case "de":
+        return `Von deiner Organisation blockiert`;
+      case "es":
+        return `Bloqueado por tu organización`;
+      case "fr":
+        return `Bloqué par votre organisation`;
+      case "ja":
+        return `組織によりブロックされています`;
+      case "ko":
+        return `조직이 차단함`;
+      case "pl":
+        return `Zablokowane przez twoją organizację`;
+      case "pt-BR":
+        return `Bloqueado pela sua organização`;
+      case "ru":
+        return `Заблокировано вашей организацией`;
+      case "vi":
+        return `Bị tổ chức của bạn chặn`;
+      case "zh-Hans":
+        return `已被你的组织阻止`;
+      case "zh-Hant":
+        return `已被你的組織封鎖`;
+      case "en-XA":
+        return `[Ɓļöçķéð ƀý ýöûŕ öŕĝáñîžáţîöñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Blocked by your organization‬`;
+    }
+    return `Blocked by your organization`;
   }
   function settingsPolicyRefused(input) {
     const setting = input.setting;
@@ -27117,6 +28921,9 @@ ${events}` : prompt;
       return settingsProjectsDecisionCardsConsents();
     }
   };
+  function newestListed(listing) {
+    return listing.versions[listing.versions.length - 1];
+  }
   const batchChangeSchema = object({
     taskId: string(),
     branch: string(),
@@ -34188,6 +35995,160 @@ ${events}` : prompt;
   function reviewCanTurnOn(spec, dates) {
     return spec.kind === "event" || dates.length > 0;
   }
+  function agoStep(at, now) {
+    const minutes = Math.floor(Math.max(0, now - at) / 6e4);
+    if (minutes < 1) return { name: "recordAgeJustNow" };
+    if (minutes < 60) return { name: "recordMoveMinutesAgo", count: minutes };
+    const hours = Math.floor(minutes / 60);
+    return hours < 48 ? { name: "recordMoveHoursAgo", count: hours } : { name: "recordAgeDays", count: Math.floor(hours / 24) };
+  }
+  function agoShown(at, now) {
+    const step = agoStep(at, now);
+    switch (step.name) {
+      case "recordAgeJustNow":
+        return recordAgeJustNow();
+      case "recordMoveMinutesAgo":
+        return recordMoveMinutesAgo({ count: step.count });
+      case "recordMoveHoursAgo":
+        return recordMoveHoursAgo({ count: step.count });
+      case "recordAgeDays":
+        return recordAgeDays({ count: step.count });
+    }
+  }
+  const releaseIdentitySchema = object({
+    /** The exact logical version, as `host.app.version` reports it. */
+    version: string().min(1),
+    /** The bundled catalog's source commit, or null when this build carries none. */
+    source: string().min(1).nullable(),
+    recordedAt: number()
+  });
+  const releaseDeliverySchema = object({
+    /** The previous version this delivery's interval began at; null when unknown. */
+    boundary: object({ version: string().nullable(), source: string().nullable() }),
+    entryIds: array(string()),
+    coverage: _enum(["complete", "partial", "unavailable"]),
+    cardId: string().nullable(),
+    deliveredAt: number()
+  });
+  const unresolvedRangeSchema = object({
+    from: string().nullable(),
+    to: string(),
+    reason: string()
+  });
+  const starAskRecordSchema = object({
+    /** When each note that carried the ask was delivered, oldest first. */
+    shownAt: array(number()),
+    /** When the person first opened the project's page from the app; null until then. */
+    openedAt: number().nullable(),
+    /** The last answer the person's github.com sign-in gave, and when it was read; null until one. */
+    star: object({ starred: boolean(), readAt: number() }).nullable()
+  });
+  const STAR_PROJECT = "infinitary-labs/infinitary-apps";
+  const STAR_PAGE_URL = `https://github.com/${STAR_PROJECT}`;
+  const X_PAGE_URL = "https://x.com/getinfinitary";
+  const DISCORD_INVITE_URL = "https://discord.gg/Wsy2NpnZDu";
+  object({
+    schema: literal(1),
+    profile: _enum(["fresh", "legacy"]),
+    /** The last successfully reconciled launch; null until one is known. */
+    baseline: releaseIdentitySchema.nullable(),
+    /** The baseline the last recorded change replaced. */
+    previous: releaseIdentitySchema.nullable(),
+    /** Keyed by target version. */
+    deliveries: record(string(), releaseDeliverySchema),
+    unresolved: array(unresolvedRangeSchema),
+    starAsk: starAskRecordSchema.optional()
+  });
+  object({ starred: boolean() });
+  const shownReleaseNoteSchema = object({
+    version: string(),
+    /**
+     * The version as an English sentence names it, with its channel: "stable 0.1.27".
+     * Settings names it from `version` in the reader's language; this stays for windows built before.
+     */
+    name: string(),
+    cardId: string(),
+    /** It listed changes; false for a note that said nothing was new or that the notes could not be read. */
+    listed: boolean(),
+    shownAt: number()
+  });
+  object({
+    /** The version running now, and its English name in a sentence, as `ShownReleaseNote.name`. */
+    version: string(),
+    name: string(),
+    /** Every note the app showed, newest first. */
+    notes: array(shownReleaseNoteSchema)
+  });
+  const FIRST_ROWS = 6;
+  const MORE_ROWS = 20;
+  function wordsAsked(text) {
+    return text.toLowerCase().split(/\s+/).filter(Boolean);
+  }
+  function sharedItems(listings, kind, asked) {
+    return listings.filter((one) => one.kind === kind && !one.withdrawn && matches(one, asked)).sort((a, b) => a.name.localeCompare(b.name, currentLanguage()));
+  }
+  function matches({ id, name, description, author }, words) {
+    const own2 = `${id} ${name} ${description} ${author}`.toLowerCase();
+    return words.every((word) => own2.includes(word));
+  }
+  function sharedKindName(kind) {
+    return kind === "runbook" ? communityRunbooks() : communityPanels();
+  }
+  function noSharedItems(kind, never2, asking) {
+    if (never2) return asking ? communityReading() : communityNotRead();
+    return kind === "runbook" ? communityNoRunbooks() : communityNoPanels();
+  }
+  function staleListWords(state, readAt, now) {
+    if (state === "unreadable") return communityUnreadable();
+    if (state !== "out-of-reach") return null;
+    return readAt === null ? communityOutOfReachNever() : communityOutOfReach({ ago: agoShown(readAt, now) });
+  }
+  function refusalWords(why) {
+    switch (why) {
+      case "out-of-reach":
+        return communityOutOfReachNever();
+      case "unreadable":
+        return communityUnreadable();
+      case "unlisted":
+      case "withdrawn":
+        return communityWhyGone();
+      case "moved":
+        return communityWhyMoved();
+      case "blocked":
+        return settingsPolicyBlocked();
+      case "unfetched":
+        return communityWhyUnfetched();
+      case "taken":
+        return communityWhyTaken();
+      case "unusable":
+        return communityWhyUnusable();
+    }
+  }
+  function communityLinks(starred) {
+    return [
+      {
+        id: "github",
+        title: settingsCommunityGitHub(),
+        line: starred ? settingsCommunityGitHubStarred() : settingsCommunityGitHubAsk(),
+        url: STAR_PAGE_URL,
+        name: settingsCommunityGitHubOpen()
+      },
+      {
+        id: "discord",
+        title: settingsCommunityDiscord(),
+        line: settingsCommunityDiscordLine(),
+        url: DISCORD_INVITE_URL,
+        name: settingsCommunityDiscordOpen()
+      },
+      {
+        id: "x",
+        title: settingsCommunityX(),
+        line: settingsCommunityXLine(),
+        url: X_PAGE_URL,
+        name: settingsCommunityXOpen()
+      }
+    ];
+  }
   function oneActiveSeats(accounts) {
     const byProvider = /* @__PURE__ */ new Map();
     for (const account of accounts) {
@@ -35330,13 +37291,74 @@ ${file.after}`);
       foot: settingsRunbooksFolderRemote({ computer: home })
     };
   }
+  function communityPage(input) {
+    const { view, reach, home } = input;
+    const rows = communityLinks(input.starred);
+    const links = { label: settingsCommunityGroup(), open: settingsCommunityOpen(), rows };
+    if (reach === "sample") return { summary: links.label, links };
+    const summary = communityShared();
+    if (reach === "older")
+      return { summary, notice: { text: communityUpdateThere({ computer: home }) }, links };
+    const never2 = !view || view.readAt === null;
+    const notice = communityNotice(input, never2);
+    const asked = wordsAsked(input.words);
+    const searching = asked.length > 0 && !never2;
+    const section = (id) => {
+      const found = sharedItems(view?.listings ?? [], id, asked);
+      const shown = input.shown[id] ?? FIRST_ROWS;
+      return {
+        id,
+        label: sharedKindName(id),
+        // Out of reach with nothing read, the notice above already says why.
+        ...found.length === 0 && !(never2 && reach === "away") ? { empty: noSharedItems(id, never2, input.asking) } : {},
+        items: found.slice(0, shown).map((listing) => {
+          const { id: item, name, description, author } = listing;
+          const why = input.refused[item];
+          const state = view?.blocked?.includes(item) ? settingsPolicyBlocked() : view?.added?.includes(item) ? communityAdded() : void 0;
+          return {
+            id: item,
+            name,
+            by: communityBy({ author, version: newestListed(listing).version }),
+            description,
+            ...state ? { state } : { add: { label: communityAdd(), name: communityAddNamed({ name }) } },
+            ...why && !state ? { error: refusalWords(why) } : {}
+          };
+        }),
+        ...found.length > shown ? { more: { label: communityShowMore(), shown: shown + MORE_ROWS } } : {}
+      };
+    };
+    const all = [section("runbook"), section("panel")];
+    const sections = all.filter(
+      (one) => one.items.length > 0 || !searching && one.empty !== void 0
+    );
+    const none = searching && sections.length === 0;
+    return {
+      summary,
+      shared: {
+        find: communityFind(),
+        ...none ? { none: communityNoMatch({ words: input.words.trim() }) } : {},
+        sections
+      },
+      ...notice ? { notice } : {},
+      links
+    };
+  }
+  function communityNotice({ view, reach, failed, home, now }, never2) {
+    if (reach === "away")
+      return {
+        text: never2 ? communityAwayRead({ computer: home }) : communityAwayAdd({ computer: home })
+      };
+    const text = staleListWords(failed ? "out-of-reach" : view?.state, view?.readAt ?? null, now);
+    return text === null ? null : { text, retry: communityTryAgain() };
+  }
   const PHONE_PAGES = {
     intelligence: intelligencePage,
     automation: automationPage,
     automationRule: automationRulePage,
     usage: usagePage,
     projects: projectsPage,
-    runbooks: runbooksPage
+    runbooks: runbooksPage,
+    community: communityPage
   };
   function phonePage(name, input) {
     const page2 = PHONE_PAGES[name];

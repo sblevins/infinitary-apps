@@ -2237,6 +2237,8 @@
     <string name="communityAddedNoPanels">Nie masz jeszcze dodanych paneli.</string>
     <string name="communityAddedNoRunbooks">Nie masz jeszcze dodanych procedur.</string>
     <string name="communityAllKinds">Wszystko</string>
+    <string name="communityAwayAdd">Komputer %1$s jest poza zasięgiem, więc teraz nie można niczego dodać.</string>
+    <string name="communityAwayRead">Komputer %1$s jest poza zasięgiem. To, co udostępniają inni, pojawi się, gdy wróci.</string>
     <string name="communityBy">od %1$s · v%2$s</string>
     <string name="communityDoorPanels">Panele udostępniane przez innych</string>
     <string name="communityDoorPanelsLine">Znajdź panel, który ktoś przygotował, i dodaj go.</string>
@@ -2304,6 +2306,7 @@
     <string name="communityRunbooksPlace">Udostępnione procedury</string>
     <string name="communityShareNewVersion">Udostępnij nową wersję</string>
     <string name="communityShareNewVersionNamed">Udostępnij nową wersję: %1$s</string>
+    <string name="communityShared">Procedury i panele udostępniane przez innych</string>
     <plurals name="communityShowAllPanels">
         <item quantity="one">Pokaż %1$s panel</item>
         <item quantity="few">Pokaż wszystkie %1$s panele</item>
@@ -2316,6 +2319,7 @@
         <item quantity="many">Pokaż wszystkie %1$s procedur</item>
         <item quantity="other">Pokaż wszystkie %1$s procedury</item>
     </plurals>
+    <string name="communityShowMore">Pokaż więcej</string>
     <plurals name="communityShowMoreCount">
         <item quantity="one">Pokaż jeszcze %1$s</item>
         <item quantity="few">Pokaż jeszcze %1$s</item>

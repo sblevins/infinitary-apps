@@ -5,6 +5,8 @@
   "communityAddedNoPanels": "Nie masz jeszcze dodanych paneli.",
   "communityAddedNoRunbooks": "Nie masz jeszcze dodanych procedur.",
   "communityAllKinds": "Wszystko",
+  "communityAwayAdd": "Komputer {computer} jest poza zasięgiem, więc teraz nie można niczego dodać.",
+  "communityAwayRead": "Komputer {computer} jest poza zasięgiem. To, co udostępniają inni, pojawi się, gdy wróci.",
   "communityBy": "od {author} · v{version}",
   "communityDoorPanels": "Panele udostępniane przez innych",
   "communityDoorPanelsLine": "Znajdź panel, który ktoś przygotował, i dodaj go.",
@@ -76,6 +78,7 @@
   "communityRunbooksPlace": "Udostępnione procedury",
   "communityShareNewVersion": "Udostępnij nową wersję",
   "communityShareNewVersionNamed": "Udostępnij nową wersję: {name}",
+  "communityShared": "Procedury i panele udostępniane przez innych",
   "communityShowAllPanels": {
     "plural": "count",
     "one": "Pokaż {count} panel",
@@ -90,6 +93,7 @@
     "many": "Pokaż wszystkie {count} procedur",
     "other": "Pokaż wszystkie {count} procedury"
   },
+  "communityShowMore": "Pokaż więcej",
   "communityShowMoreCount": {
     "plural": "count",
     "one": "Pokaż jeszcze {count}",

@@ -1718,6 +1718,8 @@
 "communityAddedNoPanels" = "Nie masz jeszcze dodanych paneli.";
 "communityAddedNoRunbooks" = "Nie masz jeszcze dodanych procedur.";
 "communityAllKinds" = "Wszystko";
+"communityAwayAdd" = "Komputer %1$@ jest poza zasięgiem, więc teraz nie można niczego dodać.";
+"communityAwayRead" = "Komputer %1$@ jest poza zasięgiem. To, co udostępniają inni, pojawi się, gdy wróci.";
 "communityBy" = "od %1$@ · v%2$@";
 "communityDoorPanels" = "Panele udostępniane przez innych";
 "communityDoorPanelsLine" = "Znajdź panel, który ktoś przygotował, i dodaj go.";
@@ -1761,6 +1763,8 @@
 "communityRunbooksPlace" = "Udostępnione procedury";
 "communityShareNewVersion" = "Udostępnij nową wersję";
 "communityShareNewVersionNamed" = "Udostępnij nową wersję: %1$@";
+"communityShared" = "Procedury i panele udostępniane przez innych";
+"communityShowMore" = "Pokaż więcej";
 "communityTabFind" = "Znajdź";
 "communityTabMine" = "Moje";
 "communityTabsUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, aby zobaczyć, co masz dodane i utworzone.";

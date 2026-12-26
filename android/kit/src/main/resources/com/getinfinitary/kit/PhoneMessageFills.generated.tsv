@@ -1803,6 +1803,8 @@ communityAdded
 communityAddedNoPanels		
 communityAddedNoRunbooks		
 communityAllKinds		
+communityAwayAdd	computer	
+communityAwayRead	computer	
 communityBy	author,version	
 communityDoorPanels		
 communityDoorPanelsLine		
@@ -1850,8 +1852,10 @@ communityRunbooksNewest	count	count
 communityRunbooksPlace		
 communityShareNewVersion		
 communityShareNewVersionNamed	name	
+communityShared		
 communityShowAllPanels	count	count
 communityShowAllRunbooks	count	count
+communityShowMore		
 communityShowMoreCount	count	count
 communityTabFind		
 communityTabMine		

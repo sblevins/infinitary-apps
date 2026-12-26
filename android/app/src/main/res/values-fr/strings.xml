@@ -2151,6 +2151,8 @@
     <string name="communityAddedNoPanels">Vous n’avez encore ajouté aucun panneau.</string>
     <string name="communityAddedNoRunbooks">Vous n’avez encore ajouté aucune procédure.</string>
     <string name="communityAllKinds">Tout</string>
+    <string name="communityAwayAdd">%1$s est hors de portée : rien ne peut être ajouté pour le moment.</string>
+    <string name="communityAwayRead">%1$s est hors de portée. Ce que les autres partagent s’affichera dès son retour.</string>
     <string name="communityBy">par %1$s · v%2$s</string>
     <string name="communityDoorPanels">Panneaux partagés par d’autres</string>
     <string name="communityDoorPanelsLine">Trouvez un panneau créé par quelqu’un et ajoutez-le.</string>
@@ -2214,6 +2216,7 @@
     <string name="communityRunbooksPlace">Procédures partagées</string>
     <string name="communityShareNewVersion">Partager une nouvelle version</string>
     <string name="communityShareNewVersionNamed">Partager une nouvelle version de %1$s</string>
+    <string name="communityShared">Procédures et panneaux partagés par d’autres</string>
     <plurals name="communityShowAllPanels">
         <item quantity="one">Afficher %1$s panneau</item>
         <item quantity="many">Afficher les %1$s panneaux</item>
@@ -2224,6 +2227,7 @@
         <item quantity="many">Afficher les %1$s procédures</item>
         <item quantity="other">Afficher les %1$s procédures</item>
     </plurals>
+    <string name="communityShowMore">Afficher plus</string>
     <plurals name="communityShowMoreCount">
         <item quantity="one">Afficher %1$s de plus</item>
         <item quantity="many">Afficher %1$s de plus</item>

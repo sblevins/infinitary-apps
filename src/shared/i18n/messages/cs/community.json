@@ -5,6 +5,8 @@
   "communityAddedNoPanels": "Zatím jste nepřidali žádné panely.",
   "communityAddedNoRunbooks": "Zatím jste nepřidali žádné postupy.",
   "communityAllKinds": "Vše",
+  "communityAwayAdd": "Počítač {computer} je mimo dosah, takže teď nelze nic přidat.",
+  "communityAwayRead": "Počítač {computer} je mimo dosah. Co lidé sdílejí, se zobrazí, až bude zpět.",
   "communityBy": "od {author} · v{version}",
   "communityDoorPanels": "Panely, které lidé sdílejí",
   "communityDoorPanelsLine": "Najděte panel, který někdo vytvořil, a přidejte si ho.",
@@ -76,6 +78,7 @@
   "communityRunbooksPlace": "Sdílené postupy",
   "communityShareNewVersion": "Sdílet novou verzi",
   "communityShareNewVersionNamed": "Sdílet novou verzi: {name}",
+  "communityShared": "Postupy a panely, které lidé sdílejí",
   "communityShowAllPanels": {
     "plural": "count",
     "one": "Zobrazit {count} panel",
@@ -90,6 +93,7 @@
     "many": "Zobrazit všech {count} postupu",
     "other": "Zobrazit všech {count} postupů"
   },
+  "communityShowMore": "Zobrazit více",
   "communityShowMoreCount": {
     "plural": "count",
     "one": "Zobrazit {count} další",

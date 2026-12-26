@@ -5,6 +5,8 @@
   "communityAddedNoPanels": "You added no panels yet.",
   "communityAddedNoRunbooks": "You added no runbooks yet.",
   "communityAllKinds": "All",
+  "communityAwayAdd": "{computer} is out of reach, so nothing can be added now.",
+  "communityAwayRead": "{computer} is out of reach. What people share shows once it is back.",
   "communityBy": "by {author} · v{version}",
   "communityDoorPanels": "Panels people share",
   "communityDoorPanelsLine": "Find a panel someone made and add it.",
@@ -68,6 +70,7 @@
   "communityRunbooksPlace": "Shared runbooks",
   "communityShareNewVersion": "Share new version",
   "communityShareNewVersionNamed": "Share a new version of {name}",
+  "communityShared": "Runbooks and panels people share",
   "communityShowAllPanels": {
     "plural": "count",
     "one": "Show {count} panel",
@@ -78,6 +81,7 @@
     "one": "Show {count} runbook",
     "other": "Show all {count} runbooks"
   },
+  "communityShowMore": "Show more",
   "communityShowMoreCount": {
     "plural": "count",
     "one": "Show {count} more",

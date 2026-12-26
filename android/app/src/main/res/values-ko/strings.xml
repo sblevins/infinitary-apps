@@ -1979,6 +1979,8 @@
     <string name="communityAddedNoPanels">아직 추가한 패널이 없어요.</string>
     <string name="communityAddedNoRunbooks">아직 추가한 런북이 없어요.</string>
     <string name="communityAllKinds">전체</string>
+    <string name="communityAwayAdd">%1$s에 연결할 수 없어서 지금은 아무것도 추가할 수 없어요.</string>
+    <string name="communityAwayRead">%1$s에 연결할 수 없어요. 다시 연결되면 사람들이 공유한 항목이 표시돼요.</string>
     <string name="communityBy">%1$s 제작 · v%2$s</string>
     <string name="communityDoorPanels">사람들이 공유한 패널</string>
     <string name="communityDoorPanelsLine">누군가 만든 패널을 찾아 추가하세요.</string>
@@ -2034,12 +2036,14 @@
     <string name="communityRunbooksPlace">공유 런북</string>
     <string name="communityShareNewVersion">새 버전 공유</string>
     <string name="communityShareNewVersionNamed">%1$s 새 버전 공유</string>
+    <string name="communityShared">사람들이 공유한 런북과 패널</string>
     <plurals name="communityShowAllPanels">
         <item quantity="other">패널 %1$s개 모두 보기</item>
     </plurals>
     <plurals name="communityShowAllRunbooks">
         <item quantity="other">런북 %1$s개 모두 보기</item>
     </plurals>
+    <string name="communityShowMore">더 보기</string>
     <plurals name="communityShowMoreCount">
         <item quantity="other">%1$s개 더 보기</item>
     </plurals>

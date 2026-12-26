@@ -2237,6 +2237,8 @@
     <string name="communityAddedNoPanels">Zatím jste nepřidali žádné panely.</string>
     <string name="communityAddedNoRunbooks">Zatím jste nepřidali žádné postupy.</string>
     <string name="communityAllKinds">Vše</string>
+    <string name="communityAwayAdd">Počítač %1$s je mimo dosah, takže teď nelze nic přidat.</string>
+    <string name="communityAwayRead">Počítač %1$s je mimo dosah. Co lidé sdílejí, se zobrazí, až bude zpět.</string>
     <string name="communityBy">od %1$s · v%2$s</string>
     <string name="communityDoorPanels">Panely, které lidé sdílejí</string>
     <string name="communityDoorPanelsLine">Najděte panel, který někdo vytvořil, a přidejte si ho.</string>
@@ -2304,6 +2306,7 @@
     <string name="communityRunbooksPlace">Sdílené postupy</string>
     <string name="communityShareNewVersion">Sdílet novou verzi</string>
     <string name="communityShareNewVersionNamed">Sdílet novou verzi: %1$s</string>
+    <string name="communityShared">Postupy a panely, které lidé sdílejí</string>
     <plurals name="communityShowAllPanels">
         <item quantity="one">Zobrazit %1$s panel</item>
         <item quantity="few">Zobrazit všechny %1$s panely</item>
@@ -2316,6 +2319,7 @@
         <item quantity="many">Zobrazit všech %1$s postupu</item>
         <item quantity="other">Zobrazit všech %1$s postupů</item>
     </plurals>
+    <string name="communityShowMore">Zobrazit více</string>
     <plurals name="communityShowMoreCount">
         <item quantity="one">Zobrazit %1$s další</item>
         <item quantity="few">Zobrazit %1$s další</item>

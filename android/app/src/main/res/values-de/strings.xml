@@ -2065,6 +2065,8 @@
     <string name="communityAddedNoPanels">Du hast noch keine Panels hinzugefügt.</string>
     <string name="communityAddedNoRunbooks">Du hast noch keine Leitfäden hinzugefügt.</string>
     <string name="communityAllKinds">Alle</string>
+    <string name="communityAwayAdd">%1$s ist außer Reichweite, daher kann gerade nichts hinzugefügt werden.</string>
+    <string name="communityAwayRead">%1$s ist außer Reichweite. Was andere teilen, erscheint, sobald er wieder erreichbar ist.</string>
     <string name="communityBy">von %1$s · v%2$s</string>
     <string name="communityDoorPanels">Panels, die andere teilen</string>
     <string name="communityDoorPanelsLine">Finde ein Panel, das jemand erstellt hat, und füge es hinzu.</string>
@@ -2124,6 +2126,7 @@
     <string name="communityRunbooksPlace">Geteilte Leitfäden</string>
     <string name="communityShareNewVersion">Neue Version teilen</string>
     <string name="communityShareNewVersionNamed">Neue Version von %1$s teilen</string>
+    <string name="communityShared">Leitfäden und Panels, die andere teilen</string>
     <plurals name="communityShowAllPanels">
         <item quantity="one">%1$s Panel anzeigen</item>
         <item quantity="other">Alle %1$s Panels anzeigen</item>
@@ -2132,6 +2135,7 @@
         <item quantity="one">%1$s Leitfaden anzeigen</item>
         <item quantity="other">Alle %1$s Leitfäden anzeigen</item>
     </plurals>
+    <string name="communityShowMore">Mehr anzeigen</string>
     <plurals name="communityShowMoreCount">
         <item quantity="one">%1$s weitere anzeigen</item>
         <item quantity="other">%1$s weitere anzeigen</item>

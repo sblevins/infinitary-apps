@@ -1718,6 +1718,8 @@
 "communityAddedNoPanels" = "You added no panels yet.";
 "communityAddedNoRunbooks" = "You added no runbooks yet.";
 "communityAllKinds" = "All";
+"communityAwayAdd" = "%1$@ is out of reach, so nothing can be added now.";
+"communityAwayRead" = "%1$@ is out of reach. What people share shows once it is back.";
 "communityBy" = "by %1$@ · v%2$@";
 "communityDoorPanels" = "Panels people share";
 "communityDoorPanelsLine" = "Find a panel someone made and add it.";
@@ -1761,6 +1763,8 @@
 "communityRunbooksPlace" = "Shared runbooks";
 "communityShareNewVersion" = "Share new version";
 "communityShareNewVersionNamed" = "Share a new version of %1$@";
+"communityShared" = "Runbooks and panels people share";
+"communityShowMore" = "Show more";
 "communityTabFind" = "Find";
 "communityTabMine" = "Mine";
 "communityTabsUpdateThere" = "Update Infinitary on %1$@ to see what you added and made.";

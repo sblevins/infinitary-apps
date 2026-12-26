@@ -2151,6 +2151,8 @@
     <string name="communityAddedNoPanels">Aún no has agregado paneles.</string>
     <string name="communityAddedNoRunbooks">Aún no has agregado manuales.</string>
     <string name="communityAllKinds">Todo</string>
+    <string name="communityAwayAdd">%1$s está fuera de alcance, así que ahora no se puede agregar nada.</string>
+    <string name="communityAwayRead">%1$s está fuera de alcance. Lo que comparte la gente aparecerá cuando vuelva.</string>
     <string name="communityBy">por %1$s · v%2$s</string>
     <string name="communityDoorPanels">Paneles que comparte la gente</string>
     <string name="communityDoorPanelsLine">Encuentra un panel que alguien hizo y agrégalo.</string>
@@ -2214,6 +2216,7 @@
     <string name="communityRunbooksPlace">Manuales compartidos</string>
     <string name="communityShareNewVersion">Compartir versión nueva</string>
     <string name="communityShareNewVersionNamed">Compartir una versión nueva de %1$s</string>
+    <string name="communityShared">Manuales y paneles que comparte la gente</string>
     <plurals name="communityShowAllPanels">
         <item quantity="one">Mostrar %1$s panel</item>
         <item quantity="many">Mostrar los %1$s de paneles</item>
@@ -2224,6 +2227,7 @@
         <item quantity="many">Mostrar los %1$s de manuales</item>
         <item quantity="other">Mostrar los %1$s manuales</item>
     </plurals>
+    <string name="communityShowMore">Mostrar más</string>
     <plurals name="communityShowMoreCount">
         <item quantity="one">Mostrar %1$s más</item>
         <item quantity="many">Mostrar %1$s más</item>

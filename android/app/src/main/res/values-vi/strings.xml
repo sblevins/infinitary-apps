@@ -1979,6 +1979,8 @@
     <string name="communityAddedNoPanels">Bạn chưa thêm bảng nào.</string>
     <string name="communityAddedNoRunbooks">Bạn chưa thêm quy trình nào.</string>
     <string name="communityAllKinds">Tất cả</string>
+    <string name="communityAwayAdd">%1$s đang ngoài tầm với nên hiện chưa thể thêm gì.</string>
+    <string name="communityAwayRead">%1$s đang ngoài tầm với. Những gì mọi người chia sẻ sẽ hiện khi máy trở lại.</string>
     <string name="communityBy">của %1$s · v%2$s</string>
     <string name="communityDoorPanels">Bảng mọi người chia sẻ</string>
     <string name="communityDoorPanelsLine">Tìm một bảng người khác đã tạo và thêm vào.</string>
@@ -2034,12 +2036,14 @@
     <string name="communityRunbooksPlace">Quy trình được chia sẻ</string>
     <string name="communityShareNewVersion">Chia sẻ phiên bản mới</string>
     <string name="communityShareNewVersionNamed">Chia sẻ phiên bản mới của %1$s</string>
+    <string name="communityShared">Quy trình và bảng mọi người chia sẻ</string>
     <plurals name="communityShowAllPanels">
         <item quantity="other">Hiện tất cả %1$s bảng</item>
     </plurals>
     <plurals name="communityShowAllRunbooks">
         <item quantity="other">Hiện tất cả %1$s quy trình</item>
     </plurals>
+    <string name="communityShowMore">Xem thêm</string>
     <plurals name="communityShowMoreCount">
         <item quantity="other">Xem thêm %1$s</item>
     </plurals>

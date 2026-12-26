@@ -5,6 +5,8 @@
   "communityAddedNoPanels": "你還沒有加入面板。",
   "communityAddedNoRunbooks": "你還沒有加入作業手冊。",
   "communityAllKinds": "全部",
+  "communityAwayAdd": "無法連上 {computer}，現在無法新增任何內容。",
+  "communityAwayRead": "無法連上 {computer}。它恢復連線後，會顯示大家分享的內容。",
   "communityBy": "作者 {author} · v{version}",
   "communityDoorPanels": "大家分享的面板",
   "communityDoorPanelsLine": "尋找別人製作的面板並新增。",
@@ -64,6 +66,7 @@
   "communityRunbooksPlace": "分享的作業手冊",
   "communityShareNewVersion": "分享新版本",
   "communityShareNewVersionNamed": "分享 {name} 的新版本",
+  "communityShared": "大家分享的作業手冊和面板",
   "communityShowAllPanels": {
     "plural": "count",
     "other": "顯示全部 {count} 個面板"
@@ -72,6 +75,7 @@
     "plural": "count",
     "other": "顯示全部 {count} 個作業手冊"
   },
+  "communityShowMore": "顯示更多",
   "communityShowMoreCount": {
     "plural": "count",
     "other": "再顯示 {count} 個"
