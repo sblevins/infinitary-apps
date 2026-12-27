@@ -50,7 +50,10 @@ export function holdRoom(
   const asking = setInterval(reading, AGAIN_MS);
   const given = (async () => {
     while (holder.pid && !over.signal.aborted) {
-      const answer = await load.claim({ pid: holder.pid, demand }, { signal: over.signal });
+      const answer = await load.claim(
+        { pid: holder.pid, demand, container: true },
+        { signal: over.signal },
+      );
       if (answer.state === "running") return;
       await new Promise<void>((resolve) => {
         const timer = setTimeout(resolve, AGAIN_MS);

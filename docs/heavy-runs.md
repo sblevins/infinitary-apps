@@ -12,6 +12,10 @@ the app counts the container's processors and memory once,
 as it starts (`src/core/environments/containerRoom.ts`;
 [worker-environments.md](worker-environments.md),
 "In the app").
+The container keeps its place for as long as it is open,
+and the entry says it is a container (`LoadRun.container`).
+Once admitted it is no command of the task (`runsNoCommand`),
+so it never keeps the task from moving, resting or closing.
 
 ## Asking and running
 
