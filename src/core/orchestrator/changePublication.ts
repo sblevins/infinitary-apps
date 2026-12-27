@@ -139,7 +139,8 @@ export const BATCH_OPEN_WORDS = {
 
 /**
  * What `open_change`'s answer to a story confirmed on `branch` adds about its batch's checks and
- * a held batch's early run, for a merge card that confirms the story itself and says so in its own words.
+ * a held batch's early run, for a merge card that confirms the story itself and says so in its own
+ * words.
  */
 export function batchConfirmNotes(answer: string, branch: string): string | undefined {
   const confirmed = `${BATCH_OPEN_WORDS.confirmed(branch)}\n\n`;
@@ -627,11 +628,7 @@ export class ChangePublication {
    * that is not a saved story (`redescribe`). Recorded like a reading's change:
    * `pr_opened` on the timeline, the label and link on the delivery facts.
    */
-  async open(
-    taskId: string,
-    input: OpenChangeInput,
-    selectedRequest?: number,
-  ): Promise<string> {
+  async open(taskId: string, input: OpenChangeInput, selectedRequest?: number): Promise<string> {
     const selected = this.options.tasks.get(taskId)?.delivery?.checkTarget;
     if (
       selected &&
