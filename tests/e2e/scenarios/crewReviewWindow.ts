@@ -8,16 +8,22 @@ import type { Scenario } from "../mockProvider";
 export const REVIEW_WINDOW_MARKER = "through the review window reads";
 // No apostrophe: the report command quotes it in single quotes for the shell.
 export const REVIEW_WINDOW_SUMMARY = "Read the tasks and conversation of the last day.";
-export const REVIEW_WINDOW_READS =
-  "infinitary-task-axi tasks --since 1; infinitary-task-axi conversation --since 1";
+/**
+ * One command a call: where the first outlasts the shell's limit, the app hands its answer to the
+ * next command instead of running that one, and the stand-in runs a call again, never half a line.
+ */
+export const REVIEW_WINDOW_READS = [
+  "infinitary-task-axi tasks --since 1",
+  "infinitary-task-axi conversation --since 1",
+] as const;
 
 export const crewReviewWindow: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, hasToolResults, anthropicMessages }) => {
+  ({ body, isFirstmate, wantsStream, anthropicMessages }) => {
     if (isFirstmate || !wantsStream || anthropicMessages) return undefined;
     if (!body.includes(REVIEW_WINDOW_MARKER)) return undefined;
-    if (!hasToolResults)
-      return { calls: [{ name: "bash", args: { command: REVIEW_WINDOW_READS } }] };
+    const read = REVIEW_WINDOW_READS.find((command) => !body.includes(command));
+    if (read) return { calls: [{ name: "bash", args: { command: read } }] };
     if (!body.includes(`--summary '${REVIEW_WINDOW_SUMMARY}'`))
       return {
         calls: [
