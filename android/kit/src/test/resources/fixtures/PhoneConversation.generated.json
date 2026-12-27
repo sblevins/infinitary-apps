@@ -521,9 +521,6 @@
         "id": "steer#3",
         "at": 1795454250000,
         "from": "captain",
-        "text": "here is the build log\n[attached pasted-text.txt]",
-        "queued": true,
-        "via": "thread",
         "files": [
           {
             "name": "pasted-text.txt",
@@ -531,16 +528,16 @@
             "pasted": true
           }
         ],
-        "words": "here is the build log"
+        "text": "here is the build log\n[attached pasted-text.txt]",
+        "words": "here is the build log",
+        "queued": true,
+        "via": "thread"
       },
       {
         "kind": "sent",
         "id": "steer#4",
         "at": 1795454310000,
         "from": "captain",
-        "text": "[attached pasted-text.txt]",
-        "queued": true,
-        "via": "thread",
         "files": [
           {
             "name": "pasted-text.txt",
@@ -548,7 +545,10 @@
             "pasted": true
           }
         ],
-        "words": ""
+        "text": "[attached pasted-text.txt]",
+        "words": "",
+        "queued": true,
+        "via": "thread"
       }
     ]
   },

@@ -167,7 +167,13 @@ The transcript's lines (`CrewLine`, `src/shared/crewTranscript.ts`):
   A line the captain sent that the crewmate's session does not hold yet reads `queued` at the end, until a prompt carrying it reaches the crewmate; a closed task's never does, except one kept for a later turn that no prompt carried before the close, which reads never delivered (`undelivered`).
 - Where a turn was stopped and who stopped it, from the record's `interrupted` events, a compacted conversation, and a turn the model could not finish.
 
-It never shows the crewmate's thinking, a system prompt, sign-ins, usage or token counts, nor the client's own notices (a background command finishing, `[Request interrupted by user]`); every string is redacted as an Observe line is (`hideObserveText`).
+It never shows the crewmate's thinking,
+a system prompt,
+sign-ins,
+usage or token counts,
+nor the client's own notices (a background command finishing,
+`[Request interrupted by user]`);
+every string is redacted as an Observe line is (`hideObserveText`).
 Each secret hidden that way is a bar that shows its value on a press, here and in the task's saved reports ([`docs/private-details.md`](private-details.md), "Hidden secrets").
 The transcript keeps its newest 10,000 lines and counts the rest.
 It draws only the lines near its visible box, each measured as it draws, with the lines above and below standing as space of their height (`useWindowedRows`, [`docs/renderer.md`](renderer.md), "Long lists"), so a long session opens at its newest line as fast as a short one.
@@ -244,4 +250,26 @@ Inside the Crewmate tab the transcript is one Tab stop that scrolls by keys, eac
 ## Tests
 
 `src/core/tasks/crewTranscript.test.ts` holds the transcript to both dialects, the senders, the queued line, redaction, pictures and diffs; `crewmateState.test.ts`, `taskTabs.test.ts` and `stackActions.test.ts` the window's side, `taskTabs.test.ts` the tab order, the Cards count, Show Timeline and Show Files; `src/shared/taskFiles.test.ts` the Files list's rule across every combination of what up to three cards hold, and `src/core/storage/cardHolds.test.ts` what a card row carries for it; `crewSteer.lanes.test.ts` the steer and the interrupt.
-`tests/e2e/task-crewmate.spec.ts` replays a closed task's session by keys (folds, a diff, a picture, the blocks, Show Info and Show Crewmate), types a line a mock Claude crewmate takes mid-turn and reports on, and stops a turn with ⌃C; `tests/e2e/task-browser-view.spec.ts` walks the three kinds of tab; `tests/e2e/task-timeline-tab.spec.ts` walks the Timeline tab from the strip and Show Timeline: every lane's total, the lanes by keys and a refused Show Timeline while it is shown; `tests/e2e/hidden-secrets.spec.ts` shows hidden secrets in the Crewmate tab and in a saved report; `tests/e2e/task-files-tab.spec.ts` walks the Files tab by keys from Show Files: the count, each item once under its card's link, the viewer's arrows, a recording playing, a clip's Listen, Save, Open and Save all across both cards, an open and a past card's link, Move a cursor and Select words refused on Files, and a task with no Files tab.
+`tests/e2e/task-crewmate.spec.ts` replays a closed task's session by keys (folds,
+a diff,
+a picture,
+the blocks,
+Show Info and Show Crewmate),
+types a line a mock Claude crewmate takes mid-turn and reports on,
+and stops a turn with ⌃C;
+`tests/e2e/task-browser-view.spec.ts` walks the three kinds of tab;
+`tests/e2e/task-timeline-tab.spec.ts` walks the Timeline tab from the strip and Show Timeline:
+every lane's total,
+the lanes by keys and a refused Show Timeline while it is shown;
+`tests/e2e/hidden-secrets.spec.ts` shows hidden secrets in the Crewmate tab and in a saved report;
+`tests/e2e/task-files-tab.spec.ts` walks the Files tab by keys from Show Files:
+the count,
+each item once under its card's link,
+the viewer's arrows,
+a recording playing,
+a clip's Listen,
+Save,
+Open and Save all across both cards,
+an open and a past card's link,
+Move a cursor and Select words refused on Files,
+and a task with no Files tab.

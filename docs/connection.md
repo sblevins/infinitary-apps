@@ -315,7 +315,11 @@ A view refuses a request whose frame would still pass the limit itself, or whose
 A view on a slow link asks the same reads again on every push that might change them, such as a task's record on each board, card and turn push, and most answers are the one it already holds.
 A view whose home lists `held-answers` keeps each read's newest answer, by channel and arguments, with its digest: the unpadded base64url SHA-256 of the answer's value as JSON text (`HeldAnswers`, `src/core/connection/heldAnswers.ts`).
 It keeps only reads (`effect: "read"`), answers of at least `HELD_MIN_BYTES` (256 bytes), and at most `HELD_LIMITS`, 128 answers and 8 MiB of their text, dropping the least recently asked first.
-It never keeps the board (`inf:tasks:board`), which carries the moment it was read, so no two answers have the same digest, nor a hidden secret's value (`inf:tasks:secret`), which the window holds only until Esc (`NEVER_HELD`).
+It never keeps the board (`inf:tasks:board`),
+which carries the moment it was read,
+so no two answers have the same digest,
+nor a hidden secret's value (`inf:tasks:secret`),
+which the window holds only until Esc (`NEVER_HELD`).
 Asking a read it holds an answer to, its `invoke` names that digest as `held`.
 The home builds the answer as it always does,
 for that view,

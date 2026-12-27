@@ -181,7 +181,10 @@ What each message command does is `docs/composer.md` ("Keys", "Shell keys").
 
 These keys are not commands and keep their own owners:
 
-- Enter on a control holding a hidden personal detail or a hidden secret, and Escape while a shown one is still drawn, which the window and each page take before any other owner (`docs/private-details.md`, "Showing a detail" and "Hidden secrets");
+- Enter on a control holding a hidden personal detail or a hidden secret,
+  and Escape while a shown one is still drawn,
+  which the window and each page take before any other owner (`docs/private-details.md`,
+  "Showing a detail" and "Hidden secrets");
 - Enter, which `enterAction` decides and which has no setting (`docs/composer.md`);
 - ⌘Z and ⇧⌘Z in a message field, which `historyKey` reads and the field answers from its own undo history, with no setting (`docs/composer.md`, "Undo");
 - Tab and Shift+Tab, which move focus the platform's way;

@@ -157,7 +157,10 @@ A field holding a detail, such as the message box with an email typed in, draws 
 
 ## Hidden secrets
 
-The first mate's computer hides the secrets in a crewmate's words before any window gets them (`docs/dev-observe.md`, "Redaction"), so the window has only a mark there, such as `[redacted credential]`.
+The first mate's computer hides the secrets in a crewmate's words before any window gets them (`docs/dev-observe.md`,
+"Redaction"),
+so the window has only a mark there,
+such as `[redacted credential]`.
 The Crewmate tab and a task's saved reports in its record draw each mark as a bar like a personal detail's, one width whatever the secret's length.
 The mark stays in the bar for copying, Find and screen readers until the value shows.
 
@@ -166,11 +169,14 @@ A window learns where the marks stand and what each is, never its value:
 - a crewmate's lines, live words and whole results carry `hidden` beside each text: a mark's place, its kind (`secret`, or `key` for a format a service issues) and `ref`, an opaque name;
 - a task's record lists the marks of its saved reports (`hiddenInReports`), each by its report and place.
 
-`ref` is a keyed digest of the value (`secretRef`, `src/core/tasks/hiddenSecrets.ts`) whose key is made at each start and never written down, so equal secrets share a name and the name tells nothing about the value.
+`ref` is a keyed digest of the value (`secretRef`,
+`src/core/tasks/hiddenSecrets.ts`) whose key is made at each start and never written down,
+so equal secrets share a name and the name tells nothing about the value.
 
 ### Showing a secret
 
-Pointing at a bar says "Hidden secret. Click to show it.", or "Hidden key." for a key in a known format.
+Pointing at a bar says "Hidden secret.
+Click to show it.", or "Hidden key." for a key in a known format.
 Each bar is a button: Tab reaches it, and Enter, Space or a click that starts and ends on it asks for that one value (`inf:tasks:secret`).
 On a report's line in the record, which is a button itself, Enter shows the line's secrets before the line opens.
 The first mate's computer reads the crewmate's saved session again, from its own copy for a crewmate that ran on another computer, and answers only the window that asked.
@@ -188,7 +194,8 @@ A report is stored already hidden, so its value is found again in the crewmate's
 A text there counts only when hiding its secrets gives exactly the whole saved report: a tool call's argument, a text a shell command quotes, or the crewmate's own words.
 When several count, a value shows only if they all agree on it.
 
-With no such text, no session or two different values, the bar becomes a dashed outline that reads "Hidden secret. Its value is no longer kept." and shows nothing.
+With no such text, no session or two different values, the bar becomes a dashed outline that reads "Hidden secret.
+Its value is no longer kept." and shows nothing.
 
 ### Older versions
 

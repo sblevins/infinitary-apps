@@ -15376,8 +15376,8 @@ ${FRAME_TAG_SCRIPT}
   const FRAME_PRIVATE_SCRIPT = `
   var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0, pressed: null };
 ${FRAME_PRIVATE_FINDER}
-  // Never read: code, and parts a person types in; text fields draw dots (PRIVATE_FIELDS), a list box and an editable region draw neither (docs/private-details.md).
-  var PRIVATE_SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable]";
+  // Never read: code, and parts a person types in; text fields draw dots (PRIVATE_FIELDS), a list box and an editable region draw neither (docs/private-details.md). A secret of the task record has a bar of its own (record.frame.js).
+  var PRIVATE_SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable],[data-inf-secret]";
   var PRIVATE_FIELDS = "textarea,input:not([type]),input[type=text],input[type=email],input[type=search],input[type=url]";
   function privateReadNode(node, checked) {
     var parent = node.parentElement;
@@ -15578,7 +15578,8 @@ ${FRAME_PRIVATE_FINDER}
     privateReveal([hit.detail.text]);
   }, true);
   window.addEventListener("keydown", function (event) {
-    if (!privacy.on || event.isComposing) return;
+    // A shown secret waits for its own press whatever the switch says, so Esc hides it while details show too.
+    if (event.isComposing || (!privacy.on && !privacy.elsewhere)) return;
     if (event.key === "Escape") {
       // Every Esc hides every shown detail, in this page and through the window in every page; Esc is taken only while
       // a shown detail is still drawn, and otherwise goes on.
@@ -15591,7 +15592,7 @@ ${FRAME_PRIVATE_FINDER}
       event.stopImmediatePropagation();
       return;
     }
-    if (event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!privacy.on || event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     var control = privateControl(document.activeElement);
     if (!control) return;
     var inside = privateInside(control);
@@ -18178,6 +18179,36 @@ ${FRAME_KEYBOARD_SCRIPT}
     const stepped = tasksStepped(held);
     return stepped.has(event.taskId) || event.reviewOf != null && stepped.has(event.reviewOf);
   }
+  const secretKindSchema = _enum(["secret", "key"]);
+  const secretMarkSchema = object({
+    start: number$1().int().nonnegative(),
+    end: number$1().int().positive(),
+    kind: secretKindSchema,
+    /**
+     * Names the value for `inf:tasks:secret`, the same for every place that holds it until the home restarts. Absent
+     * where the home cannot say which value the mark stands for.
+     */
+    ref: string().optional()
+  });
+  const secretMarksSchema = array(secretMarkSchema);
+  const reportSecretPlaceSchema = object({
+    event: number$1(),
+    field: _enum(["text", "summary"]),
+    start: number$1().int().nonnegative()
+  });
+  const reportSecretMarkSchema = reportSecretPlaceSchema.extend({
+    end: number$1().int().positive(),
+    kind: secretKindSchema
+  });
+  union([
+    object({ ref: string().min(1).max(64), result: string().min(1).max(512).optional() }),
+    reportSecretPlaceSchema
+  ]);
+  object({
+    ref: string(),
+    value: string(),
+    places: array(reportSecretPlaceSchema)
+  });
   en().localeError;
   const planItemStateSchema = _enum(["done", "current", "next", "skipped"]);
   const planItemSchema = strictObject({
@@ -18201,7 +18232,9 @@ ${FRAME_KEYBOARD_SCRIPT}
   object({
     text: string(),
     /** How many characters past the cut were left out. */
-    cut: number$1().int().nonnegative()
+    cut: number$1().int().nonnegative(),
+    /** The secrets hidden in `text` (docs/private-details.md, "Hidden secrets"). */
+    hidden: secretMarksSchema.optional()
   });
   object({
     mimeType: string(),
@@ -18214,12 +18247,15 @@ ${FRAME_KEYBOARD_SCRIPT}
     lines: number$1().int().nonnegative(),
     /** Its first line, cut at `CREW_CALL_TEXT_MAX`. */
     preview: string(),
+    /** The secrets hidden in `preview`. */
+    hidden: secretMarksSchema.optional(),
     error: boolean(),
     pictures: array(crewPictureRefSchema)
   });
   const crewDiffLineSchema = object({
     kind: _enum(["context", "removed", "added", "gap"]),
-    text: string()
+    text: string(),
+    hidden: secretMarksSchema.optional()
   });
   const crewDiffSchema = object({
     added: number$1().int().nonnegative(),
@@ -18229,7 +18265,15 @@ ${FRAME_KEYBOARD_SCRIPT}
     more: number$1().int().nonnegative()
   });
   const crewSenderSchema = _enum(["captain", "firstmate", "app"]);
-  const line = { id: string(), at: number$1() };
+  const crewLineHiddenSchema = object({
+    text: secretMarksSchema.optional(),
+    summary: secretMarksSchema.optional(),
+    title: secretMarksSchema.optional(),
+    target: secretMarksSchema.optional(),
+    reading: secretMarksSchema.optional(),
+    words: secretMarksSchema.optional()
+  });
+  const line = { id: string(), at: number$1(), hidden: crewLineHiddenSchema.optional() };
   const crewLineSchema = discriminatedUnion("kind", [
     /** The brief the crewmate ran from, folded to one line. */
     object({ kind: literal("brief"), ...line, text: string() }),
@@ -18276,7 +18320,13 @@ ${FRAME_KEYBOARD_SCRIPT}
       kind: literal("plan"),
       ...line,
       text: string(),
-      items: array(object({ label: string(), state: planItemStateSchema }))
+      items: array(
+        object({
+          label: string(),
+          state: planItemStateSchema,
+          hidden: secretMarksSchema.optional()
+        })
+      )
     }),
     object({ kind: literal("report"), ...line, summary: string(), text: string() }),
     /** A card it put up; its id when the call named one. */
@@ -18341,6 +18391,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     taskId: string(),
     /** What it is writing now. */
     text: string(),
+    /** The secrets hidden in `text`. */
+    hidden: secretMarksSchema.optional(),
     /** When its running turn began; null while none runs. */
     since: number$1().nullable()
   });
@@ -29315,6 +29367,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     cards: array(taskCardRowSchema),
     /** The whole timeline, as recorded. */
     events: array(taskEventViewSchema),
+    /** Where the task's saved reports hide a secret (docs/private-details.md, "Hidden secrets"). */
+    hiddenInReports: array(reportSecretMarkSchema).optional(),
     /** The timeline condensed for reading (the record's Activity; the popup audit, A8). */
     activityLog: array(taskActivityRowSchema),
     /** Every retained source, including evidence, opened read-only from its exact reference. */

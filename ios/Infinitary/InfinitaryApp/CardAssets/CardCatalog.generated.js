@@ -140587,6 +140587,42 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Hidden key. Press ${key} to show it.`;
   }
+  function privateDetailsFocusSecret(input) {
+    const key = input.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سر مخفي. اضغط ${key} لإظهاره.`;
+      case "cs":
+        return `Skrytý tajný údaj. Stisknutím ${key} ho zobrazíte.`;
+      case "de":
+        return `Verborgenes Geheimnis. Drück ${key}, um es zu zeigen.`;
+      case "es":
+        return `Secreto oculto. Pulsa ${key} para mostrarlo.`;
+      case "fr":
+        return `Secret masqué. Appuie sur ${key} pour l’afficher.`;
+      case "ja":
+        return `非表示のシークレット。${key} で表示します。`;
+      case "ko":
+        return `숨겨진 비밀 정보입니다. ${key} 키를 눌러 표시하세요.`;
+      case "pl":
+        return `Ukryty sekret. Naciśnij ${key}, aby go pokazać.`;
+      case "pt-BR":
+        return `Segredo oculto. Pressione ${key} para mostrá-lo.`;
+      case "ru":
+        return `Скрытый секрет. Нажмите ${key}, чтобы показать его.`;
+      case "vi":
+        return `Bí mật đã ẩn. Nhấn ${key} để hiện.`;
+      case "zh-Hans":
+        return `已隐藏的机密。按 ${key} 显示。`;
+      case "zh-Hant":
+        return `已隱藏的機密。按 ${key} 顯示。`;
+      case "en-XA":
+        return `[Ĥîððéñ šéçŕéţ. Þŕéšš ${key} ţö šĥöŵ îţ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hidden secret. Press ‬${key}‮ to show it.‬`;
+    }
+    return `Hidden secret. Press ${key} to show it.`;
+  }
   function privateDetailsOutsideAddress() {
     switch (currentLanguage()) {
       case "ar":
@@ -140796,6 +140832,76 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Hidden key. Click to show it.‬`;
     }
     return `Hidden key. Click to show it.`;
+  }
+  function privateDetailsPointSecret() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سر مخفي. انقر لإظهاره.`;
+      case "cs":
+        return `Skrytý tajný údaj. Kliknutím ho zobrazíte.`;
+      case "de":
+        return `Verborgenes Geheimnis. Klick, um es zu zeigen.`;
+      case "es":
+        return `Secreto oculto. Haz clic para mostrarlo.`;
+      case "fr":
+        return `Secret masqué. Clique pour l’afficher.`;
+      case "ja":
+        return `非表示のシークレット。クリックで表示します。`;
+      case "ko":
+        return `숨겨진 비밀 정보입니다. 클릭해서 표시하세요.`;
+      case "pl":
+        return `Ukryty sekret. Kliknij, aby go pokazać.`;
+      case "pt-BR":
+        return `Segredo oculto. Clique para mostrá-lo.`;
+      case "ru":
+        return `Скрытый секрет. Нажмите, чтобы показать его.`;
+      case "vi":
+        return `Bí mật đã ẩn. Bấm để hiện.`;
+      case "zh-Hans":
+        return `已隐藏的机密。点按即可显示。`;
+      case "zh-Hant":
+        return `已隱藏的機密。按一下即可顯示。`;
+      case "en-XA":
+        return `[Ĥîððéñ šéçŕéţ. Çļîçķ ţö šĥöŵ îţ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hidden secret. Click to show it.‬`;
+    }
+    return `Hidden secret. Click to show it.`;
+  }
+  function privateDetailsSecretGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سر مخفي. لم تعد قيمته محفوظة.`;
+      case "cs":
+        return `Skrytý tajný údaj. Jeho hodnota už není uložená.`;
+      case "de":
+        return `Verborgenes Geheimnis. Sein Wert ist nicht mehr aufbewahrt.`;
+      case "es":
+        return `Secreto oculto. Su valor ya no está guardado.`;
+      case "fr":
+        return `Secret masqué. Sa valeur n’est plus gardée.`;
+      case "ja":
+        return `非表示のシークレット。値はもう保管されていません。`;
+      case "ko":
+        return `숨겨진 비밀 정보입니다. 값이 더 이상 보관되어 있지 않아요.`;
+      case "pl":
+        return `Ukryty sekret. Jego wartość nie jest już zachowana.`;
+      case "pt-BR":
+        return `Segredo oculto. O valor dele não está mais guardado.`;
+      case "ru":
+        return `Скрытый секрет. Его значение больше не хранится.`;
+      case "vi":
+        return `Bí mật đã ẩn. Giá trị của nó không còn được lưu.`;
+      case "zh-Hans":
+        return `已隐藏的机密。其值已不再保留。`;
+      case "zh-Hant":
+        return `已隱藏的機密。其值已不再保留。`;
+      case "en-XA":
+        return `[Ĥîððéñ šéçŕéţ. Îţš ṽáļûé îš ñö ļöñĝéŕ ķéþţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hidden secret. Its value is no longer kept.‬`;
+    }
+    return `Hidden secret. Its value is no longer kept.`;
   }
   function privateDetailsStandInAddress(input) {
     const number = input.number;
@@ -368227,12 +368333,15 @@ var PhoneCardCatalog = (function(exports) {
     privateDetailsFocusAddress,
     privateDetailsFocusEmail,
     privateDetailsFocusKey,
+    privateDetailsFocusSecret,
     privateDetailsOutsideAddress,
     privateDetailsOutsideEmail,
     privateDetailsOutsideKey,
     privateDetailsPointAddress,
     privateDetailsPointEmail,
     privateDetailsPointKey,
+    privateDetailsPointSecret,
+    privateDetailsSecretGone,
     privateDetailsStandInAddress,
     privateDetailsStandInEmail,
     privateDetailsStandInKey,
@@ -377710,12 +377819,15 @@ var PhoneCardCatalog = (function(exports) {
     "privateDetailsFocusAddress": ["key"],
     "privateDetailsFocusEmail": ["key"],
     "privateDetailsFocusKey": ["key"],
+    "privateDetailsFocusSecret": ["key"],
     "privateDetailsOutsideAddress": [],
     "privateDetailsOutsideEmail": [],
     "privateDetailsOutsideKey": [],
     "privateDetailsPointAddress": [],
     "privateDetailsPointEmail": [],
     "privateDetailsPointKey": [],
+    "privateDetailsPointSecret": [],
+    "privateDetailsSecretGone": [],
     "privateDetailsStandInAddress": ["number"],
     "privateDetailsStandInEmail": ["number"],
     "privateDetailsStandInKey": ["number"],
@@ -387198,12 +387310,15 @@ var PhoneCardCatalog = (function(exports) {
     privateDetailsFocusAddress,
     privateDetailsFocusEmail,
     privateDetailsFocusKey,
+    privateDetailsFocusSecret,
     privateDetailsOutsideAddress,
     privateDetailsOutsideEmail,
     privateDetailsOutsideKey,
     privateDetailsPointAddress,
     privateDetailsPointEmail,
     privateDetailsPointKey,
+    privateDetailsPointSecret,
+    privateDetailsSecretGone,
     privateDetailsStandInAddress,
     privateDetailsStandInEmail,
     privateDetailsStandInKey,
