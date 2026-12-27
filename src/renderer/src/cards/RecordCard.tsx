@@ -15,7 +15,6 @@ import { presentTask } from "@shared/taskWaiting";
 import { taskWaitStatus } from "@shared/taskWaits";
 import { RIGOR_LABELS } from "@shared/vocabulary";
 import { type ComponentProps, type RefObject, useEffect, useMemo, useRef, useState } from "react";
-import { z } from "zod";
 import { bringForwardHeld } from "../app/bringForwardHeld";
 import { usePrivateVersion } from "../app/PrivateText";
 import { secretDrawn, secretState, showSecret } from "../app/privateOnScreen";
@@ -188,8 +187,6 @@ function useBodyOutOfSight(
   }, [body, watching, taskId]);
   return outOf === taskId;
 }
-
-/** The most secrets one press of the record's page asks for: those of one line of its Activity. */
 
 const secretPlace = ({ event, field, start }: ReportSecretPlace) => `${event}:${field}:${start}`;
 

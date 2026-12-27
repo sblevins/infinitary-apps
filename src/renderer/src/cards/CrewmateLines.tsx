@@ -64,9 +64,10 @@ function Line({
 }
 
 /**
- * A result's whole text, read once when its fold first opens, and a
- * picture, read once when its line first draws; each kept by task and ref
- * while the task's tab is open (`forgetCrewReads`).
+ * A result's whole text, read when its fold first opens and again each time
+ * the window caught up with its first mate (`caughtUp`), and a picture, read
+ * once when its line first draws; each kept while the task's tab is open
+ * (`forgetCrewReads`).
  */
 const resultTexts = new Map<string, Promise<CrewResultText | null>>();
 const pictures = new Map<string, Promise<CrewPicture | null>>();
