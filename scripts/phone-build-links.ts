@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { type ContractDependency, moduleImports } from "./module-imports.ts";
 import { HOST_MODULES } from "./phone-card-modules.ts";
-import { type ContractDependency, moduleImports } from "./unit-reach-links.ts";
 
 const PHONE_PAGES = "src/renderer/src/settings/phonePages.ts";
 
