@@ -26150,7 +26150,12 @@ ${startersHtml()}`;
      * Absent while it does not, on a computer that cannot read its graphics chip
      * or whether someone is there, and from an older computer (`graphics-use.md`).
      */
-    fillsGraphics: loadFillsGraphicsSchema.optional()
+    fillsGraphics: loadFillsGraphicsSchema.optional(),
+    /**
+     * It holds room for its task's container, for as long as the container is open.
+     * Absent for a command, and from an older computer (`load-container.md`).
+     */
+    container: literal(true).optional()
   });
   const crewBytesSchema = number$1().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
   const crewMemoryEventSchema = object({
@@ -26468,7 +26473,9 @@ ${startersHtml()}`;
     /** The folder the crewmate's shell was in when it registered the stop. */
     cwd: string().max(4096).optional(),
     /** When it was registered, in ms since the epoch. */
-    at: number$1().int().nonnegative()
+    at: number$1().int().nonnegative(),
+    /** Registered by a task whose commands run in a container: it runs in one, and never on the computer. */
+    inside: literal(true).optional()
   });
   const taskKeepSchema = object({
     id: string().regex(/^s[1-9][0-9]*$/),
@@ -26647,6 +26654,20 @@ ${startersHtml()}`;
         outcome: _enum(["ran", "failed", "timed-out"]),
         exitCode: number$1().int().optional()
       })
+    }
+  });
+  const containerRuntimeSchema = _enum(["docker", "podman", "container"]);
+  const runsInSchema = containerRuntimeSchema.nullable();
+  containerRuntimeSchema.options;
+  object({
+    runtime: containerRuntimeSchema,
+    /** `stopped`: installed, and its engine or service does not answer. `unsupported`: a Windows computer. */
+    state: _enum(["ready", "stopped", "missing", "unsupported"])
+  });
+  const CONTAINER_APPS_ORDER = "inf:computer:container-apps";
+  ({
+    [CONTAINER_APPS_ORDER]: {
+      request: tuple([])
     }
   });
   const setAsideMoveSchema = string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,127}$/);
@@ -29240,6 +29261,12 @@ ${startersHtml()}`;
      * note for a merge here that no click of the person's made.
      */
     mergeNotes: boolean().optional(),
+    /**
+     * Settings → Projects' Runs in (docs/worker-environments.md, "In the
+     * app"): what the crew's commands run in for work that starts from now
+     * on. Null is a working copy, a choice of its own and never "unchanged".
+     */
+    runsIn: runsInSchema.optional(),
     rigor: rigorSchema.nullable().optional(),
     costLimit: costLimitSchema.nullable().optional(),
     scope: string().nullable().optional(),
@@ -29289,7 +29316,7 @@ ${startersHtml()}`;
     forgeAccount: string().min(1).max(100).nullable().optional()
   }).strict().refine((patch) => Object.values(patch).some((value) => value !== void 0), {
     // i18n-exempt: a tool answer served to the first mate
-    message: "pass delivery, autonomy, decisionCards, mergeNotes, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, forgeAccount, or several"
+    message: "pass delivery, autonomy, decisionCards, mergeNotes, runsIn, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, forgeAccount, or several"
   });
   const noChecksRecordSchema = object({
     at: number$1(),
@@ -29348,6 +29375,13 @@ ${startersHtml()}`;
      * older home, which always leaves one and gets no row.
      */
     mergeNotes: boolean().optional(),
+    /**
+     * What its crew's commands run in, as saved: null for a working copy, or a
+     * container runtime's name, which a newer build may have added. A home with
+     * the setting always sends it; its absence means an older home, which has
+     * working copies alone and gets no Runs in row.
+     */
+    runsIn: string().nullable().optional(),
     /**
      * The repository's standing delivery rigor (delivery rigor phase 3), set
      * by talking or Settings → Projects; null = the host derives it per task
