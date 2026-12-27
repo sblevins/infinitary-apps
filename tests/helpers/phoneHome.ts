@@ -2574,11 +2574,18 @@ export async function startPhoneHome(
           break;
         case "POST key-tab":
         case "POST key-return":
+        case "POST key-down":
         case "POST key-escape":
           if (!controls?.key)
             throw new Error("Only the Duo or a part marked keys takes keys through its test home");
           result = await controls.key(
-            command === "key-tab" ? "tab" : command === "key-return" ? "return" : "escape",
+            command === "key-tab"
+              ? "tab"
+              : command === "key-return"
+                ? "return"
+                : command === "key-down"
+                  ? "down"
+                  : "escape",
           );
           observations.push({ check: "key", result });
           break;

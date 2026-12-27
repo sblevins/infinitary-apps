@@ -446,13 +446,20 @@ extension PhoneJourney {
 
         if UIDevice.current.userInterfaceIdiom == .pad {
             // docs/keyboard.md: "On an iPad ⌥⌘2 opens the model menu of the shown card's Critique, Advise or Review
-            // carefully, where the arrows move, Return picks". Auto is the first row, so Down and Return clear the pick.
+            // carefully, where the arrows move, Return picks and Escape closes". Auto is the first row, so Down and Return
+            // clear the pick. The open menu takes these keys only from an attached keyboard (`pressKeyThroughHome`).
             try pickReviewModel("review-carefully", from: fixture, opening: .keys)
             app.typeKey("2", modifierFlags: [.command, .option])
             XCTAssertTrue(waitForPhonePress(auto, timeout: 10), "Option-Command-2 must open the menu again: \(app.debugDescription)")
             waitForSteadyTarget(auto)
-            app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
-            app.typeKey("\n", modifierFlags: [])
+            try await pressKeyThroughHome("escape")
+            XCTAssertTrue(auto.waitForAbsence(timeout: 10), "Escape must close the menu: \(app.debugDescription)")
+            XCTAssertEqual(careful.label, "Review carefully with Mock model", "Escape must leave the pick as it was")
+            app.typeKey("2", modifierFlags: [.command, .option])
+            XCTAssertTrue(waitForPhonePress(auto, timeout: 10), "Option-Command-2 must open the menu after Escape: \(app.debugDescription)")
+            waitForSteadyTarget(auto)
+            try await pressKeyThroughHome("down")
+            try await pressKeyThroughHome("return")
             XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == 'Review carefully'"), object: careful, timeout: 10),
                            .completed, "Down and Return must pick Auto from the keys: \(app.debugDescription)")
         }

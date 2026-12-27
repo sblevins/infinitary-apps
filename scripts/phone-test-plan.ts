@@ -86,7 +86,7 @@ export type PhoneDevice = "iphone" | "ipad" | "duo";
 /** A row of PHONE_PARTS: the part's name, the journey test or app-hosted class it runs, whether it chooses a library
  * photo, the devices beyond the iPhone it runs on with the reason each needs it, and, where the Duo is one of them,
  * the hinge the Duo starts the part with. `keys` marks a part that presses a key through its test home on any device,
- * a key XCTest's typist sends no event for, such as Escape. */
+ * a key XCTest's typist sends no event for, such as Escape, or one an open UIKit menu takes only from an attached keyboard. */
 export type PhonePartRow = { name: string; photos: boolean; mac?: boolean; keys?: boolean } & ({ test: string } | { suite: string }) &
   ({ devices?: undefined } | { devices: readonly Exclude<PhoneDevice, "iphone">[]; why: string; hinge?: PhoneHinge });
 export const PHONE_PARTS = [
@@ -133,7 +133,7 @@ export const PHONE_PARTS = [
   { name: "cards-reader", test: "testReaderCardUnsafeLine", photos: false },
   // The plain edges beside Home's shown card stand at its height after a page turn, a swipe and a pick from the menu.
   { name: "cards-edges", test: "testCardRowEdges", photos: false },
-  { name: "cards-swipe", test: "testCardsSwipeToDecide", photos: false, devices: ["ipad"], why: "Swipe to decide runs on iPhone and iPad, with its 160 pt decide cap and popover menu on wide screens" },
+  { name: "cards-swipe", test: "testCardsSwipeToDecide", photos: false, keys: true, devices: ["ipad"], why: "Swipe to decide runs on iPhone and iPad, with its 160 pt decide cap and popover menu on wide screens" },
   // INF-3124: a thread read from its start keeps its place as new lines arrive.
   { name: "cards-place", test: "testThreadKeepsItsPlace", photos: false },
   // INF-3296: notes on a card's parts and selected words, queued and sent as one reply.
