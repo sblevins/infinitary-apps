@@ -182,7 +182,8 @@ Communauté a quatre onglets et s’ouvre sur le dernier utilisé, jusqu’à la
 - **Rechercher** liste les procédures et panneaux que les gens partagent.
   Il s’ouvre sur les plus récents de chaque type, et **Afficher les…** ouvre la liste complète des procédures ou des panneaux.
   Écrivez dans **Rechercher une procédure ou un panneau** pour chercher dans les deux listes, les plus pertinents d’abord.
-  Appuyez sur un élément pour lire les fichiers d’une procédure ou voir ce que lit un panneau, avec sa licence, son dépôt et **Signaler**.
+  Appuyez sur un élément pour ouvrir sa page, qui dit ce qu’il contient d’après ses propres fichiers : quand une procédure est utilisée et par qui, ses compétences et tous ses fichiers, ou ce qu’un panneau lit, utilise et modifie.
+  La page donne aussi ses versions, sa licence, son dépôt, **Signaler** et d’autres éléments de la même personne ; le bouton de retour ou Esc vous ramène où vous étiez dans la liste.
   **Ajouter** ouvre la même carte qu’une demande à votre second, et rien n’est ajouté tant que vous n’y avez pas appuyé sur **L’ajouter**.
 - **Ajoutés** liste chaque procédure et panneau que vous avez ajoutés d’ailleurs, avec **Retirer**, et **Mettre à jour** quand une version plus récente est listée.
 - **De moi** liste chaque procédure et panneau que vous avez créés, et dit si chacun est partagé.

@@ -670,13 +670,16 @@ Settings, Community is four tabs (`src/renderer/src/settings/CommunityTab.tsx`):
   A list's last button says Show all with its total and opens that kind alone, 20 rows at a time, each next page continuing from the last row (`useFound.ts`).
   A row says the item's name, author, version and one line, with Add.
   In place of Add, the person's own listed item says Mine, an added one says Added, and an added one with a newer version listed offers Update.
+  The rest of the row opens the item's page ("An item's page").
 - **Added** (`CommunityAdded.tsx`) is every runbook and panel added from elsewhere,
   with the lines and buttons its row has in Settings,
   Runbooks and Settings,
   Panels ("Updates and withdrawals"),
   which stay.
+  The name of one added by its listing opens the item's page.
   Its address opens the page of the files at the commit added, or the folder as it is now for one added some other way than by its listing; a source that is not on GitHub is plain text.
 - **Mine** (`CommunityMine.tsx`) is every runbook and panel the person made, shared or not (`docs/listing-share.md`, "Mine").
+  The name of one the list holds, taken back or not, opens its page.
 - **GitHub, Discord and X** is the project's own pages (`docs/release-notes.md`, "The star ask").
 
 Community opens on Find, and then on the tab last used until the window closes (`communityTabs.ts`); nothing is saved.
@@ -687,8 +690,8 @@ Find and Mine draw one reading (`useCommunity.ts`), so an item never stands diff
 `communityLists` (`src/core/plugins/communityLists.ts`) answers the window over three channels, at the first mate's computer whichever window asks:
 
 - `inf:settings:listings:find` gives a page of rows ("Finding one").
-- `inf:settings:listings:look` gives an item's details, read from the files at the listed commit, never from the index:
-  a runbook's files as text, or what a panel reaches, in the words of its consent card.
+- `inf:settings:listings:look` gives what an item's page shows: what its files at the listed commit hold ("What an item holds"),
+  and beside it `about`, what the list says of the item: its row, its versions with their days, a withdrawal, and the same author's other items.
   The files are fetched into a folder of their own that goes once they are read, so looking adds, stages and asks nothing.
 - `inf:settings:listings:add` is the install the first mate's `install_plugin` runs,
   so it raises the same consent card, which comes forward in the window that asked.
@@ -699,14 +702,48 @@ Out of reach, the rows of the last answer stay, with how long ago it was read.
 A window whose first mate's computer is known, from its welcome, to run a version without these answers says to update it there, and draws no list;
 one that has not heard that computer yet says the list is out of reach.
 A computer with these answers and not yet Added's and Mine's keeps Find, and those two tabs say to update it there (`communityTabsNeedUpdateThere`).
-A listing's licence and repository are the index's,
-the repository link opens the listed commit's folder,
+
+### An item's page
+
+A shared item opens on a page of its own over the four tabs (`CommunityItem.tsx`).
+It says what the item holds, then the versions with the day each was shared, the license and the repository, then the author's other items, newest first.
+Add, Update, Mine, Added or Blocked by your organization stands at its top as it does in Find's row (`useListedStands`, `ListedStands.tsx`).
+The repository link opens the listed commit's folder,
 and Report opens the issue form with the item and version filled in (`listingReportPage`,
 `src/shared/releaseTracking.ts`).
 
+The tabs stay drawn and hidden under the page, so Back and Escape return to the row it was opened from, at the same scroll, with the words typed and the rows read still there.
+One of the author's other items opens in the page's place, and Back still returns to that first row.
+A landing on a row or list closes the page.
+
+An item that was taken back says so, with no Add, and its files are not fetched.
+Files that cannot be fetched or used say why, with Try again, and the list's own facts still show.
+Everything an author wrote is drawn as text.
+A first mate's computer from before item pages answers a runbook's files and a panel's reach alone:
+the page shows those, and the version, license and repository its row knew.
+
+### What an item holds
+
+A runbook's page reads `inside`, which `runbookOutline` (`src/core/runbooks/outline.ts`) takes from the checked files as `Runbooks` serves them, never from what the author or the listing says of them:
+
+- when the first mate uses it, the line its guide index serves (`guideMoment`), for a runbook with a guide;
+- which crewmates get its sections and skills, from each section's selector and the runbook's `projects` and `files` (`crewReachWords.ts`).
+  A task must meet every condition on a line, and a selector this window has no words for is shown as the runbook writes it;
+- its skills, each with its front matter's line and its text;
+- its card parts, its panels' titles, and the built-in that adding it turns off.
+
+A skill is a folder directly in the skills folder that holds a `SKILL.md`,
+a card part is an HTML file in the parts folder or in a skill's folder,
+and a panel folder named twice is one panel.
+The public list counts by the same rule.
+Every file is listed too, each opening as text.
+The page says the runbook runs nothing, or that its panels do, in its consent card's words.
+
+A panel's page shows what it reads, uses, moves, changes and keeps, in its consent card's words.
+
 ### What is checked across cases
 
-Two rules are checked across cases against the real installer, and the order of what is found against the real search.
+Two rules are checked across cases against the real installer, the order of what is found against the real search, and what a page says is inside against the runbook as served.
 `src/core/plugins/listedAdd.bounded.test.ts` runs every mix of what the index and the repository say at the ask and at the click:
 an add never keeps files from a commit other than the one the index lists for that version,
 and a look shows only that commit's files and changes nothing.
@@ -716,6 +753,8 @@ no index text changes what a card says an item reaches.
 reading on page by page never loses or repeats an item that stayed as it was,
 a new version never moves an item among the newest,
 and every item found stands where its words put it.
+`src/core/runbooks/outline.property.test.ts` writes generated runbooks to disk and reads each twice, for its page and as an added runbook:
+the guide's line, the skills with their text, the panels, and the sections and skills each generated task's crewmate gets are the same in both.
 `tests/e2e/listed-adds.spec.ts` drives the whole path through the first mate and `tests/e2e/community-lists.spec.ts` through Community, each from another computer's window too.
 
 ## Updates and withdrawals

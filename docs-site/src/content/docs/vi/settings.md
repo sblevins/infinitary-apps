@@ -180,7 +180,8 @@ Cộng đồng có bốn thẻ mục và mở ở thẻ mục bạn dùng gần 
 - **Tìm** liệt kê các quy trình và bảng mà mọi người chia sẻ.
   Thẻ mục mở ra với những mục mới nhất của mỗi loại, và **Hiện tất cả** mở toàn bộ danh sách quy trình hoặc bảng.
   Gõ vào **Tìm quy trình hoặc bảng** để tìm trong cả hai danh sách, mục khớp nhất đứng trước.
-  Nhấn một mục để đọc các tệp của quy trình hoặc xem bảng đọc những gì, kèm giấy phép, kho mã và **Báo cáo**.
+  Nhấn một mục để mở trang của nó, nơi cho biết bên trong có gì theo chính các tệp của nó: khi nào và ai dùng quy trình, các kỹ năng và mọi tệp, hoặc bảng đọc, dùng và thay đổi những gì.
+  Trang còn có các phiên bản, giấy phép, kho mã, **Báo cáo** và các mục khác của cùng người đó; nút quay lại hoặc Esc đưa bạn về đúng chỗ trong danh sách.
   **Thêm** mở cùng một thẻ như khi bạn nhờ thuyền phó, và không có gì được thêm cho đến khi bạn nhấn **Thêm** trên thẻ đó.
 - **Đã thêm** liệt kê mọi quy trình và bảng bạn đã thêm từ nơi khác, kèm **Gỡ bỏ**, và **Cập nhật** khi danh sách có phiên bản mới hơn.
 - **Của tôi** liệt kê mọi quy trình và bảng bạn đã tạo, và cho biết mục nào đang được chia sẻ.

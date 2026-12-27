@@ -182,7 +182,8 @@ Comunidade tem quatro abas e abre na última que você usou, até você fechar a
 - **Buscar** lista os manuais e painéis que as pessoas compartilham.
   Ela abre com os mais recentes de cada tipo, e **Mostrar todos** abre a lista completa de manuais ou de painéis.
   Digite em **Buscar um manual ou painel** para buscar nas duas listas, com os mais relevantes primeiro.
-  Pressione um item para ler os arquivos de um manual ou ver o que um painel lê, com a licença, o repositório e **Denunciar**.
+  Pressione um item para abrir a página dele, que diz o que ele contém segundo os próprios arquivos: quando um manual é usado e por quem, suas habilidades e todos os arquivos, ou o que um painel lê, usa e altera.
+  A página também traz as versões, a licença, o repositório, **Denunciar** e mais da mesma pessoa; o botão de voltar ou Esc leva você de volta aonde estava na lista.
   **Adicionar** abre o mesmo cartão que um pedido ao seu imediato, e nada é adicionado até você pressionar **Adicionar** nele.
 - **Adicionados** lista cada manual e painel que você adicionou de outro lugar, com **Remover**, e com **Atualizar** quando há uma versão mais nova na lista.
 - **Meus** lista cada manual e painel que você criou, e se cada um está compartilhado.
