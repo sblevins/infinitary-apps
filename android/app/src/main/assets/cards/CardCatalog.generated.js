@@ -68256,6 +68256,42 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `You moved this task to the Claude account ${account}; it keeps its conversation`;
   }
+  function crewmateCloneBranchApart(input) {
+    const branch = input.branch;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتوي فرع المشروع ${branch} على إيداعات لا توجد في نسخة هذه المهمة، لذلك تُحفظ إيداعات المهمة منفصلة عنه إلى أن يدمج فرد طاقمها تلك الإيداعات.`;
+      case "cs":
+        return `Větev projektu ${branch} má commity, které kopie tohoto úkolu neobsahuje, a proto jsou commity úkolu uloženy odděleně, dokud je jeho člen posádky nesloučí.`;
+      case "de":
+        return `Der Branch ${branch} des Projekts hat Commits, die in der Kopie dieser Aufgabe fehlen, deshalb bleiben die Commits der Aufgabe davon getrennt, bis ihr Crewmitglied sie zusammenführt.`;
+      case "es":
+        return `La rama ${branch} del proyecto tiene commits que la copia de esta tarea no contiene, así que los commits de la tarea se guardan aparte hasta que su tripulante los fusione.`;
+      case "fr":
+        return `La branche ${branch} du projet contient des commits absents de la copie de cette tâche ; les commits de la tâche sont donc gardés à part jusqu’à ce que son équipier les fusionne.`;
+      case "ja":
+        return `プロジェクトのブランチ ${branch} に、このタスクのコピーにはないコミットがあるため、担当の乗組員がそれらをマージするまで、タスクのコミットは別に保管されます。`;
+      case "ko":
+        return `프로젝트의 브랜치 ${branch}에 이 작업의 사본에 없는 커밋이 있어, 담당 선원이 그 커밋을 병합할 때까지 작업의 커밋은 따로 보관됩니다.`;
+      case "pl":
+        return `Gałąź projektu ${branch} ma commity, których nie ma w kopii tego zadania, dlatego commity zadania są przechowywane osobno, dopóki jego członek załogi ich nie scali.`;
+      case "pt-BR":
+        return `A branch ${branch} do projeto tem commits que a cópia desta tarefa não contém, por isso os commits da tarefa ficam guardados à parte até o tripulante dela mesclar esses commits.`;
+      case "ru":
+        return `В ветке проекта ${branch} есть коммиты, которых нет в копии этой задачи, поэтому коммиты задачи хранятся отдельно, пока её член экипажа не сольёт их.`;
+      case "vi":
+        return `Nhánh ${branch} của dự án có các commit mà bản sao của tác vụ này không có, nên các commit của tác vụ được giữ riêng cho đến khi thủy thủ của nó gộp các commit đó.`;
+      case "zh-Hans":
+        return `项目的分支 ${branch} 上有此任务副本中没有的提交，因此任务的提交与它分开保存，直到船员合并那些提交。`;
+      case "zh-Hant":
+        return `專案的分支 ${branch} 上有此任務副本中沒有的提交，因此任務的提交與它分開保存，直到船員合併那些提交。`;
+      case "en-XA":
+        return `[Ţĥé þŕöĵéçţ’š öŵñ ƀŕáñçĥ ${branch} ĥáš çöɱɱîţš ţĥîš ţášķ’š çöþý ðöéš ñöţ ĥöļð, šö ţĥé ţášķ’š çöɱɱîţš áŕé ķéþţ áþáŕţ ƒŕöɱ îţ ûñţîļ îţš çŕéŵɱáţé ɱéŕĝéš ţĥöšé çöɱɱîţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The project’s own branch ‬${branch}‮ has commits this task’s copy does not hold, so the task’s commits are kept apart from it until its crewmate merges those commits.‬`;
+    }
+    return `The project’s own branch ${branch} has commits this task’s copy does not hold, so the task’s commits are kept apart from it until its crewmate merges those commits.`;
+  }
   function crewmateClosed() {
     switch (currentLanguage()) {
       case "ar":
@@ -68325,6 +68361,258 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Its conversation was shortened to fit.‬`;
     }
     return `Its conversation was shortened to fit.`;
+  }
+  function crewmateContainerMissing(input) {
+    const computer = input.computer;
+    const runtime = input.runtime;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${runtime} غير مثبت على ${computer}، وأوامر هذه المهمة تعمل داخله. ثبّته هناك، ثم ابدأ المهمة من جديد.`;
+      case "cs":
+        return `Na počítači ${computer} není nainstalován ${runtime}, ve kterém běží příkazy tohoto úkolu. Nainstalujte ho tam a pak úkol spusťte znovu.`;
+      case "de":
+        return `${runtime} ist auf ${computer} nicht installiert, und die Befehle dieser Aufgabe laufen darin. Installiere es dort und starte die Aufgabe dann erneut.`;
+      case "es":
+        return `${runtime} no está instalado en ${computer}, y los comandos de esta tarea se ejecutan dentro. Instálalo ahí y vuelve a iniciar la tarea.`;
+      case "fr":
+        return `${runtime} n’est pas installé sur ${computer}, et les commandes de cette tâche s’y exécutent. Installez-le là-bas, puis relancez la tâche.`;
+      case "ja":
+        return `${computer} に ${runtime} がインストールされていません。このタスクのコマンドはその中で実行されます。インストールしてから、タスクをもう一度開始してください。`;
+      case "ko":
+        return `${computer}에 ${runtime}이(가) 설치되어 있지 않아요. 이 작업의 명령은 그 안에서 실행돼요. 설치한 다음 작업을 다시 시작하세요.`;
+      case "pl":
+        return `Na komputerze ${computer} nie ma programu ${runtime}, w którym działają polecenia tego zadania. Zainstaluj go tam, a potem uruchom zadanie ponownie.`;
+      case "pt-BR":
+        return `${runtime} não está instalado em ${computer}, e os comandos desta tarefa rodam dentro dele. Instale-o lá e inicie a tarefa de novo.`;
+      case "ru":
+        return `На компьютере ${computer} не установлен ${runtime}, а команды этой задачи выполняются в нём. Установите его там и запустите задачу снова.`;
+      case "vi":
+        return `${runtime} chưa được cài trên ${computer}, mà các lệnh của tác vụ này chạy trong đó. Hãy cài ở đó rồi bắt đầu lại tác vụ.`;
+      case "zh-Hans":
+        return `${computer} 上没有安装 ${runtime}，而这个任务的命令要在其中运行。请在那台电脑上安装，然后重新开始任务。`;
+      case "zh-Hant":
+        return `${computer} 上沒有安裝 ${runtime}，而這個任務的指令要在其中執行。請在那台電腦上安裝，然後重新開始任務。`;
+      case "en-XA":
+        return `[${runtime} îš ñöţ îñšţáļļéð öñ ${computer}, áñð ţĥîš ţášķ’š çöɱɱáñðš ŕûñ îñ îţ. Îñšţáļļ îţ ţĥéŕé, ţĥéñ šţáŕţ ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${runtime}‮ is not installed on ‬${computer}‮, and this task’s commands run in it. Install it there, then start the task again.‬`;
+    }
+    return `${runtime} is not installed on ${computer}, and this task’s commands run in it. Install it there, then start the task again.`;
+  }
+  function crewmateContainerMissingHere(input) {
+    const runtime = input.runtime;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${runtime} غير مثبت على هذا الحاسوب، وأوامر هذه المهمة تعمل داخله. ثبّته، ثم ابدأ المهمة من جديد.`;
+      case "cs":
+        return `Na tomto počítači není nainstalován ${runtime}, ve kterém běží příkazy tohoto úkolu. Nainstalujte ho a pak úkol spusťte znovu.`;
+      case "de":
+        return `${runtime} ist auf diesem Computer nicht installiert, und die Befehle dieser Aufgabe laufen darin. Installiere es und starte die Aufgabe dann erneut.`;
+      case "es":
+        return `${runtime} no está instalado en esta computadora, y los comandos de esta tarea se ejecutan dentro. Instálalo y vuelve a iniciar la tarea.`;
+      case "fr":
+        return `${runtime} n’est pas installé sur cet ordinateur, et les commandes de cette tâche s’y exécutent. Installez-le, puis relancez la tâche.`;
+      case "ja":
+        return `このコンピューターに ${runtime} がインストールされていません。このタスクのコマンドはその中で実行されます。インストールしてから、タスクをもう一度開始してください。`;
+      case "ko":
+        return `이 컴퓨터에 ${runtime}이(가) 설치되어 있지 않아요. 이 작업의 명령은 그 안에서 실행돼요. 설치한 다음 작업을 다시 시작하세요.`;
+      case "pl":
+        return `Na tym komputerze nie ma programu ${runtime}, w którym działają polecenia tego zadania. Zainstaluj go, a potem uruchom zadanie ponownie.`;
+      case "pt-BR":
+        return `${runtime} não está instalado neste computador, e os comandos desta tarefa rodam dentro dele. Instale-o e inicie a tarefa de novo.`;
+      case "ru":
+        return `На этом компьютере не установлен ${runtime}, а команды этой задачи выполняются в нём. Установите его и запустите задачу снова.`;
+      case "vi":
+        return `${runtime} chưa được cài trên máy tính này, mà các lệnh của tác vụ này chạy trong đó. Hãy cài rồi bắt đầu lại tác vụ.`;
+      case "zh-Hans":
+        return `这台电脑上没有安装 ${runtime}，而这个任务的命令要在其中运行。请安装，然后重新开始任务。`;
+      case "zh-Hant":
+        return `這台電腦上沒有安裝 ${runtime}，而這個任務的指令要在其中執行。請安裝，然後重新開始任務。`;
+      case "en-XA":
+        return `[${runtime} îš ñöţ îñšţáļļéð öñ ţĥîš çöɱþûţéŕ, áñð ţĥîš ţášķ’š çöɱɱáñðš ŕûñ îñ îţ. Îñšţáļļ îţ, ţĥéñ šţáŕţ ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${runtime}‮ is not installed on this computer, and this task’s commands run in it. Install it, then start the task again.‬`;
+    }
+    return `${runtime} is not installed on this computer, and this task’s commands run in it. Install it, then start the task again.`;
+  }
+  function crewmateContainerNoAntigravity() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يشغّل Antigravity أوامره على الحاسوب نفسه، وأوامر هذه المهمة تعمل داخل حاوية. اختر لها نموذجًا آخر.`;
+      case "cs":
+        return `Antigravity spouští své příkazy přímo na počítači, ale příkazy tohoto úkolu běží v kontejneru. Vyberte pro něj jiný model.`;
+      case "de":
+        return `Antigravity führt seine Befehle auf dem Computer selbst aus, und die Befehle dieser Aufgabe laufen in einem Container. Wähle ein anderes Modell dafür.`;
+      case "es":
+        return `Antigravity ejecuta sus comandos en la propia computadora, y los comandos de esta tarea se ejecutan en un contenedor. Elige otro modelo para ella.`;
+      case "fr":
+        return `Antigravity exécute ses commandes sur l’ordinateur lui-même, et les commandes de cette tâche s’exécutent dans un conteneur. Choisissez un autre modèle pour elle.`;
+      case "ja":
+        return `Antigravity はコマンドをコンピューター上で直接実行しますが、このタスクのコマンドはコンテナの中で実行されます。別のモデルを選んでください。`;
+      case "ko":
+        return `Antigravity는 명령을 컴퓨터에서 직접 실행하는데, 이 작업의 명령은 컨테이너 안에서 실행돼요. 다른 모델을 선택하세요.`;
+      case "pl":
+        return `Antigravity wykonuje swoje polecenia na samym komputerze, a polecenia tego zadania działają w kontenerze. Wybierz dla niego inny model.`;
+      case "pt-BR":
+        return `O Antigravity roda seus comandos no próprio computador, e os comandos desta tarefa rodam em um contêiner. Escolha outro modelo para ela.`;
+      case "ru":
+        return `Antigravity выполняет свои команды на самом компьютере, а команды этой задачи выполняются в контейнере. Выберите для неё другую модель.`;
+      case "vi":
+        return `Antigravity chạy lệnh ngay trên máy tính, còn các lệnh của tác vụ này chạy trong container. Hãy chọn mô hình khác cho tác vụ.`;
+      case "zh-Hans":
+        return `Antigravity 直接在电脑上运行命令，而这个任务的命令要在容器中运行。请为它选择其他模型。`;
+      case "zh-Hant":
+        return `Antigravity 直接在電腦上執行指令，而這個任務的指令要在容器中執行。請為它選擇其他模型。`;
+      case "en-XA":
+        return `[Åñţîĝŕáṽîţý ŕûñš îţš çöɱɱáñðš öñ ţĥé çöɱþûţéŕ îţšéļƒ, áñð ţĥîš ţášķ’š çöɱɱáñðš ŕûñ îñ á çöñţáîñéŕ. Çĥööšé áñöţĥéŕ ɱöðéļ ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Antigravity runs its commands on the computer itself, and this task’s commands run in a container. Choose another model for it.‬`;
+    }
+    return `Antigravity runs its commands on the computer itself, and this task’s commands run in a container. Choose another model for it.`;
+  }
+  function crewmateContainerStopped(input) {
+    const computer = input.computer;
+    const runtime = input.runtime;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${runtime} لا يعمل على ${computer}، وأوامر هذه المهمة تعمل داخله. شغّله هناك، ثم جرّب المهمة من جديد.`;
+      case "cs":
+        return `Na počítači ${computer} neběží ${runtime}, ve kterém běží příkazy tohoto úkolu. Spusťte ho tam a pak zkuste úkol znovu.`;
+      case "de":
+        return `${runtime} läuft auf ${computer} nicht, und die Befehle dieser Aufgabe laufen darin. Starte es dort und versuche die Aufgabe dann erneut.`;
+      case "es":
+        return `${runtime} no está en marcha en ${computer}, y los comandos de esta tarea se ejecutan dentro. Inícialo ahí y vuelve a intentar la tarea.`;
+      case "fr":
+        return `${runtime} n’est pas lancé sur ${computer}, et les commandes de cette tâche s’y exécutent. Lancez-le là-bas, puis réessayez la tâche.`;
+      case "ja":
+        return `${computer} で ${runtime} が動いていません。このタスクのコマンドはその中で実行されます。起動してから、タスクをもう一度試してください。`;
+      case "ko":
+        return `${computer}에서 ${runtime}이(가) 실행 중이 아니에요. 이 작업의 명령은 그 안에서 실행돼요. 실행한 다음 작업을 다시 시도하세요.`;
+      case "pl":
+        return `Na komputerze ${computer} nie działa ${runtime}, w którym działają polecenia tego zadania. Uruchom go tam, a potem spróbuj ponownie z tym zadaniem.`;
+      case "pt-BR":
+        return `${runtime} não está em execução em ${computer}, e os comandos desta tarefa rodam dentro dele. Inicie-o lá e tente a tarefa de novo.`;
+      case "ru":
+        return `На компьютере ${computer} не запущен ${runtime}, а команды этой задачи выполняются в нём. Запустите его там и попробуйте задачу снова.`;
+      case "vi":
+        return `${runtime} không chạy trên ${computer}, mà các lệnh của tác vụ này chạy trong đó. Hãy mở nó ở đó rồi thử lại tác vụ.`;
+      case "zh-Hans":
+        return `${computer} 上的 ${runtime} 没有运行，而这个任务的命令要在其中运行。请在那台电脑上启动它，然后重试任务。`;
+      case "zh-Hant":
+        return `${computer} 上的 ${runtime} 沒有執行，而這個任務的指令要在其中執行。請在那台電腦上啟動它，然後重試任務。`;
+      case "en-XA":
+        return `[${runtime} îš ñöţ ŕûññîñĝ öñ ${computer}, áñð ţĥîš ţášķ’š çöɱɱáñðš ŕûñ îñ îţ. Šţáŕţ îţ ţĥéŕé, ţĥéñ ţŕý ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${runtime}‮ is not running on ‬${computer}‮, and this task’s commands run in it. Start it there, then try the task again.‬`;
+    }
+    return `${runtime} is not running on ${computer}, and this task’s commands run in it. Start it there, then try the task again.`;
+  }
+  function crewmateContainerStoppedHere(input) {
+    const runtime = input.runtime;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${runtime} لا يعمل على هذا الحاسوب، وأوامر هذه المهمة تعمل داخله. شغّله، ثم جرّب المهمة من جديد.`;
+      case "cs":
+        return `Na tomto počítači neběží ${runtime}, ve kterém běží příkazy tohoto úkolu. Spusťte ho a pak zkuste úkol znovu.`;
+      case "de":
+        return `${runtime} läuft auf diesem Computer nicht, und die Befehle dieser Aufgabe laufen darin. Starte es und versuche die Aufgabe dann erneut.`;
+      case "es":
+        return `${runtime} no está en marcha en esta computadora, y los comandos de esta tarea se ejecutan dentro. Inícialo y vuelve a intentar la tarea.`;
+      case "fr":
+        return `${runtime} n’est pas lancé sur cet ordinateur, et les commandes de cette tâche s’y exécutent. Lancez-le, puis réessayez la tâche.`;
+      case "ja":
+        return `このコンピューターで ${runtime} が動いていません。このタスクのコマンドはその中で実行されます。起動してから、タスクをもう一度試してください。`;
+      case "ko":
+        return `이 컴퓨터에서 ${runtime}이(가) 실행 중이 아니에요. 이 작업의 명령은 그 안에서 실행돼요. 실행한 다음 작업을 다시 시도하세요.`;
+      case "pl":
+        return `Na tym komputerze nie działa ${runtime}, w którym działają polecenia tego zadania. Uruchom go, a potem spróbuj ponownie z tym zadaniem.`;
+      case "pt-BR":
+        return `${runtime} não está em execução neste computador, e os comandos desta tarefa rodam dentro dele. Inicie-o e tente a tarefa de novo.`;
+      case "ru":
+        return `На этом компьютере не запущен ${runtime}, а команды этой задачи выполняются в нём. Запустите его и попробуйте задачу снова.`;
+      case "vi":
+        return `${runtime} không chạy trên máy tính này, mà các lệnh của tác vụ này chạy trong đó. Hãy mở nó rồi thử lại tác vụ.`;
+      case "zh-Hans":
+        return `这台电脑上的 ${runtime} 没有运行，而这个任务的命令要在其中运行。请启动它，然后重试任务。`;
+      case "zh-Hant":
+        return `這台電腦上的 ${runtime} 沒有執行，而這個任務的指令要在其中執行。請啟動它，然後重試任務。`;
+      case "en-XA":
+        return `[${runtime} îš ñöţ ŕûññîñĝ öñ ţĥîš çöɱþûţéŕ, áñð ţĥîš ţášķ’š çöɱɱáñðš ŕûñ îñ îţ. Šţáŕţ îţ, ţĥéñ ţŕý ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${runtime}‮ is not running on this computer, and this task’s commands run in it. Start it, then try the task again.‬`;
+    }
+    return `${runtime} is not running on this computer, and this task’s commands run in it. Start it, then try the task again.`;
+  }
+  function crewmateContainerWindows(input) {
+    const computer = input.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل ${computer} بنظام Windows، ولا يستطيع Infinitary فتح حاوية عليه بعد، وأوامر هذه المهمة تعمل داخل حاوية. انقل المهمة إلى Mac أو حاسوب Linux.`;
+      case "cs":
+        return `Na počítači ${computer} běží Windows, kde Infinitary zatím neumí otevřít kontejner, a příkazy tohoto úkolu běží v kontejneru. Přesuňte úkol na Mac nebo počítač s Linuxem.`;
+      case "de":
+        return `${computer} läuft mit Windows, wo Infinitary noch keinen Container öffnen kann, und die Befehle dieser Aufgabe laufen in einem. Verschiebe die Aufgabe auf einen Mac oder einen Linux-Computer.`;
+      case "es":
+        return `${computer} usa Windows, donde Infinitary todavía no puede abrir un contenedor, y los comandos de esta tarea se ejecutan en uno. Mueve la tarea a una Mac o a una computadora con Linux.`;
+      case "fr":
+        return `${computer} utilise Windows, où Infinitary ne peut pas encore ouvrir de conteneur, et les commandes de cette tâche s’exécutent dans un conteneur. Déplacez la tâche vers un Mac ou un ordinateur Linux.`;
+      case "ja":
+        return `${computer} は Windows で動いていて、Infinitary はまだそこでコンテナを開けません。このタスクのコマンドはコンテナの中で実行されます。タスクを Mac か Linux のコンピューターに移してください。`;
+      case "ko":
+        return `${computer}은(는) Windows를 쓰는데, Infinitary는 아직 거기서 컨테이너를 열 수 없어요. 이 작업의 명령은 컨테이너 안에서 실행돼요. 작업을 Mac이나 Linux 컴퓨터로 옮기세요.`;
+      case "pl":
+        return `${computer} działa w systemie Windows, gdzie Infinitary nie umie jeszcze otworzyć kontenera, a polecenia tego zadania działają w kontenerze. Przenieś zadanie na Maca lub komputer z Linuksem.`;
+      case "pt-BR":
+        return `${computer} usa Windows, onde o Infinitary ainda não consegue abrir um contêiner, e os comandos desta tarefa rodam em um. Mova a tarefa para um Mac ou um computador com Linux.`;
+      case "ru":
+        return `${computer} работает на Windows, где Infinitary пока не может открыть контейнер, а команды этой задачи выполняются в контейнере. Перенесите задачу на Mac или компьютер с Linux.`;
+      case "vi":
+        return `${computer} chạy Windows, nơi Infinitary chưa mở được container, mà các lệnh của tác vụ này chạy trong container. Hãy chuyển tác vụ sang máy Mac hoặc máy tính Linux.`;
+      case "zh-Hans":
+        return `${computer} 运行 Windows，Infinitary 还不能在上面打开容器，而这个任务的命令要在容器中运行。请把任务移到 Mac 或 Linux 电脑上。`;
+      case "zh-Hant":
+        return `${computer} 執行 Windows，Infinitary 還不能在上面開啟容器，而這個任務的指令要在容器中執行。請把任務移到 Mac 或 Linux 電腦上。`;
+      case "en-XA":
+        return `[${computer} ŕûñš Ŵîñðöŵš, ŵĥéŕé Îñƒîñîţáŕý çáññöţ öþéñ á çöñţáîñéŕ ýéţ, áñð ţĥîš ţášķ’š çöɱɱáñðš ŕûñ îñ öñé. Ṁöṽé ţĥé ţášķ ţö á Ṁáç öŕ á Ļîñûẋ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ runs Windows, where Infinitary cannot open a container yet, and this task’s commands run in one. Move the task to a Mac or a Linux computer.‬`;
+    }
+    return `${computer} runs Windows, where Infinitary cannot open a container yet, and this task’s commands run in one. Move the task to a Mac or a Linux computer.`;
+  }
+  function crewmateContainerWindowsHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل هذا الحاسوب بنظام Windows، ولا يستطيع Infinitary فتح حاوية عليه بعد، وأوامر هذه المهمة تعمل داخل حاوية. انقل المهمة إلى Mac أو حاسوب Linux.`;
+      case "cs":
+        return `Na tomto počítači běží Windows, kde Infinitary zatím neumí otevřít kontejner, a příkazy tohoto úkolu běží v kontejneru. Přesuňte úkol na Mac nebo počítač s Linuxem.`;
+      case "de":
+        return `Dieser Computer läuft mit Windows, wo Infinitary noch keinen Container öffnen kann, und die Befehle dieser Aufgabe laufen in einem. Verschiebe die Aufgabe auf einen Mac oder einen Linux-Computer.`;
+      case "es":
+        return `Esta computadora usa Windows, donde Infinitary todavía no puede abrir un contenedor, y los comandos de esta tarea se ejecutan en uno. Mueve la tarea a una Mac o a una computadora con Linux.`;
+      case "fr":
+        return `Cet ordinateur utilise Windows, où Infinitary ne peut pas encore ouvrir de conteneur, et les commandes de cette tâche s’exécutent dans un conteneur. Déplacez la tâche vers un Mac ou un ordinateur Linux.`;
+      case "ja":
+        return `このコンピューターは Windows で動いていて、Infinitary はまだそこでコンテナを開けません。このタスクのコマンドはコンテナの中で実行されます。タスクを Mac か Linux のコンピューターに移してください。`;
+      case "ko":
+        return `이 컴퓨터는 Windows를 쓰는데, Infinitary는 아직 거기서 컨테이너를 열 수 없어요. 이 작업의 명령은 컨테이너 안에서 실행돼요. 작업을 Mac이나 Linux 컴퓨터로 옮기세요.`;
+      case "pl":
+        return `Ten komputer działa w systemie Windows, gdzie Infinitary nie umie jeszcze otworzyć kontenera, a polecenia tego zadania działają w kontenerze. Przenieś zadanie na Maca lub komputer z Linuksem.`;
+      case "pt-BR":
+        return `Este computador usa Windows, onde o Infinitary ainda não consegue abrir um contêiner, e os comandos desta tarefa rodam em um. Mova a tarefa para um Mac ou um computador com Linux.`;
+      case "ru":
+        return `Этот компьютер работает на Windows, где Infinitary пока не может открыть контейнер, а команды этой задачи выполняются в контейнере. Перенесите задачу на Mac или компьютер с Linux.`;
+      case "vi":
+        return `Máy tính này chạy Windows, nơi Infinitary chưa mở được container, mà các lệnh của tác vụ này chạy trong container. Hãy chuyển tác vụ sang máy Mac hoặc máy tính Linux.`;
+      case "zh-Hans":
+        return `这台电脑运行 Windows，Infinitary 还不能在上面打开容器，而这个任务的命令要在容器中运行。请把任务移到 Mac 或 Linux 电脑上。`;
+      case "zh-Hant":
+        return `這台電腦執行 Windows，Infinitary 還不能在上面開啟容器，而這個任務的指令要在容器中執行。請把任務移到 Mac 或 Linux 電腦上。`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ ŕûñš Ŵîñðöŵš, ŵĥéŕé Îñƒîñîţáŕý çáññöţ öþéñ á çöñţáîñéŕ ýéţ, áñð ţĥîš ţášķ’š çöɱɱáñðš ŕûñ îñ öñé. Ṁöṽé ţĥé ţášķ ţö á Ṁáç öŕ á Ļîñûẋ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This computer runs Windows, where Infinitary cannot open a container yet, and this task’s commands run in one. Move the task to a Mac or a Linux computer.‬`;
+    }
+    return `This computer runs Windows, where Infinitary cannot open a container yet, and this task’s commands run in one. Move the task to a Mac or a Linux computer.`;
   }
   function crewmateCut(input) {
     const count = formatNumber(input.count);
@@ -279838,6 +280126,287 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `runs ${where}`;
   }
+  function settingsProjectsRowRunsIn(input) {
+    const runtime = input.runtime;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأوامر داخل ${runtime}`;
+      case "cs":
+        return `příkazy v ${runtime}`;
+      case "de":
+        return `Befehle in ${runtime}`;
+      case "es":
+        return `comandos en ${runtime}`;
+      case "fr":
+        return `commandes dans ${runtime}`;
+      case "ja":
+        return `コマンドは ${runtime} 内`;
+      case "ko":
+        return `명령은 ${runtime}에서`;
+      case "pl":
+        return `polecenia w ${runtime}`;
+      case "pt-BR":
+        return `comandos no ${runtime}`;
+      case "ru":
+        return `команды в ${runtime}`;
+      case "vi":
+        return `lệnh chạy trong ${runtime}`;
+      case "zh-Hans":
+        return `命令在 ${runtime} 中运行`;
+      case "zh-Hant":
+        return `指令在 ${runtime} 中執行`;
+      case "en-XA":
+        return `[çöɱɱáñðš îñ ${runtime} ~~~~]`;
+      case "ar-XB":
+        return `‮commands in ‬${runtime}`;
+    }
+    return `commands in ${runtime}`;
+  }
+  function settingsProjectsRunsIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعمل داخل`;
+      case "cs":
+        return `Běží v`;
+      case "de":
+        return `Läuft in`;
+      case "es":
+        return `Se ejecuta dentro de`;
+      case "fr":
+        return `S’exécute dans`;
+      case "ja":
+        return `実行環境`;
+      case "ko":
+        return `실행 환경`;
+      case "pl":
+        return `Działa w`;
+      case "pt-BR":
+        return `Roda dentro de`;
+      case "ru":
+        return `Работает в`;
+      case "vi":
+        return `Chạy trong`;
+      case "zh-Hans":
+        return `运行环境`;
+      case "zh-Hant":
+        return `執行環境`;
+      case "en-XA":
+        return `[Ŕûñš îñ ~~~]`;
+      case "ar-XB":
+        return `‮Runs in‬`;
+    }
+    return `Runs in`;
+  }
+  function settingsProjectsRunsInContainer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حاوية محلية`;
+      case "cs":
+        return `Místní kontejner`;
+      case "de":
+        return `Lokaler Container`;
+      case "es":
+        return `Contenedor local`;
+      case "fr":
+        return `Conteneur local`;
+      case "ja":
+        return `ローカルコンテナ`;
+      case "ko":
+        return `로컬 컨테이너`;
+      case "pl":
+        return `Lokalny kontener`;
+      case "pt-BR":
+        return `Contêiner local`;
+      case "ru":
+        return `Локальный контейнер`;
+      case "vi":
+        return `Container cục bộ`;
+      case "zh-Hans":
+        return `本地容器`;
+      case "zh-Hant":
+        return `本機容器`;
+      case "en-XA":
+        return `[Ļöçáļ çöñţáîñéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮Local container‬`;
+    }
+    return `Local container`;
+  }
+  function settingsProjectsRunsInDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المكان الذي يشغّل فيه أفراد الطاقم أوامرهم. داخل الحاوية تصل الأوامر إلى الشبكة وإلى نسخة المهمة ومجلداتها، لا إلى ملفات الحاسوب الأخرى. يجب أن يكون تطبيق الحاويات مثبتًا ويعمل على كل حاسوب يشغّل مهام المشروع، وإلا فلن تبدأ. المهام التي بدأت تبقى على حالها.`;
+      case "cs":
+        return `Kde členové posádky spouštějí příkazy. V kontejneru se příkazy dostanou k síti a k vlastní kopii a složkám úkolu, ne k ostatním souborům počítače. Aplikace pro kontejnery musí být nainstalovaná a spuštěná na každém počítači, kde běží úkoly projektu, jinak úkoly nezačnou. Už zahájené úkoly zůstanou, jak jsou.`;
+      case "de":
+        return `Wo die Crewmitglieder ihre Befehle ausführen. In einem Container erreichen Befehle das Netzwerk sowie die eigene Kopie und die Ordner der Aufgabe, nicht die anderen Dateien des Computers. Die Container-App muss auf jedem Computer, der Aufgaben des Projekts ausführt, installiert sein und laufen, sonst starten sie nicht. Bereits gestartete Aufgaben bleiben, wie sie sind.`;
+      case "es":
+        return `Dónde ejecutan sus comandos los tripulantes. En un contenedor, los comandos llegan a la red y a la copia y las carpetas de la tarea, no a los demás archivos de la computadora. La app de contenedores debe estar instalada y en marcha en cada computadora que ejecute sus tareas; si no, no empiezan. Las tareas ya iniciadas siguen como están.`;
+      case "fr":
+        return `Où les équipiers exécutent leurs commandes. Dans un conteneur, les commandes atteignent le réseau ainsi que la copie et les dossiers de la tâche, pas les autres fichiers de l’ordinateur. L’app de conteneurs doit être installée et lancée sur chaque ordinateur qui exécute ses tâches, sinon elles ne démarrent pas. Les tâches déjà commencées restent telles quelles.`;
+      case "ja":
+        return `乗組員がコマンドを実行する場所です。コンテナ内のコマンドが触れられるのは、ネットワークとタスク専用のコピーとフォルダだけで、コンピューターのほかのファイルには届きません。タスクを実行する各コンピューターで、コンテナのアプリがインストールされて動いている必要があり、なければタスクは始まりません。すでに始まったタスクはそのままです。`;
+      case "ko":
+        return `선원이 명령을 실행하는 곳이에요. 컨테이너 안의 명령은 네트워크와 작업 전용 사본 및 폴더에만 닿고, 컴퓨터의 다른 파일에는 닿지 않아요. 작업을 실행하는 컴퓨터마다 컨테이너 앱이 설치되어 실행 중이어야 하며, 그렇지 않으면 작업이 시작되지 않아요. 이미 시작한 작업은 그대로예요.`;
+      case "pl":
+        return `Gdzie członkowie załogi uruchamiają polecenia. W kontenerze polecenia mają dostęp do sieci oraz do własnej kopii i folderów zadania, a nie do innych plików komputera. Aplikacja do kontenerów musi być zainstalowana i uruchomiona na każdym komputerze, na którym działają zadania projektu, inaczej się nie rozpoczną. Rozpoczęte zadania pozostają bez zmian.`;
+      case "pt-BR":
+        return `Onde os tripulantes executam seus comandos. Em um contêiner, os comandos alcançam a rede e a cópia e as pastas da própria tarefa, não os outros arquivos do computador. O app de contêineres precisa estar instalado e aberto em cada computador que roda as tarefas do projeto, ou elas não começam. As tarefas já iniciadas ficam como estão.`;
+      case "ru":
+        return `Где члены экипажа выполняют команды. В контейнере командам доступны сеть, собственная копия и папки задачи, но не остальные файлы компьютера. Приложение для контейнеров должно быть установлено и запущено на каждом компьютере, где работают задачи проекта, иначе они не начнутся. Уже начатые задачи остаются как есть.`;
+      case "vi":
+        return `Nơi thủy thủ chạy các lệnh. Trong container, lệnh truy cập được mạng cùng bản sao và thư mục riêng của tác vụ, không truy cập các tệp khác của máy tính. Ứng dụng container phải được cài và đang chạy trên mỗi máy tính chạy tác vụ của dự án, nếu không tác vụ sẽ không bắt đầu. Tác vụ đã bắt đầu giữ nguyên.`;
+      case "zh-Hans":
+        return `船员运行命令的地方。在容器中，命令只能访问网络以及任务自己的副本和文件夹，不能访问电脑上的其他文件。运行该项目任务的每台电脑都必须安装并运行容器应用，否则任务不会开始。已开始的任务保持不变。`;
+      case "zh-Hant":
+        return `船員執行指令的地方。在容器中，指令只能存取網路以及任務自己的副本和資料夾，不能存取電腦上的其他檔案。執行該專案任務的每台電腦都必須安裝並執行容器 App，否則任務不會開始。已開始的任務維持不變。`;
+      case "en-XA":
+        return `[Ŵĥéŕé îţš çŕéŵɱáţéš ŕûñ ţĥéîŕ çöɱɱáñðš. Îñ á çöñţáîñéŕ, çöɱɱáñðš ŕéáçĥ ţĥé ñéţŵöŕķ áñð ţĥé ţášķ’š öŵñ çöþý áñð ƒöļðéŕš, ñöţ ţĥé çöɱþûţéŕ’š öţĥéŕ ƒîļéš. Ţĥé çöñţáîñéŕ áþþ ɱûšţ ƀé îñšţáļļéð áñð ŕûññîñĝ öñ éáçĥ çöɱþûţéŕ ţĥáţ ŕûñš îţš ţášķš, öŕ ţĥéý ðö ñöţ šţáŕţ. Ţášķš áļŕéáðý šţáŕţéð ķééþ ŵĥáţ ţĥéý ĥáṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where its crewmates run their commands. In a container, commands reach the network and the task’s own copy and folders, not the computer’s other files. The container app must be installed and running on each computer that runs its tasks, or they do not start. Tasks already started keep what they have.‬`;
+    }
+    return `Where its crewmates run their commands. In a container, commands reach the network and the task’s own copy and folders, not the computer’s other files. The container app must be installed and running on each computer that runs its tasks, or they do not start. Tasks already started keep what they have.`;
+  }
+  function settingsProjectsRunsInMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير مثبّت`;
+      case "cs":
+        return `není nainstalováno`;
+      case "de":
+        return `nicht installiert`;
+      case "es":
+        return `no está instalado`;
+      case "fr":
+        return `non installé`;
+      case "ja":
+        return `インストールされていません`;
+      case "ko":
+        return `설치되지 않음`;
+      case "pl":
+        return `niezainstalowane`;
+      case "pt-BR":
+        return `não instalado`;
+      case "ru":
+        return `не установлено`;
+      case "vi":
+        return `chưa cài`;
+      case "zh-Hans":
+        return `未安装`;
+      case "zh-Hant":
+        return `未安裝`;
+      case "en-XA":
+        return `[ñöţ îñšţáļļéð ~~~~~]`;
+      case "ar-XB":
+        return `‮not installed‬`;
+    }
+    return `not installed`;
+  }
+  function settingsProjectsRunsInStopped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يعمل`;
+      case "cs":
+        return `neběží`;
+      case "de":
+        return `läuft nicht`;
+      case "es":
+        return `no está en marcha`;
+      case "fr":
+        return `non lancé`;
+      case "ja":
+        return `動いていません`;
+      case "ko":
+        return `실행 중이 아님`;
+      case "pl":
+        return `nie działa`;
+      case "pt-BR":
+        return `não está aberto`;
+      case "ru":
+        return `не запущено`;
+      case "vi":
+        return `chưa chạy`;
+      case "zh-Hans":
+        return `未运行`;
+      case "zh-Hant":
+        return `未執行`;
+      case "en-XA":
+        return `[ñöţ ŕûññîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮not running‬`;
+    }
+    return `not running`;
+  }
+  function settingsProjectsRunsInUnsupported() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير متاح على Windows بعد`;
+      case "cs":
+        return `na Windows zatím ne`;
+      case "de":
+        return `noch nicht unter Windows`;
+      case "es":
+        return `todavía no en Windows`;
+      case "fr":
+        return `pas encore sous Windows`;
+      case "ja":
+        return `Windows ではまだ使えません`;
+      case "ko":
+        return `Windows에서는 아직 안 됨`;
+      case "pl":
+        return `jeszcze nie w systemie Windows`;
+      case "pt-BR":
+        return `ainda não no Windows`;
+      case "ru":
+        return `пока не на Windows`;
+      case "vi":
+        return `chưa dùng được trên Windows`;
+      case "zh-Hans":
+        return `尚不支持 Windows`;
+      case "zh-Hant":
+        return `尚不支援 Windows`;
+      case "en-XA":
+        return `[ñöţ öñ Ŵîñðöŵš ýéţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮not on Windows yet‬`;
+    }
+    return `not on Windows yet`;
+  }
+  function settingsProjectsRunsInWorkingCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة عمل`;
+      case "cs":
+        return `Pracovní kopie`;
+      case "de":
+        return `Arbeitskopie`;
+      case "es":
+        return `Copia de trabajo`;
+      case "fr":
+        return `Copie de travail`;
+      case "ja":
+        return `作業コピー`;
+      case "ko":
+        return `작업 사본`;
+      case "pl":
+        return `Kopia robocza`;
+      case "pt-BR":
+        return `Cópia de trabalho`;
+      case "ru":
+        return `Рабочая копия`;
+      case "vi":
+        return `Bản sao làm việc`;
+      case "zh-Hans":
+        return `工作副本`;
+      case "zh-Hant":
+        return `工作副本`;
+      case "en-XA":
+        return `[Ŵöŕķîñĝ çöþý ~~~~]`;
+      case "ar-XB":
+        return `‮Working copy‬`;
+    }
+    return `Working copy`;
+  }
   function settingsProjectsSaveDetails() {
     switch (currentLanguage()) {
       case "ar":
@@ -364659,8 +365228,16 @@ var PhoneCardCatalog = (function(exports) {
     crewmateClaudeRanOutMoved,
     crewmateClaudeRunOutMoveFailed,
     crewmateClaudeSwitched,
+    crewmateCloneBranchApart,
     crewmateClosed,
     crewmateCompacted,
+    crewmateContainerMissing,
+    crewmateContainerMissingHere,
+    crewmateContainerNoAntigravity,
+    crewmateContainerStopped,
+    crewmateContainerStoppedHere,
+    crewmateContainerWindows,
+    crewmateContainerWindowsHere,
     crewmateCut,
     crewmateEarlier,
     crewmateEffortAskedCaptain,
@@ -370195,6 +370772,14 @@ var PhoneCardCatalog = (function(exports) {
     settingsProjectsRowPersonal,
     settingsProjectsRowRecommends,
     settingsProjectsRowRuns,
+    settingsProjectsRowRunsIn,
+    settingsProjectsRunsIn,
+    settingsProjectsRunsInContainer,
+    settingsProjectsRunsInDescription,
+    settingsProjectsRunsInMissing,
+    settingsProjectsRunsInStopped,
+    settingsProjectsRunsInUnsupported,
+    settingsProjectsRunsInWorkingCopy,
     settingsProjectsSaveDetails,
     settingsProjectsScope,
     settingsProjectsScopeDescription,
@@ -374115,8 +374700,16 @@ var PhoneCardCatalog = (function(exports) {
     "crewmateClaudeRanOutMoved": ["account", "from"],
     "crewmateClaudeRunOutMoveFailed": ["detail", "from"],
     "crewmateClaudeSwitched": ["account"],
+    "crewmateCloneBranchApart": ["branch"],
     "crewmateClosed": [],
     "crewmateCompacted": [],
+    "crewmateContainerMissing": ["computer", "runtime"],
+    "crewmateContainerMissingHere": ["runtime"],
+    "crewmateContainerNoAntigravity": [],
+    "crewmateContainerStopped": ["computer", "runtime"],
+    "crewmateContainerStoppedHere": ["runtime"],
+    "crewmateContainerWindows": ["computer"],
+    "crewmateContainerWindowsHere": [],
     "crewmateCut": ["count"],
     "crewmateEarlier": ["count"],
     "crewmateEffortAskedCaptain": ["to"],
@@ -379651,6 +380244,14 @@ var PhoneCardCatalog = (function(exports) {
     "settingsProjectsRowPersonal": [],
     "settingsProjectsRowRecommends": [],
     "settingsProjectsRowRuns": ["where"],
+    "settingsProjectsRowRunsIn": ["runtime"],
+    "settingsProjectsRunsIn": [],
+    "settingsProjectsRunsInContainer": [],
+    "settingsProjectsRunsInDescription": [],
+    "settingsProjectsRunsInMissing": [],
+    "settingsProjectsRunsInStopped": [],
+    "settingsProjectsRunsInUnsupported": [],
+    "settingsProjectsRunsInWorkingCopy": [],
     "settingsProjectsSaveDetails": [],
     "settingsProjectsScope": [],
     "settingsProjectsScopeDescription": [],
@@ -383576,8 +384177,16 @@ var PhoneCardCatalog = (function(exports) {
     crewmateClaudeRanOutMoved,
     crewmateClaudeRunOutMoveFailed,
     crewmateClaudeSwitched,
+    crewmateCloneBranchApart,
     crewmateClosed,
     crewmateCompacted,
+    crewmateContainerMissing,
+    crewmateContainerMissingHere,
+    crewmateContainerNoAntigravity,
+    crewmateContainerStopped,
+    crewmateContainerStoppedHere,
+    crewmateContainerWindows,
+    crewmateContainerWindowsHere,
     crewmateCut,
     crewmateEarlier,
     crewmateEffortAskedCaptain,
@@ -389112,6 +389721,14 @@ var PhoneCardCatalog = (function(exports) {
     settingsProjectsRowPersonal,
     settingsProjectsRowRecommends,
     settingsProjectsRowRuns,
+    settingsProjectsRowRunsIn,
+    settingsProjectsRunsIn,
+    settingsProjectsRunsInContainer,
+    settingsProjectsRunsInDescription,
+    settingsProjectsRunsInMissing,
+    settingsProjectsRunsInStopped,
+    settingsProjectsRunsInUnsupported,
+    settingsProjectsRunsInWorkingCopy,
     settingsProjectsSaveDetails,
     settingsProjectsScope,
     settingsProjectsScopeDescription,
