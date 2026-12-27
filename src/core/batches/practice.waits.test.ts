@@ -301,6 +301,7 @@ describe("a change approved while its own checks still run", () => {
       undefined,
       undefined,
       undefined,
+      undefined,
       (_taskId, head) => running.has(head),
     );
 
