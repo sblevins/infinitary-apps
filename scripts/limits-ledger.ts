@@ -929,12 +929,8 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     CLASSIFIER_MAX_OUTPUT_TOKENS: physical("a cut-short answer is still read for its option word"),
   },
   "src/core/orchestrator/sharedAnswers.ts": {
-    FILED_ANSWERS_MAX: physical(
-      "each answer past it is saved whole to a file; the message names its length and that file",
-    ),
-    UNFILED_ANSWERS_MAX: physical(
-      "each answer past it is left out; the message names its length and the read that brings it again",
-    ),
+    FILED_ANSWERS_MAX: physical("each past it is saved whole; the message names its file"),
+    UNFILED_ANSWERS_MAX: physical("each past it is left out; the message names the read for it"),
   },
   "src/core/orchestrator/workflowEvidence.ts": {
     SHORT_READ_MAX_CHARS: physical("jobs past it are left out; the answer counts how many"),
@@ -1754,9 +1750,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
   },
   "src/shared/writeAsk.ts": {
-    APPROVAL_ROW_LIMIT: physical(
-      "the next ask starts another card, so none is dropped; a click carries at most 256 answers",
-    ),
+    APPROVAL_ROW_LIMIT: physical("the next ask starts another card; a click carries 256 answers"),
     WRITE_ASK_CAP: physical(
       "answered asks drop first; a waiting one that drops is refused at once; ask again",
     ),
