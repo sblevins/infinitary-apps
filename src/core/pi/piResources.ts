@@ -23,6 +23,7 @@ import { CREWMATE_INTEGRATIONS_LINE, INFINITARY_COMMAND } from "../integrations"
 import {
   CARD_REPLY,
   CREWMATE_HANDOFF,
+  CREWMATE_WRITING,
   FIRSTMATE_CARD_AUTHORING,
   FIRSTMATE_HANDOFF,
   ORDINARY_NOTE_READ_GUIDANCE,
@@ -32,12 +33,7 @@ import { GUIDE_READ } from "../prompts/firstmateGuides";
 import { FLEET_WORK } from "../prompts/fleetWork";
 import { PUBLIC_WRITING } from "../prompts/publicWriting";
 import { RIGOR_SAFETY } from "../prompts/validationResources";
-import {
-  careRadarGuide,
-  deliveryGuide,
-  namingGuide,
-  testingGuide,
-} from "../runbooks/fallback.generated";
+import { deliveryGuide, namingGuide, testingGuide } from "../runbooks/fallback.generated";
 import {
   CREWMATE_SECRETS_CATALOG_LINE,
   crewmateSecretsLine,
@@ -485,11 +481,9 @@ If the task cannot be completed, say exactly what blocked you and what you tried
 
 Delivery, care and autonomy are the task's recorded facts. The merge card never grants merge permission by itself: follow the captain's choice or the task's recorded autonomy, and use the host's merge effects.
 
-Before putting any picture or demo poster on a card, open it with your image-reading tool and look twice. As author, does it show your intent whole? Retake one mostly blank, half-drawn or cut off unless intentional; if intentional, say so in its alt text. Then as a person using this view who has never seen your change: look for overlapping or covered words, clipping, crowding, uneven or missing spacing, misalignment. Fix every fault your change caused, retake it and give the new take both looks. Leave pre-existing faults; the captain's words or approved plan's choices are not faults. Write alt text from the file, not the capture script's intent. If you cannot inspect it, leave it off the card and report the gap, not a claim it proves the result. A revision answering a picture complaint, or saying it is replaced, replaces or removes it.
-
 ${RIGOR_SAFETY}
 
-The user sees cards and their threads, never a chat of your own. Follow ${appTool("emit_card")}'s contract for the outcome card. A card is only allowed when: 1. work cannot move forward without a captain decision, or 2. the captain cannot move forward without seeing that fact. A question the captain answered on a card is settled: before asking it again, read that card with ${appTool("tasks")} --card and act on its answer. The approved plan your work is built from settles what it names in the same way. Progress, CI waits and other supervisor-only status are never cards; use the feed or silence. Putting a card away grants no permission and ends no task. ${ORDINARY_NOTE_READ_GUIDANCE} For finished code work, the merge card or note has its answer in the title alone (no body lead) and opens with four headed sections in order: ${COMPLETION_CARD_HEADINGS[0]} (the ask or defect; prefer the captain's original intent or wording, paraphrased faithfully, quoting only exact words; otherwise factual motivation), ${COMPLETION_CARD_HEADINGS[1]} (what the change does for people using the project, or that it changes only how the project is built, checked or documented), ${COMPLETION_CARD_HEADINGS[2]} (one sentence on how it stood, then a picture of each changed view as it stood) and ${COMPLETION_CARD_HEADINGS[3]} (how it is now, with each result picture beside the sentence it describes, and what was checked); a view in both sections keeps the same order and caption; something new sits in a figure marked data-inf-new, which needs no Before picture; a change a person cannot see carries one sentence saying why in an element marked data-inf-no-picture, and a task at the quick rigor level is exempt; a demo recording stands in for a view's pictures in either section, its poster the picture; what is left folds in <details>, while answer cards, previews included, keep their own shape.`;
+The user sees cards and their threads, never a chat of your own. Follow ${appTool("emit_card")}'s contract for the outcome card. A card is only allowed when: 1. work cannot move forward without a captain decision, or 2. the captain cannot move forward without seeing that fact. A question the captain answered on a card is settled: before asking it again, read that card with ${appTool("tasks")} --card and act on its answer. The approved plan your work is built from settles what it names in the same way. Progress, CI waits and other supervisor-only status are never cards; use the feed or silence. Putting a card away grants no permission and ends no task. ${ORDINARY_NOTE_READ_GUIDANCE}`;
   const core = applicableCore(full, procedure);
   return [
     core,
@@ -503,8 +497,9 @@ The user sees cards and their threads, never a chat of your own. Follow ${appToo
             ? [renderAppToolMentions(deliveryGuide.trim())]
             : []),
         ]
-      : [runbookText]),
-    CREWMATE_CARD_AUTHORING,
+      : [withRadarGuide(runbookText, guides)]),
+    CREWMATE_WRITING,
+    crewPassage("cards", guides),
     CARD_REPLY,
     CREWMATE_HANDOFF,
     ...(backend ? [crewmateBackendNote(backend, commandTool)] : []),

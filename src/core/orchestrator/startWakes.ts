@@ -522,8 +522,8 @@ export const START_WORDS: KindWords<StartFacts> = {
     facts.to === "crewmate"
       ? `Your program ${facts.key} "${facts.task.title}" filed ${facts.calls} parts and reached its bound of ${facts.bound} task() calls: its next call is held and nothing more is filed. Ask the captain on a card whether it may go on, saying what has run and the new bound you propose; on their words raise it with ${appTool("start_program")} program and bound, or stop it with ${appTool("start_program")} program and stop.`
       : `[fm-op] the program on task ${facts.key} "${facts.task.title}" filed ${facts.calls} parts and reached its bound of ${facts.bound} task() calls: its next call is held and nothing more is filed. Ask the captain on a card whether it may go on, saying what has run and the new bound you propose; on the captain's words raise it with ${seatTool("update_task")} program_bound, or drop the program. ${inSeatCommands(softHoldWords("program-bound", "firstmate"))}`,
-  "program-ended": (facts) =>
-    facts.error
+  "program-ended": (facts) => {
+    const ended = facts.error
       ? `[fm-op] the program on task ${facts.key} "${facts.task.title}" stopped after ${facts.parts} parts: ${facts.error}. Nothing more of it runs; tell the captain what stopped it.`
       : `[fm-op] the program on task ${facts.key} "${facts.task.title}" finished after ${facts.parts} parts.${facts.result !== undefined ? ` ${RESULT_WORDS} ${resultText(facts.result)}` : ""}${facts.branch ? ` Its branch is ${facts.branch}'s last commit: work that ships it names ${facts.branch} in branch_from.` : " Its script returned no branch, so there is nothing to ship."}`;
     const lost = lostQuestionsText(facts.questions ?? []);

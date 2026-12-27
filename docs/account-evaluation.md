@@ -1562,7 +1562,7 @@ The stand-in keeps files as a crewmate's shell does,
 so a seat can write a card body once and name it (`scripts/evals/shellFiles.ts`):
 `cat > FILE <<'EOF'` writes one under `/evaluation`,
 the folder that holds the evidence,
-card body and temporary folders a builder's instructions name,
+card body and temporary folders a builder's messages name,
 `>>` adds to it,
 and `cat FILE` prints it back;
 a path anywhere else fails as it would on a disk that has no such folder.

@@ -6,7 +6,7 @@ import { appPathsFor } from "../paths";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import { PlacedOpens } from "../placed/placedOpens";
 import { LOCAL_MACHINE_ID, type SessionBinding } from "../session/session";
-import { withAppCommands } from "./crewAppCommands";
+import { opensGuides, withAppCommands } from "./crewAppCommands";
 import { type CrewmateSpec, crewmateSessionSpec } from "./crewSession";
 
 // Formal verification (bounded check). Intent: the captain's ask that commands reach every seat,
@@ -44,6 +44,7 @@ const PLACES: Place[] = [
 ];
 const COMMANDS = contractChange("app-tool-commands");
 const COMMAND_TOOL = contractChange("app-command-tool");
+const GUIDES = contractChange("crew-guides");
 const REMOTE = "mac-studio";
 
 /** Whether `place`'s computer lists `change`; it lists every change but the two a case varies. */
@@ -53,14 +54,14 @@ function lists(place: Place, change: ContractChangeName): boolean {
   return change === COMMAND_TOOL ? place.tool : true;
 }
 
-function reachAt(place: Place) {
+function reachAt(place: Place, guides = true) {
   return {
     ...(place.local && place.grant ? { taskCommands: { grantAppTools: () => undefined } } : {}),
     machines: {
       keepsBrowsers: (id: string) => id === REMOTE && !place.local && place.browsers,
       keepsTaskCommands: (id: string) => id === REMOTE && !place.local && place.commands,
       listsChange: (id: string, change: ContractChangeName) =>
-        id === REMOTE && lists(place, change),
+        id === REMOTE && (change === GUIDES ? guides : lists(place, change)),
     },
   } as unknown as Parameters<typeof withAppCommands>[0];
 }
@@ -146,4 +147,31 @@ describe("where a crewmate runs the app's commands", () => {
     // where neither way is (6 of those 8).
     expect(refused).toBe(3 * (8 + 6));
   });
+});
+
+// Formal verification (bounded check), from INF-16001's approved plan, part 4 ("Move them"), with
+// every setup keeping every rule: a guide is named only where the crewmate can open it. An unsafe
+// data reader never opens guides; any other crewmate does here, and on a computer that runs work
+// only where that computer lists crew-guides. Every other is opened with none, which puts each
+// guide's text in its prompt.
+// Bound: 2 reader states x 34 places (2 local grant states and 32 combinations of the remote facts).
+it("names guides only to a crewmate that can open them, across every bounded case", () => {
+  let cases = 0;
+  for (const fenced of [false, true])
+    for (const place of PLACES)
+      for (const guides of place.local ? [true] : EITHER) {
+        cases++;
+        const crewmate = {
+          taskId: "t1",
+          cwd: "/work/t1",
+          machineId: place.local ? LOCAL_MACHINE_ID : REMOTE,
+          ...(fenced ? { fenced: true } : {}),
+        } as CrewmateSpec;
+        const reach = reachAt(place, guides);
+        const at = `fenced=${fenced} guides=${guides} ${JSON.stringify(place)}`;
+        const expected = !fenced && guides;
+        expect(opensGuides(reach, crewmate), at).toBe(expected);
+        expect(withAppCommands(reach, crewmate).guides, at).toBe(expected ? true : undefined);
+      }
+  expect(cases).toBe(68);
 });

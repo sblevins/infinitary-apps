@@ -371,7 +371,6 @@ part 4):
 - **No setup loses a rule.**
   A crewmate that cannot open a guide reads its text whole where that sentence would stand (`crewPassage`):
   an unsafe data reader,
-  a session no channel reaches,
   and one on a computer that does not list the `crew-guides` contract change.
   `opensGuides` (`src/core/orchestrator/crewAppCommands.ts`) decides it once at the open, for the prompt and the command alike, and `src/core/prompts/crewGuides.test.ts` checks every setup.
 - **What never moves.**

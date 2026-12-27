@@ -7,6 +7,7 @@ import {
 } from "./appToolCommands";
 import {
   APP_TOOL_COMMANDS,
+  type AppToolRule,
   type AppToolVerbDef,
   appCommandDescription,
   isBridgedAppTool,
@@ -68,7 +69,7 @@ export const CLAUDE_TASK_COMMAND_DESCRIPTION_LINE =
  * its entry shows, with their placeholders, those passed only when they apply
  * in brackets. A verb whose entry is `describedWhole` has its tool's
  * description whole on the line under its template; every other verb's rest is
- * in its help alone.
+ * in its help alone. A verb the prompt names elsewhere (`namedInPrompt`) has no line here.
  */
 export function appCommandLines(
   held: readonly HeldAppTool[],
@@ -80,7 +81,7 @@ export function appCommandLines(
     const entries: readonly AppToolVerbDef[] = def.verbs;
     const verbs = entries.flatMap((entry) => {
       const tool = byName.get(entry.tool);
-      return tool ? [{ entry, tool }] : [];
+      return tool && !entry.namedInPrompt ? [{ entry, tool }] : [];
     });
     if (verbs.length === 0) return [];
     const description = appCommandDescription(
@@ -101,18 +102,17 @@ export function appCommandLines(
 }
 
 /**
- * The sentence of a held tool's own text that opens with `rule.opens`, in its description or in
- * the named field's: the rule's one home stays the tool.
+ * A rule's words in a held tool's own text: the sentence that opens with `rule.opens`, in its
+ * description or in the named field's, with all that follows it when the rule is `whole`. The
+ * rule's one home stays the tool.
  */
-export function ruleSentence(
-  tool: HeldAppTool,
-  rule: NonNullable<AppToolVerbDef["rulesUnder"]>[number],
-): string | undefined {
+export function ruleSentence(tool: HeldAppTool, rule: AppToolRule): string | undefined {
   const parameters = tool.parameters as { properties?: Record<string, { description?: unknown }> };
   const text = rule.field ? parameters.properties?.[rule.field]?.description : tool.description;
   if (typeof text !== "string") return undefined;
   const at = text.indexOf(rule.opens);
-  return at < 0 ? undefined : firstSentence(text.slice(at));
+  if (at < 0) return undefined;
+  return rule.whole ? text.slice(at) : firstSentence(text.slice(at));
 }
 
 /**

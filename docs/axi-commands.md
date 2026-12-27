@@ -346,17 +346,28 @@ The operation boundary, backend requirements and current limitations are owned b
 
 ## The bridged crewmate app-tool commands
 
-Seven commands (`src/core/axi/appToolRegistry.ts`, `src/core/axi/appToolCommands.ts`) carry the 26 crewmate app tools: six bridge 23 of them onto the task channel (`AxiChannel.grantAppTools`, granted after `openReads.serve` and `serveAnswerFiles` on the home in `CrewSessions` and on computers that run work in `SessionHost`), and `infinitary-app-axi` holds the three an unsafe data reader alone is served (`web_read`, `integrations`, `use_integration`), under the first mate's command and verb names for the same tools; it has no launcher, since a reader has no shell, and only a command tool runs it ("With no task channel" below); panel tools stay home-only.
+Seven commands (`src/core/axi/appToolRegistry.ts`,
+`src/core/axi/appToolCommands.ts`) carry the 28 crewmate app tools:
+six bridge 25 of them onto the task channel (`AxiChannel.grantAppTools`,
+granted after `openReads.serve` and `serveAnswerFiles` on the home in `CrewSessions` and on computers that run work in `SessionHost`),
+and `infinitary-app-axi` holds the three an unsafe data reader alone is served (`web_read`,
+`integrations`,
+`use_integration`),
+under the first mate's command and verb names for the same tools;
+it has no launcher,
+since a reader has no shell,
+and only a command tool runs it ("With no task channel" below);
+panel tools stay home-only.
 Every crewmate reaches these only as commands ("Served as commands" below);
 each one's schema,
 description and code stay one tool's,
 which its command is generated from,
-and `sql` is a command alone (`docs/ui-plugins.md`,
-"Agents' queries").
+`sql` (`docs/ui-plugins.md`,
+"Agents' queries") and `guide` among them.
 
 | Command | Verbs (and the app tool each calls) |
 | --- | --- |
-| `infinitary-task-axi` | `report` (`report`), `progress` (`note_progress`), `followup` (`file_followup`), `program` (`start_program`), `tasks` (`tasks`), `conversation` (`conversation`), `sql` (`sql`) |
+| `infinitary-task-axi` | `report` (`report`), `progress` (`note_progress`), `followup` (`file_followup`), `program` (`start_program`), `tasks` (`tasks`), `conversation` (`conversation`), `sql` (`sql`), `guide` (`guide`) |
 | `infinitary-card-axi` | `emit` (`emit_card`), `close` (`close_card`), `reply` (`reply`), `revise-action` (`revise_required_action`) |
 | `infinitary-change-axi` | `prepare` (`prepare_change`), `open` (`open_change`), `check` (`check_change`), `merge-card` (`show_merge_card`) |
 | `infinitary-forge-axi` | `read` (`github_read`), `write` (`github_write`), `workflow` (`read_workflow`), `artifact` (`download_artifact`) |
@@ -376,7 +387,7 @@ Each row gives back its schema whole: a scalar's type names its limits (`integer
 A first sentence is cut from the description's own words at the first `.`, `!` or `?` followed by a space and anything but an opening bracket, as the served-sentence check splits them, and never reworded (`firstSentence`); the stop of `e.g.` or `i.e.` ends no sentence, so a description that opens with an example, such as forge read's `--path`, keeps it.
 When a cut shortened any description, the answer ends with one `help` line naming `--full`.
 `<command> <verb> --help --full` gives the same rows with every description word for word, and its `forms` also says how `--input` reads, how to read a shape and a nested field's path (`APP_TOOL_FLAG_FORMS`).
-The 26 verbs' concise help totals at most 0.6 times the text the same tools' schemas and descriptions carry (`appToolHelp.test.ts`).
+The 28 verbs' concise help totals at most 0.6 times the text the same tools' schemas and descriptions carry (`appToolHelp.test.ts`).
 `show_merge_card`'s `story` carries `prepare_change`'s story schema, since a command's schema reaches the crewmate only as its help.
 Whole help carries the tool's description and every top-level and nested field description word for word; calls validate through the shared `validateToolArgs` check and run through the bound tool's own `run`, so refusals stay with their owner and exit 1 (`REFUSED`), and malformed calls, whether the parser or the schema check refuses them, exit 2 (`VALIDATION_ERROR`) naming the field and listing every flag of the verb with its type, required ones first (`verbFlagLines`), so the retry needs no help read; a refusal quotes at most the first 80 characters of an argument and says how long it was (`quoteArgument`); and verbs past Pi's 3-second cap (or past the command process's one-minute bound on shells without a cap) park and answer `running:`.
 Each bare command shows the task's state for it (such as open cards or delivery state) beside the command's bound verbs and help; on a computer that runs work it asks the home for that state (`inf:work:task-command-facts`) when the home lists the `task-command-facts` contract change, and with an older home or the home out of reach it shows the verbs and help alone.
@@ -418,7 +429,7 @@ and `note_progress` strip `requestId`,
 `nextPath: null`,
 and plentiful `rateLimit` while preserving gateway `note` and `retryAfterSeconds` and emitting compact TOON.
 Tool repetition (`SessionCompletionStore`) and the transcript view (`crewTranscript`) recognize a bridged command and verb as the underlying tool it calls.
-Every served crewmate mention of the 27 bridged tools (prompts,
+Every served crewmate mention of the 28 bridged tools (prompts,
 tool descriptions and parameters,
 refusals,
 wakes,
@@ -467,7 +478,7 @@ The tools behind the commands never reach its model as tools of their own.
 | --- | --- |
 | `infinitary-card-axi` | `emit` (`emit_card`), `close` (`close_card`), `flag-duplicate` (`flag_duplicate`) |
 | `infinitary-crew-axi` | `spawn` (`spawn_crewmate`), `steer` (`steer_crewmate`), `interrupt` (`interrupt_crewmate`), `status` (`crew_status`), `log` (`supervision_log`), `flag-missed` (`flag_missed_escalation`) |
-| `infinitary-task-axi` | `tasks` (`tasks`), `create` (`create_task`), `update` (`update_task`), `link` (`link_tasks`), `move` (`move_task`), `settle` (`settle_task`), `open-work` (`open_work`), `sql` (`sql`) |
+| `infinitary-task-axi` | `tasks` (`tasks`), `create` (`create_task`), `update` (`update_task`), `link` (`link_tasks`), `move` (`move_task`), `settle` (`settle_task`), `open-work` (`open_work`), `let-wait` (`let_wait`), `sql` (`sql`) |
 | `infinitary-knowledge-axi` | `search` (`knowledge`), `record` (`record_knowledge`) |
 | `infinitary-app-axi` | `state` (`app_state`), `change` (`app_change`), `personalize` (`personalize`), `install-plugin` (`install_plugin`), `locate` (`locate_project`), `schedule` (`schedule_prompt`), `cancel-schedule` (`cancel_schedule`), `integrations` (`integrations`), `use-integration` (`use_integration`), `ask-secret` (`ask_secret`), `give-secret` (`give_secret`), `say-on-call` (`say_on_call`), `correction` (`correction_case`) |
 | `infinitary-project-axi` | `read` (`read_project_file`), `search` (`search_project`) |
@@ -787,7 +798,7 @@ in its run's own job,
 as the crew's to the caller check,
 with the door's own inputs and with no app above it.
 `appToolCommands.integration.test.ts` holds the bridged app-tool command table:
-fixed-seed property round-trips over all 27 schemas written as flags (each boolean in every form),
+fixed-seed property round-trips over all 28 schemas written as flags (each boolean in every form),
 as one inline `--input` object and split between the two,
 and with each small object written as a flag per field,
 through bash and PowerShell quoting for each command a launcher runs,
@@ -805,7 +816,7 @@ the prompt's `;` line,
 and a small object's fields given a flag each,
 refused beside its JSON or with a value of the wrong kind and named in the refusal's flag list and help,
 and a `--<flag>-json` value written `@<file>` read from that file;
-`appToolHelp.test.ts` reads every flag's help back for all 27 tools as a crewmate is served them,
+`appToolHelp.test.ts` reads every flag's help back for all 28 tools as a crewmate is served them,
 at every depth,
 concise and `--full`,
 and holds that it gives each field,
@@ -819,7 +830,7 @@ that concise help cuts each description at its first sentence,
 never at the stop of `e.g.` or `i.e.`,
 and names `--full` only when it cut one,
 that each verb's examples are calls its tool's schema check accepts,
-and that the 27 verbs' concise help stays within 0.6 times their tools' own text;
+and that the 28 verbs' concise help stays within 0.6 times their tools' own text;
 `appToolAnswers.test.ts` holds AXI output shaping for `tasks`,
 `read_workflow`,
 `check_change`,

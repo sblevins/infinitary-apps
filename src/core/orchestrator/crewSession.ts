@@ -549,12 +549,16 @@ export function crewmateSessionSpec(
   // `generate_image` and `generate_video` likewise, only where their lines are
   // served (docs/image-generation.md, docs/video-generation.md).
   const { onWebSearch: _routed, ...unrouted } = spec;
-  const { onGenerateImage: _pictures, ...searched } =
-    spec.search?.tool === ROUTED_SEARCH.tool ? spec : unrouted;
-  const bound = bindTools(
-    CREWMATE_TOOLS,
-    spec.images ? { ...searched, onGenerateImage: spec.onGenerateImage } : searched,
-  );
+  const {
+    onGenerateImage: _pictures,
+    onGenerateVideo: _videos,
+    ...searched
+  } = spec.search?.tool === ROUTED_SEARCH.tool ? spec : unrouted;
+  const bound = bindTools(CREWMATE_TOOLS, {
+    ...searched,
+    ...(spec.images ? { onGenerateImage: spec.onGenerateImage } : {}),
+    ...(spec.videos ? { onGenerateVideo: spec.onGenerateVideo } : {}),
+  });
   const served = spec.openReads ? spec.openReads.serve(bound) : bound;
   // An answer too long to read whole goes to a file beside the crewmate's
   // shell; a computer that runs work saves its own (`SessionHost`).

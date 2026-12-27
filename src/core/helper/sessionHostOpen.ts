@@ -263,7 +263,10 @@ export class SessionHostOpen {
             (
               this.options.tools ??
               CREWMATE_TOOLS.filter(
-                (tool) => FORWARDED_TOOLS.has(tool.name) || hosted.runsHere(tool.name),
+                (tool) =>
+                  FORWARDED_TOOLS.has(tool.name) ||
+                  hosted.runsHere(tool.name) ||
+                  tool.name === CREW_GUIDE_TOOL_NAME,
               )
             ).filter((tool) => spec.tools.includes(tool.name)),
             {

@@ -580,16 +580,13 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     for (const backend of [undefined, "pi", "claude"] as const) {
       const prompt = buildCrewmateSystemPrompt(backend);
       expect(prompt, `${backend}`).toContain(
-        "When you meet a gap only someone else can close, file a missing tool or a defect in the way with file_followup, blocks_me when you cannot deliver without it; report a sign-in or access only the captain can give as a blocker.",
+        "When you meet a gap only someone else can close, file a missing tool or a defect in the way with infinitary-task-axi followup, blocks_me when you cannot deliver without it; report a sign-in or access only the captain can give as a blocker.",
       );
-      expect(prompt).toContain("a workflow log or artifact reader");
-      expect(prompt).toContain("confirm each with the cheapest call that changes nothing");
-      expect(prompt).toContain("git push --dry-run");
-      expect(prompt).toContain("plan only evidence you can gather");
-      // A gap someone else closes surfaces before the build, through the
-      // existing filing and blocker paths, in a report that ends the turn.
-      expect(prompt).toContain(
-        "file a missing tool or a defect in the way with infinitary-task-axi followup, blocks_me when you cannot deliver without it, or report a sign-in or access only the captain can give as a blocker",
+      expect(prompt, `${backend}`).not.toContain("confirm you can deliver and prove your work");
+      expect(prompt, `${backend}`).not.toContain("git push --dry-run");
+      // A change that belongs in another repository still surfaces before the build.
+      expect(prompt, `${backend}`).toContain(
+        "If your change lives wholly in another repository of your project, not your working copy's, report that before your first edit",
       );
     }
   });

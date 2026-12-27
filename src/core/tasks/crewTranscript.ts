@@ -832,36 +832,11 @@ export function transcriptLines(
         return;
       }
       if (message.role === "assistant") {
-        const content = Array.isArray(message.content) ? (message.content as JsonRecord[]) : [];
-        let words = "";
-        const flush = (part: number) => {
-          const said = words.trim();
-          words = "";
-          if (said) {
-            lines.push({
-              kind: "said",
-              id: `${id}#${part}`,
-              at,
-              text: bounded(redactObserveText(said)),
-            });
-          }
-        };
-        content.forEach((part, partIndex) => {
-          if (part.type === "text" && typeof part.text === "string") {
-            words += `${words ? "\n\n" : ""}${part.text}`;
-            return;
-          }
-          if (part.type !== "toolCall" || typeof part.name !== "string") return;
-          flush(partIndex);
-          const callId = typeof part.id === "string" && part.id ? part.id : `${id}#${partIndex}`;
-          const args = (
-            part.arguments && typeof part.arguments === "object" ? part.arguments : {}
-          ) as JsonRecord;
-          const { blocks, others } = blocksOf(part.name, args, `${id}#${partIndex}`, at);
-          lines.push(...blocks);
-          if (blocks.length > 0 && !others) return;
-          const line = callLine(part.name, args, shortCallId(callId), at, worktree);
-          calls.set(callId, line);
+        for (const line of kept.assistant(message, id, at, worktree, () =>
+          assistantLines(message, id, at, worktree),
+        )) {
+          // A call's line is named by its call's id, cut short.
+          if (line.kind === "tool") calls.set(line.id, lines.length);
           lines.push(line);
         }
         return;
@@ -933,11 +908,9 @@ function assistantLines(message: JsonRecord, id: string, at: number, worktree: s
     const args = (
       part.arguments && typeof part.arguments === "object" ? part.arguments : {}
     ) as JsonRecord;
-    const block = blockLine(part.name, args, `${id}#${partIndex}`, at);
-    if (block) {
-      lines.push(block);
-      return;
-    }
+    const { blocks, others } = blocksOf(part.name, args, `${id}#${partIndex}`, at);
+    lines.push(...blocks);
+    if (blocks.length > 0 && !others) return;
     lines.push(callLine(part.name, args, shortCallId(callId), at, worktree));
   });
   flush(content.length);

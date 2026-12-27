@@ -564,11 +564,11 @@ export const DOWNLOAD_ARTIFACT_TOOL = crewmateTool({
   ].join(" "),
   parameters: Type.Object({
     runId: Type.Integer({ minimum: 1 }),
-    // The call template shows this as --artifact-id's placeholder only within 64 characters in
-    // commands words; shown <artifactId> beside [--list], sessions sent 0 to list a run's artifacts.
+    // The call template shows this as --artifact-id's placeholder only within 64 characters;
+    // shown <artifactId> beside [--list], sessions sent 0 to list a run's artifacts.
     artifactId: Type.Integer({
       minimum: 1,
-      description: `From ${appTool("github_read")} of run artifacts; list needs it`,
+      description: "From read of run artifacts; list needs it",
     }),
     file: Type.Optional(Type.String({ minLength: 1, maxLength: 4096 })),
     list: Type.Optional(Type.Boolean()),

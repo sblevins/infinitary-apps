@@ -81,7 +81,7 @@ describe("appCommandLines", () => {
       [
         "- `infinitary-forge-axi`: Inspect CI workflow runs and logs and download CI artifacts.",
         "  - `infinitary-forge-axi workflow --run-id <runId> [--job-id <Job whose log to read; omit for a short run read.>] [--save] [--limit <Log lines per page: 1 to 500, default 200>]`",
-        "  - `infinitary-forge-axi artifact --run-id <runId> --artifact-id <From infinitary-forge-axi read of run artifacts; list needs it> [--list]`",
+        "  - `infinitary-forge-axi artifact --run-id <runId> --artifact-id <From read of run artifacts; list needs it> [--list]`",
       ].join("\n"),
     ]);
   });
@@ -182,7 +182,7 @@ describe("appCommandLines", () => {
     ).split("\n");
     expect(template).toMatch(/ \[--priority <high\|normal>\]`$/);
     expect(search).toBe(
-      "    Search tasks first (text, project); if matched, report its key instead.",
+      "    Search infinitary-task-axi tasks first (text, project); if matched, report its key instead.",
     );
     expect(rule).toMatch(/^ {4}A follow-up is normal unless/);
     expect(rule).toContain("have no reasonable way around it");

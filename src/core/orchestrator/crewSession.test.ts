@@ -76,7 +76,9 @@ it.each(["pi", "claude"] as const)(
       },
       backend === "pi" ? fakeBinding("test-account") : { backend, accountId: "test-account" },
     );
-    expect(session.instructions.base).toContain(`Your card body folder is ${dir}`);
+    // The folder's own path rides its turns (INF-16001's approved plan, "Move them").
+    expect(session.instructions.base).toContain("Card body folder. Write every card body there");
+    expect(session.instructions.base).not.toContain(dir);
     const emit = heldTools(session).find((t) => t.name === "emit_card");
     expect(emit).toBeDefined();
     await emit?.run({ title: "Answer", body_file: "answer.html" });
@@ -727,44 +729,37 @@ it.each([
 // INF-17646's plan, part followup-priority: "an unsafe data reader cannot file high". The code
 // review found its prompt still showed the flag and the test for high, so a reader that followed
 // them was refused with nothing filed.
-it.each([{ commands: true }, { commands: false }])(
-  "shows a crewmate followup's priority and an unsafe data reader none, commands $commands",
-  ({ commands }) => {
-    const root = scratchDir("crew-followup-");
-    const shown = (fenced: boolean) => {
-      const session = crewmateSessionSpec(
-        appPathsFor(root),
-        {
-          machineId: LOCAL_MACHINE_ID,
-          taskId: "task-1",
-          cwd: root,
-          model: { provider: "openai-codex", id: "gpt-5.5" },
-          onFollowup: () => "Filed.",
-          ...(commands ? { appCommands: true, appCommandTool: true } : {}),
-          ...(fenced ? { fenced: true as const } : {}),
-        },
-        fakeBinding("test-account"),
-      );
-      if (commands) return session.instructions.base;
-      const tool = session.tools.find((each) => each.name === "file_followup");
-      return JSON.stringify([tool?.description, tool?.parameters]);
-    };
-    const words = commands ? "infinitary-task-axi followup --title" : "Record a defect";
-    const test = "A follow-up is normal unless";
-    // The app refuses a reader a search of the tasks too, so it is told of none.
-    const search = "if matched, report its key instead";
+it("shows a crewmate followup's priority and an unsafe data reader none", () => {
+  const root = scratchDir("crew-followup-");
+  const shown = (fenced: boolean) => {
+    const session = crewmateSessionSpec(
+      appPathsFor(root),
+      {
+        machineId: LOCAL_MACHINE_ID,
+        taskId: "task-1",
+        cwd: root,
+        model: { provider: "openai-codex", id: "gpt-5.5" },
+        onFollowup: () => "Filed.",
+        appCommandTool: true,
+        ...(fenced ? { fenced: true as const } : {}),
+      },
+      fakeBinding("test-account"),
+    );
+    const tool = heldTools(session).find((each) => each.name === "file_followup");
+    return `${session.instructions.base}\n${JSON.stringify([tool?.description, tool?.parameters])}`;
+  };
+  const test = "A follow-up is normal unless";
+  // The app refuses a reader a search of the tasks too, so it is told of none.
+  const search = "if matched, report its key instead";
+  for (const words of ["infinitary-task-axi followup --title", "Record a defect", test, search])
     expect(shown(false)).toContain(words);
-    expect(shown(false)).toContain(test);
-    expect(shown(false)).toContain(search);
-    expect(shown(true)).toContain(words);
-    expect(shown(true)).not.toContain(test);
-    expect(shown(true)).not.toContain(search);
-    expect(shown(true)).not.toContain("priority <high");
-    expect(shown(true)).not.toContain('"priority"');
-    // It files no markers either (docs/agents-reach.md): one that gives them is refused.
-    expect(shown(true)).not.toContain('"markers"');
-  },
-);
+  const reader = shown(true);
+  for (const words of ["infinitary-task-axi followup --title", "Record a defect"])
+    expect(reader).toContain(words);
+  // It files no markers either (docs/agents-reach.md): one that gives them is refused.
+  for (const words of [test, search, "priority <high", '"priority"', '"markers"'])
+    expect(reader).not.toContain(words);
+});
 
 // The approved video plan: `generate_video` and its one line are served
 // together, and only to a session the serving rule marked (`videos`).

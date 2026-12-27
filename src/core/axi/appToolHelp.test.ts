@@ -595,11 +595,11 @@ describe("task command help gives back what each typed tool's schema gives", () 
 
   /**
    * Intent: INF-13056's approved plan, part concise-help: concise help is a
-   * fraction of the same 27 tools' whole text. The
+   * fraction of the same 28 tools' whole text. The
    * plan's 0.4 rested on an estimate of the first sentences' length; the
    * first sentences these descriptions have make 0.6 the bound that holds.
    */
-  it("keeps the 27 verbs' concise help within 0.6 times the bridged tools' text", async () => {
+  it("keeps the 28 verbs' concise help within 0.6 times the bridged tools' text", async () => {
     const toolText = CREWMATE_TOOLS.filter((tool) => isBridgedAppTool(tool.name)).reduce(
       (sum, tool) =>
         sum +

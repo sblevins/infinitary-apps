@@ -113,7 +113,7 @@ describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backen
     expect(served(spec.tools).filter(isBridgedAppTool)).toEqual([]);
     expect(served(spec.tools)).not.toContain("app_command");
     expect(bridged).toEqual(
-      expect.arrayContaining(["report", "emit_card", "tasks", "note_progress"]),
+      expect.arrayContaining(["report", "emit_card", "tasks", "note_progress", "guide"]),
     );
     expect(bridged.filter((name) => !isBridgedAppTool(name))).toEqual([]);
     expect([...(granted[0]?.tools ?? [])].sort()).toEqual([...bridged].sort());

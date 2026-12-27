@@ -1,3 +1,4 @@
+import { contractChange } from "../connection/contractChanges";
 import { SERVES_APP_COMMANDS } from "../placed/placedSpecs";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { CrewmateSpec } from "./crewSession";
@@ -5,30 +6,11 @@ import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 
 type Reach = Pick<CrewSupervisorOptions, "taskCommands" | "machines">;
 
+/** A computer that runs work answers the crewmate's guides from its own build (`crew-guides.md`). */
+const CREW_GUIDES = contractChange("crew-guides");
+
 /** Where a crewmate runs the app's commands: its shell, or its command tool. */
 export type AppCommandsCarrier = "shell" | "tool";
-
-/** What the computer a crewmate runs on can serve it: here always, there as its contract lists. */
-function servedOn(
-  reach: Reach,
-  machineId: string,
-): { shell: boolean; commands: boolean; tool: boolean; guides: boolean } {
-  if (machineId === LOCAL_MACHINE_ID)
-    return {
-      shell: reach.taskCommands?.grantAppTools !== undefined,
-      commands: true,
-      tool: true,
-      guides: true,
-    };
-  const machines = reach.machines;
-  const lists = (change: ContractChangeName) => machines?.listsChange?.(machineId, change) === true;
-  return {
-    shell: machines?.keepsTaskCommands?.(machineId) === true,
-    commands: lists(APP_TOOL_COMMANDS_OPEN),
-    tool: lists(APP_COMMAND_TOOL_OPEN),
-    guides: lists(CREW_GUIDES),
-  };
-}
 
 /**
  * Where a crewmate runs the app's commands (docs/axi-commands.md, "Served as
@@ -53,9 +35,30 @@ export function appCommandsCarrier(
     : "tool";
 }
 
-/** The crewmate as its session opens, naming its command tool where no shell carries its commands. */
+/**
+ * Whether a crewmate can open its guides (`crewGuides.ts`): through the commands it is served,
+ * here or on a computer that lists the change. Any other - an unsafe data reader, an older
+ * computer - reads each guide's text whole in its prompt instead.
+ */
+export function opensGuides(
+  reach: Reach,
+  crewmate: Pick<CrewmateSpec, "machineId" | "fenced">,
+): boolean {
+  if (crewmate.fenced) return false;
+  return (
+    crewmate.machineId === LOCAL_MACHINE_ID ||
+    reach.machines?.listsChange?.(crewmate.machineId, CREW_GUIDES) === true
+  );
+}
+
+/**
+ * The crewmate as its session opens, naming its command tool where no shell carries its commands
+ * and whether its prompt names its guides in place of their texts.
+ */
 export function withAppCommands(reach: Reach, crewmate: CrewmateSpec): CrewmateSpec {
-  return appCommandsCarrier(reach, crewmate) === "tool"
-    ? { ...crewmate, appCommandTool: true }
-    : crewmate;
+  return {
+    ...crewmate,
+    ...(appCommandsCarrier(reach, crewmate) === "tool" ? { appCommandTool: true as const } : {}),
+    ...(opensGuides(reach, crewmate) ? { guides: true as const } : {}),
+  };
 }
