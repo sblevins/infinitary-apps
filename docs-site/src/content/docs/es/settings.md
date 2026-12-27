@@ -51,6 +51,8 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
   Las notas propias de Infinitary, como las novedades tras una actualización, nunca envían notificaciones en ningún dispositivo al llegar; la respuesta a lo que contestes debajo de una sí.
 - **Mostrar datos personales** está desactivado desde el principio, así que los correos, las direcciones de red y las claves se ven como barras grises, y puedes compartir, grabar o transmitir tu pantalla sin mostrarlos.
   Apunta a una barra para ver qué oculta, y haz clic en ella, o pulsa Return sobre ella, para mostrarla; Esc la oculta de nuevo.
+  Las contraseñas y otros secretos en la pestaña **Tripulante** de una tarea y en sus informes guardados también son barras.
+  Cada uno espera su propio clic, incluso con el interruptor activado.
   ⌥⌘S (Ctrl+Alt+S en Linux y Windows) activa o desactiva el interruptor.
   Las imágenes se quedan como están, y nada de lo que leen tu primer oficial y tu tripulación cambia.
   Las notificaciones y las peticiones de Touch ID, contraseña o Windows Hello dicen [correo oculto] y similares en su lugar.

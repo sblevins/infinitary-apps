@@ -51,6 +51,8 @@ See [Your other computers](/your-other-computers/).
   Infinitary's own notes, such as What's new after an update, never notify on any device when they arrive; an answer to your reply under one still does.
 - **Show personal details** is off from the start, so emails, network addresses and keys show as gray bars, and you can share, record or stream your screen without showing them.
   Point at a bar to see what it hides, and click it, or press Return on it, to show it; Esc hides it again.
+  Passwords and other secrets in a task's **Crewmate** tab and its saved reports are bars too.
+  Each waits for its own click, even with the switch on.
   ⌥⌘S (Ctrl+Alt+S on Linux and Windows) turns the switch on or off.
   Pictures stay as drawn, and nothing your first mate and crew read changes.
   Notifications, and the Touch ID, password or Windows Hello prompts, say [hidden email address] and the like in their place.

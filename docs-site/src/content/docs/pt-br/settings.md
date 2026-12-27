@@ -51,6 +51,8 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
   As notas do próprio Infinitary, como as novidades depois de uma atualização, nunca mandam aviso em nenhum aparelho quando chegam; a resposta ao que você escrever embaixo de uma delas manda.
 - **Mostrar dados pessoais** fica desligado desde o início, então e-mails, endereços de rede e chaves aparecem como barras cinza, e você pode compartilhar, gravar ou transmitir a tela sem mostrá-los.
   Aponte para uma barra para ver o que ela oculta e clique nela, ou pressione Return sobre ela, para mostrá-la; Esc a oculta de novo.
+  Senhas e outros segredos na aba **Tripulante** de uma tarefa e nos relatórios salvos dela também são barras.
+  Cada um espera seu próprio clique, mesmo com a chave ligada.
   ⌥⌘S (Ctrl+Alt+S no Linux e no Windows) liga ou desliga a chave.
   As imagens ficam como foram desenhadas, e nada do que seu imediato e sua tripulação leem muda.
   As notificações e os pedidos de Touch ID, senha ou Windows Hello dizem [e-mail oculto] e afins no lugar deles.
