@@ -32574,7 +32574,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     const readApi = {
       read: async (name, args, grant) => {
         const entry2 = readCatalog[name];
-        if (name === "tasks.board" || name === "tasks.detail") needCards();
+        if (entry2.invalidate.presentation) needCards();
         if (grant.panel && (name === "feed.recent" || name === "tasks.detail")) {
           const { panel: _named, ...recorded } = grant;
           return ask2(entry2.channel, entry2.toRequest(args, grant)).catch(() => ask2(entry2.channel, entry2.toRequest(args, recorded)));
@@ -32583,7 +32583,6 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
           return ask2(entry2.channel, entry2.toRequest(args, grant)).catch(() => ask2(entry2.channel, entry2.toRequest({}, grant)));
         }
         if (name === "projects.list") {
-          needCards();
           const value = await ask2(entry2.channel, entry2.toRequest(args, grant));
           const boardRead = readCatalog["tasks.board"];
           rememberBoard(await ask2(boardRead.channel, boardRead.toRequest({ closed: false }, void 0)).catch(() => ask2(boardRead.channel, boardRead.toRequest({}, void 0))));
@@ -33363,9 +33362,6 @@ svg { ${pinned} }
       if (!input.card) return;
       input = { ...input, card: { ...input.card, ...value } };
       controller?.setState(viewState());
-    },
-    push(channel, payload) {
-      reads.push(channel, payload);
     },
     pushes(list) {
       for (const { channel, payload } of list) reads.push(channel, payload);

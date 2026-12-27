@@ -36017,7 +36017,7 @@ ${startersHtml()}`;
     const readApi = {
       read: async (name, args, grant) => {
         const entry2 = readCatalog[name];
-        if (name === "tasks.board" || name === "tasks.detail") needCards();
+        if (entry2.invalidate.presentation) needCards();
         if (grant.panel && (name === "feed.recent" || name === "tasks.detail")) {
           const { panel: _named, ...recorded } = grant;
           return ask(entry2.channel, entry2.toRequest(args, grant)).catch(() => ask(entry2.channel, entry2.toRequest(args, recorded)));
@@ -36026,7 +36026,6 @@ ${startersHtml()}`;
           return ask(entry2.channel, entry2.toRequest(args, grant)).catch(() => ask(entry2.channel, entry2.toRequest({}, grant)));
         }
         if (name === "projects.list") {
-          needCards();
           const value = await ask(entry2.channel, entry2.toRequest(args, grant));
           const boardRead = readCatalog["tasks.board"];
           rememberBoard(await ask(boardRead.channel, boardRead.toRequest({ closed: false }, void 0)).catch(() => ask(boardRead.channel, boardRead.toRequest({}, void 0))));

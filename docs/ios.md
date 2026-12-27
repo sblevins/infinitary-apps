@@ -354,14 +354,16 @@ the home's own one among them,
 sends five of each arrival,
 swipes twelve cards toward their main choice,
 four of them with a card arriving under the finger and two begun before the next card is prepared,
-and comes back from another app three times.
+comes back from another app three times,
+and lies idle for two minutes,
+in which an activity line arrives each second and the whole card list every 12 seconds while panels that decide for themselves run out of sight.
 It reads each swipe in parts by the app's own marks (`PhoneDraws`): the touch, the move, the landing, the next card's preparation and the choice sent.
 For each it prints the longest unbroken hold of the main thread,
 in the thread's own processor time,
 which a busy Mac does not stretch,
 and how often the shown card drew;
 the bar is 8.3 ms while a finger or a card moves,
-and 16.7 ms for a landing, the next card's preparation, a new card at rest and a sent choice.
+and 16.7 ms for a landing, the next card's preparation, a new card at rest, a sent choice and the idle minutes, whose holds over it are counted.
 The readings come from the app itself, in a simulator build started for the run only (`PhoneHoldProbe`).
 A simulator's times compare two builds, never a real phone's frame budget.
 
@@ -384,7 +386,14 @@ and reads the longest stretch each held the main thread,
 in the thread's own processor time (`PhoneHoldProbe` on the iPhone,
 the looper's messages on Android).
 Then, with Panels opened once, it sends 70 task updates a minute and reads the processor time of the app and its web pages for 20 seconds with a card open and again on Tasks.
-It fails when one screen's opening holds the main thread for more than 1 second, app start not counted, or when the updates take more than 35% of one core.
+Last it adds four panels that decide for themselves whether they show,
+sends five whole card lists of 0.9 MB a minute beside the updates,
+and reads the main thread's holds over 75 idle seconds,
+longer than the minute between the turns that hand panels out of sight what they missed ("Panels").
+It fails when one screen's opening holds the main thread for more than 1 second,
+app start not counted,
+when the updates take more than 35% of one core,
+or when one hold of the idle stretch passes 250 ms.
 
 It runs on the iPhone and the iPad in the daily run on main and before each TestFlight,
 and on a branch only where the nearby-parts rule reaches it (`docs/testing/nearby-phone-parts.md`);
@@ -1267,7 +1276,9 @@ Neither realm reaches the network or the app.
 The pushes a page hears (`PhonePanelRequest.pagePushes`:
 what the reads a panel or card may declare re-read on,
 and its store's,
-cards' and feed's) reach every panel in view as they land,
+cards' and feed's) reach a panel in view as they land,
+each panel only those the reads it declares and its own store hear (`PhonePanel.hears`,
+from the `PhonePanelRequest.readPushes` the generator derives from the read catalog),
 and a reload of what the phone held runs its reads again.
 A panel out of sight - folded,
 on a tab that is not showing,
@@ -1288,7 +1299,16 @@ keeps what it missed and is handed it in one call,
 as it shows and once a minute until then,
 so such a card comes up to a minute late;
 one whose own code keeps it off the column is handed it every 15 seconds,
-since a person waits for its tab;
+since a person waits for its tab,
+and saying again what it last said of itself brings no hand-over sooner;
+what it keeps is the newest of each whole list (`PhonePanelRequest.replacing`:
+a whole board replaces the boards and board changes before it),
+one notice for each store change,
+and every event and later board change in order,
+so it ends where it would had it heard each push as it came;
+every push is written as JSON off the main thread,
+once for all the panels that hear it (`PhonePanelHandover`),
+since writing five card lists of 0.9 MB for each panel on the main thread froze the app for up to half a second once a minute;
 until a panel that decides for itself first says whether it shows,
 it hears each push as it lands.
 A page asks for the cards before it runs its reads again, since a board is drawn against them and no read of the board's brings them (`phoneReads`).
@@ -1296,7 +1316,13 @@ The panel list's own pushes, `inf:plugins:personal` and `inf:plugins:app-panels`
 A reload also catches each drawn panel and shown panel card up on its store, whose changes come only as pushes the reload did not replay.
 The pages hear the reload once the phone is back in reach (`resyncOnReach` in `ReadOnlySession`), since the store channel is sent once and never waits for reach.
 Each page's frame controller then lists the panel's slice (`phonePanelStore`) and tells the frame each key whose value differs from what the frame last read and each key it knew of that is gone, once each, so a panel already current reads nothing and one that missed its server's writes draws the computer's data at once.
-A welcome's replayed pushes are held with the catch-up instead (INF-6817 piece 2): once the replay is read, or the connection ends first, each drawn panel hears them all in order in one call (`window.phonePanel.pushes`), so its reads run once for the replay rather than once an update; a live push still reaches it alone.
+A welcome's replayed pushes are held with the catch-up instead (INF-6817 piece 2):
+once the replay is read,
+or the connection ends first,
+each drawn panel hears them all in order in one call (`window.phonePanel.pushes`),
+so its reads run once for the replay rather than once an update;
+a live push reaches it by the same call,
+alone.
 A panel's own cards show on Home after the computer's cards (`PhonePanelCards`, `PhonePanelCardPane.swift`), held on the phone only, with the desktop's rules from `src/renderer/src/app/stackActions.ts`: a card put up from the captain's own tap comes to the front, one put up otherwise waits behind the card being read and counts as new, an open id is revised in place keeping its kept place, and a panel has at most the desktop's number of cards open.
 Each card shows its title, its owner word and a Hide minus (Shift-Command-M) over the panel's own card view (`cards/<view>.mjs`), which the same parent page frames with the card's data, revision and kept place; only the shown card runs a page, and a card's panel leaving the computer's list takes its cards with it.
 The shown card's page hears the same pushes and reloads as a panel in view,

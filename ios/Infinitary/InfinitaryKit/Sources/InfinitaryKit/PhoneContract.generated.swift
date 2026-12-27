@@ -774,6 +774,55 @@ public enum PhonePanelRequest: String, Sendable, CaseIterable {
     public static let pushes: Set<String> = ["inf:cards", "inf:cards:thread", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta"]
     /// The pushes a panel's or card's page hears: what the reads it may declare re-read on, and its store's, cards' and feed's.
     public static let pagePushes: Set<String> = ["inf:cards", "inf:cards:thread", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:db", "inf:quota", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta"]
+    /// The pushes each read a panel declares hears, by the read's name; one that hears none is not listed.
+    public static let readPushes: [String: Set<String>] = [
+        "automation.history": ["inf:event"],
+        "automation.kept": ["inf:event"],
+        "automation.list": ["inf:event"],
+        "automation.notes": ["inf:event"],
+        "batches.list": ["inf:event"],
+        "computers.resources": ["inf:computers:resources"],
+        "crew.counts": ["inf:event"],
+        "feed.recent": ["inf:event"],
+        "forge.changes": ["inf:forges"],
+        "knowledge.collections": ["inf:event"],
+        "knowledge.concepts": ["inf:event"],
+        "knowledge.direction": ["inf:event"],
+        "knowledge.directions": ["inf:event"],
+        "knowledge.entry": ["inf:event"],
+        "knowledge.findings": ["inf:event"],
+        "knowledge.graph": ["inf:event"],
+        "knowledge.refs": ["inf:event"],
+        "knowledge.uses": ["inf:event"],
+        "observe.live": ["inf:event"],
+        "observe.session": ["inf:event"],
+        "observe.sessions": ["inf:event"],
+        "projects.list": ["inf:cards", "inf:event", "inf:tasks", "inf:tasks:delta"],
+        "quota.snapshot": ["inf:quota"],
+        "repos.list": ["inf:event"],
+        "settings.current": ["inf:event", "inf:shell:preferences"],
+        "shell.preferences": ["inf:shell:preferences"],
+        "sql": ["inf:event", "inf:quota"],
+        "tasks.asks": ["inf:event", "inf:tasks", "inf:tasks:delta"],
+        "tasks.board": ["inf:cards", "inf:tasks", "inf:tasks:delta"],
+        "tasks.crewmate": ["inf:event"],
+        "tasks.crewmate.live": ["inf:event"],
+        "tasks.detail": ["inf:cards", "inf:cards:thread", "inf:event", "inf:tasks", "inf:tasks:delta"],
+        "tasks.keys": ["inf:tasks", "inf:tasks:delta"],
+        "tasks.search": ["inf:tasks", "inf:tasks:delta"],
+        "usage.summary": ["inf:event", "inf:tasks", "inf:tasks:delta"],
+        "usage.taskCosts": ["inf:event", "inf:tasks", "inf:tasks:delta"],
+        "usage.tasks": ["inf:event", "inf:tasks", "inf:tasks:delta"],
+    ]
+    /// The pushes that make earlier ones worthless to a page, each with the channels it replaces.
+    public static let replacing: [String: Set<String>] = [
+        "inf:cards": ["inf:cards"],
+        "inf:computers:resources": ["inf:computers:resources"],
+        "inf:forges": ["inf:forges"],
+        "inf:quota": ["inf:quota"],
+        "inf:shell:preferences": ["inf:shell:preferences"],
+        "inf:tasks": ["inf:tasks", "inf:tasks:delta"],
+    ]
     /// The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work.
     public static let cardReads: Set<PhonePanelRequest> = [.automationKept, .automationList, .batchesList, .cardsList, .computersResources, .feedRecent, .forgesChanges, .knowledgeCollections, .knowledgeConcepts, .knowledgeDirection, .knowledgeDirections, .knowledgeEntry, .knowledgeFindings, .knowledgeGraph, .quotaSnapshot, .settingsCurrent, .sqlQuery, .tasksAsks, .tasksBoard, .tasksDetail, .tasksSearch]
     public static let change = "panels-on-the-phone"

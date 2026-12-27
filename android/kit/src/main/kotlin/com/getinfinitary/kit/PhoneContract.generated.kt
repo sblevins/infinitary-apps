@@ -905,6 +905,57 @@ enum class PhonePanelRequest(val raw: String) {
         /** The pushes a panel's or card's page hears: what the reads it may declare re-read on, and its store's, cards' and feed's. */
         val pagePushes: Set<String> = setOf("inf:cards", "inf:cards:thread", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:db", "inf:quota", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
 
+        /** The pushes each read a panel declares hears, by the read's name; one that hears none is not listed. */
+        val readPushes: Map<String, Set<String>> = mapOf(
+            "automation.history" to setOf("inf:event"),
+            "automation.kept" to setOf("inf:event"),
+            "automation.list" to setOf("inf:event"),
+            "automation.notes" to setOf("inf:event"),
+            "batches.list" to setOf("inf:event"),
+            "computers.resources" to setOf("inf:computers:resources"),
+            "crew.counts" to setOf("inf:event"),
+            "feed.recent" to setOf("inf:event"),
+            "forge.changes" to setOf("inf:forges"),
+            "knowledge.collections" to setOf("inf:event"),
+            "knowledge.concepts" to setOf("inf:event"),
+            "knowledge.direction" to setOf("inf:event"),
+            "knowledge.directions" to setOf("inf:event"),
+            "knowledge.entry" to setOf("inf:event"),
+            "knowledge.findings" to setOf("inf:event"),
+            "knowledge.graph" to setOf("inf:event"),
+            "knowledge.refs" to setOf("inf:event"),
+            "knowledge.uses" to setOf("inf:event"),
+            "observe.live" to setOf("inf:event"),
+            "observe.session" to setOf("inf:event"),
+            "observe.sessions" to setOf("inf:event"),
+            "projects.list" to setOf("inf:cards", "inf:event", "inf:tasks", "inf:tasks:delta"),
+            "quota.snapshot" to setOf("inf:quota"),
+            "repos.list" to setOf("inf:event"),
+            "settings.current" to setOf("inf:event", "inf:shell:preferences"),
+            "shell.preferences" to setOf("inf:shell:preferences"),
+            "sql" to setOf("inf:event", "inf:quota"),
+            "tasks.asks" to setOf("inf:event", "inf:tasks", "inf:tasks:delta"),
+            "tasks.board" to setOf("inf:cards", "inf:tasks", "inf:tasks:delta"),
+            "tasks.crewmate" to setOf("inf:event"),
+            "tasks.crewmate.live" to setOf("inf:event"),
+            "tasks.detail" to setOf("inf:cards", "inf:cards:thread", "inf:event", "inf:tasks", "inf:tasks:delta"),
+            "tasks.keys" to setOf("inf:tasks", "inf:tasks:delta"),
+            "tasks.search" to setOf("inf:tasks", "inf:tasks:delta"),
+            "usage.summary" to setOf("inf:event", "inf:tasks", "inf:tasks:delta"),
+            "usage.taskCosts" to setOf("inf:event", "inf:tasks", "inf:tasks:delta"),
+            "usage.tasks" to setOf("inf:event", "inf:tasks", "inf:tasks:delta"),
+        )
+
+        /** The pushes that make earlier ones worthless to a page, each with the channels it replaces. */
+        val replacing: Map<String, Set<String>> = mapOf(
+            "inf:cards" to setOf("inf:cards"),
+            "inf:computers:resources" to setOf("inf:computers:resources"),
+            "inf:forges" to setOf("inf:forges"),
+            "inf:quota" to setOf("inf:quota"),
+            "inf:shell:preferences" to setOf("inf:shell:preferences"),
+            "inf:tasks" to setOf("inf:tasks", "inf:tasks:delta"),
+        )
+
         /** The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work. */
         val cardReads: Set<PhonePanelRequest> by lazy { setOf(`automationKept`, `automationList`, `batchesList`, `cardsList`, `computersResources`, `feedRecent`, `forgesChanges`, `knowledgeCollections`, `knowledgeConcepts`, `knowledgeDirection`, `knowledgeDirections`, `knowledgeEntry`, `knowledgeFindings`, `knowledgeGraph`, `quotaSnapshot`, `settingsCurrent`, `sqlQuery`, `tasksAsks`, `tasksBoard`, `tasksDetail`, `tasksSearch`) }
 
