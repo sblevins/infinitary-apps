@@ -1063,6 +1063,24 @@ describe("a slow app command's answer reaches the script that made the call", ()
       });
     });
 
+    // Intent: the same ask. After a report of its own, a journey's own slow integrations line
+    // lost the answer the stand-in had read for it, and the crewmate reported a bare listing.
+    it("gives a line the script wrote itself its slow answer too", () => {
+      const own = `${CHANGE} check --pull 151`;
+      const slow: Leg[] = [
+        [{ command: own, printed: RUNNING }],
+        [{ command: CHANGE, printed: keptAlone("No checks yet.") }],
+      ];
+      const brought = "result: No checks yet.\n";
+      expect(read(slow)).toEqual({ next: undefined, calls: ["check_change"], answers: [brought] });
+      const after = [[{ command: PREPARE, printed: answer("prepare", PREPARED) }], ...slow];
+      expect(read(after)).toEqual({
+        next: undefined,
+        calls: ["prepare_change", "check_change"],
+        answers: [PREPARED, brought],
+      });
+    });
+
     // Intent: the same ask. Under load Pi's shell moved the read to the background, and the
     // panel build's journey went on without its answer, so its place never ran.
     it("reads again after the shell moved the read to the background", () => {

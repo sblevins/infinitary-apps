@@ -10,7 +10,8 @@ import { asAppCalls, messageText, type ProviderToolCall } from "./providerReques
  * command's line (`appCommandLine`) and the command prints its answer shaped
  * for a shell (`src/core/axi/appToolAnswers.ts`). This turns both back, so a
  * journey's script reads facts, never a shape the app is free to change. A line
- * a script writes itself, flags and all, keeps the answer its command printed.
+ * a script writes itself, flags and all, keeps the answer its command printed,
+ * a slow one's included.
  * The lines the stand-in ran for a slow command (`slowCommandLine`) are left
  * out, and the call they were for carries the answer they brought. Calls the
  * script made at once and the stand-in sent one by one read as made at once.
@@ -27,9 +28,10 @@ export function asScripted(body: string): string {
     return call;
   };
   const answered = (id: string | undefined, content: unknown) => {
-    const tool = id === undefined ? undefined : made.get(id);
-    if (id === undefined || tool === undefined) return undefined;
-    return answerAsGiven(tool, slow.answers.get(id) ?? messageText(content));
+    if (id === undefined) return undefined;
+    const tool = made.get(id);
+    const brought = slow.answers.get(id);
+    return tool === undefined ? brought : answerAsGiven(tool, brought ?? messageText(content));
   };
   for (const item of items) {
     if (item.type === "function_call") {
@@ -53,7 +55,7 @@ export function asScripted(body: string): string {
         part.content = answered(part.tool_use_id, part.content) ?? part.content;
     }
   }
-  if (made.size === 0) return body;
+  if (made.size === 0 && slow.followUps.size === 0) return body;
   return JSON.stringify({ ...request, [request.messages ? "messages" : "input"]: items });
 }
 
