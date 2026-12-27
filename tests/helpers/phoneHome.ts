@@ -2578,7 +2578,7 @@ export async function startPhoneHome(
         case "POST key-escape":
           if (!controls?.key)
             throw new Error("Only the Duo or a part marked keys takes keys through its test home");
-          result = await controls.key(phoneHomeKeys[command]);
+          result = await controls.key(phoneHomeKeys[command as keyof typeof phoneHomeKeys]);
           observations.push({ check: "key", result });
           break;
         case "POST appearance-dark":

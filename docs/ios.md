@@ -2117,8 +2117,10 @@ The gate presses the key once, with a keyboard attached for the press alone as X
 It reads that line from its own log subscription and from the simulator's kept log, and the first source that names a key for the press answers (`PhoneKeyEvents`): the subscription can drop a line the kept log holds, and a busy simulator's kept log can take longer than the window to read.
 The two are never added together, since one line read from both would count as two presses.
 Each read of the simulator's kept log ends when the press's own ten-second window does, so a key neither source names is answered as unknown while the journey's request still waits.
-Inside a part the journey asks its test home to move the hinge (`POST hinge-open`, `POST hinge-closed`, `GET hinge`) or turn the open Duo (`POST turn-book`, `POST turn-side-left`, `POST turn-side-right`), which does it the same way; a device with no hinge answers none.
-It asks for a key press the same way (`POST key-tab`, `POST key-return`, `POST key-down`, `POST key-escape`).
+Inside a part the journey asks its test home, which does it the same way, and a device with no hinge answers none.
+`POST hinge-open`, `POST hinge-closed` and `GET hinge` move or read the hinge.
+`POST turn-book`, `POST turn-side-left` and `POST turn-side-right` turn the open Duo.
+`POST key-tab`, `POST key-return`, `POST key-down` and `POST key-escape` press a key.
 On any device XCTest's typist sends no key event for Escape, so a part whose row in `PHONE_PARTS` is marked `keys` gets the same key route on the iPhone and the iPad, and the gate builds the helper for it too; the `project-filter`, `talk-compose`, `talk-tasks` and `cards-carried` parts press Escape that way (`pressKeyThroughHome`).
 An open UIKit menu ignores the arrows and Return that typist sends and takes them from the key route, so on the iPad `cards-swipe` walks, picks from and closes the review button's model menu that way.
 The `fold` part (`testLayoutFollowsTheFold`) checks INF-4210's promises: closed, the one column under the tab strip, upright and on its side alike, since the closed Duo's outer screen keeps the app upright as it turns, and open like a book the sidebar beside the stage reaching the fold with the card beside it.
