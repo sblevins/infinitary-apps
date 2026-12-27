@@ -397,6 +397,16 @@ Nothing routes on the kept copy: it wakes nobody, closes nothing and is not the 
   The host never treats the kept report as the turn's result and never repeats an effect the failed turn may have had; the crewmate checks, then reports.
   A task the Claude client's own exit closes as failed keeps the copy on its record and is closed as before.
 
+## A report that comes after its turn
+
+A crewmate reports through a shell command, and a command that outlasts its shell's limit runs on as a background job (`docs/axi-commands.md`), so a report can reach the host with no turn running.
+`CrewTurns.recordReportFromSession` opens a turn for it, and who ends that turn depends on the backend.
+
+- **Claude's client begins turns by itself**, so the report belongs to one the host has not heard of yet, and the client's `continuation_ended` ends it.
+- **No other backend does**, here or on another computer, so that turn is the report alone: it ends once the report is recorded, and the report counts.
+  A refused report ends it too and leaves the task's outcome as it was.
+  The job's exit, and anything else on the lane, then goes as the next turn.
+
 ## Routine reports ride along
 
 While the first mate is busy, a report that asks nothing of it starts no turn of its own and goes, whole, with its next turn (#1748).

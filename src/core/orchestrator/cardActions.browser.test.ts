@@ -198,8 +198,11 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     h.supervisor.cardActions.act(again.id, "leave");
     await tick();
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "active", closedReason: null });
-    expect(h.crewmate.steer).toHaveBeenCalledTimes(1);
-    expect(h.crewmate.steer.mock.calls[0]?.[0]).toContain('chose "Leave waiting"');
+    // Its turns are over, so the choice is its next turn's words, told once.
+    expect(h.crewmate.promptCalls.filter((said) => said.includes('chose "Leave waiting"'))).toEqual(
+      [h.crewmate.promptCalls.at(-1)],
+    );
+    expect(h.crewmate.steer).not.toHaveBeenCalled();
   });
 
   // INF-4585's plan: a sign-in request opens its site in the kept profile, so the host

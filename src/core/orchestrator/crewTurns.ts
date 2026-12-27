@@ -577,10 +577,14 @@ export class CrewTurns {
   }
 
   /**
-   * An MCP report can reach the host before the SDK exposes the assistant
-   * message that reveals an autonomous continuation. Open the boundary at
-   * the earliest observable session signal so the prior turn's buffers
-   * cannot consume or later erase this report.
+   * A report can come with no turn running. From Claude's client it can reach
+   * the host before the SDK exposes the message that reveals the turn the client
+   * began by itself: that turn opens here, so the prior turn's buffers cannot
+   * consume or later erase the report, and the client's `continuation_ended`
+   * ends it. No other backend begins a turn by itself: there the report's
+   * command outlived the turn that ran it, so no event would ever end the turn
+   * opened here, the report would never count and the lane would wait behind it.
+   * That turn is the report alone, and ends once the report is recorded or refused.
    */
   recordReportFromSession(
     task: TaskRuntime,
@@ -588,7 +592,31 @@ export class CrewTurns {
     summary?: string,
     declared?: ReportDeclaration,
   ): string | Promise<string> {
-    if (!task.turn.busy) this.startAutonomousTurn(task);
+    if (task.turn.busy) return this.recordReportInTurn(task, text, summary, declared);
+    this.startAutonomousTurn(task);
+    const endLate = () => {
+      const { session } = task;
+      if (session && session.resume()?.backend !== "claude" && !session.isStreaming())
+        this.endAutonomousTurn(task);
+    };
+    let receipt: string | Promise<string>;
+    try {
+      receipt = this.recordReportInTurn(task, text, summary, declared);
+    } catch (refused) {
+      endLate();
+      throw refused;
+    }
+    if (typeof receipt !== "string") return receipt.finally(endLate);
+    endLate();
+    return receipt;
+  }
+
+  private recordReportInTurn(
+    task: TaskRuntime,
+    text: string,
+    summary?: string,
+    declared?: ReportDeclaration,
+  ): string | Promise<string> {
     this.endQuietTurn(task, [...task.turn.rows]);
     // Handed files are checked whole here before the report counts, and
     // named in it by kept name and size only, never content (INF-992).
