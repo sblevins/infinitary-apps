@@ -905,6 +905,9 @@
 "cardConsentUsesLine" = "Używa integracji %1$@: %2$@";
 "cardConsentUsesWhy" = "Dlaczego, jej słowami: „%1$@”";
 "cardCreditsKeepWaiting" = "Czekaj dalej";
+"cardCreditsUnknownCrew" = "OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie załoga może pracować dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a praca czeka.";
+"cardCreditsUnknownCrewThere" = "OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie praca załogi %1$@ może iść dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a praca czeka.";
+"cardCreditsUnknownFirstmate" = "OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie twój pierwszy oficer i załoga mogą pracować dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a twoje wiadomości czekają. Twoje wiadomości są zachowane.";
 "cardCrewRefusedHeld" = "Na tym koncie nie rusza żadna nowa praca załogi, a ta, która już na nim jest, czeka, dopóki jej nie wznowisz. Zapauzowanie lub usunięcie konta pozostaje w Ustawieniach.";
 "cardCrewRefusedKeep" = "Zostaw zablokowane";
 "cardCrewRefusedMoved" = "Twój pierwszy oficer odczytał raport zadania %2$@ jako odmowę dostawcy %1$@ dla tego konta i przeniósł zadanie do innego dostawcy. Treść raportu:";
@@ -8852,9 +8855,14 @@
 "settingsSubscriptionsCreditsCopilotAvailable" = "Płatne żądania premium włączone";
 "settingsSubscriptionsCreditsCopilotOff" = "Płatne żądania premium wyłączone";
 "settingsSubscriptionsCreditsKeepsGoing" = "kontynuuje na kredytach";
+"settingsSubscriptionsCreditsOpenCodeInUse" = "Odpowiada teraz z twojego salda OpenCode";
+"settingsSubscriptionsCreditsOpenCodeOff" = "Use balance wyłączone";
+"settingsSubscriptionsCreditsOpenCodeSpent" = "Saldo lub budżet OpenCode wyczerpane";
+"settingsSubscriptionsCreditsOpenCodeUnknown" = "Stan Use balance jeszcze nieznany";
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "potrzebuje kredytów";
 "settingsSubscriptionsCreditsRefusedHoldText" = "Saldo kredytów tego logowania jest zbyt niskie.";
 "settingsSubscriptionsCreditsWhere" = "zmień to na stronie %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "zmień to na stronie %2$@, potem naciśnij %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "Praca załogi preferuje to konto";
 "settingsSubscriptionsDotNoReading" = "%1$@ · limit nieodczytany";
 "settingsSubscriptionsDotNotSignedInYet" = "jeszcze bez logowania";

@@ -905,6 +905,9 @@
 "cardConsentUsesLine" = "Usa %1$@: %2$@";
 "cardConsentUsesWhy" = "Por quê, nas palavras dele: “%1$@”";
 "cardCreditsKeepWaiting" = "Continuar esperando";
+"cardCreditsUnknownCrew" = "O OpenCode não informa se Use balance está ativado nesta conta. Se estiver, sua tripulação pode continuar com seu saldo do OpenCode, depois de toda a franquia incluída. Se estiver desativado, o OpenCode recusa e o trabalho espera.";
+"cardCreditsUnknownCrewThere" = "O OpenCode não informa se Use balance está ativado nesta conta. Se estiver, o trabalho da tripulação %1$@ pode continuar com seu saldo do OpenCode, depois de toda a franquia incluída. Se estiver desativado, o OpenCode recusa e o trabalho espera.";
+"cardCreditsUnknownFirstmate" = "O OpenCode não informa se Use balance está ativado nesta conta. Se estiver, seu imediato e a tripulação podem continuar com seu saldo do OpenCode, depois de toda a franquia incluída. Se estiver desativado, o OpenCode recusa e suas mensagens esperam. Suas mensagens ficam guardadas.";
 "cardCrewRefusedHeld" = "Nenhum trabalho novo da tripulação começa nesta conta, e o que já está nela espera, até você retomá-la. Pausar ou remover a conta continua nos Ajustes.";
 "cardCrewRefusedKeep" = "Manter retida";
 "cardCrewRefusedMoved" = "Seu imediato leu o relatório de %2$@ como uma recusa desta conta pelo %1$@ e moveu a tarefa para outro provedor. O relatório dizia:";
@@ -8852,9 +8855,14 @@
 "settingsSubscriptionsCreditsCopilotAvailable" = "Solicitações premium pagas ativadas";
 "settingsSubscriptionsCreditsCopilotOff" = "Solicitações premium pagas desativadas";
 "settingsSubscriptionsCreditsKeepsGoing" = "continua com créditos";
+"settingsSubscriptionsCreditsOpenCodeInUse" = "Respondendo agora com seu saldo do OpenCode";
+"settingsSubscriptionsCreditsOpenCodeOff" = "Use balance desativado";
+"settingsSubscriptionsCreditsOpenCodeSpent" = "Saldo ou orçamento do OpenCode esgotado";
+"settingsSubscriptionsCreditsOpenCodeUnknown" = "Use balance ainda não confirmado";
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "precisa de créditos";
 "settingsSubscriptionsCreditsRefusedHoldText" = "O saldo de créditos deste login está baixo demais.";
 "settingsSubscriptionsCreditsWhere" = "altere em %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "altere em %2$@ e pressione %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "O trabalho da tripulação prefere esta conta";
 "settingsSubscriptionsDotNoReading" = "%1$@ · sem leitura da franquia";
 "settingsSubscriptionsDotNotSignedInYet" = "login ainda não feito";

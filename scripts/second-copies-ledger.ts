@@ -517,7 +517,10 @@ export const LEDGER: Ledger = {
         "src/core/index.ts": [stands("owns", OWN_WIRING, 1)],
         "src/core/orchestrator/flagship.ts": [merges("accounts-readers", 1)],
         "src/core/quota/homeCredits.ts": [merges("accounts-readers", 2)],
-        "src/core/quota/homeQuota.ts": [merges("accounts-readers", 5)],
+        "src/core/quota/homeQuota.ts": [
+          merges("accounts-readers", 5),
+          stands("owns", "a paid request the home's own session was served is weighed against the home's own reading; another computer weighs its own (`ComputerAccounts.noteServedPaid`)", 1),
+        ],
         "src/core/quota/readerless.ts": [merges("accounts-readers", 1)],
         "src/core/quota/homeQuotaReadings.ts": [stands("owns", OWN_WIRING, 1)],
         "src/core/routing/accountRouter.ts": [merges("accounts-shape", 3)],

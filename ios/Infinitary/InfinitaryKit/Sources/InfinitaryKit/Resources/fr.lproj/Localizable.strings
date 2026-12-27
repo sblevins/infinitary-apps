@@ -905,6 +905,9 @@
 "cardConsentUsesLine" = "Utilise %1$@ : %2$@";
 "cardConsentUsesWhy" = "Pourquoi, selon lui : « %1$@ »";
 "cardCreditsKeepWaiting" = "Continuer d'attendre";
+"cardCreditsUnknownCrew" = "OpenCode n’indique pas si Use balance est activé pour ce compte. Si c’est le cas, votre équipage peut continuer avec votre solde OpenCode, une fois toutes les allocations incluses épuisées. S’il est désactivé, OpenCode refuse et le travail attend.";
+"cardCreditsUnknownCrewThere" = "OpenCode n’indique pas si Use balance est activé pour ce compte. Si c’est le cas, le travail de l’équipage %1$@ peut continuer avec votre solde OpenCode, une fois toutes les allocations incluses épuisées. S’il est désactivé, OpenCode refuse et le travail attend.";
+"cardCreditsUnknownFirstmate" = "OpenCode n’indique pas si Use balance est activé pour ce compte. Si c’est le cas, votre second et l’équipage peuvent continuer avec votre solde OpenCode, une fois toutes les allocations incluses épuisées. S’il est désactivé, OpenCode refuse et vos messages attendent. Vos messages sont conservés.";
 "cardCrewRefusedHeld" = "Aucun nouveau travail de l’équipage ne démarre sur ce compte, et celui qui y tourne déjà attend, tant que vous ne le reprenez pas. Mettre en pause ou retirer le compte reste dans les Réglages.";
 "cardCrewRefusedKeep" = "Le garder en attente";
 "cardCrewRefusedMoved" = "Votre second a lu le rapport de %2$@ comme un refus de ce compte par %1$@ et a déplacé la tâche vers un autre fournisseur. Le rapport disait :";
@@ -8852,9 +8855,14 @@
 "settingsSubscriptionsCreditsCopilotAvailable" = "Requêtes premium payantes activées";
 "settingsSubscriptionsCreditsCopilotOff" = "Requêtes premium payantes désactivées";
 "settingsSubscriptionsCreditsKeepsGoing" = "continue avec les crédits";
+"settingsSubscriptionsCreditsOpenCodeInUse" = "Répond en ce moment sur votre solde OpenCode";
+"settingsSubscriptionsCreditsOpenCodeOff" = "Use balance désactivé";
+"settingsSubscriptionsCreditsOpenCodeSpent" = "Solde ou budget OpenCode épuisé";
+"settingsSubscriptionsCreditsOpenCodeUnknown" = "État de Use balance pas encore connu";
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "crédits requis";
 "settingsSubscriptionsCreditsRefusedHoldText" = "Le solde de crédits de cette connexion est insuffisant.";
 "settingsSubscriptionsCreditsWhere" = "modifiable sur %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "modifiable sur %2$@, puis appuyez sur %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "Le travail de l’équipage privilégie ce compte";
 "settingsSubscriptionsDotNoReading" = "%1$@ · aucune lecture de l’allocation";
 "settingsSubscriptionsDotNotSignedInYet" = "pas encore connecté";

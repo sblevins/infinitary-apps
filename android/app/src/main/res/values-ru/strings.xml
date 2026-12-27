@@ -1232,6 +1232,9 @@
         <item quantity="other">%1$s коммита никому не засчитаны: их адрес автора или коммитера не принадлежит ни одному человеку</item>
     </plurals>
     <string name="cardCreditsKeepWaiting">Ждать дальше</string>
+    <string name="cardCreditsUnknownCrew">OpenCode не сообщает, включена ли для этого аккаунта настройка Use balance. Если да, ваш экипаж сможет продолжить за счёт вашего баланса OpenCode, когда исчерпаны все включённые лимиты. Если она выключена, OpenCode откажет и работа будет ждать.</string>
+    <string name="cardCreditsUnknownCrewThere">OpenCode не сообщает, включена ли для этого аккаунта настройка Use balance. Если да, работа экипажа %1$s сможет продолжиться за счёт вашего баланса OpenCode, когда исчерпаны все включённые лимиты. Если она выключена, OpenCode откажет и работа будет ждать.</string>
+    <string name="cardCreditsUnknownFirstmate">OpenCode не сообщает, включена ли для этого аккаунта настройка Use balance. Если да, ваш старпом и экипаж смогут продолжить за счёт вашего баланса OpenCode, когда исчерпаны все включённые лимиты. Если она выключена, OpenCode откажет и ваши сообщения будут ждать. Ваши сообщения сохранены.</string>
     <string name="cardCrewRefusedHeld">Пока вы не возобновите этот аккаунт, новая работа команды на нём не начнётся, а уже идущая работа команды будет ждать. Приостановить или удалить аккаунт по-прежнему можно в Настройках.</string>
     <string name="cardCrewRefusedKeep">Оставить удержанным</string>
     <string name="cardCrewRefusedMoved">Ваш старпом прочитал отчёт %2$s как отказ %1$s этому аккаунту и перенёс задачу к другому провайдеру. В отчёте сказано:</string>
@@ -10733,9 +10736,14 @@
     <string name="settingsSubscriptionsCreditsCopilotAvailable">Платные премиум-запросы включены</string>
     <string name="settingsSubscriptionsCreditsCopilotOff">Платные премиум-запросы выключены</string>
     <string name="settingsSubscriptionsCreditsKeepsGoing">продолжает за счёт кредитов</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeInUse">Сейчас ответы идут за счёт вашего баланса OpenCode</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeOff">Use balance выключено</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeSpent">Баланс или бюджет OpenCode исчерпан</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeUnknown">Состояние Use balance пока неизвестно</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">нужны кредиты</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">На балансе кредитов этого входа слишком мало.</string>
     <string name="settingsSubscriptionsCreditsWhere">изменить можно на сайте %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">измените это на сайте %2$s, затем нажмите %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Экипаж предпочитает этот аккаунт</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · лимит не прочитан</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">вход ещё не выполнен</string>

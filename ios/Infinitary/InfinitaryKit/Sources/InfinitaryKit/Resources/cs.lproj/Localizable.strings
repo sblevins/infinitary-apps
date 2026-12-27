@@ -905,6 +905,9 @@
 "cardConsentUsesLine" = "Používá integraci %1$@: %2$@";
 "cardConsentUsesWhy" = "Proč, jeho slovy: „%1$@“";
 "cardCreditsKeepWaiting" = "Čekat dál";
+"cardCreditsUnknownCrew" = "OpenCode neuvádí, zda je u tohoto účtu zapnuté Use balance. Pokud ano, může vaše posádka po vyčerpání všech zahrnutých limitů pokračovat z vašeho zůstatku OpenCode. Pokud je vypnuté, OpenCode požadavek odmítne a práce počká.";
+"cardCreditsUnknownCrewThere" = "OpenCode neuvádí, zda je u tohoto účtu zapnuté Use balance. Pokud ano, může práce posádky %1$@ po vyčerpání všech zahrnutých limitů pokračovat z vašeho zůstatku OpenCode. Pokud je vypnuté, OpenCode požadavek odmítne a práce počká.";
+"cardCreditsUnknownFirstmate" = "OpenCode neuvádí, zda je u tohoto účtu zapnuté Use balance. Pokud ano, mohou váš první důstojník a posádka po vyčerpání všech zahrnutých limitů pokračovat z vašeho zůstatku OpenCode. Pokud je vypnuté, OpenCode požadavek odmítne a vaše zprávy počkají. Vaše zprávy zůstávají uložené.";
 "cardCrewRefusedHeld" = "Na tomto účtu se nespustí žádná nová práce posádky a práce posádky, která už na něm je, počká, dokud ji neobnovíte. Pozastavit nebo odebrat účet můžete i nadále v Nastavení.";
 "cardCrewRefusedKeep" = "Nechat zadržené";
 "cardCrewRefusedMoved" = "Váš první důstojník pochopil hlášení úkolu %2$@ tak, že poskytovatel %1$@ tento účet odmítá, a přesunul úkol k jinému poskytovateli. Hlášení znělo:";
@@ -8852,9 +8855,14 @@
 "settingsSubscriptionsCreditsCopilotAvailable" = "Placené prémiové požadavky zapnuty";
 "settingsSubscriptionsCreditsCopilotOff" = "Placené prémiové požadavky vypnuty";
 "settingsSubscriptionsCreditsKeepsGoing" = "pokračuje na kredity";
+"settingsSubscriptionsCreditsOpenCodeInUse" = "Teď odpovídá z vašeho zůstatku OpenCode";
+"settingsSubscriptionsCreditsOpenCodeOff" = "Use balance vypnuto";
+"settingsSubscriptionsCreditsOpenCodeSpent" = "Zůstatek nebo rozpočet OpenCode vyčerpán";
+"settingsSubscriptionsCreditsOpenCodeUnknown" = "Stav Use balance zatím není známý";
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "potřebuje kredity";
 "settingsSubscriptionsCreditsRefusedHoldText" = "Zůstatek kreditů tohoto přihlášení je příliš nízký.";
 "settingsSubscriptionsCreditsWhere" = "změňte to na webu %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "změňte to na webu %2$@, pak stiskněte %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "Práce posádky dává přednost tomuto účtu";
 "settingsSubscriptionsDotNoReading" = "%1$@ · limit nenačten";
 "settingsSubscriptionsDotNotSignedInYet" = "zatím nepřihlášeno";

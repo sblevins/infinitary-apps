@@ -1070,6 +1070,9 @@
         <item quantity="other">%1$s 件のコミットは誰の功績にもなりません。作成者またはコミッターのアドレスがどの人にも結び付いていません</item>
     </plurals>
     <string name="cardCreditsKeepWaiting">このまま待つ</string>
+    <string name="cardCreditsUnknownCrew">このアカウントで Use balance がオンかどうかを、OpenCode は知らせません。オンの場合、乗組員は含まれる利用枠をすべて使った後、OpenCode の残高で続けられます。オフの場合、OpenCode は拒否し、作業は待ちます。</string>
+    <string name="cardCreditsUnknownCrewThere">このアカウントで Use balance がオンかどうかを、OpenCode は知らせません。オンの場合、乗組員が%1$s行う作業は、含まれる利用枠をすべて使った後、OpenCode の残高で続けられます。オフの場合、OpenCode は拒否し、作業は待ちます。</string>
+    <string name="cardCreditsUnknownFirstmate">このアカウントで Use balance がオンかどうかを、OpenCode は知らせません。オンの場合、一等航海士と乗組員は含まれる利用枠をすべて使った後、OpenCode の残高で続けられます。オフの場合、OpenCode は拒否し、メッセージは待ちます。メッセージは保存されています。</string>
     <string name="cardCrewRefusedHeld">再開するまで、このアカウントでは新しい乗組員の作業は始まらず、すでに動いている乗組員の作業も待機します。アカウントの一時停止や削除は引き続き設定で行います。</string>
     <string name="cardCrewRefusedKeep">保留のままにする</string>
     <string name="cardCrewRefusedMoved">一等航海士は %2$s の報告を %1$s によるこのアカウントの拒否と読み取り、タスクを別のプロバイダーに移しました。報告の内容：</string>
@@ -9794,9 +9797,14 @@
     <string name="settingsSubscriptionsCreditsCopilotAvailable">有料プレミアムリクエストオン</string>
     <string name="settingsSubscriptionsCreditsCopilotOff">有料プレミアムリクエストオフ</string>
     <string name="settingsSubscriptionsCreditsKeepsGoing">クレジットで続行</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeInUse">現在、OpenCode の残高で応答中</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeOff">Use balance オフ</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeSpent">OpenCode の残高または予算を使い切りました</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeUnknown">Use balance の状態は未確認</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">クレジットが必要</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">このサインインのクレジット残高が足りません。</string>
     <string name="settingsSubscriptionsCreditsWhere">%1$s で変更</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">%2$s で変更してから %1$s を押す</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">乗組員の作業はこのアカウントを優先します</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · 利用枠の読み取りなし</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">まだサインインしていません</string>

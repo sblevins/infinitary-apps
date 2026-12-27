@@ -905,6 +905,9 @@
 "cardConsentUsesLine" = "Uses %1$@: %2$@";
 "cardConsentUsesWhy" = "Why, in its words: “%1$@”";
 "cardCreditsKeepWaiting" = "Keep waiting";
+"cardCreditsUnknownCrew" = "OpenCode does not say whether Use balance is on for this account. If it is, your crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and the work waits.";
+"cardCreditsUnknownCrewThere" = "OpenCode does not say whether Use balance is on for this account. If it is, crew work %1$@ can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and the work waits.";
+"cardCreditsUnknownFirstmate" = "OpenCode does not say whether Use balance is on for this account. If it is, your first mate and crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and your messages wait. Your messages are kept.";
 "cardCrewRefusedHeld" = "No new crew work starts on this account, and crew work already on it waits, until you resume it. Pausing or removing the account stays in Settings.";
 "cardCrewRefusedKeep" = "Keep it held";
 "cardCrewRefusedMoved" = "Your first mate read %2$@'s report as %1$@ refusing this account, and moved the task to another provider. The report said:";
@@ -8852,9 +8855,14 @@
 "settingsSubscriptionsCreditsCopilotAvailable" = "Paid premium requests on";
 "settingsSubscriptionsCreditsCopilotOff" = "Paid premium requests off";
 "settingsSubscriptionsCreditsKeepsGoing" = "keeps going on credits";
+"settingsSubscriptionsCreditsOpenCodeInUse" = "Answering on your OpenCode balance now";
+"settingsSubscriptionsCreditsOpenCodeOff" = "Use balance off";
+"settingsSubscriptionsCreditsOpenCodeSpent" = "OpenCode balance or budget used up";
+"settingsSubscriptionsCreditsOpenCodeUnknown" = "Use balance not known yet";
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "needs credits";
 "settingsSubscriptionsCreditsRefusedHoldText" = "This sign-in's credit balance is too low.";
 "settingsSubscriptionsCreditsWhere" = "change it on %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "change it on %2$@, then press %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "Crew work prefers this account";
 "settingsSubscriptionsDotNoReading" = "%1$@ · no allowance reading";
 "settingsSubscriptionsDotNotSignedInYet" = "not signed in yet";

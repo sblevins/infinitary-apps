@@ -40,7 +40,7 @@ To go on sooner:
 - Ask your first mate to move the work to another model, or [switch the task's model](/tasks-and-crewmates/#switch-a-tasks-model) yourself.
 
 Settings → **Intelligence** shows how much of each plan's allowance is left, and when it resets.
-For Claude and Codex, **Keep going on credits** lets an account carry on with credits set up with your provider.
+For Claude, Codex and OpenCode Go, **Keep going on credits** lets an account carry on with credits set up with your provider.
 
 ## Your first mate is not answering
 

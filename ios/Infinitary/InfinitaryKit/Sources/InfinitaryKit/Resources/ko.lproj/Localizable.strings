@@ -905,6 +905,9 @@
 "cardConsentUsesLine" = "%1$@ 사용: %2$@";
 "cardConsentUsesWhy" = "이유(패널의 말): “%1$@”";
 "cardCreditsKeepWaiting" = "계속 기다리기";
+"cardCreditsUnknownCrew" = "OpenCode는 이 계정에 Use balance가 켜져 있는지 알려 주지 않아요. 켜져 있으면 선원들은 포함된 사용 한도를 모두 쓴 뒤 OpenCode 잔액으로 계속할 수 있어요. 꺼져 있으면 OpenCode가 거부하고 작업은 기다려요.";
+"cardCreditsUnknownCrewThere" = "OpenCode는 이 계정에 Use balance가 켜져 있는지 알려 주지 않아요. 켜져 있으면 선원들이 %1$@ 하는 작업은 포함된 사용 한도를 모두 쓴 뒤 OpenCode 잔액으로 계속할 수 있어요. 꺼져 있으면 OpenCode가 거부하고 작업은 기다려요.";
+"cardCreditsUnknownFirstmate" = "OpenCode는 이 계정에 Use balance가 켜져 있는지 알려 주지 않아요. 켜져 있으면 일등항해사와 선원들은 포함된 사용 한도를 모두 쓴 뒤 OpenCode 잔액으로 계속할 수 있어요. 꺼져 있으면 OpenCode가 거부하고 메시지는 기다려요. 메시지는 저장돼 있어요.";
 "cardCrewRefusedHeld" = "다시 시작할 때까지 이 계정에서는 새 크루 작업이 시작되지 않고, 이미 이 계정에서 진행 중인 크루 작업도 기다립니다. 계정 일시 중지나 제거는 계속 설정에서 합니다.";
 "cardCrewRefusedKeep" = "보류 유지";
 "cardCrewRefusedMoved" = "일등항해사가 %2$@의 보고를 %1$@의 이 계정 거부로 읽고 작업을 다른 제공자로 옮겼습니다. 보고 내용:";
@@ -8854,9 +8857,14 @@
 "settingsSubscriptionsCreditsCopilotAvailable" = "유료 프리미엄 요청 켜짐";
 "settingsSubscriptionsCreditsCopilotOff" = "유료 프리미엄 요청 꺼짐";
 "settingsSubscriptionsCreditsKeepsGoing" = "크레딧으로 계속함";
+"settingsSubscriptionsCreditsOpenCodeInUse" = "지금 OpenCode 잔액으로 응답 중";
+"settingsSubscriptionsCreditsOpenCodeOff" = "Use balance 꺼짐";
+"settingsSubscriptionsCreditsOpenCodeSpent" = "OpenCode 잔액 또는 예산 소진";
+"settingsSubscriptionsCreditsOpenCodeUnknown" = "Use balance 상태를 아직 알 수 없음";
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "크레딧 필요";
 "settingsSubscriptionsCreditsRefusedHoldText" = "이 로그인의 크레딧 잔액이 부족해요.";
 "settingsSubscriptionsCreditsWhere" = "%1$@에서 변경";
+"settingsSubscriptionsCreditsWhereRefresh" = "%2$@에서 변경한 뒤 %1$@ 누르기";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "선원들의 작업은 이 계정을 우선해요";
 "settingsSubscriptionsDotNoReading" = "%1$@ · 읽은 사용 한도 없음";
 "settingsSubscriptionsDotNotSignedInYet" = "아직 로그인 안 함";

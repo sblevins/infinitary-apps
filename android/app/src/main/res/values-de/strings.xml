@@ -1124,6 +1124,9 @@
         <item quantity="other">%1$s Commits werden niemandem gutgeschrieben: Ihre Autor- oder Committer-Adresse gehört keiner Person</item>
     </plurals>
     <string name="cardCreditsKeepWaiting">Weiter warten</string>
+    <string name="cardCreditsUnknownCrew">OpenCode teilt nicht mit, ob Use balance für dieses Konto an ist. Wenn ja, kann deine Crew nach jedem enthaltenen Kontingent mit deinem OpenCode-Guthaben weitermachen. Wenn es aus ist, lehnt OpenCode ab und die Arbeit wartet.</string>
+    <string name="cardCreditsUnknownCrewThere">OpenCode teilt nicht mit, ob Use balance für dieses Konto an ist. Wenn ja, kann Crew-Arbeit %1$s nach jedem enthaltenen Kontingent mit deinem OpenCode-Guthaben weitergehen. Wenn es aus ist, lehnt OpenCode ab und die Arbeit wartet.</string>
+    <string name="cardCreditsUnknownFirstmate">OpenCode teilt nicht mit, ob Use balance für dieses Konto an ist. Wenn ja, können dein erster Offizier und die Crew nach jedem enthaltenen Kontingent mit deinem OpenCode-Guthaben weitermachen. Wenn es aus ist, lehnt OpenCode ab und deine Nachrichten warten. Deine Nachrichten bleiben gespeichert.</string>
     <string name="cardCrewRefusedHeld">Auf diesem Konto startet keine neue Crew-Arbeit, und Crew-Arbeit, die schon darauf läuft, wartet, bis du es fortsetzt. Pausieren oder Entfernen des Kontos bleibt in den Einstellungen.</string>
     <string name="cardCrewRefusedKeep">Zurückgehalten lassen</string>
     <string name="cardCrewRefusedMoved">Dein erster Offizier hat den Bericht von %2$s als Ablehnung dieses Kontos durch %1$s gelesen und die Aufgabe zu einem anderen Anbieter verschoben. Der Bericht lautete:</string>
@@ -10107,9 +10110,14 @@
     <string name="settingsSubscriptionsCreditsCopilotAvailable">Bezahlte Premium-Anfragen an</string>
     <string name="settingsSubscriptionsCreditsCopilotOff">Bezahlte Premium-Anfragen aus</string>
     <string name="settingsSubscriptionsCreditsKeepsGoing">macht mit Guthaben weiter</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeInUse">Antwortet gerade über dein OpenCode-Guthaben</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeOff">Use balance aus</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeSpent">OpenCode-Guthaben oder -Budget aufgebraucht</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeUnknown">Use balance noch nicht bekannt</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">braucht Guthaben</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">Das Guthaben dieser Anmeldung reicht nicht aus.</string>
     <string name="settingsSubscriptionsCreditsWhere">ändern auf %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">auf %2$s ändern, dann %1$s drücken</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Crew-Arbeit bevorzugt dieses Konto</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · kein Kontingent gelesen</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">noch nicht angemeldet</string>

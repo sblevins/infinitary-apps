@@ -30343,6 +30343,112 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Keep waiting`;
   }
+  function cardCreditsUnknownCrew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوضح OpenCode ما إذا كان خيار Use balance مفعّلًا لهذا الحساب. إذا كان مفعّلًا، يمكن لطاقمك مواصلة العمل على رصيدك المالي في OpenCode، بعد نفاد كل رصيد مضمّن في باقاتك. وإذا كان متوقفًا، يرفض OpenCode الطلب وينتظر العمل.`;
+      case "cs":
+        return `OpenCode neuvádí, zda je u tohoto účtu zapnuté Use balance. Pokud ano, může vaše posádka po vyčerpání všech zahrnutých limitů pokračovat z vašeho zůstatku OpenCode. Pokud je vypnuté, OpenCode požadavek odmítne a práce počká.`;
+      case "de":
+        return `OpenCode teilt nicht mit, ob Use balance für dieses Konto an ist. Wenn ja, kann deine Crew nach jedem enthaltenen Kontingent mit deinem OpenCode-Guthaben weitermachen. Wenn es aus ist, lehnt OpenCode ab und die Arbeit wartet.`;
+      case "es":
+        return `OpenCode no indica si Use balance está activado en esta cuenta. Si lo está, tu tripulación puede seguir con tu saldo de OpenCode, después de toda la asignación incluida. Si está desactivado, OpenCode rechaza la solicitud y el trabajo espera.`;
+      case "fr":
+        return `OpenCode n’indique pas si Use balance est activé pour ce compte. Si c’est le cas, votre équipage peut continuer avec votre solde OpenCode, une fois toutes les allocations incluses épuisées. S’il est désactivé, OpenCode refuse et le travail attend.`;
+      case "ja":
+        return `このアカウントで Use balance がオンかどうかを、OpenCode は知らせません。オンの場合、乗組員は含まれる利用枠をすべて使った後、OpenCode の残高で続けられます。オフの場合、OpenCode は拒否し、作業は待ちます。`;
+      case "ko":
+        return `OpenCode는 이 계정에 Use balance가 켜져 있는지 알려 주지 않아요. 켜져 있으면 선원들은 포함된 사용 한도를 모두 쓴 뒤 OpenCode 잔액으로 계속할 수 있어요. 꺼져 있으면 OpenCode가 거부하고 작업은 기다려요.`;
+      case "pl":
+        return `OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie załoga może pracować dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a praca czeka.`;
+      case "pt-BR":
+        return `O OpenCode não informa se Use balance está ativado nesta conta. Se estiver, sua tripulação pode continuar com seu saldo do OpenCode, depois de toda a franquia incluída. Se estiver desativado, o OpenCode recusa e o trabalho espera.`;
+      case "ru":
+        return `OpenCode не сообщает, включена ли для этого аккаунта настройка Use balance. Если да, ваш экипаж сможет продолжить за счёт вашего баланса OpenCode, когда исчерпаны все включённые лимиты. Если она выключена, OpenCode откажет и работа будет ждать.`;
+      case "vi":
+        return `OpenCode không cho biết Use balance có đang bật cho tài khoản này hay không. Nếu đang bật, thủy thủ đoàn của bạn có thể tiếp tục bằng số dư OpenCode của bạn, sau khi hết mọi hạn mức kèm theo. Nếu đang tắt, OpenCode từ chối và công việc sẽ chờ.`;
+      case "zh-Hans":
+        return `OpenCode 不会说明此账户是否开启了 Use balance。如果已开启，在所有包含的额度用完之后，你的船员可以用你的 OpenCode 余额继续。如果已关闭，OpenCode 会拒绝，工作会等待。`;
+      case "zh-Hant":
+        return `OpenCode 不會說明此帳號是否開啟了 Use balance。如果已開啟，在所有包含的額度用完之後，你的船員可以用你的 OpenCode 餘額繼續。如果已關閉，OpenCode 會拒絕，工作會等待。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé ðöéš ñöţ šáý ŵĥéţĥéŕ Ûšé ƀáļáñçé îš öñ ƒöŕ ţĥîš áççöûñţ. Îƒ îţ îš, ýöûŕ çŕéŵ çáñ ĝö öñ ŵîţĥ ýöûŕ ÖþéñÇöðé ƀáļáñçé, áƒţéŕ éṽéŕý îñçļûðéð áļļöŵáñçé. Îƒ îţ îš öƒƒ, ÖþéñÇöðé ŕéƒûšéš áñð ţĥé ŵöŕķ ŵáîţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode does not say whether Use balance is on for this account. If it is, your crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and the work waits.‬`;
+    }
+    return `OpenCode does not say whether Use balance is on for this account. If it is, your crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and the work waits.`;
+  }
+  function cardCreditsUnknownCrewThere(input) {
+    const where = input.where;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوضح OpenCode ما إذا كان خيار Use balance مفعّلًا لهذا الحساب. إذا كان مفعّلًا، يمكن لعمل الطاقم ${where} أن يستمر على رصيدك المالي في OpenCode، بعد نفاد كل رصيد مضمّن في باقاتك. وإذا كان متوقفًا، يرفض OpenCode الطلب وينتظر العمل.`;
+      case "cs":
+        return `OpenCode neuvádí, zda je u tohoto účtu zapnuté Use balance. Pokud ano, může práce posádky ${where} po vyčerpání všech zahrnutých limitů pokračovat z vašeho zůstatku OpenCode. Pokud je vypnuté, OpenCode požadavek odmítne a práce počká.`;
+      case "de":
+        return `OpenCode teilt nicht mit, ob Use balance für dieses Konto an ist. Wenn ja, kann Crew-Arbeit ${where} nach jedem enthaltenen Kontingent mit deinem OpenCode-Guthaben weitergehen. Wenn es aus ist, lehnt OpenCode ab und die Arbeit wartet.`;
+      case "es":
+        return `OpenCode no indica si Use balance está activado en esta cuenta. Si lo está, el trabajo de la tripulación ${where} puede seguir con tu saldo de OpenCode, después de toda la asignación incluida. Si está desactivado, OpenCode rechaza la solicitud y el trabajo espera.`;
+      case "fr":
+        return `OpenCode n’indique pas si Use balance est activé pour ce compte. Si c’est le cas, le travail de l’équipage ${where} peut continuer avec votre solde OpenCode, une fois toutes les allocations incluses épuisées. S’il est désactivé, OpenCode refuse et le travail attend.`;
+      case "ja":
+        return `このアカウントで Use balance がオンかどうかを、OpenCode は知らせません。オンの場合、乗組員が${where}行う作業は、含まれる利用枠をすべて使った後、OpenCode の残高で続けられます。オフの場合、OpenCode は拒否し、作業は待ちます。`;
+      case "ko":
+        return `OpenCode는 이 계정에 Use balance가 켜져 있는지 알려 주지 않아요. 켜져 있으면 선원들이 ${where} 하는 작업은 포함된 사용 한도를 모두 쓴 뒤 OpenCode 잔액으로 계속할 수 있어요. 꺼져 있으면 OpenCode가 거부하고 작업은 기다려요.`;
+      case "pl":
+        return `OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie praca załogi ${where} może iść dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a praca czeka.`;
+      case "pt-BR":
+        return `O OpenCode não informa se Use balance está ativado nesta conta. Se estiver, o trabalho da tripulação ${where} pode continuar com seu saldo do OpenCode, depois de toda a franquia incluída. Se estiver desativado, o OpenCode recusa e o trabalho espera.`;
+      case "ru":
+        return `OpenCode не сообщает, включена ли для этого аккаунта настройка Use balance. Если да, работа экипажа ${where} сможет продолжиться за счёт вашего баланса OpenCode, когда исчерпаны все включённые лимиты. Если она выключена, OpenCode откажет и работа будет ждать.`;
+      case "vi":
+        return `OpenCode không cho biết Use balance có đang bật cho tài khoản này hay không. Nếu đang bật, công việc của thủy thủ đoàn ${where} có thể tiếp tục bằng số dư OpenCode của bạn, sau khi hết mọi hạn mức kèm theo. Nếu đang tắt, OpenCode từ chối và công việc sẽ chờ.`;
+      case "zh-Hans":
+        return `OpenCode 不会说明此账户是否开启了 Use balance。如果已开启，在所有包含的额度用完之后，船员${where}进行的工作可以用你的 OpenCode 余额继续。如果已关闭，OpenCode 会拒绝，工作会等待。`;
+      case "zh-Hant":
+        return `OpenCode 不會說明此帳號是否開啟了 Use balance。如果已開啟，在所有包含的額度用完之後，船員${where}進行的工作可以用你的 OpenCode 餘額繼續。如果已關閉，OpenCode 會拒絕，工作會等待。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé ðöéš ñöţ šáý ŵĥéţĥéŕ Ûšé ƀáļáñçé îš öñ ƒöŕ ţĥîš áççöûñţ. Îƒ îţ îš, çŕéŵ ŵöŕķ ${where} çáñ ĝö öñ ŵîţĥ ýöûŕ ÖþéñÇöðé ƀáļáñçé, áƒţéŕ éṽéŕý îñçļûðéð áļļöŵáñçé. Îƒ îţ îš öƒƒ, ÖþéñÇöðé ŕéƒûšéš áñð ţĥé ŵöŕķ ŵáîţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode does not say whether Use balance is on for this account. If it is, crew work ‬${where}‮ can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and the work waits.‬`;
+    }
+    return `OpenCode does not say whether Use balance is on for this account. If it is, crew work ${where} can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and the work waits.`;
+  }
+  function cardCreditsUnknownFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوضح OpenCode ما إذا كان خيار Use balance مفعّلًا لهذا الحساب. إذا كان مفعّلًا، يمكن لنائب القبطان والطاقم مواصلة العمل على رصيدك المالي في OpenCode، بعد نفاد كل رصيد مضمّن في باقاتك. وإذا كان متوقفًا، يرفض OpenCode الطلب وتنتظر رسائلك. رسائلك محفوظة.`;
+      case "cs":
+        return `OpenCode neuvádí, zda je u tohoto účtu zapnuté Use balance. Pokud ano, mohou váš první důstojník a posádka po vyčerpání všech zahrnutých limitů pokračovat z vašeho zůstatku OpenCode. Pokud je vypnuté, OpenCode požadavek odmítne a vaše zprávy počkají. Vaše zprávy zůstávají uložené.`;
+      case "de":
+        return `OpenCode teilt nicht mit, ob Use balance für dieses Konto an ist. Wenn ja, können dein erster Offizier und die Crew nach jedem enthaltenen Kontingent mit deinem OpenCode-Guthaben weitermachen. Wenn es aus ist, lehnt OpenCode ab und deine Nachrichten warten. Deine Nachrichten bleiben gespeichert.`;
+      case "es":
+        return `OpenCode no indica si Use balance está activado en esta cuenta. Si lo está, tu primer oficial y la tripulación pueden seguir con tu saldo de OpenCode, después de toda la asignación incluida. Si está desactivado, OpenCode rechaza la solicitud y tus mensajes esperan. Tus mensajes se guardan.`;
+      case "fr":
+        return `OpenCode n’indique pas si Use balance est activé pour ce compte. Si c’est le cas, votre second et l’équipage peuvent continuer avec votre solde OpenCode, une fois toutes les allocations incluses épuisées. S’il est désactivé, OpenCode refuse et vos messages attendent. Vos messages sont conservés.`;
+      case "ja":
+        return `このアカウントで Use balance がオンかどうかを、OpenCode は知らせません。オンの場合、一等航海士と乗組員は含まれる利用枠をすべて使った後、OpenCode の残高で続けられます。オフの場合、OpenCode は拒否し、メッセージは待ちます。メッセージは保存されています。`;
+      case "ko":
+        return `OpenCode는 이 계정에 Use balance가 켜져 있는지 알려 주지 않아요. 켜져 있으면 일등항해사와 선원들은 포함된 사용 한도를 모두 쓴 뒤 OpenCode 잔액으로 계속할 수 있어요. 꺼져 있으면 OpenCode가 거부하고 메시지는 기다려요. 메시지는 저장돼 있어요.`;
+      case "pl":
+        return `OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie twój pierwszy oficer i załoga mogą pracować dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a twoje wiadomości czekają. Twoje wiadomości są zachowane.`;
+      case "pt-BR":
+        return `O OpenCode não informa se Use balance está ativado nesta conta. Se estiver, seu imediato e a tripulação podem continuar com seu saldo do OpenCode, depois de toda a franquia incluída. Se estiver desativado, o OpenCode recusa e suas mensagens esperam. Suas mensagens ficam guardadas.`;
+      case "ru":
+        return `OpenCode не сообщает, включена ли для этого аккаунта настройка Use balance. Если да, ваш старпом и экипаж смогут продолжить за счёт вашего баланса OpenCode, когда исчерпаны все включённые лимиты. Если она выключена, OpenCode откажет и ваши сообщения будут ждать. Ваши сообщения сохранены.`;
+      case "vi":
+        return `OpenCode không cho biết Use balance có đang bật cho tài khoản này hay không. Nếu đang bật, thuyền phó và thủy thủ đoàn của bạn có thể tiếp tục bằng số dư OpenCode của bạn, sau khi hết mọi hạn mức kèm theo. Nếu đang tắt, OpenCode từ chối và tin nhắn của bạn sẽ chờ. Tin nhắn của bạn được giữ lại.`;
+      case "zh-Hans":
+        return `OpenCode 不会说明此账户是否开启了 Use balance。如果已开启，在所有包含的额度用完之后，你的大副和船员可以用你的 OpenCode 余额继续。如果已关闭，OpenCode 会拒绝，你的消息会等待。你的消息已保存。`;
+      case "zh-Hant":
+        return `OpenCode 不會說明此帳號是否開啟了 Use balance。如果已開啟，在所有包含的額度用完之後，你的大副和船員可以用你的 OpenCode 餘額繼續。如果已關閉，OpenCode 會拒絕，你的訊息會等待。你的訊息已儲存。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé ðöéš ñöţ šáý ŵĥéţĥéŕ Ûšé ƀáļáñçé îš öñ ƒöŕ ţĥîš áççöûñţ. Îƒ îţ îš, ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ çáñ ĝö öñ ŵîţĥ ýöûŕ ÖþéñÇöðé ƀáļáñçé, áƒţéŕ éṽéŕý îñçļûðéð áļļöŵáñçé. Îƒ îţ îš öƒƒ, ÖþéñÇöðé ŕéƒûšéš áñð ýöûŕ ɱéššáĝéš ŵáîţ. Ýöûŕ ɱéššáĝéš áŕé ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode does not say whether Use balance is on for this account. If it is, your first mate and crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and your messages wait. Your messages are kept.‬`;
+    }
+    return `OpenCode does not say whether Use balance is on for this account. If it is, your first mate and crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and your messages wait. Your messages are kept.`;
+  }
   function cardCrewRefusedHeld() {
     switch (currentLanguage()) {
       case "ar":
@@ -298153,6 +298259,146 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `keeps going on credits`;
   }
+  function settingsSubscriptionsCreditsOpenCodeInUse() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجيب الآن على رصيدك المالي في OpenCode`;
+      case "cs":
+        return `Teď odpovídá z vašeho zůstatku OpenCode`;
+      case "de":
+        return `Antwortet gerade über dein OpenCode-Guthaben`;
+      case "es":
+        return `Respondiendo ahora con tu saldo de OpenCode`;
+      case "fr":
+        return `Répond en ce moment sur votre solde OpenCode`;
+      case "ja":
+        return `現在、OpenCode の残高で応答中`;
+      case "ko":
+        return `지금 OpenCode 잔액으로 응답 중`;
+      case "pl":
+        return `Odpowiada teraz z twojego salda OpenCode`;
+      case "pt-BR":
+        return `Respondendo agora com seu saldo do OpenCode`;
+      case "ru":
+        return `Сейчас ответы идут за счёт вашего баланса OpenCode`;
+      case "vi":
+        return `Hiện đang trả lời bằng số dư OpenCode của bạn`;
+      case "zh-Hans":
+        return `正在使用你的 OpenCode 余额回答`;
+      case "zh-Hant":
+        return `正在使用你的 OpenCode 餘額回答`;
+      case "en-XA":
+        return `[Åñšŵéŕîñĝ öñ ýöûŕ ÖþéñÇöðé ƀáļáñçé ñöŵ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Answering on your OpenCode balance now‬`;
+    }
+    return `Answering on your OpenCode balance now`;
+  }
+  function settingsSubscriptionsCreditsOpenCodeOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خيار Use balance متوقف`;
+      case "cs":
+        return `Use balance vypnuto`;
+      case "de":
+        return `Use balance aus`;
+      case "es":
+        return `Use balance desactivado`;
+      case "fr":
+        return `Use balance désactivé`;
+      case "ja":
+        return `Use balance オフ`;
+      case "ko":
+        return `Use balance 꺼짐`;
+      case "pl":
+        return `Use balance wyłączone`;
+      case "pt-BR":
+        return `Use balance desativado`;
+      case "ru":
+        return `Use balance выключено`;
+      case "vi":
+        return `Use balance đang tắt`;
+      case "zh-Hans":
+        return `Use balance 已关闭`;
+      case "zh-Hant":
+        return `Use balance 已關閉`;
+      case "en-XA":
+        return `[Ûšé ƀáļáñçé öƒƒ ~~~~~]`;
+      case "ar-XB":
+        return `‮Use balance off‬`;
+    }
+    return `Use balance off`;
+  }
+  function settingsSubscriptionsCreditsOpenCodeSpent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نفد رصيدك المالي أو ميزانيتك في OpenCode`;
+      case "cs":
+        return `Zůstatek nebo rozpočet OpenCode vyčerpán`;
+      case "de":
+        return `OpenCode-Guthaben oder -Budget aufgebraucht`;
+      case "es":
+        return `Saldo o presupuesto de OpenCode agotado`;
+      case "fr":
+        return `Solde ou budget OpenCode épuisé`;
+      case "ja":
+        return `OpenCode の残高または予算を使い切りました`;
+      case "ko":
+        return `OpenCode 잔액 또는 예산 소진`;
+      case "pl":
+        return `Saldo lub budżet OpenCode wyczerpane`;
+      case "pt-BR":
+        return `Saldo ou orçamento do OpenCode esgotado`;
+      case "ru":
+        return `Баланс или бюджет OpenCode исчерпан`;
+      case "vi":
+        return `Đã dùng hết số dư hoặc ngân sách OpenCode`;
+      case "zh-Hans":
+        return `OpenCode 余额或预算已用完`;
+      case "zh-Hant":
+        return `OpenCode 餘額或預算已用完`;
+      case "en-XA":
+        return `[ÖþéñÇöðé ƀáļáñçé öŕ ƀûðĝéţ ûšéð ûþ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode balance or budget used up‬`;
+    }
+    return `OpenCode balance or budget used up`;
+  }
+  function settingsSubscriptionsCreditsOpenCodeUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حالة Use balance غير معروفة بعد`;
+      case "cs":
+        return `Stav Use balance zatím není známý`;
+      case "de":
+        return `Use balance noch nicht bekannt`;
+      case "es":
+        return `Use balance aún sin confirmar`;
+      case "fr":
+        return `État de Use balance pas encore connu`;
+      case "ja":
+        return `Use balance の状態は未確認`;
+      case "ko":
+        return `Use balance 상태를 아직 알 수 없음`;
+      case "pl":
+        return `Stan Use balance jeszcze nieznany`;
+      case "pt-BR":
+        return `Use balance ainda não confirmado`;
+      case "ru":
+        return `Состояние Use balance пока неизвестно`;
+      case "vi":
+        return `Chưa biết trạng thái Use balance`;
+      case "zh-Hans":
+        return `Use balance 状态尚不清楚`;
+      case "zh-Hant":
+        return `Use balance 狀態尚不清楚`;
+      case "en-XA":
+        return `[Ûšé ƀáļáñçé ñöţ ķñöŵñ ýéţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use balance not known yet‬`;
+    }
+    return `Use balance not known yet`;
+  }
   function settingsSubscriptionsCreditsRefusedHoldLabel() {
     switch (currentLanguage()) {
       case "ar":
@@ -298258,6 +298504,43 @@ var PhoneCardCatalog = (function(exports) {
         return `‮change it on ‬${site}`;
     }
     return `change it on ${site}`;
+  }
+  function settingsSubscriptionsCreditsWhereRefresh(input) {
+    const refresh = input.refresh;
+    const site = input.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّره على ${site}، ثم اضغط ${refresh}`;
+      case "cs":
+        return `změňte to na webu ${site}, pak stiskněte ${refresh}`;
+      case "de":
+        return `auf ${site} ändern, dann ${refresh} drücken`;
+      case "es":
+        return `cámbialo en ${site} y pulsa ${refresh}`;
+      case "fr":
+        return `modifiable sur ${site}, puis appuyez sur ${refresh}`;
+      case "ja":
+        return `${site} で変更してから ${refresh} を押す`;
+      case "ko":
+        return `${site}에서 변경한 뒤 ${refresh} 누르기`;
+      case "pl":
+        return `zmień to na stronie ${site}, potem naciśnij ${refresh}`;
+      case "pt-BR":
+        return `altere em ${site} e pressione ${refresh}`;
+      case "ru":
+        return `измените это на сайте ${site}, затем нажмите ${refresh}`;
+      case "vi":
+        return `thay đổi trên ${site}, rồi nhấn ${refresh}`;
+      case "zh-Hans":
+        return `在 ${site} 更改，然后按 ${refresh}`;
+      case "zh-Hant":
+        return `在 ${site} 變更，然後按 ${refresh}`;
+      case "en-XA":
+        return `[çĥáñĝé îţ öñ ${site}, ţĥéñ þŕéšš ${refresh} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮change it on ‬${site}‮, then press ‬${refresh}`;
+    }
+    return `change it on ${site}, then press ${refresh}`;
   }
   function settingsSubscriptionsCrewPreferredMarkTitle() {
     switch (currentLanguage()) {
@@ -365029,6 +365312,9 @@ var PhoneCardCatalog = (function(exports) {
     cardConsentUsesWhy,
     cardContributionUncredited,
     cardCreditsKeepWaiting,
+    cardCreditsUnknownCrew,
+    cardCreditsUnknownCrewThere,
+    cardCreditsUnknownFirstmate,
     cardCrewRefusedHeld,
     cardCrewRefusedKeep,
     cardCrewRefusedMoved,
@@ -372023,9 +372309,14 @@ var PhoneCardCatalog = (function(exports) {
     settingsSubscriptionsCreditsCopilotAvailable,
     settingsSubscriptionsCreditsCopilotOff,
     settingsSubscriptionsCreditsKeepsGoing,
+    settingsSubscriptionsCreditsOpenCodeInUse,
+    settingsSubscriptionsCreditsOpenCodeOff,
+    settingsSubscriptionsCreditsOpenCodeSpent,
+    settingsSubscriptionsCreditsOpenCodeUnknown,
     settingsSubscriptionsCreditsRefusedHoldLabel,
     settingsSubscriptionsCreditsRefusedHoldText,
     settingsSubscriptionsCreditsWhere,
+    settingsSubscriptionsCreditsWhereRefresh,
     settingsSubscriptionsCrewPreferredMarkTitle,
     settingsSubscriptionsDotNoReading,
     settingsSubscriptionsDotNotSignedInYet,
@@ -374504,6 +374795,9 @@ var PhoneCardCatalog = (function(exports) {
     "cardConsentUsesWhy": ["why"],
     "cardContributionUncredited": ["count"],
     "cardCreditsKeepWaiting": [],
+    "cardCreditsUnknownCrew": [],
+    "cardCreditsUnknownCrewThere": ["where"],
+    "cardCreditsUnknownFirstmate": [],
     "cardCrewRefusedHeld": [],
     "cardCrewRefusedKeep": [],
     "cardCrewRefusedMoved": ["provider", "task"],
@@ -381498,9 +381792,14 @@ var PhoneCardCatalog = (function(exports) {
     "settingsSubscriptionsCreditsCopilotAvailable": [],
     "settingsSubscriptionsCreditsCopilotOff": [],
     "settingsSubscriptionsCreditsKeepsGoing": [],
+    "settingsSubscriptionsCreditsOpenCodeInUse": [],
+    "settingsSubscriptionsCreditsOpenCodeOff": [],
+    "settingsSubscriptionsCreditsOpenCodeSpent": [],
+    "settingsSubscriptionsCreditsOpenCodeUnknown": [],
     "settingsSubscriptionsCreditsRefusedHoldLabel": [],
     "settingsSubscriptionsCreditsRefusedHoldText": [],
     "settingsSubscriptionsCreditsWhere": ["site"],
+    "settingsSubscriptionsCreditsWhereRefresh": ["refresh", "site"],
     "settingsSubscriptionsCrewPreferredMarkTitle": [],
     "settingsSubscriptionsDotNoReading": ["signedIn"],
     "settingsSubscriptionsDotNotSignedInYet": [],
@@ -383984,6 +384283,9 @@ var PhoneCardCatalog = (function(exports) {
     cardConsentUsesWhy,
     cardContributionUncredited,
     cardCreditsKeepWaiting,
+    cardCreditsUnknownCrew,
+    cardCreditsUnknownCrewThere,
+    cardCreditsUnknownFirstmate,
     cardCrewRefusedHeld,
     cardCrewRefusedKeep,
     cardCrewRefusedMoved,
@@ -390978,9 +391280,14 @@ var PhoneCardCatalog = (function(exports) {
     settingsSubscriptionsCreditsCopilotAvailable,
     settingsSubscriptionsCreditsCopilotOff,
     settingsSubscriptionsCreditsKeepsGoing,
+    settingsSubscriptionsCreditsOpenCodeInUse,
+    settingsSubscriptionsCreditsOpenCodeOff,
+    settingsSubscriptionsCreditsOpenCodeSpent,
+    settingsSubscriptionsCreditsOpenCodeUnknown,
     settingsSubscriptionsCreditsRefusedHoldLabel,
     settingsSubscriptionsCreditsRefusedHoldText,
     settingsSubscriptionsCreditsWhere,
+    settingsSubscriptionsCreditsWhereRefresh,
     settingsSubscriptionsCrewPreferredMarkTitle,
     settingsSubscriptionsDotNoReading,
     settingsSubscriptionsDotNotSignedInYet,

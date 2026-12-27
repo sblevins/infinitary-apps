@@ -19699,6 +19699,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     // "401 Unauthorized" / "403 Forbidden" reason-phrase pairs anywhere.
     /\b40[13]\s+(?:unauthorized|forbidden)\b/i
   ];
+  const CREDITS_REFUSED_STATES = ["off", "spent"];
   const REASON_PHRASE_PATTERN = /\b(?:unauthorized|forbidden)\b/i;
   const AUTH_CODE_PATTERN = /\b(?:invalid_api_key|authentication_error|unauthenticated|permission_denied|permission_error|invalid_grant|invalid_token|token_expired|access_denied)\b/i;
   const PI_PREFLIGHT_PATTERNS = [
@@ -23356,9 +23357,11 @@ ${FRAME_KEYBOARD_SCRIPT}
      * Reads every account's allowance there now, rather than at its next
      * tick (`computer-account-settings`); the reading reaches the home as
      * that computer's sign-ins, whole, and this answers once it is read.
+     * `recheck` says the person pressed for it, which also ends a refusal held
+     * on an account that keeps going on credits (`opencode-go-credits`).
      */
     "inf:sign-ins:read-allowance": {
-      request: tuple([])
+      request: union([tuple([]), tuple([object({ recheck: literal(true) })])])
     }
   });
   ({
@@ -23429,6 +23432,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      * `computer-keep-going`). Absent means it does not, so the item stays dim.
      */
     keepGoing: boolean().optional(),
+    /**
+     * It takes that switch for its OpenCode Go accounts too (the contract
+     * change `opencode-go-credits`). Absent means it does not, so the item
+     * stays dim on those.
+     */
+    learnedCredits: boolean().optional(),
     /**
      * It runs an allowance reader for its own accounts (the contract change
      * `allowance-reader`). Absent means it does not, so the item stays dim.
@@ -24742,7 +24751,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"). */
     model: string().min(1).optional(),
     /** The model group whose own spent limit holds `model`, as the provider names it (`model-hold-limits.md`). */
-    limit: string().min(1).optional()
+    limit: string().min(1).optional(),
+    /** What the refusal said of the credits past the allowance (`opencode-go-credits.md`). */
+    creditsState: _enum(CREDITS_REFUSED_STATES).optional()
   });
   const taskStatusSchema$1 = _enum(["completed", "cancelled", "failed"]);
   const feedRunSchema = object({ id: string(), withdrawn: boolean().optional() });

@@ -40,7 +40,7 @@ description: Infinitary에서 자주 생기는 문제와, 각 문제에서 앱�
 - 일등항해사에게 작업을 다른 모델로 옮겨 달라고 하거나, 직접 [작업의 모델을 전환](/ko/tasks-and-crewmates/#switch-a-tasks-model)하세요.
 
 설정 → **지능**에서 요금제마다 사용 한도가 얼마나 남았는지, 언제 다시 채워지는지 볼 수 있어요.
-Claude와 Codex에서는 **크레딧으로 계속하기**를 쓰면 제공자에게 설정해 둔 크레딧으로 계정이 계속 일할 수 있어요.
+Claude, Codex와 OpenCode Go에서는 **크레딧으로 계속하기**를 쓰면 제공자에게 설정해 둔 크레딧으로 계정이 계속 일할 수 있어요.
 
 ## 일등항해사가 답하지 않을 때 {#your-first-mate-is-not-answering}
 

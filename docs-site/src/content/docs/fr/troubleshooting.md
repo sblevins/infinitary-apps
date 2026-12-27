@@ -40,7 +40,7 @@ Pour reprendre plus tôt :
 - Demandez à votre second de passer le travail sur un autre modèle, ou [changez vous-même le modèle de la tâche](/fr/tasks-and-crewmates/#switch-a-tasks-model).
 
 Réglages → **Intelligence** indique ce qu’il reste de l’allocation de chaque forfait, et quand elle se renouvelle.
-Pour Claude et Codex, **Continuer avec les crédits** permet à un compte de poursuivre avec des crédits configurés chez votre fournisseur.
+Pour Claude, Codex et OpenCode Go, **Continuer avec les crédits** permet à un compte de poursuivre avec des crédits configurés chez votre fournisseur.
 
 ## Votre second ne répond pas {#your-first-mate-is-not-answering}
 

@@ -905,6 +905,9 @@
 "cardConsentUsesLine" = "Sử dụng %1$@: %2$@";
 "cardConsentUsesWhy" = "Lý do, theo lời mô tả: “%1$@”";
 "cardCreditsKeepWaiting" = "Tiếp tục chờ";
+"cardCreditsUnknownCrew" = "OpenCode không cho biết Use balance có đang bật cho tài khoản này hay không. Nếu đang bật, thủy thủ đoàn của bạn có thể tiếp tục bằng số dư OpenCode của bạn, sau khi hết mọi hạn mức kèm theo. Nếu đang tắt, OpenCode từ chối và công việc sẽ chờ.";
+"cardCreditsUnknownCrewThere" = "OpenCode không cho biết Use balance có đang bật cho tài khoản này hay không. Nếu đang bật, công việc của thủy thủ đoàn %1$@ có thể tiếp tục bằng số dư OpenCode của bạn, sau khi hết mọi hạn mức kèm theo. Nếu đang tắt, OpenCode từ chối và công việc sẽ chờ.";
+"cardCreditsUnknownFirstmate" = "OpenCode không cho biết Use balance có đang bật cho tài khoản này hay không. Nếu đang bật, thuyền phó và thủy thủ đoàn của bạn có thể tiếp tục bằng số dư OpenCode của bạn, sau khi hết mọi hạn mức kèm theo. Nếu đang tắt, OpenCode từ chối và tin nhắn của bạn sẽ chờ. Tin nhắn của bạn được giữ lại.";
 "cardCrewRefusedHeld" = "Không có công việc mới nào của thủy thủ đoàn bắt đầu trên tài khoản này, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó. Tạm dừng hoặc gỡ tài khoản vẫn ở trong Cài đặt.";
 "cardCrewRefusedKeep" = "Tiếp tục giữ lại";
 "cardCrewRefusedMoved" = "Thuyền phó của bạn đọc báo cáo của %2$@ là %1$@ từ chối tài khoản này, và đã chuyển tác vụ sang nhà cung cấp khác. Báo cáo viết:";
@@ -8852,9 +8855,14 @@
 "settingsSubscriptionsCreditsCopilotAvailable" = "Yêu cầu cao cấp trả phí đang bật";
 "settingsSubscriptionsCreditsCopilotOff" = "Yêu cầu cao cấp trả phí đang tắt";
 "settingsSubscriptionsCreditsKeepsGoing" = "tiếp tục dùng tín dụng";
+"settingsSubscriptionsCreditsOpenCodeInUse" = "Hiện đang trả lời bằng số dư OpenCode của bạn";
+"settingsSubscriptionsCreditsOpenCodeOff" = "Use balance đang tắt";
+"settingsSubscriptionsCreditsOpenCodeSpent" = "Đã dùng hết số dư hoặc ngân sách OpenCode";
+"settingsSubscriptionsCreditsOpenCodeUnknown" = "Chưa biết trạng thái Use balance";
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "cần tín dụng";
 "settingsSubscriptionsCreditsRefusedHoldText" = "Số dư tín dụng của tài khoản đăng nhập này quá thấp.";
 "settingsSubscriptionsCreditsWhere" = "thay đổi trên %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "thay đổi trên %2$@, rồi nhấn %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "Công việc của thủy thủ đoàn ưu tiên tài khoản này";
 "settingsSubscriptionsDotNoReading" = "%1$@ · chưa có lần đọc hạn mức";
 "settingsSubscriptionsDotNotSignedInYet" = "chưa đăng nhập";

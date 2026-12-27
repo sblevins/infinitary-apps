@@ -40,7 +40,7 @@ Para continuar antes:
 - Peça ao seu imediato para passar o trabalho para outro modelo, ou [troque você mesmo o modelo da tarefa](/pt-br/tasks-and-crewmates/#switch-a-tasks-model).
 
 Ajustes → **Inteligência** mostra quanto resta da franquia de cada plano, e quando ela renova.
-Para o Claude e o Codex, **Continuar com créditos** deixa uma conta seguir usando créditos configurados com seu provedor.
+Para o Claude, o Codex e o OpenCode Go, **Continuar com créditos** deixa uma conta seguir usando créditos configurados com seu provedor.
 
 ## Seu imediato não está respondendo {#your-first-mate-is-not-answering}
 

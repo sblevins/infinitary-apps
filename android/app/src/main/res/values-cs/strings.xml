@@ -1232,6 +1232,9 @@
         <item quantity="other">%1$s commitů není nikomu připsáno: adresa jejich autora nebo commitera nepatří žádné osobě</item>
     </plurals>
     <string name="cardCreditsKeepWaiting">Čekat dál</string>
+    <string name="cardCreditsUnknownCrew">OpenCode neuvádí, zda je u tohoto účtu zapnuté Use balance. Pokud ano, může vaše posádka po vyčerpání všech zahrnutých limitů pokračovat z vašeho zůstatku OpenCode. Pokud je vypnuté, OpenCode požadavek odmítne a práce počká.</string>
+    <string name="cardCreditsUnknownCrewThere">OpenCode neuvádí, zda je u tohoto účtu zapnuté Use balance. Pokud ano, může práce posádky %1$s po vyčerpání všech zahrnutých limitů pokračovat z vašeho zůstatku OpenCode. Pokud je vypnuté, OpenCode požadavek odmítne a práce počká.</string>
+    <string name="cardCreditsUnknownFirstmate">OpenCode neuvádí, zda je u tohoto účtu zapnuté Use balance. Pokud ano, mohou váš první důstojník a posádka po vyčerpání všech zahrnutých limitů pokračovat z vašeho zůstatku OpenCode. Pokud je vypnuté, OpenCode požadavek odmítne a vaše zprávy počkají. Vaše zprávy zůstávají uložené.</string>
     <string name="cardCrewRefusedHeld">Na tomto účtu se nespustí žádná nová práce posádky a práce posádky, která už na něm je, počká, dokud ji neobnovíte. Pozastavit nebo odebrat účet můžete i nadále v Nastavení.</string>
     <string name="cardCrewRefusedKeep">Nechat zadržené</string>
     <string name="cardCrewRefusedMoved">Váš první důstojník pochopil hlášení úkolu %2$s tak, že poskytovatel %1$s tento účet odmítá, a přesunul úkol k jinému poskytovateli. Hlášení znělo:</string>
@@ -10733,9 +10736,14 @@
     <string name="settingsSubscriptionsCreditsCopilotAvailable">Placené prémiové požadavky zapnuty</string>
     <string name="settingsSubscriptionsCreditsCopilotOff">Placené prémiové požadavky vypnuty</string>
     <string name="settingsSubscriptionsCreditsKeepsGoing">pokračuje na kredity</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeInUse">Teď odpovídá z vašeho zůstatku OpenCode</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeOff">Use balance vypnuto</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeSpent">Zůstatek nebo rozpočet OpenCode vyčerpán</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeUnknown">Stav Use balance zatím není známý</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">potřebuje kredity</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">Zůstatek kreditů tohoto přihlášení je příliš nízký.</string>
     <string name="settingsSubscriptionsCreditsWhere">změňte to na webu %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">změňte to na webu %2$s, pak stiskněte %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Práce posádky dává přednost tomuto účtu</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · limit nenačten</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">zatím nepřihlášeno</string>

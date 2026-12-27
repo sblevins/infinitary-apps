@@ -40,7 +40,7 @@ description: Infinitary 的常見問題、程式為每個問題顯示的字詞�
 - 請大副把工作移到另一個模型，或自己[切換任務的模型](/zh-hant/tasks-and-crewmates/#switch-a-tasks-model)。
 
 設定 → **智慧等級** 會顯示每個方案還剩多少額度，以及何時重設。
-對於 Claude 和 Codex，**用點數繼續** 可以讓帳號用你在供應商那裡設定好的點數繼續工作。
+對於 Claude、Codex 和 OpenCode Go，**用點數繼續** 可以讓帳號用你在供應商那裡設定好的點數繼續工作。
 
 ## 大副沒有回答 {#your-first-mate-is-not-answering}
 

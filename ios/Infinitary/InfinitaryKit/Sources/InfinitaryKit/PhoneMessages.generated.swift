@@ -964,6 +964,9 @@ public enum PhoneMessages {
     public static func `cardConsentUsesWhy`(`why`: String) -> String { PhoneWords.format("cardConsentUsesWhy", [`why`]) }
     public static func `cardContributionUncredited`(`count`: Int) -> String { PhoneWords.format("cardContributionUncredited", [`count`]) }
     public static func `cardCreditsKeepWaiting`() -> String { PhoneWords.format("cardCreditsKeepWaiting", []) }
+    public static func `cardCreditsUnknownCrew`() -> String { PhoneWords.format("cardCreditsUnknownCrew", []) }
+    public static func `cardCreditsUnknownCrewThere`(`where`: String) -> String { PhoneWords.format("cardCreditsUnknownCrewThere", [`where`]) }
+    public static func `cardCreditsUnknownFirstmate`() -> String { PhoneWords.format("cardCreditsUnknownFirstmate", []) }
     public static func `cardCrewRefusedHeld`() -> String { PhoneWords.format("cardCrewRefusedHeld", []) }
     public static func `cardCrewRefusedKeep`() -> String { PhoneWords.format("cardCrewRefusedKeep", []) }
     public static func `cardCrewRefusedMoved`(`provider`: String, `task`: String) -> String { PhoneWords.format("cardCrewRefusedMoved", [`provider`, `task`]) }
@@ -9170,9 +9173,14 @@ public enum PhoneMessages {
     public static func `settingsSubscriptionsCreditsCopilotAvailable`() -> String { PhoneWords.format("settingsSubscriptionsCreditsCopilotAvailable", []) }
     public static func `settingsSubscriptionsCreditsCopilotOff`() -> String { PhoneWords.format("settingsSubscriptionsCreditsCopilotOff", []) }
     public static func `settingsSubscriptionsCreditsKeepsGoing`() -> String { PhoneWords.format("settingsSubscriptionsCreditsKeepsGoing", []) }
+    public static func `settingsSubscriptionsCreditsOpenCodeInUse`() -> String { PhoneWords.format("settingsSubscriptionsCreditsOpenCodeInUse", []) }
+    public static func `settingsSubscriptionsCreditsOpenCodeOff`() -> String { PhoneWords.format("settingsSubscriptionsCreditsOpenCodeOff", []) }
+    public static func `settingsSubscriptionsCreditsOpenCodeSpent`() -> String { PhoneWords.format("settingsSubscriptionsCreditsOpenCodeSpent", []) }
+    public static func `settingsSubscriptionsCreditsOpenCodeUnknown`() -> String { PhoneWords.format("settingsSubscriptionsCreditsOpenCodeUnknown", []) }
     public static func `settingsSubscriptionsCreditsRefusedHoldLabel`() -> String { PhoneWords.format("settingsSubscriptionsCreditsRefusedHoldLabel", []) }
     public static func `settingsSubscriptionsCreditsRefusedHoldText`() -> String { PhoneWords.format("settingsSubscriptionsCreditsRefusedHoldText", []) }
     public static func `settingsSubscriptionsCreditsWhere`(`site`: String) -> String { PhoneWords.format("settingsSubscriptionsCreditsWhere", [`site`]) }
+    public static func `settingsSubscriptionsCreditsWhereRefresh`(`refresh`: String, `site`: String) -> String { PhoneWords.format("settingsSubscriptionsCreditsWhereRefresh", [`refresh`, `site`]) }
     public static func `settingsSubscriptionsCrewPreferredMarkTitle`() -> String { PhoneWords.format("settingsSubscriptionsCrewPreferredMarkTitle", []) }
     public static func `settingsSubscriptionsDotNoReading`(`signedIn`: String) -> String { PhoneWords.format("settingsSubscriptionsDotNoReading", [`signedIn`]) }
     public static func `settingsSubscriptionsDotNotSignedInYet`() -> String { PhoneWords.format("settingsSubscriptionsDotNotSignedInYet", []) }
@@ -11840,6 +11848,9 @@ extension PhoneWords {
         "cardConsentUsesWhy": ["why"],
         "cardContributionUncredited": ["count"],
         "cardCreditsKeepWaiting": [],
+        "cardCreditsUnknownCrew": [],
+        "cardCreditsUnknownCrewThere": ["where"],
+        "cardCreditsUnknownFirstmate": [],
         "cardCrewRefusedHeld": [],
         "cardCrewRefusedKeep": [],
         "cardCrewRefusedMoved": ["provider", "task"],
@@ -20046,9 +20057,14 @@ extension PhoneWords {
         "settingsSubscriptionsCreditsCopilotAvailable": [],
         "settingsSubscriptionsCreditsCopilotOff": [],
         "settingsSubscriptionsCreditsKeepsGoing": [],
+        "settingsSubscriptionsCreditsOpenCodeInUse": [],
+        "settingsSubscriptionsCreditsOpenCodeOff": [],
+        "settingsSubscriptionsCreditsOpenCodeSpent": [],
+        "settingsSubscriptionsCreditsOpenCodeUnknown": [],
         "settingsSubscriptionsCreditsRefusedHoldLabel": [],
         "settingsSubscriptionsCreditsRefusedHoldText": [],
         "settingsSubscriptionsCreditsWhere": ["site"],
+        "settingsSubscriptionsCreditsWhereRefresh": ["refresh", "site"],
         "settingsSubscriptionsCrewPreferredMarkTitle": [],
         "settingsSubscriptionsDotNoReading": ["signedIn"],
         "settingsSubscriptionsDotNotSignedInYet": [],
