@@ -21231,6 +21231,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `It has its own Antigravity folder now`;
   }
+  function cardAskChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر أثناء انتظار هذه البطاقة`;
+      case "cs":
+        return `Změněno, zatímco tato karta čekala`;
+      case "de":
+        return `Geändert, während diese Karte wartete`;
+      case "es":
+        return `Cambió mientras esta tarjeta esperaba`;
+      case "fr":
+        return `Modifié pendant que cette carte attendait`;
+      case "ja":
+        return `このカードが待っている間に変更`;
+      case "ko":
+        return `이 카드가 기다리는 동안 변경됨`;
+      case "pl":
+        return `Zmienione, gdy ta karta czekała`;
+      case "pt-BR":
+        return `Alterado enquanto este cartão esperava`;
+      case "ru":
+        return `Изменено, пока карточка ждала`;
+      case "vi":
+        return `Đã thay đổi trong lúc thẻ này chờ`;
+      case "zh-Hans":
+        return `在此卡片等待期间已更改`;
+      case "zh-Hant":
+        return `在此卡片等待期間已變更`;
+      case "en-XA":
+        return `[Çĥáñĝéð ŵĥîļé ţĥîš çáŕð ŵáîţéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Changed while this card waited‬`;
+    }
+    return `Changed while this card waited`;
+  }
   function cardAskNoticeAskAgain() {
     switch (currentLanguage()) {
       case "ar":
@@ -21547,6 +21582,138 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Your first mate may have missed your message‬`;
     }
     return `Your first mate may have missed your message`;
+  }
+  function cardAskShowAll(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `عرض ${count} حرف`;
+          case "one":
+            return `عرض حرف واحد`;
+          case "two":
+            return `عرض الحرفين`;
+          case "few":
+            return `عرض كل الأحرف وعددها ${count}`;
+          case "many":
+            return `عرض كل الأحرف وعددها ${count}`;
+          default:
+            return `عرض كل الأحرف وعددها ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Zobrazit ${count} znak`;
+          case "few":
+            return `Zobrazit všechny ${count} znaky`;
+          case "many":
+            return `Zobrazit všech ${count} znaku`;
+          default:
+            return `Zobrazit všech ${count} znaků`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} Zeichen anzeigen`;
+          default:
+            return `Alle ${count} Zeichen anzeigen`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Mostrar el ${count} carácter`;
+          case "many":
+            return `Mostrar los ${count} de caracteres`;
+          default:
+            return `Mostrar los ${count} caracteres`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Afficher le ${count} caractère`;
+          case "many":
+            return `Afficher les ${count} de caractères`;
+          default:
+            return `Afficher les ${count} caractères`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `全 ${count} 文字を表示`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}자 모두 보기`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Pokaż ${count} znak`;
+          case "few":
+            return `Pokaż wszystkie ${count} znaki`;
+          case "many":
+            return `Pokaż wszystkie ${count} znaków`;
+          default:
+            return `Pokaż wszystkie ${count} znaku`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Mostrar o ${count} caractere`;
+          case "many":
+            return `Mostrar os ${count} de caracteres`;
+          default:
+            return `Mostrar os ${count} caracteres`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Показать весь ${count} символ`;
+          case "few":
+            return `Показать все ${count} символа`;
+          case "many":
+            return `Показать все ${count} символов`;
+          default:
+            return `Показать все ${count} символа`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `Hiện tất cả ${count} ký tự`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `显示全部 ${count} 个字符`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `顯示全部 ${count} 個字元`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[Šĥöŵ ţĥé ${count} çĥáŕáçţéŕ ~~~~~~~]`;
+          default:
+            return `[Šĥöŵ áļļ ${count} çĥáŕáçţéŕš ~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `‮Show the ‬${count}‮ character‬`;
+          default:
+            return `‮Show all ‬${count}‮ characters‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `Show the ${count} character`;
+      default:
+        return `Show all ${count} characters`;
+    }
   }
   function cardAskedAutomation() {
     switch (currentLanguage()) {
@@ -22068,6 +22235,184 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `You said`;
   }
+  function cardAsksChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر شيئًا خارج مشروعك.`;
+      case "cs":
+        return `Mění něco mimo váš projekt.`;
+      case "de":
+        return `Sie ändern etwas außerhalb deines Projekts.`;
+      case "es":
+        return `Cambian algo fuera de tu proyecto.`;
+      case "fr":
+        return `Ils modifient quelque chose hors de votre projet.`;
+      case "ja":
+        return `プロジェクトの外にあるものを変更します。`;
+      case "ko":
+        return `프로젝트 밖의 무언가를 변경합니다.`;
+      case "pl":
+        return `Zmieniają coś poza Twoim projektem.`;
+      case "pt-BR":
+        return `Elas alteram algo fora do seu projeto.`;
+      case "ru":
+        return `Они изменяют что-то за пределами вашего проекта.`;
+      case "vi":
+        return `Các lệnh này thay đổi thứ gì đó bên ngoài dự án của bạn.`;
+      case "zh-Hans":
+        return `它们会更改你项目之外的内容。`;
+      case "zh-Hant":
+        return `它們會更改你專案之外的內容。`;
+      case "en-XA":
+        return `[Ţĥéý çĥáñĝé šöɱéţĥîñĝ öûţšîðé ýöûŕ þŕöĵéçţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮They change something outside your project.‬`;
+    }
+    return `They change something outside your project.`;
+  }
+  function cardAsksCrewmateHow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل صف هو استدعاء واحد: المدخلات التي يشغّلها، ثم سبب فرد الطاقم. تأتي كل الصفوف محددة؛ ألغِ تحديد ما لا تريد تشغيله.`;
+      case "cs":
+        return `Každý řádek je jedno volání: vstup, se kterým se spustí, a pak důvod člena posádky. Všechny řádky jsou zaškrtnuté; zrušte zaškrtnutí u těch, které nechcete spustit.`;
+      case "de":
+        return `Jede Zeile ist ein Aufruf: die Eingabe, die er ausführt, dann der Grund des Crewmitglieds. Jede Zeile ist angehakt; entferne den Haken bei allen, die nicht laufen sollen.`;
+      case "es":
+        return `Cada fila es una llamada: la entrada que ejecuta y luego el motivo del tripulante. Todas las filas vienen marcadas; desmarca las que no quieras ejecutar.`;
+      case "fr":
+        return `Chaque ligne est un appel : l’entrée qu’il exécute, puis la raison de l’équipier. Toutes les lignes arrivent cochées ; décochez celles que vous ne voulez pas lancer.`;
+      case "ja":
+        return `各行は 1 回の呼び出しで、実行する入力と乗組員の理由を示します。各行は最初からチェックされています。実行したくない行はチェックを外してください。`;
+      case "ko":
+        return `각 행은 한 번의 호출로, 실행할 입력과 선원의 이유를 보여 줍니다. 모든 행은 체크된 상태로 옵니다. 실행하지 않을 행은 체크를 해제하세요.`;
+      case "pl":
+        return `Każdy wiersz to jedno wywołanie: dane, z którymi zostanie uruchomione, a potem powód podany przez członka załogi. Każdy wiersz jest od razu zaznaczony; odznacz te, których nie chcesz uruchamiać.`;
+      case "pt-BR":
+        return `Cada linha é uma chamada: a entrada que ela executa e depois o motivo do tripulante. Todas as linhas vêm marcadas; desmarque as que você não quer executar.`;
+      case "ru":
+        return `Каждая строка — один вызов: данные, с которыми он выполняется, затем причина члена экипажа. Во всех строках стоят галочки; снимите их там, где выполнять не нужно.`;
+      case "vi":
+        return `Mỗi dòng là một lệnh gọi: dữ liệu đầu vào mà nó chạy, rồi đến lý do của thủy thủ. Mọi dòng đều được chọn sẵn; hãy bỏ chọn bất kỳ dòng nào bạn không muốn chạy.`;
+      case "zh-Hans":
+        return `每一行是一次调用：先是它运行的输入，然后是船员的理由。每一行默认已勾选；取消勾选你不想运行的行。`;
+      case "zh-Hant":
+        return `每一列是一次呼叫：先是它執行的輸入，然後是船員的理由。每一列預設已勾選；取消勾選你不想執行的列。`;
+      case "en-XA":
+        return `[Éáçĥ ŕöŵ îš öñé çáļļ: ţĥé îñþûţ îţ ŕûñš, ţĥéñ ţĥé çŕéŵɱáţé'š ŕéášöñ. Éṽéŕý ŕöŵ çöɱéš ţîçķéð; ûñţîçķ áñý ýöû ðö ñöţ ŵáñţ ţö ŕûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each row is one call: the input it runs, then the crewmate's reason. Every row comes ticked; untick any you do not want to run.‬`;
+    }
+    return `Each row is one call: the input it runs, then the crewmate's reason. Every row comes ticked; untick any you do not want to run.`;
+  }
+  function cardAsksCrewmateLead(input) {
+    const place = input.place;
+    const task = input.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يطلب فرد الطاقم الذي يعمل على «${task}» تشغيل هذه الاستدعاءات على ${place}.`;
+      case "cs":
+        return `Člen posádky pracující na „${task}“ žádá o spuštění těchto volání v ${place}.`;
+      case "de":
+        return `Das Crewmitglied an „${task}“ möchte diese Aufrufe bei ${place} ausführen.`;
+      case "es":
+        return `El tripulante de «${task}» pide ejecutar estas llamadas en ${place}.`;
+      case "fr":
+        return `L’équipier sur « ${task} » demande à lancer ces appels sur ${place}.`;
+      case "ja":
+        return `「${task}」を担当する乗組員が ${place} でこれらの実行を求めています。`;
+      case "ko":
+        return `"${task}" 작업을 맡은 선원이 ${place}에서 다음 호출을 실행하려고 합니다.`;
+      case "pl":
+        return `Członek załogi pracujący nad „${task}” prosi o uruchomienie tych wywołań w ${place}.`;
+      case "pt-BR":
+        return `O tripulante em “${task}” pede para executar estas chamadas em ${place}.`;
+      case "ru":
+        return `Член экипажа, работающий над «${task}», просит выполнить эти вызовы в ${place}.`;
+      case "vi":
+        return `Thủy thủ đang làm “${task}” xin chạy các lệnh gọi này trên ${place}.`;
+      case "zh-Hans":
+        return `处理“${task}”的船员请求在 ${place} 上运行这些调用。`;
+      case "zh-Hant":
+        return `處理「${task}」的船員請求在 ${place} 上執行這些呼叫。`;
+      case "en-XA":
+        return `[Ţĥé çŕéŵɱáţé öñ “${task}” ášķš ţö ŕûñ ţĥéšé öñ ${place}. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The crewmate on “‬${task}‮” asks to run these on ‬${place}‮.‬`;
+    }
+    return `The crewmate on “${task}” asks to run these on ${place}.`;
+  }
+  function cardAsksFirstmateHow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل صف هو استدعاء واحد: المدخلات التي يشغّلها، ثم سبب نائب القبطان. تأتي كل الصفوف محددة؛ ألغِ تحديد ما لا تريد تشغيله.`;
+      case "cs":
+        return `Každý řádek je jedno volání: vstup, se kterým se spustí, a pak důvod prvního důstojníka. Všechny řádky jsou zaškrtnuté; zrušte zaškrtnutí u těch, které nechcete spustit.`;
+      case "de":
+        return `Jede Zeile ist ein Aufruf: die Eingabe, die er ausführt, dann der Grund deines ersten Offiziers. Jede Zeile ist angehakt; entferne den Haken bei allen, die nicht laufen sollen.`;
+      case "es":
+        return `Cada fila es una llamada: la entrada que ejecuta y luego el motivo de tu primer oficial. Todas las filas vienen marcadas; desmarca las que no quieras ejecutar.`;
+      case "fr":
+        return `Chaque ligne est un appel : l’entrée qu’il exécute, puis la raison de votre second. Toutes les lignes arrivent cochées ; décochez celles que vous ne voulez pas lancer.`;
+      case "ja":
+        return `各行は 1 回の呼び出しで、実行する入力と一等航海士の理由を示します。各行は最初からチェックされています。実行したくない行はチェックを外してください。`;
+      case "ko":
+        return `각 행은 한 번의 호출로, 실행할 입력과 일등항해사의 이유를 보여 줍니다. 모든 행은 체크된 상태로 옵니다. 실행하지 않을 행은 체크를 해제하세요.`;
+      case "pl":
+        return `Każdy wiersz to jedno wywołanie: dane, z którymi zostanie uruchomione, a potem powód podany przez pierwszego oficera. Każdy wiersz jest od razu zaznaczony; odznacz te, których nie chcesz uruchamiać.`;
+      case "pt-BR":
+        return `Cada linha é uma chamada: a entrada que ela executa e depois o motivo do seu imediato. Todas as linhas vêm marcadas; desmarque as que você não quer executar.`;
+      case "ru":
+        return `Каждая строка — один вызов: данные, с которыми он выполняется, затем причина старпома. Во всех строках стоят галочки; снимите их там, где выполнять не нужно.`;
+      case "vi":
+        return `Mỗi dòng là một lệnh gọi: dữ liệu đầu vào mà nó chạy, rồi đến lý do của thuyền phó. Mọi dòng đều được chọn sẵn; hãy bỏ chọn bất kỳ dòng nào bạn không muốn chạy.`;
+      case "zh-Hans":
+        return `每一行是一次调用：先是它运行的输入，然后是大副的理由。每一行默认已勾选；取消勾选你不想运行的行。`;
+      case "zh-Hant":
+        return `每一列是一次呼叫：先是它執行的輸入，然後是大副的理由。每一列預設已勾選；取消勾選你不想執行的列。`;
+      case "en-XA":
+        return `[Éáçĥ ŕöŵ îš öñé çáļļ: ţĥé îñþûţ îţ ŕûñš, ţĥéñ ýöûŕ ƒîŕšţ ɱáţé'š ŕéášöñ. Éṽéŕý ŕöŵ çöɱéš ţîçķéð; ûñţîçķ áñý ýöû ðö ñöţ ŵáñţ ţö ŕûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each row is one call: the input it runs, then your first mate's reason. Every row comes ticked; untick any you do not want to run.‬`;
+    }
+    return `Each row is one call: the input it runs, then your first mate's reason. Every row comes ticked; untick any you do not want to run.`;
+  }
+  function cardAsksFirstmateLead(input) {
+    const place = input.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يطلب نائب القبطان تشغيل هذه الاستدعاءات على ${place}.`;
+      case "cs":
+        return `Váš první důstojník žádá o spuštění těchto volání v ${place}.`;
+      case "de":
+        return `Dein erster Offizier möchte diese Aufrufe bei ${place} ausführen.`;
+      case "es":
+        return `Tu primer oficial pide ejecutar estas llamadas en ${place}.`;
+      case "fr":
+        return `Votre second demande à lancer ces appels sur ${place}.`;
+      case "ja":
+        return `一等航海士が ${place} でこれらの実行を求めています。`;
+      case "ko":
+        return `일등항해사가 ${place}에서 다음 호출을 실행하려고 합니다.`;
+      case "pl":
+        return `Twój pierwszy oficer prosi o uruchomienie tych wywołań w ${place}.`;
+      case "pt-BR":
+        return `Seu imediato pede para executar estas chamadas em ${place}.`;
+      case "ru":
+        return `Ваш старпом просит выполнить эти вызовы в ${place}.`;
+      case "vi":
+        return `Thuyền phó của bạn xin chạy các lệnh gọi này trên ${place}.`;
+      case "zh-Hans":
+        return `你的大副请求在 ${place} 上运行这些调用。`;
+      case "zh-Hant":
+        return `你的大副請求在 ${place} 上執行這些呼叫。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ášķš ţö ŕûñ ţĥéšé öñ ${place}. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate asks to run these on ‬${place}‮.‬`;
+    }
+    return `Your first mate asks to run these on ${place}.`;
+  }
   function cardAsksMoreHow() {
     switch (currentLanguage()) {
       case "ar":
@@ -22234,6 +22579,184 @@ var PhoneCardCatalog = (function(exports) {
       default:
         return `${count} more calls wait`;
     }
+  }
+  function cardAsksOrder(input) {
+    const place = input.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُشغَّل الاستدعاءات من الأقدم إلى الأحدث، كل منها مرة واحدة، بتسجيل دخولك إلى ${place}.`;
+      case "cs":
+        return `Volání se spouštějí od nejstaršího, každé jednou, s vaším přihlášením k ${place}.`;
+      case "de":
+        return `Die Aufrufe laufen vom ältesten an, jeder einmal, mit deiner Anmeldung bei ${place}.`;
+      case "es":
+        return `Las llamadas se ejecutan de la más antigua a la más reciente, una vez cada una, con tu inicio de sesión de ${place}.`;
+      case "fr":
+        return `Les appels s’exécutent du plus ancien au plus récent, une fois chacun, avec votre connexion à ${place}.`;
+      case "ja":
+        return `呼び出しは古い順に 1 回ずつ、あなたの ${place} のサインインで実行されます。`;
+      case "ko":
+        return `호출은 오래된 것부터 한 번씩, 내 ${place} 로그인으로 실행됩니다.`;
+      case "pl":
+        return `Wywołania są uruchamiane od najstarszego, każde raz, z Twoim logowaniem do ${place}.`;
+      case "pt-BR":
+        return `As chamadas são executadas da mais antiga para a mais recente, uma vez cada, com o seu login do ${place}.`;
+      case "ru":
+        return `Вызовы выполняются от самого старого, каждый один раз, с вашим входом в ${place}.`;
+      case "vi":
+        return `Các lệnh gọi chạy từ cũ nhất, mỗi lệnh một lần, bằng đăng nhập ${place} của bạn.`;
+      case "zh-Hans":
+        return `调用从最早的开始运行，每个一次，使用你的 ${place} 登录。`;
+      case "zh-Hant":
+        return `呼叫從最早的開始執行，每個一次，使用你的 ${place} 登入。`;
+      case "en-XA":
+        return `[Çáļļš ŕûñ öļðéšţ ƒîŕšţ, éáçĥ öñçé, ŵîţĥ ýöûŕ ${place} šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Calls run oldest first, each once, with your ‬${place}‮ sign-in.‬`;
+    }
+    return `Calls run oldest first, each once, with your ${place} sign-in.`;
+  }
+  function cardAsksPanelHow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل صف هو استدعاء واحد: المدخلات التي يشغّلها، ثم سبب حاجة اللوحة إليه. تأتي كل الصفوف محددة؛ ألغِ تحديد ما لا تريد تشغيله.`;
+      case "cs":
+        return `Každý řádek je jedno volání: vstup, se kterým se spustí, a pak proč ho panel potřebuje. Všechny řádky jsou zaškrtnuté; zrušte zaškrtnutí u těch, které nechcete spustit.`;
+      case "de":
+        return `Jede Zeile ist ein Aufruf: die Eingabe, die er ausführt, dann wofür das Panel ihn braucht. Jede Zeile ist angehakt; entferne den Haken bei allen, die nicht laufen sollen.`;
+      case "es":
+        return `Cada fila es una llamada: la entrada que ejecuta y luego por qué la necesita el panel. Todas las filas vienen marcadas; desmarca las que no quieras ejecutar.`;
+      case "fr":
+        return `Chaque ligne est un appel : l’entrée qu’il exécute, puis pourquoi le panneau en a besoin. Toutes les lignes arrivent cochées ; décochez celles que vous ne voulez pas lancer.`;
+      case "ja":
+        return `各行は 1 回の呼び出しで、実行する入力とパネルがそれを必要とする理由を示します。各行は最初からチェックされています。実行したくない行はチェックを外してください。`;
+      case "ko":
+        return `각 행은 한 번의 호출로, 실행할 입력과 패널에 필요한 이유를 보여 줍니다. 모든 행은 체크된 상태로 옵니다. 실행하지 않을 행은 체크를 해제하세요.`;
+      case "pl":
+        return `Każdy wiersz to jedno wywołanie: dane, z którymi zostanie uruchomione, a potem powód, dla którego panel go potrzebuje. Każdy wiersz jest od razu zaznaczony; odznacz te, których nie chcesz uruchamiać.`;
+      case "pt-BR":
+        return `Cada linha é uma chamada: a entrada que ela executa e depois por que o painel precisa dela. Todas as linhas vêm marcadas; desmarque as que você não quer executar.`;
+      case "ru":
+        return `Каждая строка — один вызов: данные, с которыми он выполняется, затем зачем он нужен панели. Во всех строках стоят галочки; снимите их там, где выполнять не нужно.`;
+      case "vi":
+        return `Mỗi dòng là một lệnh gọi: dữ liệu đầu vào mà nó chạy, rồi đến lý do bảng cần nó. Mọi dòng đều được chọn sẵn; hãy bỏ chọn bất kỳ dòng nào bạn không muốn chạy.`;
+      case "zh-Hans":
+        return `每一行是一次调用：先是它运行的输入，然后是面板需要它的原因。每一行默认已勾选；取消勾选你不想运行的行。`;
+      case "zh-Hant":
+        return `每一列是一次呼叫：先是它執行的輸入，然後是面板需要它的原因。每一列預設已勾選；取消勾選你不想執行的列。`;
+      case "en-XA":
+        return `[Éáçĥ ŕöŵ îš öñé çáļļ: ţĥé îñþûţ îţ ŕûñš, ţĥéñ ŵĥý ţĥé þáñéļ ñééðš îţ. Éṽéŕý ŕöŵ çöɱéš ţîçķéð; ûñţîçķ áñý ýöû ðö ñöţ ŵáñţ ţö ŕûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each row is one call: the input it runs, then why the panel needs it. Every row comes ticked; untick any you do not want to run.‬`;
+    }
+    return `Each row is one call: the input it runs, then why the panel needs it. Every row comes ticked; untick any you do not want to run.`;
+  }
+  function cardAsksPanelLead(input) {
+    const panel = input.panel;
+    const place = input.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تطلب لوحتك «${panel}» تشغيل هذه الاستدعاءات على ${place}.`;
+      case "cs":
+        return `Váš panel „${panel}“ žádá o spuštění těchto volání v ${place}.`;
+      case "de":
+        return `Dein Panel „${panel}“ möchte diese Aufrufe bei ${place} ausführen.`;
+      case "es":
+        return `Tu panel «${panel}» pide ejecutar estas llamadas en ${place}.`;
+      case "fr":
+        return `Votre panneau « ${panel} » demande à lancer ces appels sur ${place}.`;
+      case "ja":
+        return `パネル「${panel}」が ${place} でこれらの実行を求めています。`;
+      case "ko":
+        return `패널 "${panel}"이(가) ${place}에서 다음 호출을 실행하려고 합니다.`;
+      case "pl":
+        return `Twój panel „${panel}” prosi o uruchomienie tych wywołań w ${place}.`;
+      case "pt-BR":
+        return `Seu painel “${panel}” pede para executar estas chamadas em ${place}.`;
+      case "ru":
+        return `Ваша панель «${panel}» просит выполнить эти вызовы в ${place}.`;
+      case "vi":
+        return `Bảng “${panel}” của bạn xin chạy các lệnh gọi này trên ${place}.`;
+      case "zh-Hans":
+        return `你的面板“${panel}”请求在 ${place} 上运行这些调用。`;
+      case "zh-Hant":
+        return `你的面板「${panel}」請求在 ${place} 上執行這些呼叫。`;
+      case "en-XA":
+        return `[Ýöûŕ þáñéļ “${panel}” ášķš ţö ŕûñ ţĥéšé öñ ${place}. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your panel “‬${panel}‮” asks to run these on ‬${place}‮.‬`;
+    }
+    return `Your panel “${panel}” asks to run these on ${place}.`;
+  }
+  function cardAsksRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقرأ فقط ولا تغيّر شيئًا.`;
+      case "cs":
+        return `Jen čtou a nic nemění.`;
+      case "de":
+        return `Sie lesen nur und ändern nichts.`;
+      case "es":
+        return `Solo leen y no cambian nada.`;
+      case "fr":
+        return `Ils lisent seulement et ne modifient rien.`;
+      case "ja":
+        return `読み取るだけで、何も変更しません。`;
+      case "ko":
+        return `읽기만 하고 아무것도 변경하지 않습니다.`;
+      case "pl":
+        return `Tylko odczytują i niczego nie zmieniają.`;
+      case "pt-BR":
+        return `Elas só leem e não alteram nada.`;
+      case "ru":
+        return `Они только читают и ничего не изменяют.`;
+      case "vi":
+        return `Các lệnh này chỉ đọc và không thay đổi gì.`;
+      case "zh-Hans":
+        return `它们只读取，不更改任何内容。`;
+      case "zh-Hant":
+        return `它們只讀取，不更改任何內容。`;
+      case "en-XA":
+        return `[Ţĥéý ŕéáð áñð çĥáñĝé ñöţĥîñĝ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮They read and change nothing.‬`;
+    }
+    return `They read and change nothing.`;
+  }
+  function cardAsksSend() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعضها يرسل شيئًا إلى أشخاص آخرين.`;
+      case "cs":
+        return `Některá posílají něco jiným lidem.`;
+      case "de":
+        return `Einige senden etwas an andere Personen.`;
+      case "es":
+        return `Algunas envían algo a otras personas.`;
+      case "fr":
+        return `Certains envoient quelque chose à d’autres personnes.`;
+      case "ja":
+        return `ほかの人に何かを送信するものがあります。`;
+      case "ko":
+        return `일부는 다른 사람에게 무언가를 보냅니다.`;
+      case "pl":
+        return `Niektóre wysyłają coś do innych osób.`;
+      case "pt-BR":
+        return `Algumas enviam algo a outras pessoas.`;
+      case "ru":
+        return `Некоторые отправляют что-то другим людям.`;
+      case "vi":
+        return `Một số lệnh gửi nội dung cho người khác.`;
+      case "zh-Hans":
+        return `其中一些会向其他人发送内容。`;
+      case "zh-Hant":
+        return `其中一些會向其他人傳送內容。`;
+      case "en-XA":
+        return `[Šöɱé šéñð šöɱéţĥîñĝ ţö öţĥéŕ þéöþļé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Some send something to other people.‬`;
+    }
+    return `Some send something to other people.`;
   }
   function cardBodyDrawingsOff() {
     switch (currentLanguage()) {
@@ -365096,6 +365619,7 @@ var PhoneCardCatalog = (function(exports) {
     cardAntigravityOwnFolderKeeps,
     cardAntigravityOwnFolderKeepsThere,
     cardAntigravityOwnFolderMoved,
+    cardAskChanged,
     cardAskNoticeAskAgain,
     cardAskNoticeCardRefused,
     cardAskNoticeClosedCard,
@@ -365105,6 +365629,7 @@ var PhoneCardCatalog = (function(exports) {
     cardAskNoticeNothingSeen,
     cardAskNoticeQuoteLabel,
     cardAskNoticeTitle,
+    cardAskShowAll,
     cardAskedAutomation,
     cardAskedChoseOn,
     cardAskedFrom,
@@ -365117,8 +365642,18 @@ var PhoneCardCatalog = (function(exports) {
     cardAskedYouChose,
     cardAskedYouReplied,
     cardAskedYouSaid,
+    cardAsksChange,
+    cardAsksCrewmateHow,
+    cardAsksCrewmateLead,
+    cardAsksFirstmateHow,
+    cardAsksFirstmateLead,
     cardAsksMoreHow,
     cardAsksMoreWaiting,
+    cardAsksOrder,
+    cardAsksPanelHow,
+    cardAsksPanelLead,
+    cardAsksRead,
+    cardAsksSend,
     cardBodyDrawingsOff,
     cardBodyFailed,
     cardBodyFrameTitle,
@@ -374579,6 +375114,7 @@ var PhoneCardCatalog = (function(exports) {
     "cardAntigravityOwnFolderKeeps": ["account"],
     "cardAntigravityOwnFolderKeepsThere": ["account"],
     "cardAntigravityOwnFolderMoved": [],
+    "cardAskChanged": [],
     "cardAskNoticeAskAgain": [],
     "cardAskNoticeCardRefused": [],
     "cardAskNoticeClosedCard": ["title"],
@@ -374588,6 +375124,7 @@ var PhoneCardCatalog = (function(exports) {
     "cardAskNoticeNothingSeen": [],
     "cardAskNoticeQuoteLabel": ["time"],
     "cardAskNoticeTitle": [],
+    "cardAskShowAll": ["count"],
     "cardAskedAutomation": [],
     "cardAskedChoseOn": ["card"],
     "cardAskedFrom": ["key"],
@@ -374600,8 +375137,18 @@ var PhoneCardCatalog = (function(exports) {
     "cardAskedYouChose": [],
     "cardAskedYouReplied": [],
     "cardAskedYouSaid": [],
+    "cardAsksChange": [],
+    "cardAsksCrewmateHow": [],
+    "cardAsksCrewmateLead": ["place", "task"],
+    "cardAsksFirstmateHow": [],
+    "cardAsksFirstmateLead": ["place"],
     "cardAsksMoreHow": [],
     "cardAsksMoreWaiting": ["count"],
+    "cardAsksOrder": ["place"],
+    "cardAsksPanelHow": [],
+    "cardAsksPanelLead": ["panel", "place"],
+    "cardAsksRead": [],
+    "cardAsksSend": [],
     "cardBodyDrawingsOff": [],
     "cardBodyFailed": [],
     "cardBodyFrameTitle": ["title"],
@@ -384067,6 +384614,7 @@ var PhoneCardCatalog = (function(exports) {
     cardAntigravityOwnFolderKeeps,
     cardAntigravityOwnFolderKeepsThere,
     cardAntigravityOwnFolderMoved,
+    cardAskChanged,
     cardAskNoticeAskAgain,
     cardAskNoticeCardRefused,
     cardAskNoticeClosedCard,
@@ -384076,6 +384624,7 @@ var PhoneCardCatalog = (function(exports) {
     cardAskNoticeNothingSeen,
     cardAskNoticeQuoteLabel,
     cardAskNoticeTitle,
+    cardAskShowAll,
     cardAskedAutomation,
     cardAskedChoseOn,
     cardAskedFrom,
@@ -384088,8 +384637,18 @@ var PhoneCardCatalog = (function(exports) {
     cardAskedYouChose,
     cardAskedYouReplied,
     cardAskedYouSaid,
+    cardAsksChange,
+    cardAsksCrewmateHow,
+    cardAsksCrewmateLead,
+    cardAsksFirstmateHow,
+    cardAsksFirstmateLead,
     cardAsksMoreHow,
     cardAsksMoreWaiting,
+    cardAsksOrder,
+    cardAsksPanelHow,
+    cardAsksPanelLead,
+    cardAsksRead,
+    cardAsksSend,
     cardBodyDrawingsOff,
     cardBodyFailed,
     cardBodyFrameTitle,

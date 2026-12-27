@@ -66,6 +66,7 @@ import { SUPERVISOR_STEER } from "./crewRuntime";
 import { currentHandoff } from "./draftHandoff";
 import type { WriteAskSent } from "./githubGateway";
 import type { TakenCard } from "./integrationAsks";
+import { type CardStillAsking, stillAskingOf } from "./keepsOpen";
 import { standingAuthorization } from "./mergeAuthorization";
 import { MergeCardActions } from "./mergeCardActions";
 import { filesRefusal as taskFilesRefusal } from "./messageHandover";
@@ -753,6 +754,35 @@ export class CardActions {
         throw new CardChoiceUnavailableError("not-ready");
       }
     }
+    // A share's click publishes the files the person read (docs/listing-share.md,
+    // "The card"): one that names no offer, or an older one than a revision
+    // now shows, is refused before it resolves the card, so nothing is sent.
+    const shared =
+      card.taskId && effect?.kind === "request_write" && !effect.integration
+        ? this.core.options.tasks
+            .get(card.taskId)
+            ?.delivery?.writeAsks?.find((ask) => ask.id === effect.ask)
+        : undefined;
+    if (shared && "share" in shared && shared.share) {
+      const gesture = gestureSchema.safeParse(submission);
+      if (!gesture.success || gesture.data.remounted || gesture.data.offerId !== card.offerId) {
+        this.core.cards.showOpenCard(card.id);
+        throw new CardChoiceUnavailableError("action-changed");
+      }
+    }
+    // Its agreement takes one tick, and a click without it is refused as early.
+    if (
+      shared &&
+      "share" in shared &&
+      shared.share?.agreement &&
+      !answers?.some(
+        (answer) =>
+          answer.name === SHARE_AGREEMENT_FIELD && answer.values.includes(SHARE_AGREEMENT_VALUE),
+      )
+    ) {
+      this.core.cards.showOpenCard(card.id);
+      throw new CardChoiceUnavailableError("not-ready");
+    }
     // INF-1108: the first mate's and a panel's held calls wait on their card's
     // own row, which this resolution closes.
     const hostCard =
@@ -797,48 +827,64 @@ export class CardActions {
       : undefined;
     let answered: ReturnType<CardService["resolve"]>;
     try {
-      closedAnswer = this.core.cards.resolve(
-        card,
-        actionId,
-        actionId,
-        answers,
-        by,
-        evidence,
-        () => {
-          if (chosen.until) this.core.cards.putOffs.keep(card, actionId, chosen.until, keptDraft);
-          // The captain's click on a merge card of the task's own change is
-          // their last act there, which a returning merge card names
-          // (INF-5035, `sinceSeen.ts`), with or without a sighting before it.
-          if (captains && card.offerId)
-            this.core.cards.keepSeenMerge(
-              card,
-              card.offerId,
-              merge ? { kind: "approved" } : { kind: "chose", button: chosen.label },
-            );
-          const rowsOn = hostCard?.rowId ?? card.taskId;
-          if (
-            rowsOn &&
-            captains &&
-            card.author === "host" &&
-            effect?.kind === "request_write" &&
-            effect.integration
-          )
-            takenCard = this.writeAsks.takeIntegrationCard(
-              card.id,
-              rowsOn,
-              effect.integration,
-              notAllowedAsks(answers),
-            );
-          if (validationDecision && card.taskId && card.offerId)
-            checkYes = this.core.options.tasks.delivery.decideLiveValidation(card.taskId, {
-              card: card.id,
-              offer: card.offerId,
-              action: actionId,
-              label: chosen.label,
-              words: choiceWords(chosen.label, card.title, anythingElseOf(answers)),
-              head: associated?.delivery?.validationHead ?? "",
-              ticked:
-                answers?.find((answer) => answer.name === VALIDATION_GAPS_FIELD)?.values ?? [],
+      answered = this.core.cards.resolve(card, actionId, actionId, answers, by, evidence, () => {
+        if (chosen.until) this.core.cards.putOffs.keep(card, actionId, chosen.until, keptDraft);
+        // The captain's click on a merge card of the task's own change is
+        // their last act there, which a returning merge card names
+        // (INF-5035, `sinceSeen.ts`), with or without a sighting before it.
+        if (captains && card.offerId)
+          this.core.cards.keepSeenMerge(
+            card,
+            card.offerId,
+            merge ? { kind: "approved" } : { kind: "chose", button: chosen.label },
+          );
+        const rowsOn = hostCard?.rowId ?? card.taskId;
+        if (
+          rowsOn &&
+          captains &&
+          card.author === "host" &&
+          effect?.kind === "request_write" &&
+          effect.integration
+        )
+          takenCard = this.writeAsks.takeIntegrationCard(
+            card.id,
+            rowsOn,
+            effect.integration,
+            notAllowedAsks(answers),
+          );
+        if (validationDecision && card.taskId && card.offerId)
+          checkYes = this.core.options.tasks.delivery.decideLiveValidation(card.taskId, {
+            card: card.id,
+            offer: card.offerId,
+            action: actionId,
+            label: chosen.label,
+            words: choiceWords(chosen.label, card.title, anythingElseOf(answers)),
+            head: associated?.delivery?.validationHead ?? "",
+            ticked: tickedRequests(answers),
+          });
+        if (allowanceOffer && card.taskId)
+          this.core.options.tasks.delivery.recordAllowance(card.taskId, {
+            words: choiceWords(chosen.label, card.title, anythingElseOf(answers)),
+            covers: allowanceOffer.covers,
+            card: card.id,
+            at: this.core.now(),
+            ...(allowanceOffer.gate ? { gate: allowanceOffer.gate } : {}),
+          });
+        carryOffer?.();
+        if (card.taskId && associated?.delivery?.captainAction) {
+          if (effect?.kind === "host" && effect.op === "confirm-required-action") {
+            const [id, generation] = (effect.arg ?? "").split(":");
+            if (id === card.taskId)
+              this.core.options.tasks.delivery.completeCaptainAction(
+                id,
+                Number(generation),
+                "confirmed",
+              );
+          } else if (declinesStep)
+            this.core.options.tasks.close(card.taskId, {
+              status: "dropped",
+              reason: "cancelled",
+              actor: "captain",
             });
           else this.core.options.tasks.delivery.deferCaptainAction(card.taskId);
         }

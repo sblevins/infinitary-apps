@@ -1,14 +1,6 @@
 import { windowFrameMessage } from "@shared/browserFrames";
 import type { CardSection } from "@shared/cardSectionName";
-import {
-  CARD_QUESTIONS_MAX_BYTES,
-  type CardAnswer,
-  type CardQuestionsGap,
-  type CardWidth,
-  cardQuestionsBytes,
-  cardQuestionsSchema,
-  questionAnswers,
-} from "@shared/cards";
+import { type CardAnswer, type CardWidth, questionAnswers } from "@shared/cards";
 import type { MoveKey } from "@shared/keyboard";
 import {
   PERSONAL_STORE_VALUE_MAX_BYTES,

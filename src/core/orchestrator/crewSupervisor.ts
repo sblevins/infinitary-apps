@@ -1025,6 +1025,8 @@ export class CrewSupervisor {
       for (const record of this.options.tasks.listLive())
         this.integrationAsks.showWaiting(record.id, true);
       this.cardActions.tellCutPresses(cut);
+      for (const record of this.options.tasks.listLive())
+        this.cardActions.writeAsks.tellCutShares(record.id);
       this.settling.settle.resumePendingSettles();
       this.settling.kept.resumeMergeAuthorizations();
       // A direction revised or retired while the app was closed ends the

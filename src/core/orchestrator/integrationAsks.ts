@@ -723,13 +723,12 @@ function waitingOn(asks: readonly WriteAsk[] | undefined, cardId: string): Write
   return waitingOnCards(asks).filter((ask) => cardOf(ask) === cardId);
 }
 
-/** Every ask still waiting on any approval card of a crewmate's, one waiting its turn included. */
+/** Every ask of a row's still waiting on any approval card, one waiting its turn included. */
 export function waitingOnCards(asks: readonly WriteAsk[] | undefined): WriteAsk[] {
   return inArrival(asks).filter(
     (ask) =>
       ask.sentAt === undefined &&
-      (ask.kind === "integration" || ask.card !== undefined) &&
-      cardOf(ask) === cardId,
+      (ask.kind === "integration" || ask.card !== undefined),
   );
 }
 
