@@ -152,7 +152,7 @@ struct PhoneCards<Content: View>: View {
         .background { PhoneSwipeReasonTells(deck: deck, reduceMotion: reduceMotion, rightToLeft: isRightToLeft, context: messageContext) }
         .onChange(of: [card?.id ?? "", String(!moving && messageContext.cardsVisible), String(swipeToDecide)], initial: true) { _, _ in standDeck() }
         .onDisappear {
-            messageContext.swipeReason = nil; messageContext.swipeReasonOpacity = 0; voiceHooks.inWindow = false
+            messageContext.swipeReason = nil; messageContext.swipeReasonOpacity = 0; voiceHooks.inWindow = false; session.call.mover = nil
             deck.preparing?.cancel(); deck.resting?.cancel(); session.cardsMove(false)
         }
         .onChange(of: deck.menuOpen) { old, open in

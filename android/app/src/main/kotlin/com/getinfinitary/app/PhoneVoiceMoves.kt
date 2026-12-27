@@ -209,7 +209,6 @@ internal class PhoneVoiceMover(private val session: PhoneSession, private val sc
      */
     private suspend fun homesCard(until: Long = System.currentTimeMillis() + LAND_WAIT_MS) {
         home()
-        while (!CardScrollKeys.registered && System.currentTimeMillis() < until) delay(POLL_MS)
     }
 
     /** Waits for a move to land, up to two seconds as the Mac's window waits for a go-to's card, then answers with the card in front. */

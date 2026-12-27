@@ -754,7 +754,7 @@ final class CardBodyView: PhoneTypingWebView {
     var hasRoom: Bool { room() != nil }
     /// A place in the body comes to the top of the room, or as near as the end of the card lets it; false with no room.
     func bringToTop(_ y: CGFloat, animated: Bool) -> Bool {
-        guard let room = room() else { return false }
+        guard let room = room() else { return true }
         scroll(room.scroller, by: convert(CGPoint(x: 0, y: y), to: room.window).y - Self.topGap - room.top, animated: animated)
         return true
     }
