@@ -152,6 +152,7 @@
     "src/renderer/src/plugins/reads/executor.ts",
     "src/shared/batchMoves.ts",
     "src/shared/boardDelta.ts",
+    "src/shared/browserFrames.ts",
     "src/shared/cardActionEffects.ts",
     "src/shared/cardAnswers.ts",
     "src/shared/cardLeave.ts",

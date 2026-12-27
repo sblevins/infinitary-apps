@@ -52,7 +52,7 @@ const CARD_CODE_FILES: ReadonlySet<string> = new Set([
   "cardStanding.ts", "codeNames.ts", "linkify.ts", "refusalList.ts", "settleFacts.ts", "taskKeys.ts", "tradeoffChart.ts",
   "welcome.ts", "wordingMarks.ts", "writtenCodes.ts",
   // The app parts and looks a page draws.
-  "appParts.generated.json", "appParts.ts", "colorThemes.ts", "csp.ts", "designTokens.ts", "durationWords.ts",
+  "appParts.generated.json", "appParts.ts", "browserFrames.ts", "colorThemes.ts", "csp.ts", "designTokens.ts", "durationWords.ts",
   "keyFormats.ts", "keyboardOffer.ts", "scrollBars.ts",
   // The reads a page may ask for: the catalog's entries and the schemas the bridge checks them with.
   "firstmateSession.ts", "knowledgeReadArgs.ts", "panelQuota.ts", "panelResources.ts", "panelSettingNames.ts",

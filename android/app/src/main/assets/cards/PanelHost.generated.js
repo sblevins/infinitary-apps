@@ -10177,7 +10177,7 @@ ${FRAME_TAG_SCRIPT}
   }
 `;
   const FRAME_PRIVATE_SCRIPT = `
-  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0 };
+  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0, pressed: null };
 ${FRAME_PRIVATE_FINDER}
   // Never read: code, and parts a person types in; text fields draw dots (PRIVATE_FIELDS), a list box and an editable region draw neither (docs/private-details.md).
   var PRIVATE_SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable]";
@@ -10366,8 +10366,14 @@ ${FRAME_PRIVATE_FINDER}
     requestAnimationFrame(function () { privacy.queued = false; privatePoint(privateAt(privacy.x, privacy.y)); });
   }, { passive: true });
   document.addEventListener("pointerdown", privateUnlabel, true);
-  window.addEventListener("click", function (event) {
+  // Read at the press and its release, as the window reads its own (privateOnScreen.ts): the page may move before the click.
+  window.addEventListener("pointerdown", function (event) { privacy.pressed = privateAt(event.clientX, event.clientY); }, true);
+  window.addEventListener("pointerup", function (event) {
     var hit = privateAt(event.clientX, event.clientY);
+    if (!hit || !privacy.pressed || hit.detail.text !== privacy.pressed.detail.text) privacy.pressed = null;
+  }, true);
+  window.addEventListener("click", function (event) {
+    var hit = event.detail > 0 ? privacy.pressed : privateAt(event.clientX, event.clientY);
     if (!hit) return;
     // The press shows the words and does nothing else.
     event.preventDefault();
@@ -12300,9 +12306,33 @@ ${FRAME_KEYBOARD_SCRIPT}
     host.postMessage({ fm: VERSION, type: "pressed", document: documentId }, "*");
   }
   window.addEventListener("keydown", framePressed, true);
-  post({ type: "ready", reuseReads: true });
+  // The captain's own presses, on a channel no script of the body's can speak on: the page takes the first one, sent
+  // here before the body runs (framePress.ts). A Tab may move focus on to the next frame, unless it is kept here.
+  // In a scope of its own: one more name in this script's could replace a function another part calls.
+  (function () {
+    var presses = new MessageChannel();
+    var say = MessagePort.prototype.postMessage;
+    var later = window.setTimeout;
+    var keyOf = Object.getOwnPropertyDescriptor(KeyboardEvent.prototype, "key").get;
+    var stampOf = Object.getOwnPropertyDescriptor(Event.prototype, "timeStamp").get;
+    var wallClock = Date.now;
+    var clock = performance.now.bind(performance);
+    // With the wall-clock time of the event, which a busy frame says late.
+    function tell(word, event) { apply(say, presses.port1, [[word, wallClock() - (clock() - apply(stampOf, event, []))]]); }
+    presses.port1.onmessage = function (event) { tell("said", event); };
+    window.addEventListener("pointerdown", function (event) { if (event.isTrusted) tell("press", event); }, true);
+    window.addEventListener("keydown", function (event) { if (!event.isTrusted) return; if (apply(keyOf, event, []) !== "Tab") tell("key", event); else {
+      tell("tab", event);
+      later(function () { if (event.defaultPrevented) tell("kept", event); });
+    } }, true);
+    window.addEventListener("focusin", function (event) { if (event.isTrusted) tell("kept", event); }, true);
+    ["focus", "blur"].forEach(function (type) {
+      window.addEventListener(type, function (event) { if (event.isTrusted && apply(targetOf, event, []) === window) tell(type, event); }, true);
+    });
+    parent.postMessage({ fm: VERSION, document: documentId, type: "ready", reuseReads: true }, "*", [presses.port2]);
+  })();
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-/2k+QzCnb2k08iTTQJBa0n+jdJH1bcOPgMeppWDE7p8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-OswJa7y/rIN9z0AGdnjRAQLb7Jsc/BkYrmuQ2m9hI5M=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -12694,6 +12724,30 @@ ${FRAME_KEYBOARD_SCRIPT}
     section: settingsSectionSchema,
     item: settingsItemSchema.optional()
   });
+  string().regex(/^[A-Za-z0-9_-]{32}$/);
+  const SCHEME_URL = `${APP_FRAME_SCHEME}://`;
+  const BROWSER_FRAME_BASE_GLOBAL = "__infinitaryFrameBase";
+  function windowFrameBase() {
+    const base = globalThis[BROWSER_FRAME_BASE_GLOBAL];
+    return typeof base === "string" ? base : void 0;
+  }
+  function windowFrameMessage(data) {
+    const base = windowFrameBase();
+    return base ? deepStrings(data, (text2) => atScheme(text2, base), 0, 6) : data;
+  }
+  function atScheme(text2, base) {
+    return text2.startsWith(base) ? `${SCHEME_URL}${text2.slice(base.length)}` : text2;
+  }
+  function deepStrings(value, map, depth, limit) {
+    if (typeof value === "string") return map(value);
+    if (depth > limit || value === null || typeof value !== "object") return value;
+    if (Array.isArray(value)) return value.map((each) => deepStrings(each, map, depth + 1, limit));
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) return value;
+    return Object.fromEntries(
+      Object.entries(value).map(([name, each]) => [name, deepStrings(each, map, depth + 1, limit)])
+    );
+  }
   const REQUEST_NEEDS = {
     action: "press",
     // A read's words and the store's keys go to the first mate's computer.
@@ -13046,6 +13100,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "device_scheduler",
     "device_reset_removal",
     "server_silent",
+    "stop_unasked",
     "device_signed_in",
     "device_signed_out",
     "turn_failed"
@@ -13556,7 +13611,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       args: strictObject({ query: string().max(200) }),
       toRequest: (args) => [args.query],
       invalidate: { pushes: ["inf:tasks", "inf:tasks:delta"] },
-      description: "Closed work older than the board's window, or dropped, matching typed text."
+      description: "Closed work older than the board's window, or dropped, that typed words find anywhere in its record, each with where they matched."
     }),
     // Your asks (docs/task-board.md, "Your asks"): re-read when the board
     // moves, since its rows are the board's, and on `task_asks`, which the
@@ -14473,7 +14528,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         noteDroppedLinkMessage(data, "its frame is gone");
         return;
       }
-      const parsed = frameMessageSchema.safeParse(data);
+      const parsed = frameMessageSchema.safeParse(windowFrameMessage(data));
       if (!parsed.success) {
         noteDroppedLinkMessage(data, "its message is not one the bridge sends");
         return;
@@ -16004,6 +16059,8 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
   function workPostureLabel(posture) {
     if (posture.critique)
       return posture.critique.model ? m.taskPostureCritique({ model: posture.critique.model }) : m.taskPostureCritiqueStarting();
+    if (posture.advice)
+      return posture.advice.model ? m.taskPostureAdvice({ model: posture.advice.model }) : m.taskPostureAdviceStarting();
     if (posture.maintainers) return m.taskPostureMaintainers();
     if (posture.putOff === "event" && posture.outside)
       return m.taskPosturePutOffEvent({ source: posture.outside });
@@ -16175,7 +16232,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     const blocked = !backlog && (task.blockedBy.length > 0 || task.flags.blocked);
     const startable = backlog || task.status === "open" && !parent && task.firstmate !== "handed" && (task.startPolicy === "on-request" || blocked);
     const next = mark === "waiting" ? task.waitingCardId || task.requiredAction && task.requiredAction.state !== "blocked" ? "show-card" : null : (
-      // A plan card away for its critique comes forward early from its record
+      // A card away for its critique or advice comes forward early from its record
       // (docs/delivery-rigor.md, "Critiquing a plan").
       task.awayCardId ? "show-card" : mark === "starting" ? "starting" : !work ? null : startable ? task.startNotice ? "try-again" : "start" : (
         // A held turn crashed the app twice: Continue would replay it, and the

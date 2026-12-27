@@ -10273,7 +10273,7 @@ ${FRAME_TAG_SCRIPT}
   }
 `;
   const FRAME_PRIVATE_SCRIPT = `
-  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0 };
+  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0, pressed: null };
 ${FRAME_PRIVATE_FINDER}
   // Never read: code, and parts a person types in; text fields draw dots (PRIVATE_FIELDS), a list box and an editable region draw neither (docs/private-details.md).
   var PRIVATE_SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable]";
@@ -10462,8 +10462,14 @@ ${FRAME_PRIVATE_FINDER}
     requestAnimationFrame(function () { privacy.queued = false; privatePoint(privateAt(privacy.x, privacy.y)); });
   }, { passive: true });
   document.addEventListener("pointerdown", privateUnlabel, true);
-  window.addEventListener("click", function (event) {
+  // Read at the press and its release, as the window reads its own (privateOnScreen.ts): the page may move before the click.
+  window.addEventListener("pointerdown", function (event) { privacy.pressed = privateAt(event.clientX, event.clientY); }, true);
+  window.addEventListener("pointerup", function (event) {
     var hit = privateAt(event.clientX, event.clientY);
+    if (!hit || !privacy.pressed || hit.detail.text !== privacy.pressed.detail.text) privacy.pressed = null;
+  }, true);
+  window.addEventListener("click", function (event) {
+    var hit = event.detail > 0 ? privacy.pressed : privateAt(event.clientX, event.clientY);
     if (!hit) return;
     // The press shows the words and does nothing else.
     event.preventDefault();
@@ -12410,9 +12416,33 @@ ${FRAME_KEYBOARD_SCRIPT}
     host.postMessage({ fm: VERSION, type: "pressed", document: documentId }, "*");
   }
   window.addEventListener("keydown", framePressed, true);
-  post({ type: "ready", reuseReads: true });
+  // The captain's own presses, on a channel no script of the body's can speak on: the page takes the first one, sent
+  // here before the body runs (framePress.ts). A Tab may move focus on to the next frame, unless it is kept here.
+  // In a scope of its own: one more name in this script's could replace a function another part calls.
+  (function () {
+    var presses = new MessageChannel();
+    var say = MessagePort.prototype.postMessage;
+    var later = window.setTimeout;
+    var keyOf = Object.getOwnPropertyDescriptor(KeyboardEvent.prototype, "key").get;
+    var stampOf = Object.getOwnPropertyDescriptor(Event.prototype, "timeStamp").get;
+    var wallClock = Date.now;
+    var clock = performance.now.bind(performance);
+    // With the wall-clock time of the event, which a busy frame says late.
+    function tell(word, event) { apply(say, presses.port1, [[word, wallClock() - (clock() - apply(stampOf, event, []))]]); }
+    presses.port1.onmessage = function (event) { tell("said", event); };
+    window.addEventListener("pointerdown", function (event) { if (event.isTrusted) tell("press", event); }, true);
+    window.addEventListener("keydown", function (event) { if (!event.isTrusted) return; if (apply(keyOf, event, []) !== "Tab") tell("key", event); else {
+      tell("tab", event);
+      later(function () { if (event.defaultPrevented) tell("kept", event); });
+    } }, true);
+    window.addEventListener("focusin", function (event) { if (event.isTrusted) tell("kept", event); }, true);
+    ["focus", "blur"].forEach(function (type) {
+      window.addEventListener(type, function (event) { if (event.isTrusted && apply(targetOf, event, []) === window) tell(type, event); }, true);
+    });
+    parent.postMessage({ fm: VERSION, document: documentId, type: "ready", reuseReads: true }, "*", [presses.port2]);
+  })();
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-/2k+QzCnb2k08iTTQJBa0n+jdJH1bcOPgMeppWDE7p8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-OswJa7y/rIN9z0AGdnjRAQLb7Jsc/BkYrmuQ2m9hI5M=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -15767,7 +15797,13 @@ ${FRAME_KEYBOARD_SCRIPT}
     "label"
   ]);
   const QUESTION_ROLES = /* @__PURE__ */ new Set(["group", "radiogroup"]);
-  const HOST_FRAGMENTS = ["data-facts", "data-followups", "data-inf-plan-critique"];
+  const HOST_FRAGMENTS = [
+    "data-facts",
+    "data-followups",
+    "data-inf-plan-critique",
+    "data-inf-review-advice",
+    "data-inf-review-advice-block"
+  ];
   const PICTURE_PREFIX = `${APP_FRAME_SCHEME}://${CARD_PICTURE_HOST}/`;
   const MEDIA_PREFIX = `${APP_FRAME_SCHEME}://${CARD_MEDIA_HOST}/`;
   function isPart(node2, name) {
@@ -17123,8 +17159,13 @@ a:hover {
   .inf-plan-parts .inf-plan-careful { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--fg-2); }
   .inf-plan-parts .inf-plan-careful-why { padding-inline-start: calc(13px + var(--space-2)); color: var(--fg-3); }
   .inf-fact-dot { vertical-align: -1px; margin-inline-end: var(--space-1); }
-  /* A plan card's Critique line (critiqueLine), the body's last line, just above its reply field and buttons. */
-  .inf-plan-critique { max-width: none; margin: var(--space-4) 0 0; padding-block-start: var(--space-2); border-block-start: 1px solid var(--line-1); font-size: var(--text-sm); color: var(--fg-2); }
+  /* A plan card's Critique line (critiqueLine) or a Review finding card's Advice line (adviceLine), the body's last line, just above its reply field and buttons. */
+  .inf-plan-critique, .inf-review-advice { max-width: none; margin: var(--space-4) 0 0; padding-block-start: var(--space-2); border-block-start: 1px solid var(--line-1); font-size: var(--text-sm); color: var(--fg-2); }
+  /* The advice a closed review left unanswered (adviceBlock), as the advisor gave it, above its line. */
+  .inf-review-advice-block { margin: var(--space-4) 0 0; padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-m); }
+  .inf-review-advice-block h3 { margin: 0; font-size: var(--text-md); }
+  .inf-review-advice-block p, .inf-review-advice-block ul { margin: var(--space-2) 0 0; }
+  .inf-review-advice-block ul { padding-inline-start: var(--space-4); }
   /* The rounds a cap counts, after a cell's words (factRoundsSvg), and the word held once the cap stands. */
   .inf-fact-rounds { vertical-align: -1px; margin-inline-start: var(--space-2); }
   .inf-fact-held { color: var(--danger); margin-inline-start: var(--space-1); }
@@ -18137,6 +18178,7 @@ ${startersHtml()}`;
     "device_scheduler",
     "device_reset_removal",
     "server_silent",
+    "stop_unasked",
     "device_signed_in",
     "device_signed_out",
     "turn_failed"
@@ -18647,7 +18689,7 @@ ${startersHtml()}`;
       args: strictObject({ query: string().max(200) }),
       toRequest: (args) => [args.query],
       invalidate: { pushes: ["inf:tasks", "inf:tasks:delta"] },
-      description: "Closed work older than the board's window, or dropped, matching typed text."
+      description: "Closed work older than the board's window, or dropped, that typed words find anywhere in its record, each with where they matched."
     }),
     // Your asks (docs/task-board.md, "Your asks"): re-read when the board
     // moves, since its rows are the board's, and on `task_asks`, which the
@@ -19430,6 +19472,8 @@ ${startersHtml()}`;
   function workPostureLabel(posture) {
     if (posture.critique)
       return posture.critique.model ? m.taskPostureCritique({ model: posture.critique.model }) : m.taskPostureCritiqueStarting();
+    if (posture.advice)
+      return posture.advice.model ? m.taskPostureAdvice({ model: posture.advice.model }) : m.taskPostureAdviceStarting();
     if (posture.maintainers) return m.taskPostureMaintainers();
     if (posture.putOff === "event" && posture.outside)
       return m.taskPosturePutOffEvent({ source: posture.outside });
@@ -19601,7 +19645,7 @@ ${startersHtml()}`;
     const blocked = !backlog && (task.blockedBy.length > 0 || task.flags.blocked);
     const startable = backlog || task.status === "open" && !parent && task.firstmate !== "handed" && (task.startPolicy === "on-request" || blocked);
     const next2 = mark === "waiting" ? task.waitingCardId || task.requiredAction && task.requiredAction.state !== "blocked" ? "show-card" : null : (
-      // A plan card away for its critique comes forward early from its record
+      // A card away for its critique or advice comes forward early from its record
       // (docs/delivery-rigor.md, "Critiquing a plan").
       task.awayCardId ? "show-card" : mark === "starting" ? "starting" : !work ? null : startable ? task.startNotice ? "try-again" : "start" : (
         // A held turn crashed the app twice: Continue would replay it, and the
