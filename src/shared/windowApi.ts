@@ -83,6 +83,7 @@ import type { MoveLeave } from "./firstMateRoles";
 import type { FirstMatesView, ShowFirstMateAnswer } from "./firstMates";
 import type { CrewWord, FirstRunView } from "./firstRun";
 import type { GenerationSettingsApi } from "./generationSettings";
+import type { SecretAsk, ShownSecret } from "./hiddenSecrets";
 import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";
 import type { HomeMoveProgress, HomeMoveReady } from "./homeMove";
 import type { HomeUpdate } from "./homeUpdate";
@@ -1013,6 +1014,8 @@ export type FirstmateApi = SignInsApi & {
     crewmateResult: (taskId: string, ref: string) => Promise<CrewResultText | null>;
     /** One picture a call's result holds in the Crewmate tab, by its ref. */
     crewmatePicture: (taskId: string, ref: string) => Promise<CrewPicture | null>;
+    /** The one hidden value a press asks for; null when it is no longer kept (docs/private-details.md). */
+    secret: (taskId: string, ask: SecretAsk) => Promise<ShownSecret | null>;
     onBoard: (listener: (board: TaskBoard) => void) => () => void;
     /**
      * The same validated board as `onBoard`, as its JSON text. A string

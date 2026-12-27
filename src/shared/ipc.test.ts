@@ -969,6 +969,7 @@ describe("ipc contract", () => {
       "inf:tasks:keys",
       "inf:tasks:opened",
       "inf:tasks:search",
+      "inf:tasks:secret",
       "inf:usage:reporting",
       "inf:usage:summary",
       "inf:usage:task-costs",

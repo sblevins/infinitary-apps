@@ -583,6 +583,7 @@ export function createApi(ipc: BridgeIpc, electron: BridgeElectron): FirstmateAp
       opened: (taskId) => invoke("inf:tasks:opened", taskId),
       crewmateResult: (taskId, ref) => invoke("inf:tasks:crewmate:result", taskId, ref),
       crewmatePicture: (taskId, ref) => invoke("inf:tasks:crewmate:picture", taskId, ref),
+      secret: (taskId, ask) => invoke("inf:tasks:secret", taskId, ask),
       onBoard: (listener) => subscribe("inf:tasks", listener),
       onBoardJson: (listener) =>
         subscribe("inf:tasks", (board) => listener(serializedBoard(board))),
