@@ -281,7 +281,7 @@ export type ListedAddAnswer = z.infer<typeof listedAddAnswerSchema>;
 
 /** The window's requests about the public list (`FirstmateApi.listings`). */
 export type ListingsApi = {
-  /** The whole list, which windows and phones from before `find` read. */
+  /** The whole list, which the phone apps and windows from before `find` read. */
   get: (fresh?: boolean) => Promise<ListingsView>;
   /** The items a question finds, a page at a time. */
   find: (ask: ListedAsk) => Promise<ListedFound>;

@@ -665,7 +665,7 @@ The record keeps the listing's id, version, author, repository number and folder
 
 ### Finding one
 
-One search in the core answers every window, a phone and the first mate (`searchListed`, `src/core/plugins/listingSearch.ts`), so the same words find the same items in the same order everywhere.
+One search in the core answers every window and the first mate (`searchListed`, `src/core/plugins/listingSearch.ts`), so the same words find the same items in the same order everywhere.
 It takes words, a kind and a place to continue from over `inf:settings:listings:find`, and answers how many are shared and found of each kind and 20 rows, or the first six of each kind.
 A row is the item's newest version with how it stands here: added, blocked, the person's own, or the newer version Update takes.
 No window receives the whole list, so it may hold thousands of items.
@@ -682,7 +682,8 @@ so a reader who continues after the list was read again misses and repeats nothi
 A key typed is answered from the list as last read; opening the page, Try again and a closed share task ask for the newest first, and the first mate's read when the kept one is a day old.
 Nothing counts or keeps what is searched for.
 
-A window or a phone from before this search still gets the whole list over `inf:settings:listings:get`.
+A window from before this search, and the phone apps' page, still get the whole list over `inf:settings:listings:get`.
+The phone finds in the rows it holds and lists them by name (`sharedItems`, `communityWords.ts`).
 
 ### In Community
 
