@@ -1,5 +1,4 @@
 import { z } from "zod";
-import type { CardSectionKind } from "../cardSectionName";
 import {
   CARD_MAX_ANSWERS,
   CARD_WRITTEN_MAX,
@@ -9,6 +8,7 @@ import {
   cardAnswerSchema,
   cardQuestionsGapSchema,
 } from "../cardAnswers";
+import type { CardSectionKind } from "../cardSectionName";
 import type { CardWidth } from "../cardWidth";
 import type { MoveKey } from "../keyboard";
 import { offeredKeySchema } from "../keyboardOffer";

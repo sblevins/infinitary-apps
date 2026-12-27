@@ -1,6 +1,6 @@
 import { windowFrameMessage } from "@shared/browserFrames";
-import type { CardSection } from "@shared/cardSectionName";
 import type { CardAnswer } from "@shared/cardAnswers";
+import type { CardSection } from "@shared/cardSectionName";
 import type { CardWidth } from "@shared/cardWidth";
 import type { MoveKey } from "@shared/keyboard";
 import {
