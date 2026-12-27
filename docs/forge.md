@@ -3011,7 +3011,14 @@ its combine reads what the batch's own combine reads,
 the merged-base facts of a member built on a task that merged since and whether the host allows a merge commit among them (`batchCombineInput`,
 `src/core/batches/combineInput.ts`),
 so it leaves a held member out exactly where that combine would.
-Once a batch has held, no later combine of it takes a change from the line, a change rebuilt on its version included, whether it fell behind the default branch, a member's commit message changed, the last look found an approval gone or its branch moved; the line forms the next batch once the held batch merges or ends, as any batch forms ("The batch gap").
+Once a batch has held,
+no later combine of it takes a change from the line,
+a change rebuilt on its version included,
+whether it fell behind the default branch,
+a member's commit message changed,
+the last look found an approval gone or its branch moved;
+the line forms the next batch once the held batch merges or ends,
+as any batch forms ("The batch gap").
 The order of approval and declaration does not matter: a change already approved and waiting in line has its repair-set fix entry updated as it is declared and joins on the pass the declaration starts, and one approved later updates its repair-set fix entry as it goes in line (`Batches.declareFix`, `Batches.enqueue`).
 An approval of the same version again keeps its place.
 A declaration also keeps the exact commit its task has committed as it declares: the one that task's own branch has checked out in its working copy, on this computer or the one it runs on, with nothing left to commit there, untracked files included (`repairSet.fixes[].boundCommit`, `ChangeContext.ownCommit`).
@@ -3157,8 +3164,20 @@ or a change to the description alone,
 does not,
 and the run's pull request and the batch it becomes show the newest titles (`retitledTrial`,
 `src/core/batches/line.ts`).
-When confirming the fix's story would replace a passed early run with the same files, `open_change`'s answer names that passed run and says the earlier squash subject and body keep it (`Batches.revise`, `BATCH_OPEN_WORDS.replacesPassedTrial`).
-The batch route reads a story's live validation only once the story carries an accepted verdict (`confirmBranch`, `src/core/orchestrator/changePresentations.ts`), so a Careful fix confirms its story, and starts the run, before its proof is accepted; the Batched pull requests runbook's Careful section has it do so once its code review passes and count the run as its delivery check, never a proof scenario, and its story prepared again once the proof is accepted, with the same squash subject and body, starts no second run (`docs/runbooks.md`, "Built-ins").
+When confirming the fix's story would replace a passed early run with the same files,
+`open_change`'s answer names that passed run and says the earlier squash subject and body keep it (`Batches.revise`,
+`BATCH_OPEN_WORDS.replacesPassedTrial`).
+The batch route reads a story's live validation only once the story carries an accepted verdict (`confirmBranch`,
+`src/core/orchestrator/changePresentations.ts`),
+so a Careful fix confirms its story,
+and starts the run,
+before its proof is accepted;
+the Batched pull requests runbook's Careful section has it do so once its code review passes and count the run as its delivery check,
+never a proof scenario,
+and its story prepared again once the proof is accepted,
+with the same squash subject and body,
+starts no second run (`docs/runbooks.md`,
+"Built-ins").
 Each pass reads the run's checks at its commit (`followTrial`), and the batch's pull request description, the Batches panel's details card and the batch's box in Settings say its checks run with the fix before approval.
 The batches view names the run while it stands, failed or passed included, with its push time and how its checks last read (`fixRun`), so the panel and Settings say whether the checks with the fix are running, still running after one failed, failed or passed, instead of a fix that will join; `checkingFix` names it only until it fails, for an older side.
 A generated commit the project's checks add on the run is written again and stands as the run's commit, as on any batch.
@@ -3173,7 +3192,10 @@ after the same last look as any batch,
 and changes waiting in line stay there for the next batch (`promoted`,
 `src/core/batches/heldBatch.ts`).
 Approved at the run's version and commit message while it still runs, the batch waits for the run: passed, it merges as above, and failed, the batch stays held as for any failed run.
-Approved at another version or with another commit message, or with the pull request behind or conflicting with the default branch, the run is dropped and the held changes combine with the approved fixes alone, as above.
+Approved at another version or with another commit message,
+or with the pull request behind or conflicting with the default branch,
+the run is dropped and the held changes combine with the approved fixes alone,
+as above.
 A member that left or whose commit message changed,
 a hold that ended,
 a declared rerun that passed at the held version,
