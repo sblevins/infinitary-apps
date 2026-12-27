@@ -7,6 +7,7 @@ import type { RunbookView } from "@shared/runbooks";
 import { expect, test, vi } from "vitest";
 import { startPhoneHome } from "./helpers/phoneHome";
 import {
+  PHONE_ADDED_RUNBOOK,
   PHONE_PROJECT_RUNBOOKS,
   PHONE_SETTINGS_ACCOUNTS,
   PHONE_SETTINGS_PROJECTS,
@@ -152,7 +153,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
       const shared = await read<ListingsView>("inf:settings:listings:get", [true]);
       const { starred } = await read<{ starred: boolean }>("inf:star:get");
       const lost = await read<ListedAddAnswer>("inf:settings:listings:add", [PHONE_SHARED.lost]);
-      const notes = await read<ListedAddAnswer>("inf:settings:listings:add", [PHONE_SHARED.notes]);
+      const recap = await read<ListedAddAnswer>("inf:settings:listings:add", [PHONE_SHARED.recap]);
       const cards = await read<{ id: string; title: string }[]>("inf:cards:list");
       const community = (change: Record<string, unknown>) =>
         page<PhoneCommunity>("community", {
@@ -174,7 +175,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
         usage,
         community,
         lost,
-        notes,
+        recap,
         cards,
         intelligence: page<PhoneIntelligence>("intelligence", {
           accounts: await read("inf:accounts:list"),
@@ -353,7 +354,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
 
     // INF-17153's approved plan, "Community on the phone apps": what people share, each row with its
     // name, author, version and description, then the project's pages.
-    const { community, lost, notes, cards } = pages;
+    const { community, lost, recap, cards } = pages;
     const open = community({});
     expect(open.summary).toBe("Runbooks and panels people share");
     expect(open.notice).toBeUndefined();
@@ -362,12 +363,13 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
         label: "Runbooks",
         items: [
           {
-            id: PHONE_SHARED.notes,
-            name: "Standup notes",
+            id: PHONE_SHARED.recap,
+            name: "Evening recap",
             by: "by ana-r · v1.0.0",
-            description: "Gathers what each task did yesterday into one morning note.",
-            add: { label: "Add", name: "Add Standup notes" },
+            description: "Gathers what each task did today into one evening note.",
+            add: { label: "Add", name: "Add Evening recap" },
           },
+          { id: PHONE_ADDED_RUNBOOK, name: "Standup notes", state: "Added" },
         ],
       },
       { label: "Panels", items: [{ name: "Tokyo clock" }, { name: "World clocks" }] },
@@ -385,8 +387,8 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
       sections: [],
     });
     // Add puts up the consent card the first mate's computer raises, and adds nothing itself.
-    const card = notes.state === "asking" ? notes.cardId : undefined;
-    expect(cards.find((one) => one.id === card)?.title).toBe("Add Standup notes?");
+    const card = recap.state === "asking" ? recap.cardId : undefined;
+    expect(cards.find((one) => one.id === card)?.title).toBe("Add Evening recap?");
     expect(lost).toEqual({ state: "refused", why: "unfetched" });
     const refused = community({ refused: { [PHONE_SHARED.lost]: "unfetched" } });
     expect(refused.shared?.sections[1]?.items[1]).toMatchObject({

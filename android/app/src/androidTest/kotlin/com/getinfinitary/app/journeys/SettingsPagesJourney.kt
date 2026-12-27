@@ -30,8 +30,8 @@ import java.util.regex.Pattern
  *
  * Data: the test home starts on the Settings data (`tests/helpers/phoneSettings.ts`): four accounts, the allowance
  * readings of three, two projects, a few weeks of recorded usage and four automations, each written by the app's own
- * writers, and reads a public list of one runbook and two panels from its own loopback address. Completion: each page
- * shows what the computer holds; each change made here is the computer's own afterwards
+ * writers, and reads a public list of two runbooks, one of them added, and two panels from its own loopback address.
+ * Completion: each page shows what the computer holds; each change made here is the computer's own afterwards
  * (`settings-state`); a new allowance reading reaches the open page, after the sandbox the script runs in has died; the
  * arrows, Tab and Enter reach and press every row; a phone that may only read, or that lost its computer, keeps the last
  * reading with its buttons off; and the script built the same page in the sandbox as in the web view, in the app's
@@ -525,30 +525,30 @@ class SettingsPagesJourney : TalkJourney() {
     private fun community() {
         tap(By.res("settings-button"))
         pressRow("community")
-        val notes = By.res("community-item-standup-notes")
+        val recap = By.res("community-item-evening-recap")
         val clock = By.res("community-item-tokyo-clock")
-        val addNotes = By.res("community-add-standup-notes")
+        val addRecap = By.res("community-add-evening-recap")
         fact("A shared runbook names its author, its version and what it does, over the panels") {
-            for (words in listOf("Standup notes", "by ana-r · v1.0.0", "Gathers what each task did yesterday into one morning note.")) {
-                requireWordsIn(notes, words, whole = false)
+            for (words in listOf("Evening recap", "by ana-r · v1.0.0", "Gathers what each task did today into one evening note.")) {
+                requireWordsIn(recap, words, whole = false)
             }
             settingsToTop()
-            val top = settingsReveal(notes, "the shared runbook").visibleBounds.top
+            val top = settingsReveal(recap, "the shared runbook").visibleBounds.top
             requireThat(top < settingsReveal(clock, "the shared panel").visibleBounds.top, "A panel stands over the runbooks")
         }
         settingsToTop()
-        appearances("settings-community", notes, "the shared runbook")
+        appearances("settings-community", recap, "the shared runbook")
 
         val field = By.res("community-find")
         fact("The search keeps the rows that hold every word, and says when none does") {
             type(field, "tokyo clock")
-            requireSoon("The runbook still shows for another item's words") { !exists(notes) }
+            requireSoon("The runbook still shows for another item's words") { !exists(recap) }
             settingsReveal(clock, "the panel the words name")
             type(field, "abacus")
             requireWordsIn(By.res("community-none"), "Nothing shared matches “abacus”.")
             still("settings-community-none")
             requireVisible(field, "the search").text = ""
-            settingsReveal(notes, "the shared runbook once the search is empty")
+            settingsReveal(recap, "the shared runbook once the search is empty")
         }
         keyboardDownIfUp()
         pressWhenOn(By.res("community-add-lost-clock"))
@@ -559,8 +559,8 @@ class SettingsPagesJourney : TalkJourney() {
 
         home("offline")
         fact("Out of reach the rows stay, nothing can be added, and the project's pages still open") {
-            settingsReveal(addNotes, "Add on the runbook")
-            requireSoon("Add stayed on out of reach", OUT_OF_REACH_MS + REACH_MS) { device.findObject(addNotes)?.let { !control(it).isEnabled } == true }
+            settingsReveal(addRecap, "Add on the runbook")
+            requireSoon("Add stayed on out of reach", OUT_OF_REACH_MS + REACH_MS) { device.findObject(addRecap)?.let { !control(it).isEnabled } == true }
             requireWordsIn(By.res("community-notice"), "Test Mac mini is out of reach, so nothing can be added now.")
             for (link in listOf("github", "discord", "x")) {
                 requireThat(control(settingsReveal(By.res("community-$link"), "$link's Open")).isEnabled, "$link waits for the computer")
@@ -570,18 +570,18 @@ class SettingsPagesJourney : TalkJourney() {
         backInReach { home("online") }
 
         settingsToTop()
-        pressWhenOn(addNotes)
-        val card = By.res("card-title").text("Add Standup notes?")
+        pressWhenOn(addRecap)
+        val card = By.res("card-title").text("Add Evening recap?")
         requireVisible(card, "the runbook's consent card", REACH_MS)
         requireThat(waitForGone(By.res("settings-sheet")), "Settings stayed over the card")
         waitForShownBodyRevealed()
         still("settings-community-card")
         keeps("shared.asks", "1")
-        keeps("shared.added.standup-notes", "false")
+        keeps("shared.added.evening-recap", "false")
         CardNodes.reveal(device) { CardNodes.bounds(instrumentation, "card-action-add") }
         tap(By.res("card-action-add").enabled(true))
         requireThat(waitForGone(card, REACH_MS), "The consent card stayed after Add it")
-        keeps("shared.added.standup-notes", "true")
+        keeps("shared.added.evening-recap", "true")
     }
 
     /**
@@ -626,7 +626,7 @@ class SettingsPagesJourney : TalkJourney() {
         backToList()
         pressRow("community")
         fact("A phone that may only read shows what people share with Add off") {
-            val add = settingsReveal(By.res("community-add-standup-notes"), "Add for a phone that only reads", 20_000)
+            val add = settingsReveal(By.res("community-add-evening-recap"), "Add for a phone that only reads", 20_000)
             requireThat(!control(add).isEnabled, "Add stayed on for a phone that only reads")
         }
         still("settings-community-read-only")
@@ -774,7 +774,7 @@ class SettingsPagesJourney : TalkJourney() {
         still("settings-rule-$suffix")
         backToList()
         pressRow("community")
-        settingsReveal(By.res("community-item-standup-notes"), "the shared runbook $how", 20_000)
+        settingsReveal(By.res("community-item-evening-recap"), "the shared runbook $how", 20_000)
         settingsToTop()
         still("settings-community-$suffix")
         backToList()
