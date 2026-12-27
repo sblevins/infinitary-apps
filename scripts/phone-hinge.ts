@@ -175,7 +175,8 @@ export async function setPhoneHinge({ run, simulator, helper, hinge, reading, se
  * INF-5183: the keys a part presses through the helper, by the helper's names for them: the fold part on the open Duo,
  * and a part marked `keys` on any device. XCTest's typeKey gives its key a keyboard bound to one display, and while the
  * Duo is open the simulator's event router finds that key no destination; on any device XCTest's typist sends no event
- * for Escape, and none of its keys move in an open UIKit menu. The helper's key names no display, as an attached keyboard's does, so it goes to the app in front.
+ * for Escape, and an open UIKit menu ignores the keys it types. The helper's key names no display, as an attached
+ * keyboard's does, so it goes to the app in front and to its open menu.
  */
 export type PhoneKey = "tab" | "return" | "down" | "escape";
 

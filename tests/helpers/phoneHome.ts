@@ -76,7 +76,7 @@ import {
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
 import { phoneHeavyCards } from "./phoneHeavyCards";
-import type { PhoneHomeControls } from "./phoneHomeControls";
+import { type PhoneHomeControls, phoneHomeKeys } from "./phoneHomeControls";
 import { setPhoneHomeEnv } from "./phoneHomeEnv";
 import { phoneHomeUpdateStandIn } from "./phoneHomeUpdate";
 import { LAUNCH_HOME_NAME, phoneLaunchWorld, prepareLaunchHome } from "./phoneLaunchWorld";
@@ -2578,15 +2578,7 @@ export async function startPhoneHome(
         case "POST key-escape":
           if (!controls?.key)
             throw new Error("Only the Duo or a part marked keys takes keys through its test home");
-          result = await controls.key(
-            command === "key-tab"
-              ? "tab"
-              : command === "key-return"
-                ? "return"
-                : command === "key-down"
-                  ? "down"
-                  : "escape",
-          );
+          result = await controls.key(phoneHomeKeys[command]);
           observations.push({ check: "key", result });
           break;
         case "POST appearance-dark":
