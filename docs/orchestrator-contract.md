@@ -108,15 +108,17 @@ A summary of its conversation drops what it read, so the prompt tells it to read
   `decision_cards` and `cost_limit` take,
   when a model override takes effect or clears,
   the `runs_on` automatic placement order,
+  the fields of `placement_requirements`,
   how `update_task` moves a task to another repository in its project,
-  and what `move_task` waits for and keeps;
+  and what `move_task` waits for and keeps and its `from_card` and `keep` take;
   `required-actions`,
-  what only declaring a required action needs beyond the field names `emit_card`'s `required_actions` keeps:
+  what declaring a required action needs beyond the field names `emit_card`'s `required_actions` keeps:
   the check of access,
   tools and the criterion before declaring one,
   the `terminal` and `site` fields,
   a step's wait and its own card (`src/core/prompts/requiredActionWords.ts`,
-  which a crewmate's `required_actions` serves whole);
+  which a crewmate's `required_actions` serves whole),
+  and what `update_task`'s `revise_required_action` takes to correct a step's words;
   `schedules`,
   when a clock is the wrong rule and what hears sooner (`src/core/prompts/scheduleWords.ts`,
   which the refusal of an interval under the floor carries too),
