@@ -267,12 +267,16 @@ describe("what the words say about merging, beside the risk reading", () => {
 
   it("reads the words again where the kept answer is no option of this build's question", async () => {
     const { words, asked, ledger } = both({ reading: "none", words: "permits" });
-    ledger.recordMergeReading(900, {
-      directionId: lowMerges.id,
-      wordsSha: wordsSha(lowMerges),
-      version: WORDS_QUESTION_VERSION,
-      reading: "allows",
-    });
+    ledger.recordMergeReading(
+      900,
+      {
+        directionId: lowMerges.id,
+        wordsSha: wordsSha(lowMerges),
+        version: WORDS_QUESTION_VERSION,
+        reading: "allows",
+      },
+      WORDS_QUESTION_VERSION,
+    );
 
     expect(words.kept([lowMerges])).toEqual({});
     expect(await words.read([lowMerges], signal)).toEqual({ "d-meter-low": "permits" });
