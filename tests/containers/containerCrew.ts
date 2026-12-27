@@ -1,6 +1,6 @@
 import { browserShellMessages } from "../e2e/browserScript";
 import type { Scenario } from "../e2e/mockProvider";
-import { providerMessages } from "../e2e/providerRequest";
+import { providerMessages, sinceLastUser } from "../e2e/providerRequest";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 
 export const TITLE = "run the website's work inside its container";
@@ -120,4 +120,45 @@ export const placedCrew =
     ];
     const next = steps[finished.length];
     return next ? { calls: [next] } : { text: "done" };
+  };
+
+/** Names the project, or the stand-in first mate files the task in the personal workspace. */
+export const MOVING_TITLE = "keep the website's server up inside its container";
+
+/** The stop a moving crewmate keeps in each container: it finds that container's own mark, or fails. */
+export const markStop = (mark: string) => `server ${mark}`;
+
+/**
+ * A crewmate that marks each container it finds itself in and registers a
+ * stop for it, at its start and again each time it is told it moved.
+ */
+export const movingCrew =
+  (/** Each mark whose stop is registered. */ kept: Set<string>): Scenario =>
+  () =>
+  ({ body, isFirstmate, wantsStream }) => {
+    if (isFirstmate || !wantsStream || !body.includes(MOVING_TITLE)) return undefined;
+    const { results } = sinceLastUser(body);
+    if (results.length === 0)
+      return {
+        calls: [
+          {
+            name: "bash",
+            args: {
+              command: `[ -e ${MARK} ] || date +%s%N > ${MARK}; echo "== mark"; cat ${MARK}; echo "== end"`,
+            },
+          },
+        ],
+      };
+    const mark = reading(results[0] ?? "", "mark");
+    if (results.length > 1) {
+      kept.add(mark);
+      return { text: "The server is up." };
+    }
+    return {
+      calls: [
+        appCommand(
+          `infinitary-stops-axi add --label ${quoted(markStop(mark))} ${quoted(`grep -q ${mark} ${MARK}`)}`,
+        ),
+      ],
+    };
   };
