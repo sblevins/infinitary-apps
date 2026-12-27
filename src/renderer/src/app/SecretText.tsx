@@ -3,6 +3,7 @@ import { type ReactNode, useEffect, useRef, useSyncExternalStore } from "react";
 import { labelEnter } from "../design/core/iconLabel";
 import { useRestLabelWith } from "../design/core/restLabel";
 import {
+  drawsSecretBars,
   privateVersion,
   type SecretSpot,
   secretDrawn,
@@ -78,7 +79,7 @@ function SecretBar({
 /** Where a text's marks are asked about: the task, the text's own name in the window, and the result it opened from. */
 export type SecretSource = { taskId: string; id: string; result?: string };
 
-/** `text` with each hidden secret as a bar. Without marks, as an older home sends it, the text as it is. */
+/** `text` with each hidden secret as a bar. Without marks, as an older home sends it, or in a paired browser, the text as it is. */
 export function SecretText({
   text,
   hidden,
@@ -88,7 +89,7 @@ export function SecretText({
   hidden: readonly SecretMark[] | undefined;
   from: SecretSource;
 }) {
-  if (!hidden?.length) return text;
+  if (!hidden?.length || !drawsSecretBars()) return text;
   const parts: ReactNode[] = [];
   let at = 0;
   for (const { start, end, kind, ref } of hidden) {

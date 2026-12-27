@@ -1,5 +1,6 @@
 import type { ReportSecretPlace, SecretAsk } from "@shared/hiddenSecrets";
 import { type OnScreenDetail, type OnScreenKind, onScreenDetails } from "@shared/privateDetails";
+import { thisDesktop } from "../design/core/desktop";
 import { labelEnter, labelLeave } from "../design/core/iconLabel";
 import { PRIVATE_WORDS } from "./privateWords";
 import "./private.css";
@@ -326,6 +327,12 @@ export function hideShownPrivate(): void {
   paint();
   told();
 }
+
+/**
+ * Whether this window draws bars for hidden secrets. A paired browser asks the home as a phone does, which is never
+ * told one (`askerOf`), so a bar there could not keep its word: it draws the marker words.
+ */
+export const drawsSecretBars = (): boolean => !thisDesktop().inBrowser;
 
 /** Where a hidden secret is drawn: the mark's own ask, or a mark in a crewmate's words with nothing to ask by. */
 export type SecretSpot = { taskId: string; ask: SecretAsk | { unnamed: string } };

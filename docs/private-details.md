@@ -183,8 +183,8 @@ The first mate's computer reads the crewmate's saved session again, from its own
 It keeps, stores and logs nothing of the answer.
 The window shows the value everywhere it draws that secret, and holds it only until Esc.
 
-Only the app's own Crewmate tab and task record ask: a card, a panel, a phone and the command line cannot.
-The first mate's computer refuses the request from a phone itself (`askerOf`).
+Only the app's own Crewmate tab and task record ask: a card, a panel, a phone, a paired browser and the command line cannot.
+The first mate's computer refuses the request from a phone or a paired browser itself (`askerOf`), and a window in a browser draws the marker words instead of a bar (`drawsSecretBars`).
 
 `privateOnScreen.ts` owns what is shown for both kinds, so every Esc hides secrets and details alike, as "Showing a detail" says.
 **Show personal details** shows no secret: each waits for its own press whatever the switch says, and Esc hides a shown one while the switch is on too.
@@ -232,7 +232,7 @@ Nothing stored or sent to a model changes: the switch changes only what the scre
 ## What it does not cover
 
 - Pictures: text inside a picture stays as drawn, and the switch's description says so.
-- The phone apps, which have no bars and draw a hidden secret's marker words.
+- The phone apps, which have no bars and draw a hidden secret's marker words, as a paired browser does (`docs/browser-door.md`).
 - A hidden secret anywhere but the Crewmate tab and a task's saved reports: Observe, other Activity lines, cards and panels draw the marker words.
 - A detail split across two text nodes, such as an email with part of it in bold.
 - A key, an address or a computer's name with a color code in its middle, as a search colors its match.

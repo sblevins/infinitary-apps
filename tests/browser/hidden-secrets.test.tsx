@@ -1,8 +1,11 @@
 import type { CrewTranscript } from "@shared/crewTranscript";
 import type { ShownSecret } from "@shared/hiddenSecrets";
 import { privateDetailsSecretGone } from "@shared/i18n/messages.generated";
-import { expect, test } from "vitest";
+import { IN_BROWSER_ATTRIBUTE } from "@shared/platform";
+import { createRoot } from "react-dom/client";
+import { expect, onTestFinished, test } from "vitest";
 import { userEvent } from "vitest/browser";
+import { SecretText } from "../../src/renderer/src/app/SecretText";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { CREWMATE_FILES_TASK as TASK_ID } from "../fixtures/crewmateTabFiles";
 import { fakeBridge } from "./bridge";
@@ -154,6 +157,26 @@ test("an older home's words stay as they are; a refused or late answer shows not
   await userEvent.click(output() as HTMLElement);
   await expect.poll(() => bridge.requests("inf:tasks:secret").length).toBe(6);
   expect(bridge.requests("inf:tasks:secret")[5]).toEqual([TASK_ID, { ref: "two", result: "r1" }]);
+});
+
+// docs/private-details.md, "Showing a secret": the first mate's computer answers a paired browser as it does a phone.
+test("a paired browser, which is never told a secret, draws the words with no bar to press", async () => {
+  const root = document.documentElement;
+  onTestFinished(() => root.removeAttribute(IN_BROWSER_ATTRIBUTE));
+  const start = WORDS.indexOf(MARK);
+  const hidden = [{ start, end: start + MARK.length, kind: "secret" as const, ref: "a7Lm" }];
+  const drawn = async () => {
+    const place = document.createElement("p");
+    document.body.append(place);
+    createRoot(place).render(
+      <SecretText text={WORDS} hidden={hidden} from={{ taskId: TASK_ID, id: "u1" }} />,
+    );
+    await expect.poll(() => place.textContent).toBe(WORDS);
+    return place.querySelectorAll("[data-inf-secret]").length;
+  };
+  expect(await drawn()).toBe(1);
+  root.setAttribute(IN_BROWSER_ATTRIBUTE, "");
+  expect(await drawn()).toBe(0);
 });
 
 /** A record whose saved reports are `reports`, newest last, with the marks a newer home lists for them. */

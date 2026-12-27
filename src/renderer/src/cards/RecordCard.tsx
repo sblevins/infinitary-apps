@@ -17,7 +17,7 @@ import { RIGOR_LABELS } from "@shared/vocabulary";
 import { type ComponentProps, type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { bringForwardHeld } from "../app/bringForwardHeld";
 import { usePrivateVersion } from "../app/PrivateText";
-import { secretDrawn, secretState, showSecret } from "../app/privateOnScreen";
+import { drawsSecretBars, secretDrawn, secretState, showSecret } from "../app/privateOnScreen";
 import { PRIVATE_WORDS } from "../app/privateWords";
 import { focusPanelCard } from "../app/shellCommands";
 import type { RecordView } from "../app/stack";
@@ -192,7 +192,7 @@ const secretPlace = ({ event, field, start }: ReportSecretPlace) => `${event}:${
 
 /**
  * What the record's page draws for the secrets its saved reports hide: the words of their bars, the values a press
- * showed and the bars whose value is gone. It counts a shown one as drawn, so Esc hides it first.
+ * showed and the bars whose value is gone; null in a paired browser, which draws the marks as they are. It counts a shown one as drawn, so Esc hides it first.
  */
 function useRecordSecrets(taskId: string, detail: TaskDetail | null, drawn: boolean) {
   const version = usePrivateVersion();
@@ -226,7 +226,7 @@ function useRecordSecrets(taskId: string, detail: TaskDetail | null, drawn: bool
   }, [taskId, marks, version, language]);
   const showing = drawn && Object.keys(secrets.shown).length > 0;
   useEffect(() => (showing ? secretDrawn() : undefined), [showing]);
-  return secrets;
+  return drawsSecretBars() ? secrets : null;
 }
 
 /** A shell-held task view on the shared surface, with host lifecycle controls. */
