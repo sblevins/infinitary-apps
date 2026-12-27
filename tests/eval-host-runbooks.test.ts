@@ -6,6 +6,7 @@ import { readerOfferCases } from "../scripts/evals/readerOffer";
 import { inSeatCommands } from "../src/core/axi/appToolWords";
 import { crewmateProcedureFor } from "../src/core/pi/piResources";
 import { FIRSTMATE_PLANS_GUIDE } from "../src/core/prompts/cardContract";
+import { withRadarGuide } from "../src/core/prompts/crewGuides";
 import { GUIDE_READ } from "../src/core/prompts/firstmateGuides";
 import { crewRunbookText, Runbooks } from "../src/core/runbooks/runbooks";
 import { openInMemoryDatabase } from "../src/core/storage/db";
@@ -50,7 +51,7 @@ describe("evaluation host guidance", () => {
         care: procedure.rigor,
         backend: "pi",
       });
-      expect(host.spec.instructions.base).toContain(crewRunbookText(served));
+      expect(host.spec.instructions.base).toContain(withRadarGuide(crewRunbookText(served), true));
       expect(host.spec.runbookSkills).toEqual(served.skills);
     } finally {
       await host.close();

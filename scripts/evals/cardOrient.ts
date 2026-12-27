@@ -207,7 +207,7 @@ export const cardOrientHost: typeof approvalHost = async (test, dir, model, prot
       name === write.name ? "success" : host.effect(name, args, output),
     state: () => ({ ...host.state(), writes: [...writes] }),
   });
-  const served = servedText(seat);
+  const served = await servedText(seat);
   // A sentence moved or reworded would leave both arms serving the same words.
   const held = OLD_WORDS.filter(([now], i) => now.trim() !== "" && (i !== 4 || scenario === "undo-choice"));
   if (arm === "new" && !held.every(([now]) => served.includes(now.trim()))) {

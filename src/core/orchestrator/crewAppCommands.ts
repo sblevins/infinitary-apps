@@ -12,6 +12,19 @@ const CREW_GUIDES = contractChange("crew-guides");
 /** Where a crewmate runs the app's commands: its shell, or its command tool. */
 export type AppCommandsCarrier = "shell" | "tool";
 
+/** What the computer a crewmate runs on can serve it: here always, there as its contract lists. */
+function servedOn(reach: Reach, machineId: string): { shell: boolean; guides: boolean } {
+  if (machineId === LOCAL_MACHINE_ID)
+    return { shell: reach.taskCommands?.grantAppTools !== undefined, guides: true };
+  const machines = reach.machines;
+  return {
+    shell:
+      machines?.keepsTaskCommands?.(machineId) === true &&
+      machines.listsChange?.(machineId, SERVES_APP_COMMANDS) === true,
+    guides: machines?.listsChange?.(machineId, CREW_GUIDES) === true,
+  };
+}
+
 /**
  * Where a crewmate runs the app's commands (docs/axi-commands.md, "Served as
  * commands"): in its shell where a task channel grants them, here by this
@@ -25,14 +38,7 @@ export function appCommandsCarrier(
   reach: Reach,
   crewmate: Pick<CrewmateSpec, "machineId" | "fenced">,
 ): AppCommandsCarrier {
-  if (crewmate.fenced) return "tool";
-  if (crewmate.machineId === LOCAL_MACHINE_ID)
-    return reach.taskCommands?.grantAppTools !== undefined ? "shell" : "tool";
-  const machines = reach.machines;
-  return machines?.keepsTaskCommands?.(crewmate.machineId) === true &&
-    machines.listsChange?.(crewmate.machineId, SERVES_APP_COMMANDS) === true
-    ? "shell"
-    : "tool";
+  return !crewmate.fenced && servedOn(reach, crewmate.machineId).shell ? "shell" : "tool";
 }
 
 /**
@@ -44,11 +50,7 @@ export function opensGuides(
   reach: Reach,
   crewmate: Pick<CrewmateSpec, "machineId" | "fenced">,
 ): boolean {
-  if (crewmate.fenced) return false;
-  return (
-    crewmate.machineId === LOCAL_MACHINE_ID ||
-    reach.machines?.listsChange?.(crewmate.machineId, CREW_GUIDES) === true
-  );
+  return !crewmate.fenced && servedOn(reach, crewmate.machineId).guides;
 }
 
 /**
