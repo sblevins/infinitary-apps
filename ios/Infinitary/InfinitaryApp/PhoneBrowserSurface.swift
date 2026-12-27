@@ -140,7 +140,7 @@ struct PhoneBrowserSurface: UIViewRepresentable {
         let covers = held ? covered : 0
         if next.covered != covers || animated { next.show(held ? field?.box : nil, above: covers) }
         glass = next
-        let frame = CGRect(x: next.x, y: next.y, width: next.width, height: next.height)
+        let frame = CGRect(x: next.x, y: next.y, width: next.width, height: next.height).insetBy(dx: 0, dy: 20)
         guard image.frame != frame else { return }
         if animated && !UIAccessibility.isReduceMotionEnabled { UIView.animate(withDuration: PhoneTheme.quickSeconds) { self.image.frame = frame } }
         else { image.frame = frame }
