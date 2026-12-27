@@ -274,3 +274,97 @@ describe("which changes one practice of the waiting line holds back", () => {
     expect(read()).toBe("wait");
   });
 });
+
+// Intent: the captain's ask on the panel's "7 not checked yet", "why we don't check and try to get
+// them fit into the batch?", as INF-19268's approved plan answers it in "Fit before checks": "A
+// change you approve while its own checks still run is tried at once, and so is a rebuilt version.
+// It joins the tip only once its checks pass."
+describe("a change approved while its own checks still run", () => {
+  const early = (
+    at: ReturnType<typeof host>,
+    line: BatchChange[],
+    running: Set<string>,
+    approved?: (taskId: string, head: string) => boolean,
+  ) =>
+    practiceAt(
+      at,
+      { line },
+      [],
+      undefined,
+      approved,
+      undefined,
+      undefined,
+      undefined,
+      (_taskId, head) => running.has(head),
+    );
+
+  it("is told of a clash while they run, on a version that carries only what waits in line", async () => {
+    const at = host();
+    const first = report(at, "task-first", "'date', 'total', 'tax'", 100);
+    const fits = change(at, {
+      taskId: "task-fits",
+      title: "fix: task-fits",
+      files: { "src/fits.ts": "export const fits = 1;\n" },
+      approvedAt: 200,
+    });
+    const clashes = report(at, "task-clashes", "'fee'", 300);
+    const home = early(at, [first], new Set([fits.head, clashes.head]));
+    await home.run();
+    await home.tryEarly(fits);
+    await home.tryEarly(clashes);
+
+    expect(home.told).toHaveLength(1);
+    expect(home.told[0]).toMatchObject({
+      taskId: "task-clashes",
+      early: true,
+      carries: [first.title],
+      told: { members: [{ taskId: "task-first", head: first.head }] },
+    });
+    const on = home.told[0]?.told.on ?? "";
+    expect(run(at.bare, "show", `${on}:${SHARED}`)).toContain("tax");
+    expect(() => run(at.bare, "show", `${on}:src/fits.ts`)).toThrow();
+    expect(home.record().line.map(({ taskId }) => taskId)).toEqual(["task-first"]);
+    expect((await home.form())?.members.map(({ taskId }) => taskId)).toEqual(["task-first"]);
+  });
+
+  it("goes on the waiting batch once they pass, and a told one is not told again there", async () => {
+    const at = host();
+    const first = report(at, "task-first", "'date', 'total', 'tax'", 100);
+    const fits = change(at, {
+      taskId: "task-fits",
+      title: "fix: task-fits",
+      files: { "src/fits.ts": "export const fits = 1;\n" },
+      approvedAt: 200,
+    });
+    const clashes = report(at, "task-clashes", "'fee'", 300);
+    const running = new Set([fits.head, clashes.head]);
+    const home = early(at, [first], running);
+    await home.tryEarly(fits);
+    await home.tryEarly(clashes);
+    running.clear();
+    await home.joins(fits);
+    await home.joins(clashes);
+
+    expect(home.told.map(({ taskId }) => taskId)).toEqual(["task-clashes"]);
+    expect((await home.form())?.members.map(({ taskId }) => taskId)).toEqual([
+      "task-first",
+      "task-fits",
+    ]);
+  });
+
+  it.each(["its checks failed", "its approval ended"])("is told nothing once %s", async (ended) => {
+    const at = host();
+    const first = report(at, "task-first", "'date', 'total', 'tax'", 100);
+    const clashes = report(at, "task-clashes", "'fee'", 300);
+    const failed = ended === "its checks failed";
+    const home = early(
+      at,
+      [first],
+      new Set(failed ? [] : [clashes.head]),
+      (taskId) => failed || taskId !== "task-clashes",
+    );
+    await home.tryEarly(clashes);
+    expect(home.told).toEqual([]);
+    expect(home.record().rebuilds ?? []).toEqual([]);
+  });
+});

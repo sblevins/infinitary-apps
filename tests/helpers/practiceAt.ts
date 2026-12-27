@@ -1,7 +1,13 @@
 import { type CombineInput, combine, PRACTICE_REF_PREFIX } from "../../src/core/batches/combine";
+import { enqueue } from "../../src/core/batches/line";
 import { BatchPractice } from "../../src/core/batches/practice";
 import type { Forge } from "../../src/core/forge/forge";
-import { type BatchRebuild, type BatchRecord, EMPTY_BATCH_RECORD } from "../../src/shared/batches";
+import {
+  type BatchChange,
+  type BatchRebuild,
+  type BatchRecord,
+  EMPTY_BATCH_RECORD,
+} from "../../src/shared/batches";
 import type { Said } from "../../src/shared/i18n/said";
 import type { RepoView } from "../../src/shared/repos";
 import { AT, change, type Host, run } from "./combineHost";
@@ -24,7 +30,14 @@ export const report = (at: Host, taskId: string, rows: string, approvedAt: numbe
     ...(from ? { from } : {}),
   });
 
-export type Told = { taskId: string; reason: string; told: BatchRebuild; carries: string[] };
+export type Told = {
+  taskId: string;
+  reason: string;
+  told: BatchRebuild;
+  carries: string[];
+  /** Told while the change's own checks still ran. */
+  early?: true;
+};
 
 export function practiceAt(
   at: Host,
@@ -41,6 +54,8 @@ export function practiceAt(
   parentVersions?: CombineInput["parentVersions"],
   /** What landed the task a change was built on (`BatchesOptions.mergedBase`). */
   mergedBase?: CombineInput["mergedBase"],
+  /** Whether a change's own checks still run at a version (`BatchesOptions.checksRunning`). */
+  checksRunning?: (taskId: string, head: string) => boolean,
 ) {
   let record: BatchRecord = { ...EMPTY_BATCH_RECORD, ...start };
   const told: Told[] = [];
@@ -63,9 +78,16 @@ export function practiceAt(
       ...(parentVersions ? { parentVersions } : {}),
       ...(mergedBase ? { mergedBase } : {}),
       ...(branchTask ? { branchTask: (_repo, branch) => branchTask(branch) } : {}),
+      ...(checksRunning ? { checksRunning } : {}),
       now: () => AT,
-      rebuild: ({ change: c, reason, told: t, carries }) =>
-        told.push({ taskId: c.taskId, reason, told: t, carries: carries.map((x) => x.title) }),
+      rebuild: ({ change: c, reason, told: t, carries, early }) =>
+        told.push({
+          taskId: c.taskId,
+          reason,
+          told: t,
+          carries: carries.map((x) => x.title),
+          ...(early ? { early } : {}),
+        }),
       taskNote: (taskId, text) => notes.push({ taskId, text }),
     },
     ...(approved ? { approved: (taskId, head) => approved(taskId, head) } : {}),
@@ -82,6 +104,13 @@ export function practiceAt(
     notes,
     toldOpen,
     run: () => practice.run(repo),
+    tryEarly: (early: BatchChange) => practice.tryEarly(repo, early),
+    /** Its checks passed: it goes in line, as `Batches.enqueue` takes it. */
+    joins(passed: BatchChange) {
+      record = enqueue(record, passed);
+      practice.endEarly(repo.id, passed);
+      return practice.run(repo);
+    },
     /** The next batch, as a due time or Start now forms it. */
     form: () =>
       practice.form(
