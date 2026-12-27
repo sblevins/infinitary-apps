@@ -7843,6 +7843,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * it, and a body's script cannot press it.
      */
     critique: literal(true).optional(),
+    /**
+     * Advise on a reviewer's own Review finding card (docs/delivery-rigor.md
+     * "Advising on review findings"): the press starts another model's advice
+     * on the findings shown and resolves nothing, on the same terms as
+     * `critique`.
+     */
+    advise: literal(true).optional(),
     /** Only the host binds this send to a draft observation; it carries no merge effect. */
     sendDraft: string().optional(),
     /** The choice says no to every other one (INF-3108); a decision with none gets `withAppDecline`'s. */
@@ -9521,7 +9528,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       /** A held page's drawing: its scripts and animations wait for `activate`. */
       held: boolean().optional(),
       /** The width a card's facts take on one line; absent for facts that need lines of their own. */
-      line: number$1().finite().nonnegative().optional()
+      line: number$1().finite().nonnegative().optional(),
+      /** The page scrolls a list of its own (`data-inf-scrolls`), whose bar is the one to see. */
+      scrolls: boolean().optional()
     }),
     object({
       fm: fmMarker,
@@ -12824,6 +12833,7 @@ ${FRAME_TAG_SCRIPT}
     googleApiKey: keyFormat("AIza", "[A-Za-z0-9_-]{35}(?![A-Za-z0-9_-])")
   };
   const LETTER = String.raw`\p{L}\p{N}`;
+  const EMAIL_NAME = `[${LETTER}._%+-]`;
   const OCTET = String.raw`(?:25[0-5]|2[0-4]\d|[01]?\d?\d)`;
   const V6_BEFORE = String.raw`(?:(?<![\p{L}\p{N}_:])|(?<=[\p{L}\p{N}_]:)|${AFTER_CODE})`;
   const V6_AFTER = String.raw`(?![\p{L}\p{N}_]|:[\p{L}\p{N}_:])`;
@@ -12833,28 +12843,59 @@ ${FRAME_TAG_SCRIPT}
     new RegExp(String.raw`(?<![\d.])${OCTET}(?:\.${OCTET}){3}(?![\d.]*\d)`, "gu"),
     new RegExp(`${V6_BEFORE}(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}${V6_AFTER}`, "gu")
   ];
-  const NUMBERED_ADDRESSES = [...WHOLE_ADDRESSES, new RegExp(V6_SHORT, "gu")];
   const LOCAL_SUFFIX = String.raw`\.(?:local|lan|internal|home\.arpa)(?![${LETTER}-]|\.[${LETTER}])`;
-  const SCREEN_EMAIL = new RegExp(
-    String.raw`[${LETTER}._%+-]+@(?![${LETTER}.-]*${LOCAL_SUFFIX})[${LETTER}.-]+\.\p{L}{2,}`,
-    "gu"
+  const SCREEN_EMAIL = String.raw`${EMAIL_NAME}+@(?![${LETTER}.-]*${LOCAL_SUFFIX})[${LETTER}.-]+\.\p{L}{2,}`;
+  const runPattern = (pattern, starts, reach) => ({
+    pattern: new RegExp(pattern, "uy"),
+    starts: new RegExp(starts, "gu"),
+    reach: new RegExp(reach, "uy")
+  });
+  const SCREEN_EMAIL_RUNS = /* @__PURE__ */ runPattern(
+    SCREEN_EMAIL,
+    `(?=${EMAIL_NAME})`,
+    `${EMAIL_NAME}+`
+  );
+  const V6_SHORT_RUNS = /* @__PURE__ */ runPattern(
+    V6_SHORT,
+    `${V6_BEFORE}(?=[0-9A-Fa-f])`,
+    V6_GROUPS
   );
   const ON_SCREEN_PATTERNS = [
     ...Object.values(KEY_FORMATS).map((pattern) => ({ kind: "key", pattern })),
-    { kind: "email", pattern: SCREEN_EMAIL },
-    ...NUMBERED_ADDRESSES.map((pattern) => ({ kind: "address", pattern }))
+    { kind: "email", pattern: SCREEN_EMAIL_RUNS.pattern, runs: SCREEN_EMAIL_RUNS },
+    ...WHOLE_ADDRESSES.map((pattern) => ({ kind: "address", pattern })),
+    { kind: "address", pattern: V6_SHORT_RUNS.pattern, runs: V6_SHORT_RUNS }
   ];
   const ON_SCREEN_HINT = /@|\d\.\d|[0-9A-Fa-f]:[0-9A-Fa-f:]|sk-|xai-|gh[opusr]_|github_pat_|glpat-|ATATT|-----BEGIN|AKIA|xox[abprs]-|GOCSPX-|AIza/;
   const PATTERNS = JSON.stringify(
-    ON_SCREEN_PATTERNS.map(({ kind, pattern }) => [kind, pattern.source, pattern.flags])
+    ON_SCREEN_PATTERNS.map(
+      ({ kind, pattern, runs }) => runs ? [kind, pattern.source, pattern.flags, runs.starts.source, runs.reach.source] : [kind, pattern.source, pattern.flags]
+    )
   );
   const FRAME_PRIVATE_FINDER = `
-  var PRIVATE_PATTERNS = ${PATTERNS}.map(function (each) { return { kind: each[0], pattern: new RegExp(each[1], each[2]) }; });
+  var PRIVATE_PATTERNS = ${PATTERNS}.map(function (each) {
+    return { kind: each[0], pattern: new RegExp(each[1], each[2]), starts: each[3] ? new RegExp(each[3], "gu") : null, reach: each[4] ? new RegExp(each[4], "uy") : null };
+  });
   var PRIVATE_HINT = new RegExp(${JSON.stringify(ON_SCREEN_HINT.source)});
+  function privateRuns(text, each, all) {
+    var next = 0;
+    while (next <= text.length) {
+      each.starts.lastIndex = next;
+      var start = each.starts.exec(text);
+      if (!start) return;
+      each.pattern.lastIndex = start.index;
+      var match = each.pattern.exec(text);
+      if (match) { all.push({ kind: each.kind, start: start.index, end: start.index + match[0].length }); next = start.index + match[0].length; continue; }
+      each.reach.lastIndex = start.index;
+      var reach = each.reach.exec(text);
+      next = start.index + Math.max(1, reach ? reach[0].length : 0);
+    }
+  }
   function privateDetails(text) {
     if (!PRIVATE_HINT.test(text)) return [];
     var all = [];
     PRIVATE_PATTERNS.forEach(function (each) {
+      if (each.starts) { privateRuns(text, each, all); return; }
       each.pattern.lastIndex = 0;
       var match;
       while ((match = each.pattern.exec(text))) {
@@ -12875,7 +12916,7 @@ ${FRAME_TAG_SCRIPT}
   }
 `;
   const FRAME_PRIVATE_SCRIPT = `
-  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0 };
+  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0, pressed: null };
 ${FRAME_PRIVATE_FINDER}
   // Never read: code, and parts a person types in; text fields draw dots (PRIVATE_FIELDS), a list box and an editable region draw neither (docs/private-details.md).
   var PRIVATE_SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable]";
@@ -13064,8 +13105,14 @@ ${FRAME_PRIVATE_FINDER}
     requestAnimationFrame(function () { privacy.queued = false; privatePoint(privateAt(privacy.x, privacy.y)); });
   }, { passive: true });
   document.addEventListener("pointerdown", privateUnlabel, true);
-  window.addEventListener("click", function (event) {
+  // Read at the press and its release, as the window reads its own (privateOnScreen.ts): the page may move before the click.
+  window.addEventListener("pointerdown", function (event) { privacy.pressed = privateAt(event.clientX, event.clientY); }, true);
+  window.addEventListener("pointerup", function (event) {
     var hit = privateAt(event.clientX, event.clientY);
+    if (!hit || !privacy.pressed || hit.detail.text !== privacy.pressed.detail.text) privacy.pressed = null;
+  }, true);
+  window.addEventListener("click", function (event) {
+    var hit = event.detail > 0 ? privacy.pressed : privateAt(event.clientX, event.clientY);
     if (!hit) return;
     // The press shows the words and does nothing else.
     event.preventDefault();
@@ -13120,6 +13167,28 @@ ${FRAME_PRIVATE_FINDER}
   privateStyle.textContent = "::highlight(inf-private){background-color:var(--fg-3);color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}[data-inf-private-field]{-webkit-text-security:disc}[data-inf-private-figure]{fill:transparent!important;stroke:transparent!important}:root[data-inf-private-pointing],:root[data-inf-private-pointing] *{cursor:pointer}";
   document.head.appendChild(privateStyle);
 `;
+  const BARS_TAKE_ROOM_ATTRIBUTE = "data-bars-take-room";
+  const FRAME_SCROLL_BAR_SCRIPT = `
+  (function () {
+    var root = document.documentElement;
+    var probe = document.createElement("div");
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.cssText = "all:initial;position:fixed;inset-block-start:0;inset-inline-start:0;visibility:hidden;pointer-events:none;contain:strict;width:50px;height:50px";
+    var scroller = document.createElement("div");
+    scroller.style.cssText = "width:50px;height:50px;overflow:scroll";
+    var room = document.createElement("div");
+    room.style.cssText = "height:100%";
+    scroller.appendChild(room);
+    probe.attachShadow({ mode: "closed" }).appendChild(scroller);
+    root.appendChild(probe);
+    function read() {
+      if (!scroller.offsetWidth) return;
+      var takes = scroller.offsetWidth > scroller.clientWidth;
+      if (takes !== root.hasAttribute("${BARS_TAKE_ROOM_ATTRIBUTE}")) root.toggleAttribute("${BARS_TAKE_ROOM_ATTRIBUTE}", takes);
+    }
+    read();
+    new ResizeObserver(read).observe(room);
+  })();`;
   const SECTION_KEY_CHARS = 199;
   const SECTION_NAMED_BY = {
     details: { kind: "fold", by: "summary" },
@@ -14121,6 +14190,7 @@ ${FRAME_PRIVATE_FINDER}
   ${FRAME_SECTION_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   ${FRAME_PRIVATE_SCRIPT}
+${FRAME_SCROLL_BAR_SCRIPT}
   var nextId = 1;
   var pending = {};
   var subscriptions = {};
@@ -14848,8 +14918,12 @@ ${FRAME_FORM_SCRIPT}
   var lastReported = "";
   var resizeQueued = false;
   var liveChange = false;
+  // Whether the page scrolls a list of its own, as it says itself.
+  function scrollsItself() {
+    return document.querySelector("[data-inf-scrolls]") !== null;
+  }
   function reading(height, width, line) {
-    return height + ":" + width + ":" + line + ":" + initialized + ":" + (hold !== null);
+    return height + ":" + width + ":" + line + ":" + initialized + ":" + (hold !== null) + ":" + scrollsItself();
   }
   // The width a card's facts take on one line, their page's own edges with
   // them, so the window can tell whether every fact fits beside the buttons.
@@ -14884,7 +14958,7 @@ ${FRAME_FORM_SCRIPT}
       var read = reading(height, width, line);
       if (read === lastReported) return;
       lastReported = read;
-      var message = { type: "resize", height: height, width: width, initialized: initialized, live: liveChange };
+      var message = { type: "resize", height: height, width: width, initialized: initialized, live: liveChange, scrolls: scrollsItself() };
       if (line !== undefined) message.line = line;
       // A held page's drawing: prepared, its own behavior not started.
       if (hold) message.held = true;
@@ -14908,7 +14982,7 @@ ${FRAME_FORM_SCRIPT}
     var line = factsLine();
     lastReported = reading(height, width, line);
     liveChange = false;
-    var message = { type: "resize", height: height, width: width, initialized: true, live: false };
+    var message = { type: "resize", height: height, width: width, initialized: true, live: false, scrolls: scrollsItself() };
     if (line !== undefined) message.line = line;
     post(message);
   }
@@ -14989,9 +15063,33 @@ ${FRAME_KEYBOARD_SCRIPT}
     host.postMessage({ fm: VERSION, type: "pressed", document: documentId }, "*");
   }
   window.addEventListener("keydown", framePressed, true);
-  post({ type: "ready", reuseReads: true });
+  // The captain's own presses, on a channel no script of the body's can speak on: the page takes the first one, sent
+  // here before the body runs (framePress.ts). A Tab may move focus on to the next frame, unless it is kept here.
+  // In a scope of its own: one more name in this script's could replace a function another part calls.
+  (function () {
+    var presses = new MessageChannel();
+    var say = MessagePort.prototype.postMessage;
+    var later = window.setTimeout;
+    var keyOf = Object.getOwnPropertyDescriptor(KeyboardEvent.prototype, "key").get;
+    var stampOf = Object.getOwnPropertyDescriptor(Event.prototype, "timeStamp").get;
+    var wallClock = Date.now;
+    var clock = performance.now.bind(performance);
+    // With the wall-clock time of the event, which a busy frame says late.
+    function tell(word, event) { apply(say, presses.port1, [[word, wallClock() - (clock() - apply(stampOf, event, []))]]); }
+    presses.port1.onmessage = function (event) { tell("said", event); };
+    window.addEventListener("pointerdown", function (event) { if (event.isTrusted) tell("press", event); }, true);
+    window.addEventListener("keydown", function (event) { if (!event.isTrusted) return; if (apply(keyOf, event, []) !== "Tab") tell("key", event); else {
+      tell("tab", event);
+      later(function () { if (event.defaultPrevented) tell("kept", event); });
+    } }, true);
+    window.addEventListener("focusin", function (event) { if (event.isTrusted) tell("kept", event); }, true);
+    ["focus", "blur"].forEach(function (type) {
+      window.addEventListener(type, function (event) { if (event.isTrusted && apply(targetOf, event, []) === window) tell(type, event); }, true);
+    });
+    parent.postMessage({ fm: VERSION, document: documentId, type: "ready", reuseReads: true }, "*", [presses.port2]);
+  })();
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-uQjymOTZIqtwpW0gA73FtZsEOmg+NwQBSsNOurO7/l0=";
+  const FRAME_BRIDGE_SHA256 = "sha256-jksO07iUajTU+cOyVUUgYW67jLnDRUI5S2+oxEPtGXA=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -18016,7 +18114,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     source: _enum(PLUGIN_SOURCES),
     /**
      * An installed plugin's `name`, or the name of the runbook a panel comes
-     * with: the attribution on its header. Null for the captain's own.
+     * with: the attribution on its header. Null for the captain's own, and
+     * for one added from a folder whose manifest names no maker.
      */
     by: string().min(1).max(40).nullable(),
     /**
@@ -18339,7 +18438,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * the host's `server.invoke` action, which the host declared for this
      * mount alone. Absent, `invoke` rejects at once.
      */
-    server: boolean().optional()
+    server: boolean().optional(),
+    /**
+     * The window hands its sound down to the document (FRAME_ALLOW_WITH_SOUND):
+     * the runtime loads the panel's module only once the window's first view
+     * state is here, which its press comes ahead of (`pressForSound`).
+     */
+    sound: literal(true).optional()
   });
   const panelFrameMountRequestSchema = frameMountBaseSchema.extend({
     /**
@@ -20957,7 +21062,13 @@ ${FRAME_KEYBOARD_SCRIPT}
     "label"
   ]);
   const QUESTION_ROLES = /* @__PURE__ */ new Set(["group", "radiogroup"]);
-  const HOST_FRAGMENTS = ["data-facts", "data-followups", "data-inf-plan-critique"];
+  const HOST_FRAGMENTS = [
+    "data-facts",
+    "data-followups",
+    "data-inf-plan-critique",
+    "data-inf-review-advice",
+    "data-inf-review-advice-block"
+  ];
   const PICTURE_PREFIX = `${APP_FRAME_SCHEME}://${CARD_PICTURE_HOST}/`;
   const MEDIA_PREFIX = `${APP_FRAME_SCHEME}://${CARD_MEDIA_HOST}/`;
   function isPart(node2, name) {
@@ -21786,6 +21897,7 @@ details[open]::details-content {
 `;
   const effectsCss = '/* Infinitary — radii, shadows, glow, blur, motion. */\n:root {\n  --radius-xs: 3px; /* small controls: a 14-16px box that must read square, not round */\n  --radius-s: 6px; /* badges, keycaps */\n  --radius-m: 10px; /* buttons, inputs */\n  --radius-l: 16px; /* cards, panels */\n  --radius-pill: 999px; /* voice input shell, pills */\n  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);\n  --shadow-2: 0 8px 30px -12px rgba(0, 0, 0, 0.6);\n  --shadow-card: 0 12px 40px -16px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(150, 180, 255, 0.06) inset;\n  --glow-accent: 0 0 32px -8px var(--accent-glow);\n  /* solid card material (legacy acrylic token names) */\n  --acrylic-bg: var(--bg-2);\n  --acrylic-blur: none; /* @kind other */\n  --acrylic-border: var(--line-1);\n  --acrylic-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 48px -24px rgba(0, 0, 0, 0.6);\n  --blur-overlay: blur(16px); /* @kind other */\n  /* motion — 160 in place, 360 for a surface, 700 for a dissolve; the card\n     stack, popovers, summaries and button labels have their own moves below */\n  --ease-drift: cubic-bezier(0.25, 0.1, 0.25, 1); /* @kind other */\n  --ease-out: cubic-bezier(0.32, 0.72, 0, 1); /* @kind other — the glide */\n  --dur-fast: 160ms; /* @kind other */\n  --dur-med: 360ms; /* @kind other */\n  --dur-slow: 700ms; /* @kind other */\n  --dur-fade: 160ms; /* @kind other — opacity-only opt-in, also under reduced motion */\n  --dur-quick: 200ms; /* @kind other — a popover grows, a summary slides or moves, a closed card drops away */\n  --dur-page: 300ms; /* @kind other — a card pages in, or comes forward after a close */\n  --dur-arrive: 420ms; /* @kind other — a card arrives on an empty stage */\n  --dur-popover-out: 120ms; /* @kind other */\n  --dur-summary-out: 100ms; /* @kind other */\n  --delay-label: 500ms; /* @kind other — the first icon-button label waits this long */\n  --hold-key-reminder: 5000ms; /* @kind other — the key reminder shows this long after a click */\n  --move-page: 32px; /* @kind other — paging slides this far, with the arrow */\n  --move-arrive: 12px; /* @kind other */\n  --move-drop: 10px; /* @kind other — a closed card drops this far */\n  --move-stack: 8px; /* @kind other — the next card comes forward from this far up */\n  --move-summary: 8px; /* @kind other — a summary slides this far from what it describes */\n  --scale-arrive: 0.98; /* @kind other */\n  --scale-stack: 0.97; /* @kind other — a card behind the shown one */\n  --scale-pop: 0.94; /* @kind other — a popover grows from this size */\n}\n[data-theme="light"] {\n  --shadow-1: 0 1px 2px rgba(20, 30, 60, 0.1);\n  --shadow-2: 0 8px 30px -12px rgba(20, 30, 60, 0.18);\n  --shadow-card: 0 12px 40px -16px rgba(20, 30, 60, 0.22);\n  --acrylic-bg: var(--bg-2);\n  --acrylic-blur: none; /* @kind other */\n  --acrylic-border: var(--line-1);\n  --acrylic-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 32px -12px rgba(20, 30, 60, 0.28),\n    0 2px 8px -2px rgba(20, 30, 60, 0.1);\n}\n\n/* Shared by the shell and every frame. Character motion has its own guard.\n   Only short, explicitly opted-in opacity fades survive. */\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --dur-fast: 0ms;\n    --dur-med: 0ms;\n    --dur-slow: 0ms;\n    --dur-quick: 0ms;\n    --dur-page: 0ms;\n    --dur-arrive: 0ms;\n    --dur-popover-out: 0ms;\n    --dur-summary-out: 0ms;\n  }\n}\n';
   const fontsCss = '/* Infinitary webfonts - Space Grotesk (UI/display) + JetBrains Mono (data/code).\n   Vendored locally from Google Fonts (SIL Open Font License 1.1) so the package is offline-complete.\n   Binaries live in assets/fonts/; regenerate by re-fetching the css2 URL below with a woff2-capable UA.\n   https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&display=swap */\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-cyrillic-ext.woff2) format("woff2");\n  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-cyrillic.woff2) format("woff2");\n  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-greek.woff2) format("woff2");\n  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-vietnamese.woff2) format("woff2");\n  unicode-range:\n    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-latin-ext.woff2) format("woff2");\n  unicode-range:\n    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-latin.woff2) format("woff2");\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-cyrillic-ext.woff2) format("woff2");\n  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-cyrillic.woff2) format("woff2");\n  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-greek.woff2) format("woff2");\n  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-vietnamese.woff2) format("woff2");\n  unicode-range:\n    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-latin-ext.woff2) format("woff2");\n  unicode-range:\n    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-latin.woff2) format("woff2");\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: "Space Grotesk";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/spacegrotesk-vietnamese.woff2) format("woff2");\n  unicode-range:\n    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;\n}\n@font-face {\n  font-family: "Space Grotesk";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/spacegrotesk-latin-ext.woff2) format("woff2");\n  unicode-range:\n    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}\n@font-face {\n  font-family: "Space Grotesk";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/spacegrotesk-latin.woff2) format("woff2");\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n';
+  const scrollbarsCss = "/* The one scroll bar (design skill readme, \"Scroll bars\"): every scroller in\n   the window, a card's page and a panel's page draws it, and no other sheet\n   styles a scroll bar (scripts/scroll-bars.ts). A constant bar on a Mac whose\n   own bars hide would add something to look at, so the root carries\n   `data-bars-take-room` only while the system's bars take room\n   (src/shared/scrollBars.ts). */\n:root {\n  /* The strip a bar takes from its scroller, for a view that gives it room\n     inside padding it already has; 0px while the system draws its own bars. */\n  --bar-room: 0px;\n}\n/* High contrast keeps the system's bars. */\n@media not (forced-colors: active) {\n  :root[data-bars-take-room] {\n    --bar-room: 12px;\n  }\n}\n/* In a layer, so any bar a person's own panel or card styles wins whatever\n   its selector. The drawn bar is the thumb's background, which that person's\n   own `background` replaces whole. The `:where` is needed: Chromium\n   never draws the pointer state of a plain `*::-webkit-scrollbar-thumb:hover`. */\n@layer scroll-bars {\n  @media not (forced-colors: active) {\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar {\n      width: 12px;\n      height: 12px;\n    }\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-track,\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-corner {\n      background: transparent;\n    }\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-button {\n      display: none;\n      width: 0;\n      height: 0;\n    }\n    /* The background fills the thumb inside its border: the rest of the strip\n       is that clear border, still taking the press (Chromium gives a thumb no\n       padding). The inline end is the bar's outer side in either direction,\n       since a bar stands at its scroller's inline end. */\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-thumb {\n      min-width: 32px;\n      min-height: 32px;\n      border: 0 solid transparent;\n      border-inline-start-width: 9px;\n      background: linear-gradient(var(--fg-3), var(--fg-3)) no-repeat;\n    }\n    :where(\n        :root[data-bars-take-room],\n        :root[data-bars-take-room] *\n      )::-webkit-scrollbar-thumb:horizontal {\n      border-inline-start-width: 0;\n      border-block-start-width: 9px;\n    }\n    :where(:root[data-bars-take-room], :root[data-bars-take-room] *)::-webkit-scrollbar-thumb:hover,\n    :where(\n        :root[data-bars-take-room],\n        :root[data-bars-take-room] *\n      )::-webkit-scrollbar-thumb:active {\n      border-inline-start-width: 4px;\n      background-image: linear-gradient(var(--fg-2), var(--fg-2));\n    }\n    :where(\n        :root[data-bars-take-room],\n        :root[data-bars-take-room] *\n      )::-webkit-scrollbar-thumb:horizontal:hover,\n    :where(\n        :root[data-bars-take-room],\n        :root[data-bars-take-room] *\n      )::-webkit-scrollbar-thumb:horizontal:active {\n      border-inline-start-width: 0;\n      border-block-start-width: 4px;\n    }\n    /* A panel's page that scrolls its own list says so (data-inf-scrolls):\n       while it does, that list's bar is the one to see, and the panel around\n       it keeps the strip but draws nothing in it. */\n    :root[data-bars-take-room]\n      [data-side-panel-body]:has(iframe[data-frame-scrolls])::-webkit-scrollbar-thumb {\n      background: none;\n    }\n  }\n}\n";
   const spacingCss = "/* Infinitary — spacing scale (4px base). Generous whitespace is the default; density is the exception. */\n:root {\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-5: 24px;\n  --space-6: 32px;\n  --space-7: 48px;\n  --space-8: 64px;\n  --space-9: 96px;\n  /* layout - dock rails are at least one fifth of the window, not resizable */\n  --rail-width: max(300px, 20vw);\n  /* layout - the voice input: one line is the pill, and the radius stays half of it at every height */\n  --prompt-height: calc(var(--space-7) + var(--space-1));\n  --prompt-radius: calc(var(--prompt-height) / 2);\n  /* layout - a card's reply field: one line of --text-sm is the pill (2px is its hairline), and the radius stays half of it at every height */\n  --reply-height: calc(var(--text-sm) * var(--leading-body) + 2 * var(--space-2) + 2px);\n  --reply-radius: calc(var(--reply-height) / 2);\n}\n";
   const typographyCss = `/* Infinitary — typography. Space Grotesk for UI and display, JetBrains Mono for data, keybinds, code. */
 /* Each stack is the chosen face, then the faces for other scripts, then the
@@ -22312,8 +22424,13 @@ a:hover {
   .inf-plan-parts .inf-plan-careful { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--fg-2); }
   .inf-plan-parts .inf-plan-careful-why { padding-inline-start: calc(13px + var(--space-2)); color: var(--fg-3); }
   .inf-fact-dot { vertical-align: -1px; margin-inline-end: var(--space-1); }
-  /* A plan card's Critique line (critiqueLine), the body's last line, just above its reply field and buttons. */
-  .inf-plan-critique { max-width: none; margin: var(--space-4) 0 0; padding-block-start: var(--space-2); border-block-start: 1px solid var(--line-1); font-size: var(--text-sm); color: var(--fg-2); }
+  /* A plan card's Critique line (critiqueLine) or a Review finding card's Advice line (adviceLine), the body's last line, just above its reply field and buttons. */
+  .inf-plan-critique, .inf-review-advice { max-width: none; margin: var(--space-4) 0 0; padding-block-start: var(--space-2); border-block-start: 1px solid var(--line-1); font-size: var(--text-sm); color: var(--fg-2); }
+  /* The advice a closed review left unanswered (adviceBlock), as the advisor gave it, above its line. */
+  .inf-review-advice-block { margin: var(--space-4) 0 0; padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-m); }
+  .inf-review-advice-block h3 { margin: 0; font-size: var(--text-md); }
+  .inf-review-advice-block p, .inf-review-advice-block ul { margin: var(--space-2) 0 0; }
+  .inf-review-advice-block ul { padding-inline-start: var(--space-4); }
   /* The rounds a cap counts, after a cell's words (factRoundsSvg), and the word held once the cap stands. */
   .inf-fact-rounds { vertical-align: -1px; margin-inline-start: var(--space-2); }
   .inf-fact-held { color: var(--danger); margin-inline-start: var(--space-1); }
@@ -22628,6 +22745,7 @@ a:hover {
       typographyCss,
       spacingCss,
       effectsCss,
+      scrollbarsCss,
       revealsCss,
       frameFontFaces(),
       FRAME_BASE_STYLE
@@ -23712,6 +23830,11 @@ ${startersHtml()}`;
       repeat: literal(true).optional()
     }).optional(),
     /**
+     * Set on `signal` when it was one stop too many that nobody asked for, so
+     * it stays stopped (docs/run.md, "A stop nobody asked for").
+     */
+    held: literal(true).optional(),
+    /**
      * Set when this window started the program itself (docs/run.md, "The
      * window starts it"): the person never ran a command, so the line speaks
      * of their first mate, and Start it here starts that program again.
@@ -23820,6 +23943,12 @@ ${startersHtml()}`;
        * do"): the window says so, and is let in again once it is on.
        */
       controlOff: literal(true).optional(),
+      /**
+       * With `controlOff`: this computer's work runs and heard from the first
+       * mate there that it may take work, so the window says it does
+       * (docs/view.md, "A computer that cannot control").
+       */
+      takesWork: literal(true).optional(),
       /**
        * While `readOnly`, the first mate there still hears this Mac's
        * plain-text messages (the `messages-while-reading` contract change), so
@@ -23945,11 +24074,17 @@ ${startersHtml()}`;
        */
       browserNeedsUpdateThere: literal(true).optional(),
       /**
-       * The first mate there is too old to answer Settings, Community's lists
-       * (the `community-lists` contract change), so they say to update
+       * The first mate there is too old to answer Settings, Community's Find
+       * (the `community-find` contract change), so it says to update
        * Infinitary there (docs/personal-panels.md, "In Community").
        */
       communityNeedsUpdateThere: literal(true).optional(),
+      /**
+       * The first mate there is too old to answer Community's Added and Mine
+       * (the `community-tabs` contract change), so those two tabs say to
+       * update Infinitary there.
+       */
+      communityTabsNeedUpdateThere: literal(true).optional(),
       /**
        * The first mate there cannot take a sign-in's return from this computer
        * (the `sign-in-return` contract change), so a sign-in whose page comes
@@ -23996,7 +24131,8 @@ ${startersHtml()}`;
        * This Mac's own work half is not running, or has not reached the first
        * mate's computer, and why (docs/view.md, "A Mac that runs work"): the
        * window's notice says so with Try again. Absent while it runs and is
-       * in reach, or is still being set up.
+       * in reach. With `controlOff` this Mac's own work folder says it, since
+       * the first mate's list does not come.
        */
       workSetup: deviceWorkSetupSchema.optional(),
       /**
@@ -24575,6 +24711,7 @@ ${startersHtml()}`;
     // "401 Unauthorized" / "403 Forbidden" reason-phrase pairs anywhere.
     /\b40[13]\s+(?:unauthorized|forbidden)\b/i
   ];
+  const CREDITS_REFUSED_STATES = ["off", "spent"];
   const REASON_PHRASE_PATTERN = /\b(?:unauthorized|forbidden)\b/i;
   const AUTH_CODE_PATTERN = /\b(?:invalid_api_key|authentication_error|unauthenticated|permission_denied|permission_error|invalid_grant|invalid_token|token_expired|access_denied)\b/i;
   const PI_PREFLIGHT_PATTERNS = [
@@ -25364,6 +25501,8 @@ ${startersHtml()}`;
      * last task whose `check_change` batch declaration answered the hold. Kept
      * while that task is open and the batch is, through a combine on the same
      * pull request, so a later hold names it; the app judges nothing from it.
+     * One just started waits in `BatchAsks.repair`, and a project's row reads it
+     * here already (`withFiledRepair`).
      */
     repair: string().optional(),
     /**
@@ -25557,7 +25696,7 @@ ${startersHtml()}`;
     merged: literal(true).optional()
   });
   const batchCheckedSchema = object({
-    /** When the check finished (epoch ms). */
+    /** When it was last read (epoch ms). */
     at: number$1(),
     /** The open batch's or early run's version it was made on; null on the branch work goes into. */
     onto: string().nullable(),
@@ -25576,7 +25715,9 @@ ${startersHtml()}`;
          * at all: a state a newer build saved is only an entry this one does not show.
          */
         state: string(),
-        ahead: string().optional()
+        ahead: string().optional(),
+        /** Why the batch cannot take it, in the English a left-out reason has. */
+        reason: string().optional()
       })
     )
   });
@@ -25697,10 +25838,11 @@ ${startersHtml()}`;
     /**
      * The refs, outside the project's branches, where the app published a
      * practice version for a crewmate to rebuild on, until it deletes each
-     * once no told rebuild names it.
+     * once no told rebuild names it, and the one the waiting batch's commits
+     * are sent to ahead of its start, until no change waits.
      */
     practiced: array(string()).optional(),
-    /** The last finished check of the line, replaced by the next. An older app ignores it. */
+    /** What the last check of the line read, written after each change's try. An older app ignores it. */
     checked: batchCheckedSchema.optional(),
     pushing: batchPushingSchema.optional()
   });
@@ -25741,6 +25883,14 @@ ${startersHtml()}`;
       reason: string(),
       /** The app's own words for why, which a view says in the captain's language. */
       said: saidSchema.optional()
+    }).optional(),
+    /** The task filed as the open batch's repair, until a turn puts it in that batch's `repair`. */
+    repair: object({
+      taskId: string(),
+      /** The batch it was filed for, whose branch no later batch has. */
+      branch: string(),
+      /** When it was filed (epoch ms). */
+      at: number$1()
     }).optional()
   });
   object({
@@ -25808,8 +25958,8 @@ ${startersHtml()}`;
          */
         practiceOnTrial: boolean().optional(),
         /**
-         * When the check `line` reads from finished (epoch ms), while that is a saved result: no
-         * check of this app run has finished on the batch as it is now.
+         * When what `line` reads was last read (epoch ms), while that is a saved result: this app
+         * run has checked nothing on the batch as it is now.
          */
         practiceAt: number$1().optional(),
         line: array(
@@ -25835,8 +25985,14 @@ ${startersHtml()}`;
              * to count on: it waits for that batch's repair, or for it to combine again.
              */
             practiceWaitsBatch: boolean().optional(),
-            /** The branch work goes into, which this outside pull request clashes with. */
+            /** The branch work goes into, which it clashes with while no crewmate rebuilds it. */
             practiceClashesWith: string().optional(),
+            /** Key of the change ahead it clashes with while no crewmate rebuilds it. */
+            practiceClashesKey: string().optional(),
+            /** Its first try is under way: it has no result to show yet. */
+            practiceTrying: boolean().optional(),
+            /** Why the batch cannot take it as approved, in the words `leftOut` says a reason in. */
+            practiceRefused: string().optional(),
             /** Its pushed branch is no longer at the approved version. */
             practiceMoved: boolean().optional()
           })
@@ -26022,6 +26178,12 @@ ${startersHtml()}`;
     ahead: number$1().int().nonnegative(),
     /** Its task's priority when it is not normal (2); absent from an older computer. */
     priority: loadPrioritySchema.optional(),
+    /**
+     * Its task owes an approved change's rebuild, so it ranks after urgent (0)
+     * runs and before high (1) ones (`load-rebuilds.md`). Absent for an urgent
+     * task, which the rebuild does not move, and from an older computer.
+     */
+    rebuild: literal(true).optional(),
     reason: _enum(["line", "capacity", "pressure", "unavailable"]).optional(),
     /** First in line and waiting for room: what the line had to give when it last compared. */
     free: object({
@@ -26201,6 +26363,12 @@ ${startersHtml()}`;
           overrides: array(string().min(1)),
           moving: array(string().min(1)).optional(),
           priorities: record(string().min(1), loadPrioritySchema).optional(),
+          /**
+           * The tasks on that computer that owe an approved change's rebuild
+           * (`load-rebuilds.md`). An older computer reads past it and ranks them
+           * by priority alone; an older home sends none.
+           */
+          rebuilds: array(string().min(1)).optional(),
           /**
            * The ended runs the home kept from that computer's earlier answers
            * (`load-ended-runs.md`), which it then stops answering.
@@ -28201,9 +28369,11 @@ ${startersHtml()}`;
      * Reads every account's allowance there now, rather than at its next
      * tick (`computer-account-settings`); the reading reaches the home as
      * that computer's sign-ins, whole, and this answers once it is read.
+     * `recheck` says the person pressed for it, which also ends a refusal held
+     * on an account that keeps going on credits (`opencode-go-credits`).
      */
     "inf:sign-ins:read-allowance": {
-      request: tuple([])
+      request: union([tuple([]), tuple([object({ recheck: literal(true) })])])
     }
   });
   ({
@@ -28274,6 +28444,12 @@ ${startersHtml()}`;
      * `computer-keep-going`). Absent means it does not, so the item stays dim.
      */
     keepGoing: boolean().optional(),
+    /**
+     * It takes that switch for its OpenCode Go accounts too (the contract
+     * change `opencode-go-credits`). Absent means it does not, so the item
+     * stays dim on those.
+     */
+    learnedCredits: boolean().optional(),
     /**
      * It runs an allowance reader for its own accounts (the contract change
      * `allowance-reader`). Absent means it does not, so the item stays dim.
@@ -28580,10 +28756,14 @@ ${startersHtml()}`;
   const addedItemSchema = object({
     /** Its record's id, which Update, Remove and Turn back on name; an unreadable runbook's row has another. */
     id: string(),
+    /** Empty for a panel from a folder whose manifest names no maker. */
     author: string(),
     /** Where it came from: a repository's address with its folder, a package or a folder. */
     source: string(),
+    /** Empty for a panel from a folder whose manifest gives no version. */
     version: string(),
+    /** The commit its listing named for that version. */
+    commit: string().optional(),
     /** The newer version listed, which Update asks for. */
     update: string().optional(),
     /** A newer version's card waits for its answer. */
@@ -29415,6 +29595,12 @@ ${startersHtml()}`;
      * on once known. Beside the job posture, so older views read background work.
      */
     critique: object({ model: string().min(1).optional() }).optional(),
+    /**
+     * Another model advises on its reviewer's findings while their card waits
+     * off the stack (docs/delivery-rigor.md, "Advising on review findings"),
+     * on the same terms as `critique`.
+     */
+    advice: object({ model: string().min(1).optional() }).optional(),
     /** Pending batch status on the offered version; older views keep their checks look. */
     batch: _enum(["waiting", "in-batch", "paused"]).optional(),
     /**
@@ -29447,6 +29633,8 @@ ${startersHtml()}`;
   function workPostureLabel(posture) {
     if (posture.critique)
       return posture.critique.model ? m.taskPostureCritique({ model: posture.critique.model }) : m.taskPostureCritiqueStarting();
+    if (posture.advice)
+      return posture.advice.model ? m.taskPostureAdvice({ model: posture.advice.model }) : m.taskPostureAdviceStarting();
     if (posture.maintainers) return m.taskPostureMaintainers();
     if (posture.putOff === "event" && posture.outside)
       return m.taskPosturePutOffEvent({ source: posture.outside });
@@ -29575,7 +29763,9 @@ ${startersHtml()}`;
     /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"). */
     model: string().min(1).optional(),
     /** The model group whose own spent limit holds `model`, as the provider names it (`model-hold-limits.md`). */
-    limit: string().min(1).optional()
+    limit: string().min(1).optional(),
+    /** What the refusal said of the credits past the allowance (`opencode-go-credits.md`). */
+    creditsState: _enum(CREDITS_REFUSED_STATES).optional()
   });
   const taskStatusSchema$1 = _enum(["completed", "cancelled", "failed"]);
   const feedRunSchema = object({ id: string(), withdrawn: boolean().optional() });
@@ -29929,6 +30119,12 @@ ${startersHtml()}`;
       on: boolean(),
       changedOn: string().optional()
     }),
+    /**
+     * A stop signal nobody asked for ended the first mate's run
+     * (docs/run.md, "A stop nobody asked for"). `held` says it was one too many
+     * within an hour, so the run stayed stopped until someone started it.
+     */
+    object({ type: literal("stop_unasked"), held: boolean() }),
     /**
      * A server the system had paused was woken by its guard, or ended by it
      * and started again (docs/run.md, "When the system pauses it"), after
@@ -31259,6 +31455,8 @@ ${startersHtml()}`;
      * (INF-9161); the candidate it passed over carries `passedOver`.
      */
     reviewer: reviewerOutcomeSchema.optional(),
+    /** The work is advice on a review's findings, which avoids the reviewer's provider first and the builder's after it. */
+    advice: literal(true).optional(),
     /**
      * The models weighed at a level the ladder tried that could not take the
      * work - used up, or unable to serve this turn - each with its outcome
@@ -31356,7 +31554,7 @@ ${startersHtml()}`;
     name: string(),
     provider: string(),
     miss: switchMissSchema.optional(),
-    tag: _enum(["planned", "built"]).optional()
+    tag: _enum(["planned", "built", "reviewed"]).optional()
   });
   const switchLevelSchema = object({
     level: slotSchema,
@@ -31931,6 +32129,11 @@ ${startersHtml()}`;
     escalatedFrom: string().optional(),
     /** A review: the key of the builder whose change it reads. */
     reviewOf: string().optional(),
+    /**
+     * The work is advice on a review's findings: `reviewOf` is that review, and
+     * `elsewhere` and `kept` speak of its reviewer's provider, not a builder's.
+     */
+    advice: literal(true).optional(),
     /** R9: another provider than the builder's serves the review. */
     elsewhere: boolean().optional(),
     /**
@@ -32015,6 +32218,7 @@ ${startersHtml()}`;
       tasks: number$1().optional()
     })
   });
+  const browserFrameKeySchema = string().regex(/^[A-Za-z0-9_-]{32}$/);
   const localYesKindSchema = _enum(["session", "files", "update", "control"]);
   const LOCAL_YES_ASKS_MAX = 32;
   const nameSchema = string().min(1).max(256);
@@ -32433,6 +32637,13 @@ ${startersHtml()}`;
        */
       takesWork: boolean().optional(),
       /**
+       * For a paired browser: the key its frame paths carry on the browser door
+       * (docs/browser-door.md, "Frames"), said before any push so a card it
+       * draws already loads from them. Absent for a device, and where the home
+       * serves no frames.
+       */
+      frameKey: browserFrameKeySchema.optional(),
+      /**
        * For a computer that runs work: the home's own app version, which an
        * update that waits for a yes there names beside its own (`local-yes`).
        * Absent for a view, and on a home from before.
@@ -32725,11 +32936,34 @@ ${startersHtml()}`;
       ...browserIdentity
     })
   ]);
+  const TASK_BROWSER_FIELD_KINDS = [
+    "text",
+    "email",
+    "password",
+    "code",
+    "number",
+    "phone",
+    "search",
+    "multiline"
+  ];
+  const taskBrowserFieldSchema = object({
+    kind: _enum(TASK_BROWSER_FIELD_KINDS),
+    box: object({ x: number$1(), y: number$1(), width: number$1(), height: number$1() }).optional()
+  });
   object({
     taskId: string().min(1).max(64),
     data: string().max(8e6),
     width: number$1().int().positive(),
-    height: number$1().int().positive()
+    height: number$1().int().positive(),
+    /** Only for a watch with options: the focused field, null when none has focus; absent when the page did not answer. */
+    field: taskBrowserFieldSchema.nullable().optional(),
+    /** `data` holds two pixels per point; `width` and `height` stay the page's own points. */
+    sharp: literal(true).optional()
+  });
+  const TASK_BROWSER_PICTURE_GAP_MIN_MS = 100;
+  object({
+    everyMs: number$1().int().min(TASK_BROWSER_PICTURE_GAP_MIN_MS).max(6e4),
+    still: boolean().optional()
   });
   const pagePoint = {
     x: number$1().min(0).max(TASK_BROWSER_PAGE_MAX.width),
@@ -32923,7 +33157,36 @@ ${startersHtml()}`;
     /** Its latest version's sound clips in body order. */
     sounds: array(taskCardSoundSchema).min(1).optional()
   };
+  const taskMatchPlaceSchema = _enum([
+    "key",
+    "title",
+    "goal",
+    "report",
+    "card",
+    // i18n-exempt: a match's place, a name on the wire
+    "card answer",
+    // i18n-exempt: a match's place, a name on the wire
+    "captain's message",
+    // i18n-exempt: a match's place, a name on the wire
+    "thread reply"
+  ]);
+  const taskMatchSchema = object({
+    in: taskMatchPlaceSchema,
+    ref: string().optional(),
+    snippet: string().optional()
+  });
   const TASK_TIME_LANES = [
+    "working",
+    "checks",
+    "review",
+    "waiting-on-you",
+    "waiting-on-work",
+    "waiting-for-start",
+    "waiting-in-line",
+    "merging",
+    "nothing-recorded"
+  ];
+  const UNSPLIT_TIME_LANES = [
     "working",
     "checks",
     "review",
@@ -32936,22 +33199,33 @@ ${startersHtml()}`;
     from: number$1(),
     to: number$1()
   });
-  const taskTimeLaneSchema = strictObject({
-    lane: _enum(TASK_TIME_LANES),
+  const laneShape = {
     /** Its spans, oldest first, each overlap within the lane joined into one. */
     spans: array(taskTimeSpanSchema),
     /** The sum of its spans, in milliseconds. */
     totalMs: number$1().nonnegative()
-  });
-  const taskTimeSchema = strictObject({
+  };
+  const wholeShape = {
     /** When the task was created. */
     from: number$1(),
     /** When it closed, or when the read was taken while it is open. */
     to: number$1(),
     /** Whether `to` is now: the task is still open. */
-    open: boolean(),
+    open: boolean()
+  };
+  const taskTimeLaneSchema = strictObject({
+    lane: _enum(TASK_TIME_LANES),
+    ...laneShape
+  });
+  const taskTimeSchema = strictObject({
+    ...wholeShape,
     /** Every lane, in `TASK_TIME_LANES` order, empty ones included. */
     lanes: array(taskTimeLaneSchema)
+  });
+  const unsplitTimeSchema = strictObject({
+    ...wholeShape,
+    /** Every lane, in `UNSPLIT_TIME_LANES` order, empty ones included. */
+    lanes: array(strictObject({ lane: _enum(UNSPLIT_TIME_LANES), ...laneShape }))
   });
   const words$1 = {
     backlog: m.taskStatusWordBacklog,
@@ -33687,8 +33961,9 @@ ${startersHtml()}`;
     /** Reachable shown ready decision on a live task; not durable attention/holds. */
     waitingCardId: string().nullable(),
     /**
-     * Its plan card away for its critique (docs/delivery-rigor.md, "Critiquing
-     * a plan"): off the stack and not the captain's turn, though opening it
+     * Its plan card away for its critique, or its reviewer's Review finding
+     * card away for advice (docs/delivery-rigor.md, "Critiquing a plan" and
+     * "Advising on review findings"): off the stack and not the captain's turn, though opening it
      * brings it forward now (`inf:cards:show`). Absent otherwise.
      */
     awayCardId: string().optional(),
@@ -33730,8 +34005,9 @@ ${startersHtml()}`;
     filingNew: boolean().optional(),
     /**
      * A crew filing waiting in the backlog (docs/task-graph.md, "The quiet
-     * ledger"), derived at read: `unread` before the first mate's verdict,
-     * `yours` after it, with that verdict. Absent on any other row, and from
+     * ledger"), derived at read: `unread` while the first mate owes it a
+     * reading, `yours` once it waits for the captain's Start, with the first
+     * mate's verdict when they gave one. Absent on any other row, and from
      * an older home.
      */
     crewFiling: object({ state: _enum(["unread", "yours"]), verdict: string().optional() }).optional(),
@@ -33777,6 +34053,7 @@ ${startersHtml()}`;
   };
   const TASK_KEYS_PER_READ = 500;
   const taskViewSchema = object(taskViewShape);
+  taskViewSchema.extend({ match: taskMatchSchema.optional() });
   function isUnstartedWork(task) {
     return task.kind === "work" && task.status === "open" && task.startedAt == null && task.activity == null;
   }
@@ -34058,9 +34335,18 @@ ${startersHtml()}`;
     /**
      * Where the task's time went, worked out at this read from the records the
      * app keeps (the Timeline tab, docs/task-record.md "Where a task's time
-     * went"). Absent from an older home.
+     * went"), with all of its wait before a start as Waiting in line: the
+     * clock a view that does not know `splitTime` draws. Absent from an older
+     * home.
      */
-    time: taskTimeSchema.optional(),
+    time: unsplitTimeSchema.optional(),
+    /**
+     * The same time with that wait told apart: other work held it, it waited
+     * for Start, or it stood in line. Beside `time` and not in it, since a
+     * view refuses a clock with a lane it does not know. Absent from an older
+     * home, where a view draws `time`.
+     */
+    splitTime: taskTimeSchema.optional(),
     /**
      * The last sentence the crewmate wrote in its session, with its time
      * (`CrewActions.said`): its Now line between its notes (INF-557). Absent
@@ -34114,6 +34400,12 @@ ${startersHtml()}`;
     issue: object({ number: number$1().int().positive(), url: string() }).optional(),
     /** Present only while Drop task applies. The footer confirms these lists. */
     dropEffects: dropEffectsSchema.optional(),
+    /**
+     * The cards still asking the captain that go down unanswered with an open
+     * task, oldest first, which Drop task's question names. Absent when none
+     * does, and from an older home (`task-detail-open-questions.md`).
+     */
+    openQuestions: array(object({ id: string(), title: string() })).optional(),
     /**
      * The task's own browser on this Mac, as the captain reads it
      * (docs/task-browser.md, "The view"); absent while it never had one, and
@@ -34261,6 +34553,7 @@ ${startersHtml()}`;
     "device_scheduler",
     "device_reset_removal",
     "server_silent",
+    "stop_unasked",
     "device_signed_in",
     "device_signed_out",
     "turn_failed"
@@ -34909,7 +35202,7 @@ ${startersHtml()}`;
       args: strictObject({ query: string().max(200) }),
       toRequest: (args) => [args.query],
       invalidate: { pushes: ["inf:tasks", "inf:tasks:delta"] },
-      description: "Closed work older than the board's window, or dropped, matching typed text."
+      description: "Closed work older than the board's window, or dropped, that typed words find anywhere in its record, each with where they matched."
     }),
     // Your asks (docs/task-board.md, "Your asks"): re-read when the board
     // moves, since its rows are the board's, and on `task_asks`, which the
@@ -35667,7 +35960,7 @@ ${startersHtml()}`;
     const blocked = !backlog && (task.blockedBy.length > 0 || task.flags.blocked);
     const startable = backlog || task.status === "open" && !parent && task.firstmate !== "handed" && (task.startPolicy === "on-request" || blocked);
     const next2 = mark === "waiting" ? task.waitingCardId || task.requiredAction && task.requiredAction.state !== "blocked" ? "show-card" : null : (
-      // A plan card away for its critique comes forward early from its record
+      // A card away for its critique or advice comes forward early from its record
       // (docs/delivery-rigor.md, "Critiquing a plan").
       task.awayCardId ? "show-card" : mark === "starting" ? "starting" : !work ? null : startable ? task.startNotice ? "try-again" : "start" : (
         // A held turn crashed the app twice: Continue would replay it, and the
