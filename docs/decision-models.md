@@ -379,6 +379,7 @@ The listed uses are:
   as after it is recorded or after an update,
   holds such a merge until that read ends,
   also after an offer that ran out of time (`MergeDirections.unheard`);
+  a card that goes up meanwhile keeps its merge button, and once that read ended the app merges from it unless a ban holds it (`MergeDirections.heard`);
   a read that failed holds nothing in a project that merges by itself, and permits nothing anywhere.
   A ban recorded, reworded or first read after an answer holds the setting's merge too, as a new question would (`MergeDirections.settingHeld`, `KeptMerge.directionsChanged`).
   A task the first mate set at its start to merge by itself under a direction's item is still asked at its offer,

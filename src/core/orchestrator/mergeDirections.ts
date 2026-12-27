@@ -221,9 +221,9 @@ export class MergeDirections {
    * one may be a ban, so a setting merges nothing past it until that read
    * ended. A read that failed holds nothing after it (`settingHeld`). Each
    * read ahead keeps its own set, so one that ends never clears what another
-   * still reads.
+   * still reads, with what settles once its set was read (`heard`).
    */
-  private readonly unheard = new Set<ReadonlySet<string>>();
+  private readonly unheard = new Map<ReadonlySet<string>, Promise<void>>();
   private readonly readers: MergeReaders;
   private readonly reads: MergeQuestionReads;
   constructor(
@@ -283,24 +283,54 @@ export class MergeDirections {
     const kept = words.kept(directions);
     const unheard = new Set(directions.filter((d) => !kept[d.id]).map(heardAs));
     const found = unheard.size > 0;
-    this.unheard.add(unheard);
+    let ended = () => {};
+    this.unheard.set(unheard, new Promise((resolve) => (ended = resolve)));
+    const read = async (reader: typeof words | typeof radar) => {
+      for (const d of directions) {
+        if (!this.enabled()) return;
+        await reader.readAhead(d, () => AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
+        if (reader === words) unheard.delete(heardAs(d));
+      }
+    };
     try {
-      for (const reader of [words, radar])
-        for (const d of directions) {
-          if (!this.enabled()) return found;
-          await reader.readAhead(d, () => AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
-          if (reader === words) unheard.delete(heardAs(d));
-        }
+      await read(words);
     } finally {
       this.unheard.delete(unheard);
+      ended();
     }
+    await read(radar);
     return found;
   }
 
   /** Whether any of these directions' words are still out to be read for the first time. */
   private stillUnheard(directions: readonly MergeDirection[]): boolean {
-    const reads = [...this.unheard];
+    const reads = [...this.unheard.keys()];
     return directions.some((d) => reads.some((unheard) => unheard.has(heardAs(d))));
+  }
+
+  /**
+   * What a merge the app would make by itself waits for while a direction is
+   * first read (`current`): it settles once the words now out were read, when
+   * whoever waited asks again. Undefined when the merge waits for no such read.
+   */
+  heard(record: TaskRecord, review?: string): Promise<unknown> | undefined {
+    return this.unheard.size > 0 && this.current(record, review) === "checking"
+      ? Promise.all(this.unheard.values())
+      : undefined;
+  }
+
+  /** Whether the merge question is asked of this task's merge cards. */
+  decides(record: TaskRecord): boolean {
+    const policy = this.host.tasks.policiesOf(record);
+    return (
+      mergeQuestionDecides(policy, this.enabled()) ||
+      startSetDirection(policy, this.enabled()) !== undefined
+    );
+  }
+
+  /** The version a merge the app makes by itself is kept to: the one the question is asked about. */
+  questionHead(record: TaskRecord, review?: string): string | undefined {
+    return this.decides(record) ? target(record, review)?.head : undefined;
   }
 
   /** How a merge in this project is made, by the forge its host's kind is served by. */

@@ -26,7 +26,6 @@ import { hostedPresentation } from "@shared/presentationDestination";
 import { opensPullRequest, type RepoDelivery } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
 import type { RiskAssessment } from "@shared/risk";
-import { mergeQuestionDecides, startSetDirection } from "@shared/taskPolicies";
 import {
   failedChecksMergeWords,
   MERGE_NOT_NOW_WORDS,
@@ -1190,6 +1189,7 @@ export class CrewmateCards {
         ) {
           this.merges.showMerging(task.id, shownCard, grant);
         }
+        if (!appMerges) this.merges.mergeOnceHeard(task.id, declaredMerge);
       } else
         stepsWords = stepsAnswerWords(
           card.requiredActions ?? [],
@@ -1246,10 +1246,7 @@ export class CrewmateCards {
         !current ||
         !declaredMerge ||
         !owner ||
-        !(
-          mergeQuestionDecides(this.options.tasks.policiesOf(current), owner.enabled()) ||
-          startSetDirection(this.options.tasks.policiesOf(current), owner.enabled())
-        ) ||
+        !owner.decides(current) ||
         declaredMerge.asksFirst ||
         (!declaredMerge.review && mergeHandoff(current.delivery)) ||
         mergeHold(current.delivery) ||
@@ -1280,8 +1277,8 @@ export class CrewmateCards {
   }
 
   /** The cards the app merges from itself once a task merges on its own (`CrewmateCardMerges`). */
-  mergeOpenCards(taskId: string): string[] {
-    return this.merges.mergeOpenCards(taskId);
+  mergeOpenCards(taskId: string): void {
+    this.merges.mergeOpenCards(taskId);
   }
 
   /**

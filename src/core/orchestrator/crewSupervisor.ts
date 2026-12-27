@@ -692,6 +692,7 @@ export class CrewSupervisor {
         ? {
             recheckMergeDecision: this.mergeDirections.recheck.bind(this.mergeDirections),
             approvalsRead: this.mergeDirections.approvalsRead.bind(this.mergeDirections),
+            directionsHeard: this.mergeDirections.heard.bind(this.mergeDirections),
           }
         : {}),
       resolveTaskRef: (ref, param) => this.intake.resolveTaskRef(ref, param),
@@ -1446,13 +1447,7 @@ export class CrewSupervisor {
       // The app merges from the task's open merge cards itself (INF-2744),
       // through the same gate as a card that goes up under autonomy; the
       // first mate is not woken for it.
-      const released = this.crewmateCards.mergeOpenCards(taskId);
-      if (
-        record.delivery?.captainWait?.cardId &&
-        released.includes(record.delivery.captainWait.cardId)
-      ) {
-        this.options.tasks.delivery.clearCaptainWait(taskId);
-      }
+      this.crewmateCards.mergeOpenCards(taskId);
       this.ladder.syncCaptainGate(taskId, this.now());
     }
     // Care that rises asks for more before a merge, so the merge card
