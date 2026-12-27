@@ -10002,7 +10002,9 @@
 "taskTimeLaneNothingRecorded" = "無記錄";
 "taskTimeLaneRead" = "%2$@，%1$@";
 "taskTimeLaneReview" = "審查";
+"taskTimeLaneWaitingForStart" = "等待開始";
 "taskTimeLaneWaitingInLine" = "排隊等候";
+"taskTimeLaneWaitingOnWork" = "等待其他工作";
 "taskTimeLaneWaitingOnYou" = "等你處理";
 "taskTimeLaneWorking" = "工作中";
 "taskTimeMinutes" = "%1$@分";

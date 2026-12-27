@@ -11073,7 +11073,9 @@
     <string name="taskTimeLaneNothingRecorded">Không có ghi nhận</string>
     <string name="taskTimeLaneRead">%2$s: %1$s</string>
     <string name="taskTimeLaneReview">Rà soát</string>
+    <string name="taskTimeLaneWaitingForStart">Đang chờ Bắt đầu</string>
     <string name="taskTimeLaneWaitingInLine">Đang xếp hàng</string>
+    <string name="taskTimeLaneWaitingOnWork">Đang chờ công việc khác</string>
     <string name="taskTimeLaneWaitingOnYou">Đang chờ bạn</string>
     <string name="taskTimeLaneWorking">Đang làm</string>
     <string name="taskTimeMinutes">%1$s phút</string>

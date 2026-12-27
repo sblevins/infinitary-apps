@@ -10002,7 +10002,9 @@
 "taskTimeLaneNothingRecorded" = "Nic nezaznamenáno";
 "taskTimeLaneRead" = "%2$@, %1$@";
 "taskTimeLaneReview" = "Posouzení";
+"taskTimeLaneWaitingForStart" = "Čeká na „Spustit“";
 "taskTimeLaneWaitingInLine" = "Čeká ve frontě";
+"taskTimeLaneWaitingOnWork" = "Čeká na jinou práci";
 "taskTimeLaneWaitingOnYou" = "Čeká na vás";
 "taskTimeLaneWorking" = "Pracuje";
 "taskTimeMinutes" = "%1$@ min";

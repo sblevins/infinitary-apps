@@ -10357,7 +10357,9 @@ taskTimeLaneMerging
 taskTimeLaneNothingRecorded		
 taskTimeLaneRead	duration,lane	
 taskTimeLaneReview		
+taskTimeLaneWaitingForStart		
 taskTimeLaneWaitingInLine		
+taskTimeLaneWaitingOnWork		
 taskTimeLaneWaitingOnYou		
 taskTimeLaneWorking		
 taskTimeMinutes	minutes	

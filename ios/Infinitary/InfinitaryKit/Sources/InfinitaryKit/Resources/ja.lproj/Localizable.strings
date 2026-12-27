@@ -10002,7 +10002,9 @@
 "taskTimeLaneNothingRecorded" = "記録なし";
 "taskTimeLaneRead" = "%2$@、%1$@";
 "taskTimeLaneReview" = "レビュー";
+"taskTimeLaneWaitingForStart" = "開始待ち";
 "taskTimeLaneWaitingInLine" = "順番待ち";
+"taskTimeLaneWaitingOnWork" = "ほかの作業待ち";
 "taskTimeLaneWaitingOnYou" = "あなた待ち";
 "taskTimeLaneWorking" = "作業中";
 "taskTimeMinutes" = "%1$@分";

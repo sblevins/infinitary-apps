@@ -12141,7 +12141,9 @@
     <string name="taskTimeLaneNothingRecorded">Ничего не записано</string>
     <string name="taskTimeLaneRead">%2$s: %1$s</string>
     <string name="taskTimeLaneReview">Ревью</string>
+    <string name="taskTimeLaneWaitingForStart">Ждёт «Запустить»</string>
     <string name="taskTimeLaneWaitingInLine">Ждёт в очереди</string>
+    <string name="taskTimeLaneWaitingOnWork">Ждёт другую работу</string>
     <string name="taskTimeLaneWaitingOnYou">Ждёт вас</string>
     <string name="taskTimeLaneWorking">Работает</string>
     <string name="taskTimeMinutes">%1$s мин</string>

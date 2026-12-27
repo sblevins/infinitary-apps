@@ -12853,7 +12853,9 @@
     <string name="taskTimeLaneNothingRecorded">لا شيء مسجل</string>
     <string name="taskTimeLaneRead">%2$s: %1$s</string>
     <string name="taskTimeLaneReview">المراجعة</string>
+    <string name="taskTimeLaneWaitingForStart">بانتظار «بدء»</string>
     <string name="taskTimeLaneWaitingInLine">ينتظر دوره</string>
+    <string name="taskTimeLaneWaitingOnWork">بانتظار عمل آخر</string>
     <string name="taskTimeLaneWaitingOnYou">بانتظارك</string>
     <string name="taskTimeLaneWorking">يعمل</string>
     <string name="taskTimeMinutes">%1$s د</string>

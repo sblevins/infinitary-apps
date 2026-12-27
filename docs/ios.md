@@ -1483,9 +1483,22 @@ wraps inside the row on a line of its own, and the facts after it start a new li
 At the accessibility text sizes the age beside Now and beside a finished plan item goes under its words, which the wider labels leave no room for beside it.
 Cards lists every card the task showed, newest first: an open card shows on Home, one put aside comes back first, and a closed one shows as a past card.
 A closed card's row says how it ended in the phone's language, worded from the fact the Mac saved beside its English (`endingSaid`, read as `PhoneTask.CardRow` decodes it), or in that English from an older Mac.
-Timeline draws the detail read's `time` as the Mac's Timeline tab does (`docs/task-card-tabs.md`, "The Timeline tab"): the whole's length, the clock's two ends, then one row per lane in the Mac's order on one shared track with its total in mono, and the line saying lanes can overlap.
+Timeline draws the detail read's `splitTime`,
+or `time` from a home that sends no split,
+as the Mac's Timeline tab does (`docs/task-card-tabs.md`,
+"The Timeline tab"):
+the whole's length,
+the clock's two ends,
+then one row per lane in the Mac's order on one shared track with its total in mono,
+and the line saying lanes can overlap.
 Each lane is a button that reads its name and total; pressing it picks it and lists its stretches under the lanes, as resting the pointer on a lane does on the Mac.
-A home that sends no `time`, such as an older app's, or one whose `time` the phone cannot read, shows no Timeline tab, and a lane the phone does not know is left out; `PhoneTaskTime` in the shared package reads it, and `PhoneRecordRulesTests` replays the Mac's own words for its lengths and lanes.
+A home that sends neither,
+such as an older app's,
+or one whose clock the phone cannot read,
+shows no Timeline tab,
+and a lane the phone does not know is left out;
+`PhoneTaskTime` in the shared package reads it,
+and `PhoneRecordRulesTests` replays the Mac's own words for its lengths and lanes.
 Files lists what the Mac's Files tab lists, read from the same detail read and in its order (`docs/task-card-tabs.md`, "The Files tab"): one group per card, newest first, under a link with the card's title that shows it as its Cards row does.
 A group's files are the card's own rows with Open ("Files on a card" above), with no Save all; its pictures and recordings are thumbnails read by their served names, and a picture opens the picture viewer, whose arrows step through every picture in the list, while a recording opens playing.
 A sound clip is a row with its caption, its length and Listen, which plays it in a strip under the row; showing another tab or closing the record stops it.

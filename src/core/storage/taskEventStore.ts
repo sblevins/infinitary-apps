@@ -893,9 +893,10 @@ export class TaskEventStore {
    * A task's typed moves after `after`, oldest first, from its stop lines
    * (`latestStopLine`): a started task's move into or out of the backlog,
    * and a start policy set by a board move, an edit that changed it
-   * (`startPolicyChanged`) or a start (`when-ready`
-   * starts it by itself, `on-request` waits for a Start). The record keeps
-   * only the newest of these, or none, so this is where each is read.
+   * (`startPolicyChanged`), a start or a merge that sets a named task to
+   * start (`when-ready` starts it by itself, `on-request` waits for a
+   * Start). The record keeps only the newest of these, or none, so this is
+   * where each is read.
    */
   startMoves(taskId: string, after: number): StartMove[] {
     const rows = prepared(

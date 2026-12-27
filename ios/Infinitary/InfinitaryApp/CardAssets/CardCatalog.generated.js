@@ -344473,6 +344473,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Review`;
   }
+  function taskTimeLaneWaitingForStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار «بدء»`;
+      case "cs":
+        return `Čeká na „Spustit“`;
+      case "de":
+        return `Wartet auf Starten`;
+      case "es":
+        return `Esperando a Iniciar`;
+      case "fr":
+        return `En attente de Démarrer`;
+      case "ja":
+        return `開始待ち`;
+      case "ko":
+        return `시작 대기 중`;
+      case "pl":
+        return `Czeka na „Uruchom”`;
+      case "pt-BR":
+        return `Aguardando Iniciar`;
+      case "ru":
+        return `Ждёт «Запустить»`;
+      case "vi":
+        return `Đang chờ Bắt đầu`;
+      case "zh-Hans":
+        return `等待开始`;
+      case "zh-Hant":
+        return `等待開始`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ Šţáŕţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for Start‬`;
+    }
+    return `Waiting for Start`;
+  }
   function taskTimeLaneWaitingInLine() {
     switch (currentLanguage()) {
       case "ar":
@@ -344507,6 +344542,41 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Waiting in line‬`;
     }
     return `Waiting in line`;
+  }
+  function taskTimeLaneWaitingOnWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار عمل آخر`;
+      case "cs":
+        return `Čeká na jinou práci`;
+      case "de":
+        return `Wartet auf andere Arbeit`;
+      case "es":
+        return `Esperando otro trabajo`;
+      case "fr":
+        return `En attente d’autres travaux`;
+      case "ja":
+        return `ほかの作業待ち`;
+      case "ko":
+        return `다른 작업을 기다림`;
+      case "pl":
+        return `Czeka na inną pracę`;
+      case "pt-BR":
+        return `Aguardando outro trabalho`;
+      case "ru":
+        return `Ждёт другую работу`;
+      case "vi":
+        return `Đang chờ công việc khác`;
+      case "zh-Hans":
+        return `等待其他工作`;
+      case "zh-Hant":
+        return `等待其他工作`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ öñ öţĥéŕ ŵöŕķ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting on other work‬`;
+    }
+    return `Waiting on other work`;
   }
   function taskTimeLaneWaitingOnYou() {
     switch (currentLanguage()) {
@@ -373146,7 +373216,9 @@ var PhoneCardCatalog = (function(exports) {
     taskTimeLaneNothingRecorded,
     taskTimeLaneRead,
     taskTimeLaneReview,
+    taskTimeLaneWaitingForStart,
     taskTimeLaneWaitingInLine,
+    taskTimeLaneWaitingOnWork,
     taskTimeLaneWaitingOnYou,
     taskTimeLaneWorking,
     taskTimeMinutes,
@@ -382619,7 +382691,9 @@ var PhoneCardCatalog = (function(exports) {
     "taskTimeLaneNothingRecorded": [],
     "taskTimeLaneRead": ["duration", "lane"],
     "taskTimeLaneReview": [],
+    "taskTimeLaneWaitingForStart": [],
     "taskTimeLaneWaitingInLine": [],
+    "taskTimeLaneWaitingOnWork": [],
     "taskTimeLaneWaitingOnYou": [],
     "taskTimeLaneWorking": [],
     "taskTimeMinutes": ["minutes"],
@@ -392097,7 +392171,9 @@ var PhoneCardCatalog = (function(exports) {
     taskTimeLaneNothingRecorded,
     taskTimeLaneRead,
     taskTimeLaneReview,
+    taskTimeLaneWaitingForStart,
     taskTimeLaneWaitingInLine,
+    taskTimeLaneWaitingOnWork,
     taskTimeLaneWaitingOnYou,
     taskTimeLaneWorking,
     taskTimeMinutes,

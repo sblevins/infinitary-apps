@@ -10002,7 +10002,9 @@
 "taskTimeLaneNothingRecorded" = "Nada registrado";
 "taskTimeLaneRead" = "%2$@: %1$@";
 "taskTimeLaneReview" = "Revisión";
+"taskTimeLaneWaitingForStart" = "Esperando a Iniciar";
 "taskTimeLaneWaitingInLine" = "Esperando turno";
+"taskTimeLaneWaitingOnWork" = "Esperando otro trabajo";
 "taskTimeLaneWaitingOnYou" = "Esperándote";
 "taskTimeLaneWorking" = "Trabajando";
 "taskTimeMinutes" = "%1$@ min";
