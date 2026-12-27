@@ -2233,7 +2233,9 @@ so it hands each over with its draft and posts nothing.
    a script with no model reads the batch's items as "What a round reads" says,
    and a reader runs Claude Code with no tools at all,
    the items in its prompt,
-   and returns the digest of "The read";
+   and returns the digest of "The read",
+   with an issue whose body is empty read from its title, labels and comments like any other,
+   and each item it cannot read named with its reason;
    `digest.mjs` keeps only the digest's fields,
    and leaves out an item whose fields hold a link or break the schema,
    which is read again after a new outside act or on the next Pacific day.
@@ -2251,7 +2253,8 @@ so it hands each over with its draft and posts nothing.
    Their job holds no draft, so none leads them.
 6. **Gate**,
    with no model:
-   `gate.mjs` decides each draft as the send task would,
+   `gate.mjs` fills each reply's `@author` with the item's author as GitHub gives it,
+   then decides each draft as the send task would,
    from `draft-check.mjs` with the item's kind as GitHub gives it,
    the one-reply rule,
    "What is odd",
