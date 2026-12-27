@@ -574,9 +574,9 @@ export class Batches {
   tryEarly(repoId: string, change: BatchChange): void {
     const repo = this.options.repos.get(repoId);
     if (!repo || !this.options.practice) return;
-    void this.practice
-      .tryEarly(repo, change)
-      .catch((caught: unknown) => this.turnFailed(repoId, caught));
+    void outsideTurn(() => this.practice.tryEarly(repo, change)).catch((caught: unknown) =>
+      this.turnFailed(repoId, caught),
+    );
   }
 
   /**

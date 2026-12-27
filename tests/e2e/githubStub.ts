@@ -1086,11 +1086,8 @@ export async function startGitHubStub(
           });
           // Checks that finished on an earlier head say nothing of this one: its own start again.
           const moved = own?.checksHead !== undefined && own.checksHead !== sha;
-          const runs = own
-            ? moved
-              ? (openedChecks ?? checkRuns)
-              : own.checks
-            : (commitChecks.get(sha) ?? checkRuns);
+          const pushed = own ? openedChecks : commitChecks.get(sha);
+          const runs = own && !moved ? own.checks : pushed;
           const listed = (runs ?? checkRuns).map(({ run, ...check }) =>
             run === undefined ? check : { ...check, check_suite: { id: run } },
           );
