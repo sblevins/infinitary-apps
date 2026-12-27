@@ -252,18 +252,19 @@ it("merges only under words read as permitting it, and never against a ban that 
 });
 
 /**
- * The same ban recorded only after the merge question answered, or with no
- * answer at all: the setting would merge without asking again, so once the
- * ban's words are read it holds the merge, and until the question weighs a ban
- * on some merges, that ban may cover this one. Words no read is out for are no
- * ban; `mergeDirections.readAhead.test.ts` owns the wait while one is.
+ * The same ban recorded only after the merge question answered, with no
+ * answer at all, or with one that failed because the ban's words could not be
+ * read in time: the setting would merge without asking again, so it merges
+ * nothing while those words are being read, whatever they turn out to say.
+ * Once read, the ban holds the merge, and until the question weighs a ban on
+ * some merges, that ban may cover this one. Words no read is out for are no ban.
  */
 it("lets no setting merge past a ban read after the answer, for every reading, and merges again once the question finds it outside", async () => {
   const { at, owner, task, merges } = harness();
   const wrong: string[] = [];
   let cases = 0;
   for (const setting of ["merges by itself", "set at start"] as const)
-    for (const offered of [true, false])
+    for (const offered of ["before the ban", "too late to read it", "never"] as const)
       for (const billing of WORDS)
         for (const read of [true, false]) {
           const label = JSON.stringify({ setting, offered, billing, read });
@@ -279,12 +280,23 @@ it("lets no setting merge past a ban read after the answer, for every reading, a
           const directions = owner();
           const record = task(setting);
           await directions.readAhead();
-          if (offered) await directions.offer(record(), undefined, CARD);
+          if (offered === "before the ban") await directions.offer(record(), undefined, CARD);
           check("before the ban", true);
 
           at.directions = [tests, ban];
+          if (offered === "too late to read it") {
+            at.words[BILLING.id] = "failed";
+            at.answer = { value: "unsure", outcome: "failed" };
+            await directions.offer(record(), undefined, CARD);
+            at.words[BILLING.id] = billing;
+            at.answer = { value: "none", outcome: "answered" };
+          }
           check("before the ban is read", true);
-          if (read) await directions.readAhead();
+          if (read) {
+            const reading = directions.readAhead();
+            check("while the ban is read", false);
+            await reading;
+          }
           check("after the ban", !read || !(billing === "bans-all" || limits(billing)));
 
           await directions.offer(record(), undefined, CARD);
@@ -292,7 +304,7 @@ it("lets no setting merge past a ban read after the answer, for every reading, a
           cases++;
         }
   expect(wrong.slice(0, 5)).toEqual([]);
-  expect(cases).toBe(2 * 2 * 9 * 2);
+  expect(cases).toBe(2 * 3 * 9 * 2);
 });
 
 /**
