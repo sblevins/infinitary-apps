@@ -438,7 +438,15 @@ past the page's opening and "The rule" (`PROPOSER_REPLAY_SECTIONS`),
 so a seat whose answers are cut to 8 KB never spends its requests paging through the page for one,
 `github_read` and `github_write` answer from the stand-in with the items its reader's digest lists,
 and `file_followup` files into the disposable task record as the app does.
-A proposer seat reads the project's code, docs and `STRATEGY.md` as "The proposals" says through `read_file`, one typed tool, since its seat has no shell that reads files: it answers a file git tracks on the folder's `main`, a range of its lines, or the files under a folder, and a case's `projectFiles` add files there, such as the one a stated project fact names.
+A proposer seat reads the project's code,
+docs and `STRATEGY.md` as "The proposals" says through `read_file`,
+one typed tool,
+since its seat has no shell that reads files:
+it answers a file git tracks on the folder's `main`,
+a range of its lines,
+or the files under a folder,
+and a case's `projectFiles` add files there,
+such as the one a stated project fact names.
 A proposer,
 send task or thank-you send task seat also has `intake_script`,
 its shell for the page's closed-check scripts:
