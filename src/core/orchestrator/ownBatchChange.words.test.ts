@@ -32,7 +32,7 @@ describe("a new story of a change its batch already carries", () => {
           ...words,
           ...changed,
           version: 2,
-          publishable: true,
+          checked: [{ check: "Date tests", result: "The parser's date tests passed." }],
         } as StagedChangePresentation);
         expect(before).toContain(`Prepared presentation ${revision} for ${HEAD}.`);
         const title = changed.title ?? STORY.title;

@@ -88,10 +88,13 @@ async function carried(place: Place, words: Words): Promise<Home> {
     await home.pass();
     return home;
   }
-  await home.approve(EXPORT);
+  // Both approvals are asked before the pass the first one starts, so one batch takes both.
+  const approved = [EXPORT];
   if (place !== "the fix an early run carries" && place !== "the line behind an open batch")
-    await home.approve(change);
+    approved.push(change);
+  await Promise.all(approved.map((each) => home.approve(each)));
   await home.pass();
+  if (home.members().length !== approved.length) throw new Error(`no such batch for ${place}`);
   if (place === "the line behind an open batch") await home.approve(change);
   if (place === "a batch whose checks run" || place === "the line behind an open batch")
     return home;
