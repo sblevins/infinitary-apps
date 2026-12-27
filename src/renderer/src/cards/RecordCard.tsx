@@ -190,7 +190,6 @@ function useBodyOutOfSight(
 }
 
 /** The most secrets one press of the record's page asks for: those of one line of its Activity. */
-const SECRETS_MAX = 32;
 
 const secretPlace = ({ event, field, start }: ReportSecretPlace) => `${event}:${field}:${start}`;
 
@@ -348,12 +347,10 @@ export function RecordCard({
     }
     if (id === "show-secret") {
       // Only a mark the record itself lists, which the home reads again to answer.
-      const places = z.array(reportSecretPlaceSchema).max(SECRETS_MAX).safeParse(value);
+      const ask = reportSecretPlaceSchema.safeParse(value);
       const marks = detailRef.current?.hiddenInReports ?? [];
-      if (places.success)
-        for (const ask of places.data)
-          if (marks.some((mark) => secretPlace(mark) === secretPlace(ask)))
-            void showSecret({ taskId, ask });
+      if (ask.success && marks.some((mark) => secretPlace(mark) === secretPlace(ask.data)))
+        void showSecret({ taskId, ask: ask.data });
       return;
     }
     if (id === "record-sections") {

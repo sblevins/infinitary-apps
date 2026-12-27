@@ -287,8 +287,9 @@ ${FRAME_PRIVATE_FINDER}
     privateReveal([hit.detail.text]);
   }, true);
   window.addEventListener("keydown", function (event) {
-    // A shown secret waits for its own press whatever the switch says, so Esc hides it while details show too.
-    if (event.isComposing || (!privacy.on && !privacy.elsewhere)) return;
+    // Secrets wait for their own press whatever the switch says, so Esc tells the window while details show too. A
+    // page no window sent its privacy to, such as a shared one, has none to tell.
+    if (event.isComposing || (!privacy.on && privacy.hidden === null)) return;
     if (event.key === "Escape") {
       // Every Esc hides every shown detail, in this page and through the window in every page; Esc is taken only while
       // a shown detail is still drawn, and otherwise goes on.

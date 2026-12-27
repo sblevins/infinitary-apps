@@ -252,6 +252,10 @@ test("a saved report's secret is read from the crewmate's session, and one no lo
       await expect(frame.locator("body")).toContainText(m.privateDetailsSecretGone());
       await expect(frame.locator("body")).not.toContainText(LOST);
       await shoot(recordCard(page), "after-gone.png");
+      // Its session can come back, so Esc in the page turns it back to a bar to press again.
+      await pressKey(bars(lost, "gone"), "Escape");
+      await expect(bars(lost)).toHaveText([MARK]);
+      await expect(recordCard(page)).toBeVisible();
     });
 
     await test.step("a report whose words two values fit shows neither", async () => {

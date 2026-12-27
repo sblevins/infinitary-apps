@@ -178,12 +178,12 @@ so equal secrets share a name and the name tells nothing about the value.
 Pointing at a bar says "Hidden secret.
 Click to show it.", or "Hidden key." for a key in a known format.
 Each bar is a button: Tab reaches it, and Enter, Space or a click that starts and ends on it asks for that one value (`inf:tasks:secret`).
-On a report's line in the record, which is a button itself, Enter shows the line's secrets before the line opens.
+On a report's line in the record, which is a button itself, each Enter shows the line's first hidden secret, and once none is hidden Enter opens the line.
 The first mate's computer reads the crewmate's saved session again, from its own copy for a crewmate that ran on another computer, and answers only the window that asked.
 It keeps, stores and logs nothing of the answer.
 The window shows the value everywhere it draws that secret, and holds it only until Esc.
 
-Only the app's own Crewmate tab and task record ask: a card, a panel, a phone and the command line cannot.
+Only the app's own Crewmate tab and task record ask: a card, a panel and the command line have no way to, and the first mate's computer refuses a phone (`askerOf`, `src/core/connection/connection.ts`).
 
 `privateOnScreen.ts` owns what is shown for both kinds, so every Esc hides secrets and details alike, as "Showing a detail" says.
 **Show personal details** shows no secret: each waits for its own press whatever the switch says, and Esc hides a shown one while the switch is on too.
@@ -196,6 +196,7 @@ When several count, a value shows only if they all agree on it.
 
 With no such text, no session or two different values, the bar becomes a dashed outline that reads "Hidden secret.
 Its value is no longer kept." and shows nothing.
+Every Esc turns it back to a bar, so a later press asks again.
 
 ### Older versions
 

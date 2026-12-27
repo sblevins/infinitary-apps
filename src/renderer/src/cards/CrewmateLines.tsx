@@ -12,6 +12,7 @@ import type { TaskDetail } from "@shared/tasks";
 import type React from "react";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { SecretText } from "../app/SecretText";
+import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { FactDot, PlanMark } from "../design/core/TaskFacts";
 import { useWindowedRows } from "../design/core/windowedRows";
@@ -79,9 +80,11 @@ export function forgetCrewReads(taskId: string): void {
 
 function useResultText(taskId: string, ref: string, open: boolean): CrewResultText | null {
   const [text, setText] = useState<CrewResultText | null>(null);
+  // A first mate that started again names its hidden secrets anew, so a text read before then can ask for none.
+  const caughtUp = useShellStore((s) => s.thisMac?.caughtUp ?? 0);
   useEffect(() => {
     if (!open) return;
-    const key = `${taskId}\n${ref}`;
+    const key = `${taskId}\n${ref}\n${caughtUp}`;
     let read = resultTexts.get(key);
     if (!read) {
       read = window.infinitary.tasks.crewmateResult(taskId, ref).catch(() => null);
@@ -94,7 +97,7 @@ function useResultText(taskId: string, ref: string, open: boolean): CrewResultTe
     return () => {
       live = false;
     };
-  }, [taskId, ref, open]);
+  }, [taskId, ref, open, caughtUp]);
   return open ? text : null;
 }
 

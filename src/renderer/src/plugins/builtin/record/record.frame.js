@@ -454,13 +454,14 @@
    * A line's words, the pull request they name linked to its page (the
    * design skill's TaskRecord, "Pull request links"): the host says which
    * words name it (`change`), so the frame reads nothing out of the text.
-   * A line that quotes a saved report draws its hidden secrets as bars.
+   * A saved report's own line draws its hidden secrets as bars.
    * @param {string} text
    * @param {Row["change"]} [change]
+   * @param {number} [eventId] the task event the line is
    */
-  function words(text, change) {
+  function words(text, change, eventId) {
     const node = span("text", "");
-    const secrets = secretsIn(text);
+    const secrets = secretsIn(text, eventId);
     if (!change || change.from < 0 || change.to > text.length || change.from >= change.to) {
       appendSecrets(node, text, secrets, false);
       return node;
@@ -481,11 +482,12 @@
    * @param {number} at
    * @param {string} text
    * @param {Row["change"]} [change]
+   * @param {number} [eventId] the task event the line is
    */
-  function line(className, at, text, change) {
+  function line(className, at, text, change, eventId) {
     const node = document.createElement("div");
     node.className = className;
-    node.append(aged(span("mono", ""), at, short), words(text, change));
+    node.append(aged(span("mono", ""), at, short), words(text, change, eventId));
     return node;
   }
 
@@ -653,13 +655,14 @@
    * @param {HTMLElement} node
    * @param {NonNullable<Detail["timeline"]>[number] | undefined} reading
    * @param {string | undefined} override
+   * @param {number | undefined} eventId the task event the text is
    */
-  function appendSourceText(node, reading, override = undefined) {
+  function appendSourceText(node, reading, override, eventId) {
     const text = document.createElement("p");
     text.className = "whole";
     text.setAttribute("data-record-whole", "");
     const said = override ?? reading?.text ?? word("recordSourceGone");
-    appendSecrets(text, said, secretsIn(said), true);
+    appendSecrets(text, said, secretsIn(said, eventId), true);
     node.append(text);
     if (reading?.details !== undefined) {
       const raw = document.createElement("details");
@@ -708,7 +711,7 @@
     ].sort((a, b) => a.at - b.at);
     const says = Boolean(whole.trim()) && whole.trim() !== row.text.trim();
     if (!source && !says && folded.length === 0) {
-      const node = line("event", row.at, row.text, row.change);
+      const node = line("event", row.at, row.text, row.change, row.id);
       node.setAttribute("data-record-event", row.kind);
       return node;
     }
@@ -732,6 +735,7 @@
       words(
         source?.entry.summary ?? row.text,
         !source || source.entry.summary === row.text ? row.change : undefined,
+        row.id,
       ),
       end,
     );
@@ -746,7 +750,7 @@
         // i18n-exempt: class names, not shown
         const node = source
           ? sourceDisclosure(source)
-          : line("event folded", event.at, event.text, event.change);
+          : line("event folded", event.at, event.text, event.change, event.id);
         // i18n-exempt: class names, not shown
         node.className = "event folded";
         node.setAttribute("data-record-folded", event.kind);
@@ -754,7 +758,7 @@
       });
     node.append(summary, ...foldedLines(folded.filter((event) => !event.after)));
     if (source) node.append(span("whole", source.actorLabel));
-    if (says || source) appendSourceText(node, source, says ? whole : undefined);
+    if (says || source) appendSourceText(node, source, says ? whole : undefined, row.id);
     node.append(...foldedLines(folded.filter((event) => event.after)));
     node.open = drawn.get(row.id)?.open ?? false;
     lines.set(row.id, node);
@@ -787,6 +791,8 @@
    */
   function sourceDisclosure(reading, summaryText = reading.entry.summary) {
     const { entry } = reading;
+    const { ref } = entry.content;
+    const eventId = ref.source === "task-event" ? ref.eventId : undefined;
     const key = JSON.stringify([reading, summaryText]);
     const prior = sourceViews.get(entry.id);
     if (prior?.key === key) {
@@ -801,11 +807,15 @@
     const summary = document.createElement("summary");
     summary.append(
       entry.at === null ? span("mono", "") : aged(span("mono", ""), entry.at, short, summary),
-      words(entry.at === null ? word("recordUndated", { summary: summaryText }) : summaryText),
+      words(
+        entry.at === null ? word("recordUndated", { summary: summaryText }) : summaryText,
+        undefined,
+        eventId,
+      ),
       caretEl.cloneNode(true),
     );
     node.append(summary, span("whole", reading.actorLabel));
-    appendSourceText(node, reading);
+    appendSourceText(node, reading, undefined, eventId);
     node.open = prior?.node.open ?? false;
     sourceViews.set(entry.id, { node, key, ages: ages.slice(ageStart) });
     return node;
@@ -1251,49 +1261,46 @@
   }
 
   /**
-   * The secrets hidden in `text` (docs/private-details.md, "Hidden secrets"): the marks the record lists for a saved
-   * report whose words `text` is, or whose headline it holds or cuts short.
+   * The secrets hidden in `text` (docs/private-details.md, "Hidden secrets"): the marks the record lists for the
+   * saved report `eventId`, when `text` is its words, or holds its headline or cuts it short. The line names its
+   * report, never its words: two reports can read the same once their different secrets are hidden.
    * @param {string} text
+   * @param {number} [eventId]
    * @returns {{ at: number, end: number, kind: "secret" | "key", place: string }[]}
    */
-  function secretsIn(text) {
-    const marks = secretState ? (detail?.hiddenInReports ?? []) : [];
-    if (marks.length === 0 || !text.includes("[redacted")) return [];
-    for (const event of detail?.events ?? []) {
-      const own = marks.filter((mark) => mark.event === event.id);
-      if (own.length === 0) continue;
-      const headline = typeof event.data?.summary === "string" ? event.data.summary : "";
-      const start = text.endsWith("…") ? text.slice(0, -1) : text;
-      const shift =
-        event.text === text
-          ? 0
-          : headline.startsWith(start)
-            ? 0
-            : headline
-              ? text.indexOf(headline)
-              : -1;
-      if (shift < 0) continue;
-      const field = event.text === text ? "text" : "summary";
-      const from = field === "text" ? event.text : headline;
-      return own
-        .filter(
-          (mark) =>
-            mark.field === field &&
-            text.slice(mark.start + shift, mark.end + shift) === from.slice(mark.start, mark.end),
-        )
-        .map((mark) => ({
-          at: mark.start + shift,
-          end: mark.end + shift,
-          kind: mark.kind,
-          place: `${mark.event}:${mark.field}:${mark.start}`,
-        }));
-    }
-    return [];
+  function secretsIn(text, eventId) {
+    if (!secretState || eventId === undefined || !text.includes("[redacted")) return [];
+    const own = (detail?.hiddenInReports ?? []).filter((mark) => mark.event === eventId);
+    const event = detail?.events.find((each) => each.id === eventId);
+    if (own.length === 0 || !event) return [];
+    const headline = typeof event.data?.summary === "string" ? event.data.summary : "";
+    const start = text.endsWith("…") ? text.slice(0, -1) : text;
+    const shift =
+      event.text === text || headline.startsWith(start)
+        ? 0
+        : headline
+          ? text.indexOf(headline)
+          : -1;
+    if (shift < 0) return [];
+    const field = event.text === text ? "text" : "summary";
+    const from = field === "text" ? event.text : headline;
+    return own
+      .filter(
+        (mark) =>
+          mark.field === field &&
+          text.slice(mark.start + shift, mark.end + shift) === from.slice(mark.start, mark.end),
+      )
+      .map((mark) => ({
+        at: mark.start + shift,
+        end: mark.end + shift,
+        kind: mark.kind,
+        place: `${mark.event}:${mark.field}:${mark.start}`,
+      }));
   }
 
   /**
    * `text` with each secret as a bar. One in a line that opens is part of that control: its click shows it, and the
-   * keyboard shows it with Enter on the line; elsewhere Tab reaches it.
+   * keyboard shows its first hidden one with Enter on the line; elsewhere Tab reaches it.
    * @param {HTMLElement} node
    * @param {string} text
    * @param {ReturnType<typeof secretsIn>} secrets
@@ -1341,13 +1348,12 @@
           )
         : [];
 
-  /** @param {readonly HTMLElement[]} bars */
-  function askSecrets(bars) {
-    const places = bars.map((bar) => {
-      const [event, field, start] = (bar.getAttribute("data-secret-place") ?? "").split(":");
-      return { event: Number(event), field, start: Number(start) };
-    });
-    bridge.action("show-secret", places).catch(() => {});
+  /** @param {HTMLElement} bar */
+  function askSecret(bar) {
+    const [event, field, start] = (bar.getAttribute("data-secret-place") ?? "").split(":");
+    bridge
+      .action("show-secret", { event: Number(event), field, start: Number(start) })
+      .catch(() => {});
   }
 
   /** @param {EventTarget | null} target @returns {HTMLElement | null} */
@@ -1365,7 +1371,7 @@
 
   /**
    * The words of a bar whose secret came or went are no longer true: they go, and one no longer kept says so at once
-   * where the pointer or the keyboard already rests on it.
+   * where the pointer or the keyboard already rests on it. A focused line with another hidden offers that one.
    * @param {HTMLElement} bar
    */
   function relabel(bar) {
@@ -1378,8 +1384,10 @@
     restLabel.leave(bar);
     if (holder) restLabel.leave(holder);
     const rests = bar.matches(":hover") ? bar : holder;
-    if (rests && bar.getAttribute("data-inf-secret") === "gone")
-      restLabel.enter(rests, barWords(bar, "point"));
+    const state = bar.getAttribute("data-inf-secret");
+    const next = holder && state === "shown" ? hiddenSecretsOf(holder)[0] : undefined;
+    if (rests && state === "gone") restLabel.enter(rests, barWords(bar, "point"));
+    else if (holder && next) restLabel.enter(holder, barWords(next, "focus"));
   }
 
   root.addEventListener("pointerover", (event) => {
@@ -1405,7 +1413,7 @@
     if (!bar) return;
     event.preventDefault();
     event.stopPropagation();
-    askSecrets(hiddenSecretsOf(bar));
+    if (bar.getAttribute("data-inf-secret") === "hidden") askSecret(bar);
   });
   root.addEventListener("keydown", (event) => {
     const target = event.target;
@@ -1419,12 +1427,13 @@
     const enter =
       event.key === "Enter" && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
     if (!enter && !(event.key === " " && barAt(target) === target)) return;
-    const bars = hiddenSecretsOf(target);
-    if (bars.length === 0) return;
-    // Enter on a line that opens shows what it hides before it opens, as it does for a personal detail.
+    const bar = hiddenSecretsOf(target)[0];
+    if (!bar) return;
+    // Each secret waits for its own press, so Enter on a line that opens shows its first hidden one and opens the
+    // line only once none is left.
     event.preventDefault();
     event.stopPropagation();
-    askSecrets(bars);
+    askSecret(bar);
   });
 
   function paint() {

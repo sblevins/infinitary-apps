@@ -311,10 +311,16 @@ export function privateAnyShown(): boolean {
   return anyShown;
 }
 
+/** A secret no longer kept goes back to a bar too: its session can come back, so a later press asks again. */
+function forgetSecrets(): void {
+  shownSecrets.clear();
+  goneSecrets.clear();
+}
+
 /** Hides every detail and secret a press showed, in the window and, through `privateHiddenCount`, in every page. */
 export function hideShownPrivate(): void {
   revealed.clear();
-  shownSecrets.clear();
+  forgetSecrets();
   pagesShowing.clear();
   hiddenCount += 1;
   paint();
@@ -436,7 +442,7 @@ function onClick(event: MouseEvent): void {
 }
 
 function onKeyDown(event: KeyboardEvent): void {
-  if (event.isComposing || (!hiding && shownSecrets.size === 0)) return;
+  if (event.isComposing || (!hiding && shownSecrets.size === 0 && goneSecrets.size === 0)) return;
   if (event.key === "Escape") {
     // Every Esc hides every shown detail, so a page whose word the window dropped (it did not hold focus) is still
     // hidden; Esc is taken only while a shown detail is still drawn, and otherwise goes on to close the topmost thing
@@ -506,7 +512,7 @@ export function setPrivateHiding(on: boolean): void {
   if (on === hiding) return;
   hiding = on;
   revealed.clear();
-  if (on) shownSecrets.clear();
+  if (on) forgetSecrets();
   pagesShowing.clear();
   found.clear();
   if (on) readTree(document.documentElement);

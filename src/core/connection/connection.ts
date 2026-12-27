@@ -248,6 +248,8 @@ function askerOf(
     (phone || !listsChange(changes, SECRETS_FROM_A_VIEW))
   )
     return null;
+  // A phone has no bar to press, so it is never told a hidden secret (docs/private-details.md, "Showing a secret").
+  if (phone && channel === "inf:tasks:secret") return null;
   if (role === "view")
     return isViewInvokeChannel(channel)
       ? {
