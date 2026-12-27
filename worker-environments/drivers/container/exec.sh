@@ -84,7 +84,12 @@ done
 sweep "$1" KILL
 exit 0
 '
-sweep() { "$runtime" exec "$container" /bin/sh -c "$SWEEP" workenv "$tag" </dev/null >/dev/null 2>&1; }
+# As the command's own user: root in a container without every capability can
+# neither read nor end another user's processes.
+sweep() {
+  "$runtime" exec ${user:+--user "$user"} "$container" /bin/sh -c "$SWEEP" workenv "$tag" \
+    </dev/null >/dev/null 2>&1
+}
 
 stop() {
   trap '' TERM INT HUP

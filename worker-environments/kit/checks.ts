@@ -53,6 +53,19 @@ function insideUrl(bench: Bench, id: string, path: string): string {
   return `ext::${[...words.map((word) => word.replaceAll("%", "%%").replaceAll(" ", "% ")), "%s", path].join(" ")}`;
 }
 
+/** Ends an exec process whose command has started a child: neither may run on. */
+async function endsWithItsExec(bench: Bench, id: string): Promise<void> {
+  const beat = "(while :; do echo beat; echo beat >>/tmp/beats; sleep 0.1; done) & sleep 600";
+  const { child, ended } = await bench.start(id, ["sh", "-c", beat]);
+  await lineReader(child.stdout as Readable)();
+  child.kill("SIGTERM");
+  const { failure } = await ended;
+  expect(!failure, "an ended command was called the driver's failure");
+  const count = await bench.sh(id, "wc -l </tmp/beats; sleep 0.5; wc -l </tmp/beats");
+  const [before, after] = count.split("\n");
+  expect(before === after, "what the command started is still running");
+}
+
 const WORKER_HOME = "/tmp/workenv-home";
 const JOURNAL = "/tmp/workenv-journal";
 
@@ -635,15 +648,7 @@ const rules: Check[] = [
     async run(bench) {
       const { id } = bench.shared;
       expect((await bench.sh(id, "wc -c", { input: "12345" })) === "5", "its input did not end");
-      const beat = "while :; do echo beat; echo beat >>/tmp/beats; sleep 0.1; done";
-      const { child, ended } = await bench.start(id, ["sh", "-c", beat]);
-      await lineReader(child.stdout as Readable)();
-      child.kill("SIGTERM");
-      const { failure } = await ended;
-      expect(!failure, "an ended command was called the driver's failure");
-      const count = () => bench.sh(id, "wc -l </tmp/beats; sleep 0.5; wc -l </tmp/beats");
-      const [before, after] = (await count()).split("\n");
-      expect(before === after, "the command is still running");
+      await endsWithItsExec(bench, id);
       return undefined;
     },
   },
@@ -724,6 +729,8 @@ const rules: Check[] = [
           "its parent is shared",
         );
         await bench.sh(id, "rm inside.txt");
+        // Its commands can run as another user than an environment's without a share.
+        await endsWithItsExec(bench, id);
         await bench.destroy(id);
         expect(
           (await readFile(join(folder, "outside.txt"), "utf8")) === "from outside",
