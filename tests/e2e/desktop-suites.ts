@@ -312,6 +312,7 @@ export const DESKTOP_SUITES = [
   "settings-search-keys.spec.ts",
   "several-first-mates.spec.ts",
   "shared-own-list.spec.ts",
+  "short-story-card.spec.ts",
   "side-by-side-views.spec.ts",
   "silence-guard.spec.ts",
   "slack-events-hold.spec.ts",
