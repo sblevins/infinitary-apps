@@ -30,9 +30,12 @@ it("puts the saved work a contained task's brief names in the task's own clone",
   const saved = { ref: keptRefFor("gauge"), sha: await git(dir, ["rev-parse", "HEAD"]) };
   await git(dir, ["update-ref", saved.ref, saved.sha]);
   seedTask(tasks, { id: "gauge", title: "Read the gauge", status: "idle", repoId: "tides" });
-  tasks.note("gauge", "working copy removed - work saved first", { data: { saved } });
+  tasks.note("gauge", "working copy removed - work saved first", {
+    news: false,
+    data: { saved },
+  });
   tasks.close("gauge", { status: "done", reason: "landed", actor: "host" });
-  workspace.createTaskWorktree.mockImplementation(async (taskId: string) => {
+  vi.mocked(workspace.createTaskWorktree).mockImplementation(async (taskId: string) => {
     const cwd = join(scratchDir("contained-clone-"), taskId);
     const branch = `inf/${taskId}`;
     await git(dir, ["branch", branch]);
