@@ -1,5 +1,9 @@
 import { existsSync } from "node:fs";
-import type { OpenChangeInput, StagedChangePresentation } from "@shared/changePresentation";
+import type {
+  ChangePresentation,
+  OpenChangeInput,
+  StagedChangePresentation,
+} from "@shared/changePresentation";
 import { contributesUpstream } from "@shared/contributions";
 import { forgeOf, hasChangeRequests } from "@shared/forge";
 import { overridePasses, softHoldWords } from "@shared/holds";
@@ -12,6 +16,7 @@ import { deliveryForRecord, opensPullRequest, type RepoView, reviewGateOn } from
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { appTool } from "../axi/appToolWords";
+import { commitSubject, replacedWords } from "../batches/commitWords";
 import { BatchTurnDropped } from "../batches/turns";
 import {
   AttachmentUploadError,
@@ -43,6 +48,7 @@ import {
   type ChangeDeliveryOptions,
   changeWords,
   crewSignInText,
+  type Located,
   numberLabel,
   reviewOf,
 } from "./changeContext";
@@ -52,6 +58,7 @@ import { mergedAheadWords, mergedStory } from "./mergedStory";
 import { asSentence, openLimitWords, refusedOpenWords } from "./openRefusalWords";
 import { publicationRepo } from "./publicationRepo";
 import { carryPassedReview, sameFilesOf, taskChangeReader } from "./reviewCarry";
+import { batchSquash } from "./storySquash";
 
 /**
  * The branch the task's working copy has checked out, read where the task
@@ -104,10 +111,18 @@ export const BATCH_OPEN_WORDS = {
   replacesPassedTrial: (head: string, cause: "words" | "version" = "words", version?: string) =>
     cause === "version"
       ? `Note: this restarts the passed early run at ${head} with the same files, because it confirms a new commit instead of ${version ?? "the earlier version"}. Keeping the earlier commit keeps that passed run.`
-      : `Note: this restarts the passed early run at ${head} with the same files, because the request title or squash message changed. Keeping the earlier title and squash message keeps that passed run.`,
+      : `Note: this restarts the passed early run at ${head} with the same files, because its commit message changed. Keeping the earlier squash subject and body keeps that passed run.`,
   /** A confirm of a held batch's fix that starts no early run, with why (`Batches.revise`). */
   // i18n-exempt: served to the crewmate in open_change's answer, never shown to a person
   noRun: (why: string) => `Note: the held batch starts no early run with this version: ${why}.`,
+  /** Said before a story is confirmed, while the earlier words can still be kept (#1080). */
+  // i18n-exempt: served to the crewmate in prepare_change's answer, never shown to a person
+  willRestartChecks: (earlier: string) =>
+    `Note: this story changes the commit message of a change its batch already carries, so confirming it starts the batch's checks again for every change in it. Keeping the earlier message avoids that: prepare the story again with squash set to the earlier subject, "${earlier}", and the earlier body. The title and the rest of the story can still change.`,
+  /** Said once a confirmed story's new commit words restart them. */
+  // i18n-exempt: served to the crewmate in open_change's and show_merge_card's answers, never shown to a person
+  restartsChecks:
+    "Note: this story's new commit message starts the batch's checks again for every change in it. Keeping the earlier squash subject and body in a later story avoids another restart.",
   /** A branch renamed from the task's own, which would open a pull request that merges alone (INF-7081). */
   // i18n-exempt: served to the crewmate in open_change's and show_merge_card's answers, never shown to a person
   renamed: (own: string, renamed: string) =>
@@ -123,8 +138,8 @@ export const BATCH_OPEN_WORDS = {
 } as const;
 
 /**
- * What `open_change`'s answer to a story confirmed on `branch` adds about the held batch's early
- * run, for a merge card that confirms the story itself and says so in its own words.
+ * What `open_change`'s answer to a story confirmed on `branch` adds about its batch's checks and
+ * a held batch's early run, for a merge card that confirms the story itself and says so in its own words.
  */
 export function batchConfirmNotes(answer: string, branch: string): string | undefined {
   const confirmed = `${BATCH_OPEN_WORDS.confirmed(branch)}\n\n`;
@@ -257,14 +272,16 @@ export class ChangePublication {
               }
             : {}),
         });
-        const destination = this.options.tasks.delivery
+        const saved = this.options.tasks.delivery
           .changePresentation(taskId, branch)
-          ?.revisions.find((saved) => saved.revision === revision)?.destination;
+          ?.revisions.find((entry) => entry.revision === revision);
+        const destination = saved?.destination;
         const fallback = await this.options.presentations.recordFallbackWords(taskId, revision);
+        const restarts = saved && this.willRestartChecks(located, branch, saved);
         return {
           revision,
           ...(fallback ? { fallback } : {}),
-          said: `Prepared presentation ${revision} for ${staged.head}. ${destination ? `${storyAudience(destination)} ` : ""}No file was uploaded and no card was shown. Pass presentation: ${revision} to ${appTool("open_change")} after review and pushing; pass the same current published revision to ${appTool("emit_card")} after checks pass.${fallback ? ` ${fallback}` : ""}`,
+          said: `Prepared presentation ${revision} for ${staged.head}. ${destination ? `${storyAudience(destination)} ` : ""}No file was uploaded and no card was shown. Pass presentation: ${revision} to ${appTool("open_change")} after review and pushing; pass the same current published revision to ${appTool("emit_card")} after checks pass.${fallback ? ` ${fallback}` : ""}${restarts ? ` ${restarts}` : ""}`,
         };
       } catch (caught) {
         if (isSignInForgeFailure(caught))
@@ -282,6 +299,26 @@ export class ChangePublication {
     } finally {
       await this.options.presentations?.discardStaged(taskId, staged);
     }
+  }
+
+  /**
+   * What prepare_change says when confirming `story` would start its batch's checks again for its
+   * commit words alone. A change with a pull request of its own publishes there, and its batch
+   * keeps the words it was approved with.
+   */
+  private willRestartChecks(
+    located: Located,
+    branch: string,
+    story: ChangePresentation,
+  ): string | undefined {
+    const { record } = located;
+    const repo = branch === record.branch ? this.context.ownBatch(record.id, "own") : undefined;
+    if (!repo || !story.squash || this.context.savedOwnNumber(located) !== undefined)
+      return undefined;
+    const batches = this.context.batches?.record(repo.id);
+    const change = { taskId: record.id, head: story.head, ...batchSquash(story) };
+    const earlier = batches && replacedWords(batches, change);
+    return earlier && BATCH_OPEN_WORDS.willRestartChecks(commitSubject(earlier));
   }
 
   /**
@@ -587,7 +624,11 @@ export class ChangePublication {
    * that is not a saved story (`redescribe`). Recorded like a reading's change:
    * `pr_opened` on the timeline, the label and link on the delivery facts.
    */
-  async open(taskId: string, input: OpenChangeInput, selectedRequest?: number): Promise<string> {
+  async open(
+    taskId: string,
+    input: OpenChangeInput,
+    selectedRequest?: number,
+  ): Promise<string> {
     const selected = this.options.tasks.get(taskId)?.delivery?.checkTarget;
     if (
       selected &&
@@ -931,8 +972,7 @@ export class ChangePublication {
             throw caught;
           });
         const replaced = revised?.replacedPassedTrial;
-        return [
-          BATCH_OPEN_WORDS.confirmed(branch),
+        const notes = [
           ...(replaced
             ? [
                 BATCH_OPEN_WORDS.replacesPassedTrial(
@@ -941,9 +981,12 @@ export class ChangePublication {
                   replaced.version,
                 ),
               ]
-            : []),
+            : revised?.restartsChecks
+              ? [BATCH_OPEN_WORDS.restartsChecks]
+              : []),
           ...(revised?.noRun ? [BATCH_OPEN_WORDS.noRun(revised.noRun)] : []),
-        ].join("\n\n");
+        ];
+        return [BATCH_OPEN_WORDS.confirmed(branch), ...notes].join("\n\n");
       }
       // A project whose merges need a review gets the crew's own pull request
       // as a draft, so no teammate is asked before the captain's click

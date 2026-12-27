@@ -60,6 +60,7 @@ import {
   pushBatch,
 } from "./combine";
 import { batchCombineInput } from "./combineInput";
+import { replacedWords } from "./commitWords";
 import { BatchControls } from "./controls";
 import {
   answerHeldBatch,
@@ -615,8 +616,14 @@ export class Batches {
     repoId: string,
     change: Omit<ConfirmedFix, "branch"> & Partial<Pick<ConfirmedFix, "branch">>,
     sameFiles?: (first: string, second: string) => boolean,
-  ): Promise<ConfirmedRun> {
+  ): Promise<
+    ConfirmedRun & {
+      /** Its new commit words start the checks of the batch that carries it again. */
+      restartsChecks?: true;
+    }
+  > {
     let member = false;
+    let restarts = false;
     this.stories.revised(change);
     const nothingToRevise =
       !this.turns.writing(repoId, change.taskId) && !namesChange(this.record(repoId), change);
@@ -641,7 +648,9 @@ export class Batches {
       // The ordinary combine still checks what the branch publishes before carrying that approval.
       if (restored && repo && this.options.rebuildApproval?.(restored, repo)) return record;
       const next = reworded(record, change);
-      member = Boolean(next.open?.members.some((entry) => entry.taskId === change.taskId));
+      restarts = replacedWords(record, change) !== undefined;
+      const mine = (entry: { taskId: string }) => entry.taskId === change.taskId;
+      member = Boolean(next.open?.members.some(mine) || repairTrialOf(next)?.members.some(mine));
       // A story can read differently under the same title and words, and a pass may be reading it.
       if (member) {
         this.stories.described.delete(repoId);
@@ -657,7 +666,7 @@ export class Batches {
     // A held batch's declared fix starts the batch's own checks with it (`startTrial`).
     if (fix) this.startRun(repoId, () => startTrial(this.trials, repoId, fix));
     if (changed || member) void this.pass(repoId);
-    return told;
+    return { ...told, ...(restarts ? { restartsChecks: true as const } : {}) };
   }
 
   private startRun(repoId: string, start: () => Promise<void>): void {
