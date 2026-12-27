@@ -1244,8 +1244,8 @@ export function clashesEnded(
 
 /**
  * The record after a change that clashes with the open batch, left out of
- * it or waiting in line, had its crewmate told to rebuild it on the batch's
- * version (docs/forge.md, "A change rebuilt on an open batch"). `fresh` is
+ * it, waiting in line or tried while its own checks still run, had its
+ * crewmate told to rebuild it on the batch's version (docs/forge.md, "A change rebuilt on an open batch"). `fresh` is
  * true only when the crewmate has not heard it for this version of the
  * change and the same changes in the batch, so it hears once; a left-out
  * entry at that version names the version it was told. The same record

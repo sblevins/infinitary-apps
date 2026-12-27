@@ -1,4 +1,9 @@
-import { type BatchChange, type BatchRecord, EMPTY_BATCH_RECORD } from "@shared/batches";
+import {
+  type BatchChange,
+  type BatchRebuild,
+  type BatchRecord,
+  EMPTY_BATCH_RECORD,
+} from "@shared/batches";
 import type { RepoView } from "@shared/repos";
 import { describe, expect, it, vi } from "vitest";
 import { AT, change, host, PARSER, run, write } from "../../../tests/helpers/combineHost";
@@ -6,6 +11,7 @@ import { practiceAt, report, SHARED } from "../../../tests/helpers/practiceAt";
 import { type CombineInput, combine } from "./combine";
 import { combined } from "./line";
 import { BatchPractice } from "./practice";
+import { BATCH_WORDS } from "./words";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -350,6 +356,103 @@ describe("a change approved while its own checks still run", () => {
       "task-first",
       "task-fits",
     ]);
+  });
+
+  // A clash with the open batch alone is told by another owner than any other
+  // (`BatchRebuilds.tellRebuild`), and its words say the checks still run as well.
+  it("is told of a clash with the open batch alone as one whose checks still run", async () => {
+    const at = host();
+    const carriedBy = report(at, "task-first", "'date', 'total', 'tax'", 100);
+    const batch = await combine({
+      repoDir: at.home,
+      defaultBranch: "main",
+      changes: [carriedBy],
+      at: AT,
+    });
+    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/infinitary-batch/31`);
+    const open = combined(EMPTY_BATCH_RECORD, batch, { branch: "infinitary-batch/31", at: AT });
+    const clashes = report(at, "task-clashes", "'fee'", 300);
+    const home = early(at, [], new Set([clashes.head]));
+    home.set(open);
+    await home.tryEarly(clashes);
+
+    expect(home.told).toMatchObject([
+      { taskId: "task-clashes", early: true, told: { on: batch.head, branch: open.open?.branch } },
+    ]);
+    expect(home.notes).toEqual([
+      {
+        taskId: "task-clashes",
+        text: BATCH_WORDS.rebuildEarly(home.told[0]?.reason ?? "", batch.head),
+      },
+    ]);
+  });
+
+  describe("and rebuilt on the version it was told", () => {
+    const FEES = "src/fees.ts";
+    /** A change told while its checks ran, back at a version built on the one it was told. */
+    async function comesBack() {
+      const at = host();
+      const first = report(at, "task-first", "'date', 'total', 'tax'", 100);
+      const clashes = report(at, "task-clashes", "'fee'", 300);
+      const running = new Set([clashes.head]);
+      const ended = new Set<string>();
+      const home = early(at, [first], running, (taskId) => !ended.has(taskId));
+      await home.tryEarly(clashes);
+      const on = home.told[0]?.told as BatchRebuild;
+      run(at.work, "fetch", "--quiet", "origin", on.branch);
+      const rebuilt = change(at, {
+        taskId: "task-clashes",
+        title: clashes.title,
+        files: {
+          [SHARED]: "export const rows = ['date', 'total', 'tax', 'fee'];\n",
+          [FEES]: "export const fees = 'rebuilt';\n",
+        },
+        approvedAt: 300,
+        from: on.on,
+      });
+      running.clear();
+      running.add(rebuilt.head);
+      return { at, home, first, rebuilt, ended };
+    }
+
+    it("is kept out of a batch while it fits, and told once more when a later change clashes with it", async () => {
+      const { at, home, rebuilt } = await comesBack();
+      await home.tryEarly(rebuilt);
+      expect(home.told).toHaveLength(1);
+      expect(home.record().line.map(({ taskId }) => taskId)).toEqual(["task-first"]);
+
+      const late = change(at, {
+        taskId: "task-late",
+        title: "feat(fees): task-late",
+        files: { [FEES]: "export const fees = 'late';\n" },
+        approvedAt: 400,
+      });
+      await home.joins(late);
+      await home.run();
+      expect(home.told).toHaveLength(2);
+      expect(home.told[1]).toMatchObject({
+        taskId: "task-clashes",
+        early: true,
+        told: {
+          head: rebuilt.head,
+          members: [{ taskId: "task-first" }, { taskId: "task-late", head: late.head }],
+        },
+      });
+      expect((await home.form())?.members.map(({ taskId }) => taskId)).toEqual([
+        "task-first",
+        "task-late",
+      ]);
+    });
+
+    it("is told nothing over the work of a change it was rebuilt on whose approval ended", async () => {
+      const { home, rebuilt, ended } = await comesBack();
+      ended.add("task-first");
+      await home.tryEarly(rebuilt);
+      expect(home.told).toHaveLength(1);
+      ended.clear();
+      await home.run();
+      expect(home.told).toHaveLength(1);
+    });
   });
 
   it.each(["its checks failed", "its approval ended"])("is told nothing once %s", async (ended) => {

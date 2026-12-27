@@ -496,7 +496,7 @@ export class BatchRebuilds {
     } else if (!candidate || !approval || approval.id !== candidate.approval) {
       this.recovery(repo.id, latest, left, LEFT_OUT_WORDS.rebuildUnverified);
     } else if (same) {
-      this.tellRebuild(repo.id, candidate, left.reason, true);
+      this.tellRebuild(repo.id, candidate, left.reason, { replaceUnavailable: true });
     } else if (result?.members.length === open.members.length + 1) {
       this.host.save(repo.id, {
         ...this.retire(latest, left, approval.id),
@@ -723,23 +723,31 @@ export class BatchRebuilds {
     repoId: string,
     change: Pick<BatchChange, "taskId" | "head">,
     reason: string,
-    replaceUnavailable = false,
+    how: {
+      replaceUnavailable?: true;
+      /** The change's own checks still run, so it is not in line yet. */
+      early?: true;
+    } = {},
   ): void {
     const told = toldRebuild(
       this.host.record(repoId),
       change,
       this.host.options.now(),
-      replaceUnavailable,
+      how.replaceUnavailable,
     );
     if (!told.told) return;
     const saved = this.host.save(repoId, told.record);
     if (!told.fresh || !saved.open) return;
-    this.host.options.taskNote(change.taskId, BATCH_WORDS.rebuild(reason, told.told.on));
+    this.host.options.taskNote(
+      change.taskId,
+      (how.early ? BATCH_WORDS.rebuildEarly : BATCH_WORDS.rebuild)(reason, told.told.on),
+    );
     this.host.options.rebuild?.({
       change,
       reason,
       told: told.told,
       open: saved.open,
+      ...(how.early ? { early: how.early } : {}),
       carries: saved.open.members.map(({ taskId, title }) => ({ taskId, title })),
     });
   }

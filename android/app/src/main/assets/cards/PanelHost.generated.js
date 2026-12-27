@@ -20643,8 +20643,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     members: array(object({ taskId: string(), head: string() })),
     at: number$1(),
     /**
-     * Told while the change waited in line, on a practice version of the next
-     * batch (docs/forge.md, "A change rebuilt while it waits"): `on` is the
+     * Told while the change waited in line, or its own checks still ran before
+     * it was in line, on a practice version of the next batch (docs/forge.md, "A change rebuilt while it waits"): `on` is the
      * practice version carrying every waiting change that fits, published at
      * the ref `branch`, which is no branch of the project
      * (`BatchRecord.practiced`), and `members` the changes it carries, the

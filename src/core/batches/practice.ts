@@ -154,7 +154,13 @@ export type PracticeOwner = {
   save: (repoId: string, record: BatchRecord) => BatchRecord;
   stillAt: (repo: RepoView) => boolean;
   /** Tell a change's crewmate to rebuild on the open batch's version (`BatchRebuilds.tellRebuild`). */
-  tellOpen: (repoId: string, change: BatchChange, reason: string) => void;
+  tellOpen: (
+    repoId: string,
+    change: BatchChange,
+    reason: string,
+    /** `early`: the change's own checks still run, so it is not in line yet. */
+    told: { early?: true },
+  ) => void;
   /** Notify listeners when a project's waiting-line practice reading changed. */
   onPracticed?: (repoId: string) => void;
   /** Every waiting change was tried and `tip` holds those that fit: once for each tip. */
@@ -1115,6 +1121,7 @@ export class BatchPractice {
           repo.id,
           change,
           left.holdsVersion ? left.reason : LEFT_OUT_WORDS.clashesBatch,
+          early ? { early } : {},
         );
         return settle("told");
       });

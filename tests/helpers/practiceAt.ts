@@ -1,6 +1,7 @@
 import { type CombineInput, combine, PRACTICE_REF_PREFIX } from "../../src/core/batches/combine";
 import { enqueue } from "../../src/core/batches/line";
-import { BatchPractice } from "../../src/core/batches/practice";
+import { BatchPractice, type PracticeOwner } from "../../src/core/batches/practice";
+import { BatchRebuilds, type RebuildOwner } from "../../src/core/batches/rebuild";
 import type { Forge } from "../../src/core/forge/forge";
 import {
   type BatchChange,
@@ -63,41 +64,52 @@ export function practiceAt(
   const toldOpen: string[] = [];
   const forge = { defaultBranch: async () => "main" } as unknown as Forge;
   const repo = { id: "repo-meter", path: at.home, origin: null } as unknown as RepoView;
-  const practice = new BatchPractice({
-    options: {
-      combine: async (input) => {
-        combined.push(input);
-        const made = await combine(input);
-        await meanwhile?.();
-        return made;
-      },
-      forgeFor: () => forge,
-      // A task closes once its work merged.
-      live: (taskId) => merged?.(taskId) === undefined,
-      ...(merged ? { merged } : {}),
-      ...(parentVersions ? { parentVersions } : {}),
-      ...(mergedBase ? { mergedBase } : {}),
-      ...(branchTask ? { branchTask: (_repo, branch) => branchTask(branch) } : {}),
-      ...(checksRunning ? { checksRunning } : {}),
-      now: () => AT,
-      rebuild: ({ change: c, reason, told: t, carries, early }) =>
-        told.push({
-          taskId: c.taskId,
-          reason,
-          told: t,
-          carries: carries.map((x) => x.title),
-          ...(early ? { early } : {}),
-        }),
-      taskNote: (taskId, text) => notes.push({ taskId, text }),
+  const options: PracticeOwner["options"] = {
+    combine: async (input) => {
+      combined.push(input);
+      const made = await combine(input);
+      await meanwhile?.();
+      return made;
     },
+    forgeFor: () => forge,
+    // A task closes once its work merged.
+    live: (taskId) => merged?.(taskId) === undefined,
+    ...(merged ? { merged } : {}),
+    ...(parentVersions ? { parentVersions } : {}),
+    ...(mergedBase ? { mergedBase } : {}),
+    ...(branchTask ? { branchTask: (_repo, branch) => branchTask(branch) } : {}),
+    ...(checksRunning ? { checksRunning } : {}),
+    now: () => AT,
+    rebuild: ({ change: c, reason, told: t, carries, early }) =>
+      told.push({
+        taskId: c.taskId,
+        reason,
+        told: t,
+        carries: carries.map((x) => x.title),
+        ...(early ? { early } : {}),
+      }),
+    taskNote: (taskId, text) => notes.push({ taskId, text }),
+  };
+  const save = (_id: string, next: BatchRecord) => {
+    record = next;
+    return next;
+  };
+  const rebuilds = new BatchRebuilds({
+    options: { ...options, settle: () => {} } as RebuildOwner["options"],
+    record: () => record,
+    save,
+    stillAt: () => true,
+  });
+  const practice = new BatchPractice({
+    options,
     ...(approved ? { approved: (taskId, head) => approved(taskId, head) } : {}),
     record: () => record,
-    save: (_id, next) => {
-      record = next;
-      return next;
-    },
+    save,
     stillAt: () => true,
-    tellOpen: (_id, c) => toldOpen.push(c.taskId),
+    tellOpen: (...tell) => {
+      toldOpen.push(tell[1].taskId);
+      rebuilds.tellRebuild(...tell);
+    },
   });
   return {
     told,

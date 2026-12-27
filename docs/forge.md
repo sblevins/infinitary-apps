@@ -2592,7 +2592,8 @@ its try never moves the tip,
 no batch and no version another change is told to rebuild on carries it,
 and once its checks pass it goes in line and is tried there.
 A clash tells its crewmate then,
-with a `batch-rebuild` wake that says its own checks still run (`early`),
+with a `batch-rebuild` wake and a line on its task that say its own checks still run (`early`),
+whichever version it is told to rebuild on,
 and it is not told again in line at the same version.
 Checks that failed or an approval that ended drop the try.
 These changes are kept in memory alone,
@@ -2692,7 +2693,11 @@ a change told past an earlier rebuild it shares only a generated file with,
 a line that grew meanwhile,
 a line practiced without a change that is not approved,
 a change told once while one its version carries is checked again,
-and a change stacked above an unapproved one read as waiting),
+a change stacked above an unapproved one read as waiting,
+and a change whose own checks still run told of its clash,
+with the open batch alone included,
+one that fits kept out of a batch until they pass,
+and its rebuilt version told again only when a later change clashes with it),
 `practice.behind.test.ts` (real git:
 a change told a version carrying four later changes that fit,
 whose return pushes none of them out,

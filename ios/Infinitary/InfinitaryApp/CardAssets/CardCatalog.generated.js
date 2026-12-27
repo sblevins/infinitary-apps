@@ -167685,6 +167685,43 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `This change clashes with the open batch: ${reason}. Its crewmate was told to rebuild it on the batch's version ${head} now, so it goes in line behind that batch's changes and those already waiting.`;
   }
+  function recordNoteMergeBatchRebuildEarly(input) {
+    const head = input.head;
+    const reason = input.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما زالت فحوصات هذا التغيير نفسه جارية، لكن ${reason}. طُلب من فرد طاقمه إعادة بنائه الآن على ${head} بدل انتظار انتهاء تلك الفحوصات.`;
+      case "cs":
+        return `Vlastní kontroly této změny ještě běží, ale ${reason}. Její člen posádky dostal pokyn, aby ji znovu sestavil na ${head} už teď, a ne až po těchto kontrolách.`;
+      case "de":
+        return `Die eigenen Prüfungen dieser Änderung laufen noch, aber ${reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt auf ${head} neu zu bauen statt erst nach diesen Prüfungen.`;
+      case "es":
+        return `Las comprobaciones propias de este cambio siguen en curso, pero ${reason}. Se le pidió a su tripulante que lo reconstruya ahora sobre ${head}, sin esperar a esas comprobaciones.`;
+      case "fr":
+        return `Les vérifications propres à cette modification sont encore en cours, mais ${reason}. Son équipier a reçu l’instruction de la reconstruire maintenant sur ${head}, sans attendre ces vérifications.`;
+      case "ja":
+        return `この変更自体のチェックはまだ実行中ですが、問題があります：${reason}。担当の乗組員に、チェックの完了を待たず、今すぐ ${head} の上で作り直すよう伝えました。`;
+      case "ko":
+        return `이 변경 자체의 검사가 아직 실행 중이지만 다음 문제가 있어요: ${reason}. 선원에게 검사가 끝나길 기다리지 말고 지금 ${head} 위에서 재구성하라고 했어요.`;
+      case "pl":
+        return `Własne kontrole tej zmiany jeszcze trwają. Przeszkoda: ${reason}. Jej członek załogi dostał polecenie, aby przebudować ją na wersji ${head} teraz, a nie dopiero po tych kontrolach.`;
+      case "pt-BR":
+        return `As verificações próprias desta mudança ainda estão em execução, mas ${reason}. O tripulante dela foi orientado a reconstruí-la agora sobre ${head}, sem esperar essas verificações.`;
+      case "ru":
+        return `Собственные проверки этого изменения ещё идут, но его нужно пересобрать. Причина: ${reason}. Члену экипажа сказано пересобрать его на ${head} сейчас, не дожидаясь этих проверок.`;
+      case "vi":
+        return `Các bước kiểm tra riêng của thay đổi này vẫn đang chạy, nhưng ${reason}. Thủy thủ của nó đã được yêu cầu xây dựng lại nó trên ${head} ngay bây giờ thay vì đợi kiểm tra xong.`;
+      case "zh-Hans":
+        return `此改动自身的检查仍在运行，但 ${reason}。已告诉它的船员现在就在 ${head} 上重建它，不必等这些检查结束。`;
+      case "zh-Hant":
+        return `這項變更自己的檢查仍在執行，但出現問題：${reason}。已告訴它的船員現在就在 ${head} 上重建它，不必等這些檢查結束。`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝé'š öŵñ çĥéçķš šţîļļ ŕûñ, ƀûţ ${reason}. Îţš çŕéŵɱáţé ŵáš ţöļð ţö ŕéƀûîļð îţ öñ ${head} ñöŵ ŕáţĥéŕ ţĥáñ áƒţéŕ ţĥöšé çĥéçķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This change's own checks still run, but ‬${reason}‮. Its crewmate was told to rebuild it on ‬${head}‮ now rather than after those checks.‬`;
+    }
+    return `This change's own checks still run, but ${reason}. Its crewmate was told to rebuild it on ${head} now rather than after those checks.`;
+  }
   function recordNoteMergeBatchRebuildMain(input) {
     const head = input.head;
     const reason = input.reason;
@@ -368879,6 +368916,7 @@ var PhoneCardCatalog = (function(exports) {
     recordNoteMergeBatchLeftOut,
     recordNoteMergeBatchLeftOutAhead,
     recordNoteMergeBatchRebuild,
+    recordNoteMergeBatchRebuildEarly,
     recordNoteMergeBatchRebuildMain,
     recordNoteMergeBatchRebuildWaiting,
     recordNoteMergeBatchSentBack,
@@ -378362,6 +378400,7 @@ var PhoneCardCatalog = (function(exports) {
     "recordNoteMergeBatchLeftOut": ["reason"],
     "recordNoteMergeBatchLeftOutAhead": ["reason"],
     "recordNoteMergeBatchRebuild": ["head", "reason"],
+    "recordNoteMergeBatchRebuildEarly": ["head", "reason"],
     "recordNoteMergeBatchRebuildMain": ["head", "reason"],
     "recordNoteMergeBatchRebuildWaiting": ["head", "reason"],
     "recordNoteMergeBatchSentBack": ["count", "evidence"],
@@ -387850,6 +387889,7 @@ var PhoneCardCatalog = (function(exports) {
     recordNoteMergeBatchLeftOut,
     recordNoteMergeBatchLeftOutAhead,
     recordNoteMergeBatchRebuild,
+    recordNoteMergeBatchRebuildEarly,
     recordNoteMergeBatchRebuildMain,
     recordNoteMergeBatchRebuildWaiting,
     recordNoteMergeBatchSentBack,
