@@ -864,6 +864,9 @@ export class CrewBrief {
           startingRef,
         );
       }
+    } else {
+      const named = facts.startingRef ?? facts.branch ?? facts.keptRef;
+      if (named) await this.giveHere(this.options.tasks.get(taskId), named);
     }
     const media = `${facts.taskId ?? facts.key}-media`;
     const name = facts.key.replace(/[^A-Za-z0-9_-]/g, "-");
@@ -923,9 +926,6 @@ export class CrewBrief {
         pictures: facts.pictures?.map((file) => replacements.get(file) ?? file),
         recordings: facts.recordings?.map((file) => replacements.get(file) ?? file),
       };
-    } else {
-      const named = facts.startingRef ?? facts.branch ?? facts.keptRef;
-      if (named) await this.giveHere(this.options.tasks.get(taskId), named);
     }
     const file = write(facts.card);
     if (!file) return facts;

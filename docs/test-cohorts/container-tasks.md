@@ -8,3 +8,6 @@ It runs the real container scripts and relay over a stand-in runtime whose conta
 
 `src/core/homeMove/joinedContainers.integration.test.ts` has a budget of 15 s.
 It lays out a work service's folder with real git and hands it over; its one case took 0.6 s on a Mac.
+
+`src/core/orchestrator/crewBrief.contained.integration.test.ts` keeps the default 5 s.
+It starts a task over a stand-in session and container, with real git for its project and its clone; its one case took 0.3 s on a Mac.
