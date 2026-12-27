@@ -32,8 +32,8 @@ struct PhoneCardSide: Equatable {
     /// INF-2565, the captain: "i don't think we should auto flip". A revision gives the card a new offer, so its pane is
     /// built again to draw the new body; the side it shows and the thread it has read live here and outlast that.
     var side = PhoneCardSide()
-    /// Where the face was being read, and the offer it showed: a revision builds the pane again, whose face goes back to
-    /// this place once its body is as tall (`PhoneCardPane.keepPlace`). Unobserved: nothing draws from it.
+    /// Where the face was being read, and what it drew (`PhoneCard.faceID`): a revision builds the pane again, whose face
+    /// goes back to this place once its body is as tall (`PhoneCardPane.keepPlace`). Unobserved: nothing draws from it.
     @ObservationIgnored var place: (offer: String, read: PhoneReadPlace)?
     /// INF-5608 piece 2: the field's photos, kept here past the pane, so a refused press brings them back to it.
     var photos: [PhonePhoto] = []

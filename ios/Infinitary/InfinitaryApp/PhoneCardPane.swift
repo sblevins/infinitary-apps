@@ -184,7 +184,7 @@ struct PhoneCardPane: View {
         // The draft is read only to make a body, so a pick on it never draws the view that makes this pane.
         let made = { Self.bodyHost(card, session, card.isPast ? card.value["answers"] : session.cardDrafts.fill(card.id)) }
         _host = State(initialValue: bodies?.body(card, make: made) ?? made())
-        if let place = desk.place, place.offer != card.offerID ?? card.body, place.read.fromTop > 0 {
+        if let place = desk.place, place.offer != card.faceID, place.read.fromTop > 0 {
             _placeToKeep = State(initialValue: place.read)
         }
         // A pane built again while its back shows starts on the back, with no turn.
