@@ -1,6 +1,14 @@
-import { copyFile, lstat, mkdir, realpath, rename, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
+import { saidPart } from "@shared/i18n/said";
+import { SaidError } from "@shared/i18n/saidError";
 import { KeyedTurns } from "../keyedTurns";
+import {
+  cloneRepository,
+  forgetCloneSettings,
+  keepCloneSettings,
+  ownGitDir,
+} from "./cloneSettings";
 import { git, inheritWorktreeRemotes, taskRemoteName } from "./git";
 import { lacking, localFetch } from "./localFetch";
 import { type TaskClone, taskCloneAt, taskCloneFile } from "./taskCloneFile";
@@ -68,6 +76,9 @@ export async function makeTaskClone(input: TaskClone & { cwd: string }): Promise
     await git(gitDir, ["symbolic-ref", "HEAD", `refs/heads/${branch}`]);
     await git(gitDir, ["config", "core.bare", "false"]);
     await git(making, ["reset", "--quiet", "--hard"]);
+    // Git makes these as it first needs them, but never through the app's links to them.
+    for (const name of ["info", "logs"]) await mkdir(join(gitDir, name), { recursive: true });
+    await keepCloneSettings(cwd, gitDir);
     const clone: TaskClone = { taskId, repoDir: resolve(repoDir), branch };
     await writeFile(taskCloneFile(cwd), `${JSON.stringify(clone)}\n`, { mode: 0o600 });
     await rename(making, cwd);
@@ -77,23 +88,43 @@ export async function makeTaskClone(input: TaskClone & { cwd: string }): Promise
   }
 }
 
+/** The project's branch holds commits its task's clone lacks: `tip` is its tip, left as it stands. */
+export type BranchApart = { branch: string; tip: string };
+
 /**
  * Brings what the clone at `cwd` holds into its project's repository: its
  * task's branch as it stands there, and each other commit no ref of the
  * project's holds, such as a detached checkout's, another branch's or a
  * stash's, on refs of the task's own (`cloneRefPrefix`). Any other folder,
  * and a clone whose folder is gone, has nothing to bring.
+ *
+ * A person can commit to the task's branch in the project's folder, which a
+ * worktree's checkout would have kept from them. The branch there is then
+ * left alone, the clone's own tip goes on a ref of the task's, and the answer
+ * says so.
  */
-export function syncTaskClone(cwd: string): Promise<void> {
-  if (!taskCloneAt(cwd)) return Promise.resolve();
+export function syncTaskClone(cwd: string): Promise<BranchApart | undefined> {
+  if (!taskCloneAt(cwd)) return Promise.resolve(undefined);
   return turns.run(resolve(cwd), async () => {
     // Read again: a move to another branch may have been queued before this.
     const now = taskCloneAt(cwd);
-    if (now && (await pathExists(cwd))) await bringHome(cwd, now);
+    return now && (await pathExists(cwd)) ? bringHome(cwd, now) : undefined;
   });
 }
 
-async function bringHome(cwd: string, { taskId, repoDir, branch }: TaskClone): Promise<void> {
+/**
+ * `syncTaskClone` for a caller that goes on to read the task's work from its
+ * branch in the project: it refuses while that branch is someone else's.
+ */
+export async function bringTaskBranch(cwd: string): Promise<void> {
+  const apart = await syncTaskClone(cwd);
+  if (apart) throw new SaidError(saidPart("crewmateCloneBranchApart", { branch: apart.branch }));
+}
+
+async function bringHome(
+  cwd: string,
+  { taskId, repoDir, branch }: TaskClone,
+): Promise<BranchApart | undefined> {
   const gitDir = await ownGitDir(cwd);
   const read = (args: string[]) => git(gitDir, args).catch(() => "");
   const heads = new Map(
@@ -111,13 +142,12 @@ async function bringHome(cwd: string, { taskId, repoDir, branch }: TaskClone): P
     `refs/heads/${branch}`,
   ]).catch(() => "");
   const head = await read(["rev-parse", "--verify", "--quiet", "HEAD^{commit}"]);
-  const tips = new Set([
-    head,
-    ...heads.values(),
-    ...(await read(["reflog", "show", "--format=%H", "refs/stash"])).split("\n"),
-  ]);
+  const tips = new Set([head, ...heads.values(), ...(await stashes(gitDir))]);
   tips.delete("");
-  if (own) tips.delete(own);
+  // Work rewritten inside, as by an amend, still holds the tip it was brought as.
+  const apart = Boolean(own && here && (await lacking(gitDir, [here])).length);
+  if (own && !apart) tips.delete(own);
+  else if (own) tips.add(own);
 
   const prefix = cloneRefPrefix(taskId);
   const kept = new Set(
@@ -125,7 +155,7 @@ async function bringHome(cwd: string, { taskId, repoDir, branch }: TaskClone): P
       .split("\n")
       .filter(Boolean),
   );
-  const bring = own && own !== here ? [`+${own}:refs/heads/${branch}`] : [];
+  const bring = own && own !== here && !apart ? [`+${own}:refs/heads/${branch}`] : [];
   // A branch only fetched inside holds nothing made there; the checkout is read from here either way.
   for (const sha of await lacking(repoDir, [...tips]))
     if (
@@ -133,9 +163,19 @@ async function bringHome(cwd: string, { taskId, repoDir, branch }: TaskClone): P
       (await git(gitDir, ["rev-list", "--count", "-1", sha, "--not", "--remotes"])) !== "0"
     )
       bring.push(`+${sha}:${prefix}${sha}`);
-  await localFetch(repoDir, gitDir, bring);
+  await localFetch(repoDir, await cloneRepository(cwd), bring);
   for (const sha of kept)
     if (!tips.has(sha)) await git(repoDir, ["update-ref", "-d", `${prefix}${sha}`]);
+  return apart ? { branch, tip: here } : undefined;
+}
+
+/** Every stash the repository holds. One it cannot read fails the caller, which may be about to delete the folder. */
+async function stashes(gitDir: string): Promise<string[]> {
+  const newest = await git(gitDir, ["for-each-ref", "--format=%(objectname)", "refs/stash"]);
+  if (!newest) return [];
+  // Named as a revision by "--": in the git folder, `refs/stash` is a file too.
+  const all = await git(gitDir, ["reflog", "show", "--format=%H", "refs/stash", "--"]);
+  return [newest, ...all.split("\n")];
 }
 
 /** The commits of the clone at `cwd` that are on none of the project's own refs, as last brought. */
@@ -158,7 +198,7 @@ export async function withTree<T>(cwd: string, tree: string, use: () => Promise<
   const clone = taskCloneAt(cwd);
   if (!clone) return use();
   const ref = cloneTreeRefFor(clone.taskId);
-  await localFetch(clone.repoDir, await ownGitDir(cwd), [`+${tree}:${ref}`]);
+  await localFetch(clone.repoDir, await cloneRepository(cwd), [`+${tree}:${ref}`]);
   try {
     return await use();
   } finally {
@@ -204,9 +244,25 @@ export async function bindCloneRemote(
   if (remote && taskCloneAt(cwd)) await inheritWorktreeRemotes(cwd, cwd, remote, branch);
 }
 
-/** The clone's task branch is `to` from now on (`adoptTaskBranch`), and its commits come home as that. */
+/**
+ * The clone's task branch is `to` from now on (`adoptTaskBranch`), and its
+ * commits come home as that. Commits on the project's own `to` that the clone
+ * lacks refuse the move, and one that fails leaves the note as it was.
+ */
 export async function moveCloneBranch(cwd: string, to: string): Promise<void> {
-  if (await renote(cwd, { branch: to })) await syncTaskClone(cwd);
+  const from = taskCloneAt(cwd)?.branch;
+  if (!from || !(await renote(cwd, { branch: to }))) return;
+  try {
+    await bringTaskBranch(cwd);
+  } catch (caught) {
+    await renote(cwd, { branch: from });
+    throw caught;
+  }
+}
+
+/** Puts the clone's note back on `branch`, after a move to another that the task's record did not take. */
+export async function restoreCloneBranch(cwd: string, branch: string): Promise<void> {
+  await renote(cwd, { branch });
 }
 
 /** The project's repository is at `repoDir` from now on: its folder moved. */
@@ -234,19 +290,8 @@ export async function forgetTaskClone(cwd: string): Promise<void> {
   if (!clone) return;
   for (const sha of await strayCloneTips(cwd).catch(() => []))
     await git(clone.repoDir, ["update-ref", "-d", `${cloneRefPrefix(clone.taskId)}${sha}`]);
+  await forgetCloneSettings(cwd);
   await rm(taskCloneFile(cwd), { force: true });
-}
-
-/**
- * The clone's git folder, refused unless it is a folder of the clone's own:
- * a link or a file in its place, which a command inside can leave, would
- * have the app read some other repository as the task's.
- */
-async function ownGitDir(cwd: string): Promise<string> {
-  const gitDir = join(cwd, ".git");
-  const own = await lstat(gitDir).catch(() => undefined);
-  if (!own?.isDirectory()) throw new Error(`${cwd} no longer holds a git repository of its own.`);
-  return realpath(gitDir);
 }
 
 async function gitFile(repoDir: string, path: string): Promise<string> {
@@ -259,6 +304,9 @@ async function carryOriginHead(repoDir: string, gitDir: string): Promise<void> {
   const named = await git(repoDir, ["symbolic-ref", "--quiet", head]).catch(() => "");
   if (named) await git(gitDir, ["symbolic-ref", head, named]);
 }
+
+/** What a clone reads of a remote. Every other setting stays out: a proxy's address can hold a sign-in, and some name a program. */
+const REMOTE_SETTINGS = /\.(url|pushurl|fetch|push|tagopt|promisor|partialclonefilter)$/i;
 
 /**
  * The project's remotes and what its branches follow, as its repository has
@@ -290,6 +338,7 @@ async function carrySettings(repoDir: string, gitDir: string): Promise<void> {
   for (const { key, value, kind, name } of entries) {
     if (kind === "branch" && tasks.has(name)) continue;
     if (kind === "remote" && name.startsWith(taskRemoteName(""))) continue;
+    if (kind === "remote" && !REMOTE_SETTINGS.test(key)) continue;
     const isAddress = /\.(url|pushurl)$/i.test(key);
     await git(gitDir, ["config", "--add", key, isAddress ? withoutSignIn(value) : value]);
   }
@@ -297,5 +346,8 @@ async function carrySettings(repoDir: string, gitDir: string): Promise<void> {
 
 /** `https://name:token@host/path` as `https://host/path`; an SSH address keeps its user name, which is no secret. */
 function withoutSignIn(address: string): string {
-  return address.replace(/^(https?:\/\/)[^/@]*@/i, "$1");
+  // Up to the last @ before the path, since a password can hold one.
+  return address
+    .replace(/^(https?:\/\/)[^/]*@/i, "$1")
+    .replace(/^([a-z][a-z0-9+.-]*:\/\/[^/:@]*):[^/]*@/i, "$1@");
 }

@@ -1,10 +1,12 @@
 import {
   existsSync,
   lstatSync,
+  mkdirSync,
   readdirSync,
   readFileSync,
   renameSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
@@ -15,7 +17,8 @@ import { adoptTaskBranch } from "./adoptTaskBranch";
 import { followFolder } from "./folderFollow";
 import { git } from "./git";
 import { taskOfBranch } from "./taskBranches";
-import { syncTaskClone } from "./taskClone";
+import { bindCloneRemote, bringTaskBranch, syncTaskClone } from "./taskClone";
+import { taskCloneAt } from "./taskCloneFile";
 import { keptRefFor } from "./workspaceRefs";
 
 /**
@@ -35,11 +38,50 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 const ME = ["-c", "user.name=Crew", "-c", "user.email=crew@example.test"];
 
+/** What a command in the task's container runs: git by the folder's own settings. */
+const inside = (dir: string, ...args: string[]) => git(dir, args, { cloneOwnSettings: true });
+
 async function commit(dir: string, file: string, text: string, message: string): Promise<string> {
   writeFileSync(join(dir, file), text);
-  await git(dir, ["add", file]);
-  await git(dir, [...ME, "commit", "--quiet", "-m", message]);
-  return git(dir, ["rev-parse", "HEAD"]);
+  await inside(dir, "add", file);
+  await inside(dir, ...ME, "commit", "--quiet", "-m", message);
+  return inside(dir, "rev-parse", "HEAD");
+}
+
+const REMOTE = ["config", "--get-regexp", "^remote\\.infinitary-.*\\.url$"];
+const SUBMODULE = `[submodule "library"]
+\tpath = library
+\turl = https://forge.example/team/library.git
+\tignore = none
+`;
+
+/** Programs git starts on its own when a repository's settings name them, each writing down that it ran. */
+function programs() {
+  const dir = scratchDir("infinitary-ran-");
+  const ran = join(dir, "ran");
+  const program = join(dir, "planted");
+  writeFileSync(
+    program,
+    `#!/bin/sh\necho "$1" >> '${ran}'\ncase "$1" in filter) cat;; textconv) cat "$2";; esac\n`,
+    { mode: 0o755 },
+  );
+  const settings = {
+    "filter.planted.clean": "filter",
+    "filter.planted.smudge": "filter",
+    "diff.planted.textconv": "textconv",
+    "diff.external": "diff",
+    "core.fsmonitor": "watcher",
+    "core.sshCommand": "ssh",
+    "core.alternateRefsCommand": "refs",
+  };
+  return {
+    ran,
+    plant: async (repo: string) => {
+      for (const [key, word] of Object.entries(settings))
+        await inside(repo, "config", key, `'${program}' ${word}`);
+    },
+    started: () => (existsSync(ran) ? readFileSync(ran, "utf8").trim().split("\n") : []),
+  };
 }
 
 /** Every task but this one runs in a container of its own. */
@@ -61,6 +103,8 @@ describe("a task's own clone", () => {
     const { workspace, paths } = await clones();
     const repo = paths.defaultWorkspaceDir;
     await git(repo, ["remote", "add", "origin", "https://me:t0ken@forge.example/team/shop.git"]);
+    await git(repo, ["config", "remote.origin.pushurl", "ssh://me:s3@cret@forge.example/shop.git"]);
+    await git(repo, ["config", "remote.origin.proxy", "http://me:pr0xy@proxy.example:3128"]);
     const main = await git(repo, ["rev-parse", "main"]);
     await git(repo, ["update-ref", "refs/remotes/origin/main", main]);
     await git(repo, ["symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main"]);
@@ -73,12 +117,14 @@ describe("a task's own clone", () => {
       { sha: main, ref: "main", fetch: "none" },
       { origin: "https://forge.example/team/shop.git" },
     );
-    expect(await git(cwd, ["rev-parse", "--absolute-git-dir"])).toBe(
-      await git(cwd, ["rev-parse", "--path-format=absolute", "--git-common-dir"]),
+    expect(await inside(cwd, "rev-parse", "--absolute-git-dir")).toBe(
+      await inside(cwd, "rev-parse", "--path-format=absolute", "--git-common-dir"),
     );
     const config = readFileSync(join(cwd, ".git", "config"), "utf8");
     expect(config).toContain("https://forge.example/team/shop.git");
-    for (const kept of [repo, "t0ken", other.branch]) expect(config).not.toContain(kept);
+    expect(config).toContain("ssh://me@forge.example/shop.git");
+    for (const kept of [repo, "t0ken", "s3@cret", "pr0xy", other.branch])
+      expect(config).not.toContain(kept);
     expect(await git(cwd, ["symbolic-ref", "refs/remotes/origin/HEAD"])).toBe(
       "refs/remotes/origin/main",
     );
@@ -86,7 +132,7 @@ describe("a task's own clone", () => {
     expect(await git(cwd, ["status", "--porcelain"])).toBe("");
     // The project's folder can go: nothing the clone needs is in it.
     renameSync(repo, `${repo}-away`);
-    expect(await git(cwd, ["fsck", "--connectivity-only"])).not.toContain("missing");
+    expect(await inside(cwd, "fsck", "--connectivity-only")).not.toContain("missing");
   });
 
   it("brings its branch to the project's repository, with commits made elsewhere in it kept apart", async () => {
@@ -94,7 +140,7 @@ describe("a task's own clone", () => {
     const { cwd, branch } = copy;
     const before = await refs(repo);
     const own = await commit(cwd, "own.txt", "own", "own work");
-    await git(cwd, ["checkout", "--quiet", "-b", "side", "main"]);
+    await inside(cwd, "checkout", "--quiet", "-b", "side", "main");
     const side = await commit(cwd, "side.txt", "side", "side work");
     await syncTaskClone(cwd);
     expect(await git(repo, ["rev-parse", branch])).toBe(own);
@@ -104,16 +150,46 @@ describe("a task's own clone", () => {
     );
   });
 
+  // The review of INF-18976: a worktree's checkout keeps a person off the task's branch, and a
+  // clone does not, so commits they made on it in the project's folder must outlive a sync.
+  it("leaves a person's commits on its branch in the project alone, until its clone has them", async () => {
+    const { repo, copy } = await cloned();
+    const { cwd, branch } = copy;
+    await commit(cwd, "own.txt", "own", "own work");
+    await syncTaskClone(cwd);
+    await git(repo, ["checkout", "--quiet", branch]);
+    const theirs = await commit(repo, "theirs.txt", "theirs", "a person's work");
+    await git(repo, ["checkout", "--quiet", "main"]);
+
+    const more = await commit(cwd, "more.txt", "more", "more own work");
+    expect(await syncTaskClone(cwd)).toEqual({ branch, tip: theirs });
+    expect(await git(repo, ["rev-parse", branch])).toBe(theirs);
+    expect(await git(repo, ["rev-parse", `refs/infinitary/clone/aabbccdd/${more}`])).toBe(more);
+    await expect(bringTaskBranch(cwd)).rejects.toThrow(branch);
+
+    await git(cwd, ["fetch", "--quiet", repo, branch]);
+    await inside(cwd, ...ME, "merge", "--quiet", "--no-edit", "FETCH_HEAD");
+    const joined = await git(cwd, ["rev-parse", "HEAD"]);
+    await bringTaskBranch(cwd);
+    expect(await git(repo, ["rev-parse", branch])).toBe(joined);
+
+    // Its own work rewritten inside is no one else's.
+    await inside(cwd, ...ME, "commit", "--quiet", "--amend", "-m", "said better");
+    const amended = await git(cwd, ["rev-parse", "HEAD"]);
+    expect(await syncTaskClone(cwd)).toBeUndefined();
+    expect(await git(repo, ["rev-parse", branch])).toBe(amended);
+  });
+
   it("saves its commits, its other branches, a stash and its edits when it closes, then leaves nothing", async () => {
     const { workspace, repo, copy } = await cloned();
     const { cwd, branch } = copy;
     const own = await commit(cwd, "own.txt", "own", "own work");
     writeFileSync(join(cwd, "own.txt"), "stashed");
-    await git(cwd, [...ME, "stash"]);
+    await inside(cwd, ...ME, "stash");
     const stash = await git(cwd, ["rev-parse", "stash@{0}"]);
-    await git(cwd, ["checkout", "--quiet", "-b", "side", "main"]);
+    await inside(cwd, "checkout", "--quiet", "-b", "side", "main");
     const side = await commit(cwd, "side.txt", "side", "side work");
-    await git(cwd, ["checkout", "--quiet", branch]);
+    await inside(cwd, "checkout", "--quiet", branch);
     writeFileSync(join(cwd, "edit.txt"), "not committed");
 
     expect(await workspace.taskWorkStatus(copy, { strict: true })).toMatchObject({ dirty: true });
@@ -124,7 +200,8 @@ describe("a task's own clone", () => {
     const parents = (await git(repo, ["rev-list", "--parents", "-1", kept])).split(" ").slice(1);
     expect(parents.sort()).toEqual([own, side, stash].sort());
     expect(existsSync(cwd)).toBe(false);
-    expect(readdirSync(join(cwd, ".."))).toEqual([]);
+    expect(readdirSync(join(cwd, ".."))).toEqual([".clone-settings"]);
+    expect(readdirSync(join(cwd, "..", ".clone-settings"))).toEqual([]);
     expect((await refs(repo)).map((ref) => ref.split(" ")[0])).toEqual(["refs/heads/main", kept]);
   });
 
@@ -190,7 +267,7 @@ describe("a task's own clone", () => {
 
   it("follows its task to a rebuilt branch", async () => {
     const { repo, copy } = await cloned("inf/first");
-    await git(copy.cwd, ["checkout", "--quiet", "-b", "inf/rebuilt"]);
+    await inside(copy.cwd, "checkout", "--quiet", "-b", "inf/rebuilt");
     const head = await commit(copy.cwd, "own.txt", "own", "rebuilt");
     await adoptTaskBranch({
       repoDir: repo,
@@ -202,6 +279,51 @@ describe("a task's own clone", () => {
     expect(await taskOfBranch(repo, "inf/rebuilt")).toBe("aabbccdd");
     expect(await taskOfBranch(repo, "inf/first")).toBeNull();
     expect(await git(repo, ["rev-parse", "inf/rebuilt"])).toBe(head);
+  });
+
+  it("takes no branch another task has, and goes back to its own when a rebuild is undone", async () => {
+    const { workspace, repo, copy } = await cloned("inf/first");
+    await workspace.createTaskWorktree("22223333", repo, undefined, undefined, "inf/theirs");
+    const theirs = await git(repo, ["rev-parse", "inf/theirs"]);
+    const adopt = (to: string, from = "inf/first", restore = false) =>
+      adoptTaskBranch({
+        repoDir: repo,
+        cwd: copy.cwd,
+        taskId: "aabbccdd",
+        from,
+        to,
+        ...(restore ? { restore } : {}),
+      });
+    await inside(copy.cwd, "checkout", "--quiet", "-b", "inf/theirs");
+    await commit(copy.cwd, "own.txt", "own", "rebuilt");
+    await expect(adopt("inf/theirs")).rejects.toThrow("another task's branch");
+    expect(await git(repo, ["rev-parse", "inf/theirs"])).toBe(theirs);
+    expect(taskCloneAt(copy.cwd)?.branch).toBe("inf/first");
+
+    await inside(copy.cwd, "checkout", "--quiet", "-b", "inf/rebuilt");
+    await adopt("inf/rebuilt");
+    expect(taskCloneAt(copy.cwd)?.branch).toBe("inf/rebuilt");
+    await adopt("inf/first", "inf/rebuilt", true);
+    expect(taskCloneAt(copy.cwd)?.branch).toBe("inf/first");
+    expect(await taskOfBranch(repo, "inf/first")).toBe("aabbccdd");
+  });
+
+  // The review of INF-18976: a refused rebuild must neither write over a person's branch nor
+  // leave the clone on it.
+  it("leaves a person's branch of a rebuild's name alone, and stays on its own", async () => {
+    const { repo, copy } = await cloned("inf/first");
+    await git(repo, ["checkout", "--quiet", "-b", "inf/person"]);
+    const theirs = await commit(repo, "theirs.txt", "theirs", "a person's work");
+    await git(repo, ["checkout", "--quiet", "main"]);
+    await inside(copy.cwd, "checkout", "--quiet", "-b", "inf/person");
+    await commit(copy.cwd, "own.txt", "own", "rebuilt");
+    const rebuild = { repoDir: repo, cwd: copy.cwd, taskId: "aabbccdd" };
+    await expect(
+      adoptTaskBranch({ ...rebuild, from: "inf/first", to: "inf/person" }),
+    ).rejects.toThrow("inf/person");
+    expect(await git(repo, ["rev-parse", "inf/person"])).toBe(theirs);
+    expect(await taskOfBranch(repo, "inf/person")).toBeNull();
+    expect(taskCloneAt(copy.cwd)?.branch).toBe("inf/first");
   });
 
   it("brings its commits to the project's folder once that folder moved", async () => {
@@ -225,11 +347,118 @@ describe("a task's own clone", () => {
     expect(existsSync(copy.cwd)).toBe(true);
   });
 
-  it("starts no program its own settings name when the app reads it", async () => {
+  // The captain's answer to INF-18976's review: "Have the app's git use its own settings, never
+  // the copy's". Each program is one git starts by itself for what the app asks below.
+  it("starts no program its own settings name, nor a submodule's, whatever the app reads", async () => {
+    const { workspace, repo, copy } = await cloned();
+    const { cwd } = copy;
+    const { ran, plant, started } = programs();
+    await commit(cwd, "own.txt", "own", "own work");
+    const library = join(cwd, "library");
+    mkdirSync(library);
+    await inside(library, "init", "--quiet");
+    await commit(library, "part.txt", "part", "a part");
+    writeFileSync(join(cwd, ".gitmodules"), SUBMODULE);
+    writeFileSync(join(cwd, ".gitattributes"), "* filter=planted diff=planted\n");
+    writeFileSync(join(library, ".gitattributes"), "* filter=planted diff=planted\n");
+    await inside(cwd, "add", "library", ".gitmodules");
+    await inside(cwd, ...ME, "commit", "--quiet", "-m", "takes the library");
+    for (const dir of [cwd, library]) {
+      await plant(dir);
+      writeFileSync(join(dir, "draft.txt"), "a draft");
+    }
+    writeFileSync(join(cwd, "own.txt"), "edited");
+    // As long as it was, so that git compares the text, through the filter, and not the length alone.
+    writeFileSync(join(library, "part.txt"), "trap");
+    // The planted programs do start for a git that reads the folder's own settings.
+    await inside(cwd, "status", "--porcelain");
+    expect(started()).not.toEqual([]);
+    rmSync(ran);
+
+    const said = await git(cwd, ["status", "--porcelain"], { trim: false });
+    expect(said.split("\n").sort()).toEqual([
+      "",
+      " M library",
+      " M own.txt",
+      "?? .gitattributes",
+      "?? draft.txt",
+    ]);
+    expect(await git(cwd, ["diff"])).toContain("+edited");
+    await git(cwd, ["log", "-p", "-1"]);
+    expect(await git(library, ["status", "--porcelain"], { trim: false })).toBe(
+      " M part.txt\n?? .gitattributes\n?? draft.txt\n",
+    );
+    expect(await git(library, ["diff"])).toContain("+trap");
+    await git(cwd, ["fetch", "--quiet", "ssh://forge.example/shop.git"]).catch(() => "");
+    await syncTaskClone(cwd);
+    expect(await workspace.taskWorkStatus(copy, { strict: true })).toMatchObject({ dirty: true });
+    expect(await workspace.retireTaskWorktree(copy)).toMatchObject({ outcome: "removed" });
+    expect(started()).toEqual([]);
+    const kept = keptRefFor("aabbccdd");
+    expect(await git(repo, ["show", `${kept}:own.txt`])).toBe("edited");
+    expect(await git(repo, ["show", `${kept}:draft.txt`])).toBe("a draft");
+  });
+
+  it("stages every file as git's own way does", async () => {
     const { copy } = await cloned();
-    const ran = join(scratchDir("infinitary-ran-"), "ran");
-    await git(copy.cwd, ["config", "core.fsmonitor", `touch '${ran}'; false`]);
-    await git(copy.cwd, ["status", "--porcelain"]);
-    expect(existsSync(ran)).toBe(false);
+    const { cwd } = copy;
+    await commit(cwd, "gone.txt", "gone", "a file to remove");
+    await commit(cwd, "turns.txt", "a file", "a file to turn into a folder");
+    mkdirSync(join(cwd, "linked"));
+    await commit(cwd, "linked/away.txt", "away", "a file in a folder to turn into a link");
+    await commit(cwd, "empties.txt", "a file", "a file to turn into an empty folder");
+    for (const path of ["gone.txt", "turns.txt", "linked", "empties.txt"])
+      rmSync(join(cwd, path), { recursive: true });
+    symlinkSync(scratchDir("infinitary-linked-"), join(cwd, "linked"));
+    mkdirSync(join(cwd, "empties.txt"));
+    mkdirSync(join(cwd, "turns.txt"));
+    writeFileSync(join(cwd, "turns.txt", "now.txt"), "a folder's");
+    writeFileSync(join(cwd, "run.sh"), "#!/bin/sh\n", { mode: 0o755 });
+    writeFileSync(join(cwd, "a name\nin two lines"), "odd");
+    writeFileSync(join(cwd, ".gitignore"), "ignored.txt\n");
+    writeFileSync(join(cwd, "ignored.txt"), "left out");
+    const nested = join(cwd, "nested");
+    mkdirSync(nested);
+    await inside(nested, "init", "--quiet");
+    await commit(nested, "part.txt", "part", "a part");
+    const app = { env: { GIT_INDEX_FILE: join(scratchDir("infinitary-index-"), "index") } };
+    const theirs = {
+      env: { GIT_INDEX_FILE: join(scratchDir("infinitary-index-"), "index") },
+      cloneOwnSettings: true as const,
+    };
+    const trees = [];
+    for (const options of [app, theirs]) {
+      await git(cwd, ["read-tree", "HEAD"], options);
+      await git(cwd, ["add", "-A"], options);
+      trees.push(await git(cwd, ["write-tree"], options));
+    }
+    expect(trees[0]).toBe(trees[1]);
+    expect(
+      (await git(cwd, ["ls-tree", "-r", "--name-only", trees[0] ?? ""])).split("\n"),
+    ).toContain("turns.txt/now.txt");
+  });
+
+  it("reads no repository a link leads to from inside it, and refuses to without its kept settings", async () => {
+    const { paths, repo, copy } = await cloned();
+    symlinkSync(repo, join(copy.cwd, "elsewhere"));
+    await expect(git(join(copy.cwd, "elsewhere"), ["status"])).rejects.toThrow("leads out of");
+    mkdirSync(join(copy.cwd, "borrowed"));
+    writeFileSync(join(copy.cwd, "borrowed", ".git"), `gitdir: ${join(repo, ".git")}\n`);
+    await expect(git(join(copy.cwd, "borrowed"), ["status"])).rejects.toThrow("does not hold");
+    rmSync(join(paths.worktreesDir, ".clone-settings"), { recursive: true });
+    await expect(git(copy.cwd, ["status"])).rejects.toThrow("are gone");
+  });
+
+  it("gives its branch's remote to the crewmate's git and the app's, through no link", async () => {
+    const { copy } = await cloned();
+    const { cwd, branch } = copy;
+    const theirs = join(scratchDir("infinitary-theirs-"), "gitconfig");
+    writeFileSync(theirs, "[user]\n\tname = A person\n");
+    rmSync(join(cwd, ".git", "config"));
+    symlinkSync(theirs, join(cwd, ".git", "config"));
+    await bindCloneRemote(cwd, { origin: "https://forge.example/team/shop.git" }, branch);
+    expect(readFileSync(theirs, "utf8")).toBe("[user]\n\tname = A person\n");
+    for (const asked of [git(cwd, REMOTE), inside(cwd, ...REMOTE)])
+      expect((await asked).split(" ")[1]).toBe("https://forge.example/team/shop.git");
   });
 });
