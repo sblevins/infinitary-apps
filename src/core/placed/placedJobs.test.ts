@@ -430,6 +430,11 @@ describe("a task that runs on a computer that runs work", () => {
     expect(since).toContain("And the header.");
     // What it was told stands once, in the conversation it goes on with.
     expect(since.split(told)).toHaveLength(2);
+    // Reopened, it has no known model again until a turn of it completes. The task can read idle
+    // before that write, so the wait is on the record itself.
+    await expect
+      .poll(() => after.tasks.archive.sessions("t-renew")[1]?.provider)
+      .toBe(CLAUDE_PROVIDER_ID);
     expect(after.tasks.get("t-renew")?.sessionFile).toBe(renewed);
     const restartedSessions = after.tasks.archive.sessions("t-renew");
     expect(restartedSessions).toHaveLength(2);
