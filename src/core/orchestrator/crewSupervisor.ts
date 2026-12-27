@@ -227,6 +227,7 @@ export class CrewSupervisor {
   private readonly storyNotes: StoryNoteReads;
   private readonly stopAllowedLinks: () => void;
   private readonly stopDirectionWatch: () => void;
+  private readonly stopMergeUseWatch: (() => void) | undefined;
   private readonly stopReportsHeard: () => void;
   /** Takes a sign-in card where projects live down once nothing waits on it (#2089). */
   readonly forgeSignInWaits: ForgeSignInWaits;
@@ -775,6 +776,7 @@ export class CrewSupervisor {
           this.directionsChanged();
         }),
       ) ?? (() => {});
+    this.stopMergeUseWatch = this.mergeDirections?.onTurnedOn(() => this.readDirectionsAhead());
     this.briefs = new CrewBrief(options, {
       cards: this.cards,
       machineOf: (taskId) => this.facts.machineOf(taskId),
@@ -1740,6 +1742,7 @@ export class CrewSupervisor {
     this.stopAllowedLinks();
     this.stopReportsHeard();
     this.stopDirectionWatch();
+    this.stopMergeUseWatch?.();
     this.forgeSignInWaits.dispose();
     // Each program runs again from its record at the next start.
     this.programs.dispose();

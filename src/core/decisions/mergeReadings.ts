@@ -180,10 +180,19 @@ export class MergeReadings<R extends string> {
     return readings;
   }
 
-  /** Read one direction ahead of any offer, skipping words most votes just abstained on. */
-  async readAhead(d: MergeDirection, signal: AbortSignal): Promise<void> {
-    if (this.abstained.get(`${d.id}:${wordsSha(d)}`) === this.models.switchMark()) return;
-    await this.read([d], signal);
+  /**
+   * Read one direction ahead of any offer, skipping words most votes just
+   * abstained on. An ask an offer started ends at that offer's deadline, so
+   * one this shared that gave nothing is asked again with a deadline of its own.
+   */
+  async readAhead(d: MergeDirection, deadline: () => AbortSignal): Promise<void> {
+    const key = `${d.id}:${wordsSha(d)}`;
+    if (this.abstained.get(key) === this.models.switchMark()) return;
+    for (;;) {
+      const shared = this.asking.has(key);
+      const readings = await this.read([d], deadline());
+      if (readings[d.id] || !shared) return;
+    }
   }
 
   private ask(

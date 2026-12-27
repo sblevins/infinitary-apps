@@ -317,7 +317,16 @@ The listed uses are:
   It also tells the model that the counts miss a removed row of a table of cases and a skip decided at run time, so a zero does not show that no test was deleted or skipped.
   It also tells the model that the files a project asks of every change, such as a release note, the docs a change makes stale and the translated words for text it adds leave a change's kind as it is, that any other file, and any source, script or configuration file even when only its words change, does not, and that a change under a direction's own exception, or missing a condition it sets such as a level of care, is that direction's ask.
   The radar is its own fact, each dimension listed under its declared level, or "none declared", so a direction naming a reading, such as one letting a change rated low on every dimension merge, is judged on the declared levels (`riskRadarFact`).
-  Which reading each direction's words name, a direction letting some changes merge at a level reading as that merge level, is its own question, asked once for each direction's words and kept (`readingQuestion`, `MergeReadings`, `src/core/decisions/mergeReadings.ts`): the app reads each standing direction when the first mate starts and whenever directions change, one request per direction asked three times with the majority kept, and a merge offer asks only for a direction it finds no kept reading for.
+  Which reading each direction's words name,
+  a direction letting some changes merge at a level reading as that merge level,
+  is its own question,
+  asked once for each direction's words and kept (`readingQuestion`,
+  `MergeReadings`,
+  `src/core/decisions/mergeReadings.ts`):
+  the app reads each standing direction when the first mate starts,
+  whenever directions change and once this use is turned on,
+  one request per direction asked three times with the majority kept,
+  and a merge offer asks only for a direction it finds no kept reading for.
   What each direction's own words say about merging is a second question kept the same way (`wordsQuestion`, `WORDS_READING`, `src/core/decisions/mergeWords.ts`), and it is read before the first:
   they permit some merges, permit some and forbid others, only ask first, forbid the app some merges, forbid it every merge, or say nothing about merging, such as an order for screenshots.
   Only words read as permitting can carry a merge,
@@ -334,6 +343,10 @@ The listed uses are:
   the account that sign-in shows where the app knows it,
   that this may be the person's own account,
   and the ways of merging it may use, so a ban on one account or one way of merging is judged on facts.
+  On a plain Git host,
+  where the app holds no sign-in,
+  it says instead that the app pushes the change's own commits with git as a fast-forward,
+  through whatever sign-in the person's computer has there.
   A kept reading is a `merge-reading` row in the decisions ledger keyed by the direction, a hash of its words and the reading question's version, so a reworded direction or a new question version reads again; three different answers keep unsure, and two different answers beside a failed or abstained one, or fewer than two answers, keep nothing, so the next read asks again.
   Only an answer is a vote: a native model's abstention, below its floor, keeps nothing and is never answered for by the person's own model, which answers only a failed call; an adapter's unsure, or a native model's confident choice of it, counts as an answer because the question offers it as an option (`explicitAbstention`).
   Words most votes abstained on read as unsure for that offer only and are kept nowhere, so merges under directions the model reads stand while merges under that direction ask, and the next offer asks again.
@@ -362,7 +375,10 @@ The listed uses are:
   Only one current, heard direction from the person can permit the whole change; a contrary requirement to ask keeps the decision on the card.
   The project setting stands while the use is off, and when no direction decides, including after a timeout or a failure, except where a ban holds the merge as above:
   a project that merges by itself still merges on an unsure or failed answer while no direction whose words were read forbids it (INF-15048, the maintainer's choice).
-  A direction still out to be read for the first time, as after it is recorded or after an update, holds such a merge until that read ends (`MergeDirections.unheard`);
+  A direction still out to be read for the first time,
+  as after it is recorded or after an update,
+  holds such a merge until that read ends,
+  also after an offer that ran out of time (`MergeDirections.unheard`);
   a read that failed holds nothing in a project that merges by itself, and permits nothing anywhere.
   A ban recorded, reworded or first read after an answer holds the setting's merge too, as a new question would (`MergeDirections.settingHeld`, `KeptMerge.directionsChanged`).
   A task the first mate set at its start to merge by itself under a direction's item is still asked at its offer,

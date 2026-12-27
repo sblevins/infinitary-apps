@@ -169,12 +169,12 @@ describe("MergeReadings", () => {
     const { owner, asked, switches } = readings(["abstained"]);
     await owner.read([lowMerges], signal, "export-format");
 
-    await owner.readAhead(lowMerges, signal);
+    await owner.readAhead(lowMerges, () => signal);
     expect(asked).toHaveLength(READING_VOTES);
     await owner.read([lowMerges], signal, "export-format");
     expect(asked).toHaveLength(2 * READING_VOTES);
     switches.mark = 1;
-    await owner.readAhead(lowMerges, signal);
+    await owner.readAhead(lowMerges, () => signal);
     expect(asked).toHaveLength(3 * READING_VOTES);
   });
 

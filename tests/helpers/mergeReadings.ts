@@ -6,16 +6,17 @@ import type { MergeWords } from "../../src/core/decisions/mergeWords";
  * A merge offer asks the merge question and, one request each per direction
  * with no kept reading, which risk radar reading that direction names and what
  * its words say about merging (`readMergeQuestion`, `MergeReadings`). This
- * answers them as directions that permit merging and name no risk reading, so a
- * stand-in written for the merge question alone keeps its meaning; it returns
- * undefined for the merge question's own request.
+ * answers them as directions that permit merging, or say `words` about it, and
+ * name no risk reading, so a stand-in written for the merge question alone
+ * keeps its meaning; it returns undefined for the merge question's own request.
  */
 export function readingsNone(
   questions: Record<string, DecisionQuestion>,
+  words?: MergeWords,
 ): Record<string, DecisionAnswer> | undefined {
   if (Object.hasOwn(questions, "merge")) return undefined;
-  const words = wordsRead(questions);
-  if (words) return words;
+  const said = wordsRead(questions, words);
+  if (said) return said;
   const serving = nativeServing(questions, "reading-stand-in");
   return Object.fromEntries(
     Object.keys(questions).map((id) => [

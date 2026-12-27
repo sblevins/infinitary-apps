@@ -5,6 +5,7 @@ import type { RiskDeclaration } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { readyPresentation } from "@shared/changePresentation";
 import type { DecisionAnswer } from "@shared/decisions";
+import { hasChangeRequests } from "@shared/forge";
 import { inLanguage } from "@shared/i18n/current";
 import { formatList } from "@shared/i18n/format";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
@@ -22,6 +23,7 @@ import {
   MERGE_QUESTION_VERSION,
   type MergeDirection,
   type MergeReaders,
+  type MergingSignIn,
   mergeAnswerVersion,
   readMergeQuestion,
   type StartHold,
@@ -62,6 +64,8 @@ export type MergeDecisionInputs = {
   onUnreadable?(direction: MergeDirection): void;
   /** Every current direction, whatever it applies to: what a read ahead reads (`readAhead`). */
   everyDirection?(): MergeDirection[];
+  /** Hears each change that may turn a decision use on or off; the answer stops it. */
+  onUsesChanged?(listener: () => void): () => void;
 } & MergeReadsAhead;
 type Host = Pick<CrewSupervisorOptions, "tasks" | "repos" | "copiesOf" | "now">;
 /** What the question read of the offered card: its words and the risk radar it declared. */
@@ -215,9 +219,11 @@ export class MergeDirections {
   /**
    * Directions whose words on merging are out to be read for the first time:
    * one may be a ban, so a setting merges nothing past it until that read
-   * ended. A read that failed holds nothing after it (`settingHeld`).
+   * ended. A read that failed holds nothing after it (`settingHeld`). Each
+   * read ahead keeps its own set, so one that ends never clears what another
+   * still reads.
    */
-  private readonly unheard = new Set<string>();
+  private readonly unheard = new Set<ReadonlySet<string>>();
   private readonly readers: MergeReaders;
   private readonly reads: MergeQuestionReads;
   constructor(
@@ -246,12 +252,24 @@ export class MergeDirections {
   enabled() {
     return this.input.models.allowsUse("merge");
   }
+  /**
+   * Hears the merge use turned on, until the answer is called: no direction
+   * is read while it is off, so it may then meet a ban nobody read.
+   */
+  onTurnedOn(listener: () => void): (() => void) | undefined {
+    let on = this.enabled();
+    return this.input.onUsesChanged?.(() => {
+      const was = on;
+      on = this.enabled();
+      if (on && !was) listener();
+    });
+  }
 
   /**
    * Read each direction whose words have no kept reading yet, so a merge offer
-   * finds every reading kept and asks only the merge question: run at start
-   * and whenever a direction is added, revised or retired. Nothing is read
-   * while the merge use is off. Whether any direction's words on merging had
+   * finds every reading kept and asks only the merge question: run at start,
+   * whenever a direction is added, revised or retired, and once the merge use
+   * is turned on. Nothing is read while it is off. Whether any direction's words on merging had
    * no reading, since the merges those held (`unheard`) go on or end now.
    */
   async readAhead(): Promise<boolean> {
@@ -263,19 +281,39 @@ export class MergeDirections {
     const directions = this.input.everyDirection();
     const { words, radar } = this.readers;
     const kept = words.kept(directions);
-    const unread = directions.filter((d) => !kept[d.id]);
-    for (const d of unread) this.unheard.add(heardAs(d));
+    const unheard = new Set(directions.filter((d) => !kept[d.id]).map(heardAs));
+    const found = unheard.size > 0;
+    this.unheard.add(unheard);
     try {
       for (const reader of [words, radar])
         for (const d of directions) {
-          if (!this.enabled()) return unread.length > 0;
-          await reader.readAhead(d, AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
-          if (reader === words) this.unheard.delete(heardAs(d));
+          if (!this.enabled()) return found;
+          await reader.readAhead(d, () => AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
+          if (reader === words) unheard.delete(heardAs(d));
         }
     } finally {
-      for (const d of unread) this.unheard.delete(heardAs(d));
+      this.unheard.delete(unheard);
     }
-    return unread.length > 0;
+    return found;
+  }
+
+  /** Whether any of these directions' words are still out to be read for the first time. */
+  private stillUnheard(directions: readonly MergeDirection[]): boolean {
+    const reads = [...this.unheard];
+    return directions.some((d) => reads.some((unheard) => unheard.has(heardAs(d))));
+  }
+
+  /** How a merge in this project is made, by the forge its host's kind is served by. */
+  private mergesWith(
+    delivery: string,
+    project: RepoView | undefined,
+    batched: boolean,
+  ): MergingSignIn | null {
+    if (!opensPullRequest(delivery) || !project?.host) return null;
+    const { kind, name } = project.host;
+    return hasChangeRequests(kind) && name
+      ? { host: name, login: this.input.mergingLogin?.(project) ?? null, batched }
+      : { pushedTo: name };
   }
 
   private facts(record: TaskRecord, head: string, repo: string, own: boolean) {
@@ -289,18 +327,12 @@ export class MergeDirections {
     // backlog task a sweep starts answers that sweep's direction.
     const run = this.host.tasks.capture.startingRun(record.id);
     const rule = run ? this.input.rule?.(run.ruleId) : undefined;
+    const batchDelivery = own && mergesInOwnBatch(record, project);
     return {
-      batchDelivery: own && mergesInOwnBatch(record, project),
+      batchDelivery,
       // The project's own setting: a start-set task's own is the direction's.
       projectMerges: start ? project?.autonomy === true : policy.autonomy.value,
-      mergesWith:
-        opensPullRequest(policy.delivery.value) && project?.host?.name
-          ? {
-              host: project.host.name,
-              login: this.input.mergingLogin?.(project) ?? null,
-              batched: own && mergesInOwnBatch(record, project),
-            }
-          : null,
+      mergesWith: this.mergesWith(policy.delivery.value, project, batchDelivery),
       ...(start ? { start } : {}),
       captainWords: this.input.words(record),
       automation: run
@@ -344,12 +376,15 @@ export class MergeDirections {
     facts: NonNullable<ReturnType<MergeDirections["facts"]>>,
   ): MergeFactsDigest {
     const project = this.host.repos.get(repo);
+    const { mergesWith } = facts;
     return {
       parts: {
         words: short(facts.captainWords),
         rigor: short(facts.care),
         review: short(facts.reviewAtHead),
-        account: short(facts.mergesWith && [facts.mergesWith.host, facts.mergesWith.login]),
+        account: short(
+          mergesWith && "host" in mergesWith ? [mergesWith.host, mergesWith.login] : mergesWith,
+        ),
         other: short([
           ...(facts.start ? [facts.start] : []),
           facts.batchDelivery,
@@ -388,11 +423,15 @@ export class MergeDirections {
       const held = this.settingHeld(t.head, facts, receipt);
       if (held) return held;
     }
-    if (!receipt || !fresh)
-      return (facts.projectMerges || facts.start) &&
-        facts.directions.some((d) => this.unheard.has(heardAs(d)))
-        ? "checking"
-        : undefined;
+    // A failed answer may have read no words of a direction still being read ahead, so it holds
+    // the setting's merge like no answer. Any other answer read every direction's words.
+    if (
+      (!receipt || !fresh || receipt.outcome === "failed") &&
+      (facts.projectMerges || facts.start) &&
+      this.stillUnheard(facts.directions)
+    )
+      return "checking";
+    if (!receipt || !fresh) return undefined;
     if (!receipt.direction) return receipt;
     const d = facts.directions.find(
       (d) => d.id === receipt.direction?.id && d.revision === receipt.direction.revision,

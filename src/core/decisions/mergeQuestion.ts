@@ -24,11 +24,16 @@ export type MergeDirection = Pick<
   "id" | "origin" | "heard" | "revision" | "scope" | "text"
 >;
 /**
- * The sign-in a merge on a code host is made with; `login` is null while the
- * app holds none it can name. `batched` when the change goes in with the
- * project's other approved changes, which picks another way of merging.
+ * How a merge where the project lives is made. On a host with change requests
+ * the app's own sign-in makes it: `login` is null while the app holds none it
+ * can name, and `batched` when the change goes in with the project's other
+ * approved changes, which picks another way of merging. On any other host the
+ * app only pushes with git, to the host `pushedTo` names; null is a repository
+ * at a folder path.
  */
-export type MergingSignIn = { host: string; login: string | null; batched?: boolean };
+export type MergingSignIn =
+  | { host: string; login: string | null; batched?: boolean }
+  | { pushedTo: string | null };
 export type MergeFacts = {
   card: { title: string; text: string };
   files: ChangeFileStat[];
@@ -166,12 +171,23 @@ export function mergeState(
  * the person signed in with, which may be their own or one they keep for this,
  * and the host shows the merge as that account's. The way is the rule the app
  * picks one by (`changeMergeWay`, `mergeWayFor`), since what the project
- * allows is read on the host only as the merge goes out.
+ * allows is read on the host only as the merge goes out. A plain Git host's
+ * merge is `PlainGitForge.putIn`, whose sign-in is whichever git finds.
  */
 function mergeMadeWith(signIn: MergingSignIn | null): string {
   if (!signIn)
     // i18n-exempt: a fact served to the decision model
     return "The app merges with git in the project's own copy on the person's computer, through no account or sign-in on a code host.";
+  if ("pushedTo" in signIn) {
+    // i18n-exempt: a fact served to the decision model
+    const way =
+      "It is a fast-forward: every commit of the change goes in as it is, with no squash, rebase or merge commit.";
+    return signIn.pushedTo === null
+      ? // i18n-exempt: a fact served to the decision model
+        `The app merges by pushing the change with git from the project's own copy to the repository it comes from, kept at a folder path, through no account or sign-in on a code host. ${way}`
+      : // i18n-exempt: a fact served to the decision model
+        `The app merges by pushing the change with git from the project's own copy to ${signIn.pushedTo}. It holds no sign-in of its own there: git uses whatever sign-in the person's computer has for ${signIn.pushedTo}, which may be the person's own account; the app does not know which account that is. ${way}`;
+  }
   const { host, login, batched } = signIn;
   // i18n-exempt: a fact served to the decision model
   const account = login ? `the account ${JSON.stringify(login)}` : "an account it cannot name now";

@@ -30,13 +30,17 @@ const notMine: MergeDirection = {
 };
 
 /** What the merge question was told of how the app would merge a finished task's change. */
-async function toldFor(delivery: RepoDelivery, login?: string): Promise<string> {
+async function toldFor(
+  delivery: RepoDelivery,
+  login?: string,
+  origin = "https://github.com/octo/meter.git",
+): Promise<string> {
   const h = setup(fakeCrewmate());
   const project = seedProject(h.db, {
     id: "meter",
     name: "meter",
     path: scratchDir("infinitary-meter-"),
-    ...(delivery === "local-only" ? {} : { origin: "https://github.com/octo/meter.git" }),
+    ...(delivery === "local-only" ? {} : { origin }),
     delivery,
   });
   const states: DecisionState[] = [];
@@ -116,3 +120,25 @@ it("says how the change would go in, on its own and with the project's other app
   expect(batched).toContain("never a squash");
   expect(batched).not.toContain("It makes a squash merge");
 });
+
+// docs/forge.md: a plain Git host has no change requests, so the app holds no
+// sign-in there and only pushes the checked commits (`PlainGitForge.putIn`).
+// The review of INF-19882 found it told as the app's own squash merge.
+it.each([
+  [
+    "https://git.example.org/octo/meter.git",
+    "to git.example.org",
+    "may be the person's own account",
+  ],
+  ["/Volumes/work/meter.git", "kept at a folder path", "through no account or sign-in"],
+])(
+  "tells a merge into %s as a push with git, through no sign-in of the app's",
+  async (origin, where, account) => {
+    const told = await toldFor("direct-pr", "mlopez-dev", origin);
+    expect(told).toContain("by pushing the change with git");
+    expect(told).toContain(where);
+    expect(told).toContain(account);
+    expect(told).toContain("no squash, rebase or merge commit");
+    expect(told).not.toMatch(/its own sign-in there|mlopez-dev|It makes a squash merge/);
+  },
+);
