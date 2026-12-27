@@ -90,7 +90,9 @@ type JsonRecord = Record<string, unknown>;
 /** The texts one assistant message part gave: each string a call carries, or what the crewmate said. */
 type Written = readonly string[];
 
-const RECOVERY_DETAILS = "\n\nFull recovery details: ";
+/** Stands between a saved report's own words and the file its long recovery note went to. */
+// i18n-exempt: part of a stored report, which the first mate reads.
+export const RECOVERY_DETAILS = "\n\nFull recovery details: ";
 
 type SavedReport = Pick<TaskEvent, "kind" | "text" | "data">;
 

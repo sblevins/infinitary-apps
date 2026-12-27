@@ -7,6 +7,8 @@ import { seedCrewTranscript } from "./transcriptFixtures";
 /**
  * A crewmate that printed a password while it worked and named it again in its report, with a second report whose
  * session the app no longer holds (docs/private-details.md, "Hidden secrets"). Every value is made up.
+ *
+ * @journey-area src/core/tasks/hiddenSecrets.ts
  */
 
 export const SECRETS_TASK = "hidden-secrets";
