@@ -10002,7 +10002,9 @@
 "taskTimeLaneNothingRecorded" = "لا شيء مسجل";
 "taskTimeLaneRead" = "%2$@: %1$@";
 "taskTimeLaneReview" = "المراجعة";
+"taskTimeLaneWaitingForStart" = "بانتظار «بدء»";
 "taskTimeLaneWaitingInLine" = "ينتظر دوره";
+"taskTimeLaneWaitingOnWork" = "بانتظار عمل آخر";
 "taskTimeLaneWaitingOnYou" = "بانتظارك";
 "taskTimeLaneWorking" = "يعمل";
 "taskTimeMinutes" = "%1$@ د";

@@ -67,7 +67,21 @@ The iPhone and iPad record has the same tab in the same place, with Open in plac
 
 ## The Timeline tab
 
-The Timeline tab (`TaskTimelineView`, `src/renderer/src/cards/TaskTimelineView.tsx`) draws the task detail's `time` (`docs/task-record.md`, "Where a task's time went"): the whole's length from created to closed or to now, the clock's two ends, then one row per lane in a fixed order - Working, Checks, Review, Waiting on you, Waiting in line, Merging, Nothing recorded - each with its stretches as bars on one shared track and its total in mono.
+The Timeline tab (`TaskTimelineView`,
+`src/renderer/src/cards/TaskTimelineView.tsx`) draws the task detail's `splitTime`,
+or `time` from a home that sends no split (`docs/task-record.md`,
+"Where a task's time went"):
+the whole's length from created to closed or to now,
+the clock's two ends,
+then one row per lane in a fixed order - Working,
+Checks,
+Review,
+Waiting on you,
+Waiting on other work,
+Waiting for Start,
+Waiting in line,
+Merging,
+Nothing recorded - each with its stretches as bars on one shared track and its total in mono.
 Lanes may overlap, so the totals can add up to more than the whole, and the tab says so under the lanes.
 Hovering or focusing a lane lists its stretches with their times under the clock.
 A task whose record holds no Activity line, or whose home sends no `time`, draws no Timeline tab.

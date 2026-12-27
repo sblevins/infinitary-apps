@@ -28156,6 +28156,17 @@ ${FRAME_KEYBOARD_SCRIPT}
     "checks",
     "review",
     "waiting-on-you",
+    "waiting-on-work",
+    "waiting-for-start",
+    "waiting-in-line",
+    "merging",
+    "nothing-recorded"
+  ];
+  const UNSPLIT_TIME_LANES = [
+    "working",
+    "checks",
+    "review",
+    "waiting-on-you",
     "waiting-in-line",
     "merging",
     "nothing-recorded"
@@ -28164,22 +28175,33 @@ ${FRAME_KEYBOARD_SCRIPT}
     from: number$1(),
     to: number$1()
   });
-  const taskTimeLaneSchema = strictObject({
-    lane: _enum(TASK_TIME_LANES),
+  const laneShape = {
     /** Its spans, oldest first, each overlap within the lane joined into one. */
     spans: array(taskTimeSpanSchema),
     /** The sum of its spans, in milliseconds. */
     totalMs: number$1().nonnegative()
-  });
-  const taskTimeSchema = strictObject({
+  };
+  const wholeShape = {
     /** When the task was created. */
     from: number$1(),
     /** When it closed, or when the read was taken while it is open. */
     to: number$1(),
     /** Whether `to` is now: the task is still open. */
-    open: boolean(),
+    open: boolean()
+  };
+  const taskTimeLaneSchema = strictObject({
+    lane: _enum(TASK_TIME_LANES),
+    ...laneShape
+  });
+  const taskTimeSchema = strictObject({
+    ...wholeShape,
     /** Every lane, in `TASK_TIME_LANES` order, empty ones included. */
     lanes: array(taskTimeLaneSchema)
+  });
+  const unsplitTimeSchema = strictObject({
+    ...wholeShape,
+    /** Every lane, in `UNSPLIT_TIME_LANES` order, empty ones included. */
+    lanes: array(strictObject({ lane: _enum(UNSPLIT_TIME_LANES), ...laneShape }))
   });
   const words = {
     backlog: m.taskStatusWordBacklog,
@@ -29289,9 +29311,18 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * Where the task's time went, worked out at this read from the records the
      * app keeps (the Timeline tab, docs/task-record.md "Where a task's time
-     * went"). Absent from an older home.
+     * went"), with all of its wait before a start as Waiting in line: the
+     * clock a view that does not know `splitTime` draws. Absent from an older
+     * home.
      */
-    time: taskTimeSchema.optional(),
+    time: unsplitTimeSchema.optional(),
+    /**
+     * The same time with that wait told apart: other work held it, it waited
+     * for Start, or it stood in line. Beside `time` and not in it, since a
+     * view refuses a clock with a lane it does not know. Absent from an older
+     * home, where a view draws `time`.
+     */
+    splitTime: taskTimeSchema.optional(),
     /**
      * The last sentence the crewmate wrote in its session, with its time
      * (`CrewActions.said`): its Now line between its notes (INF-557). Absent

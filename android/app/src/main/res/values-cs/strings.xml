@@ -12141,7 +12141,9 @@
     <string name="taskTimeLaneNothingRecorded">Nic nezaznamenáno</string>
     <string name="taskTimeLaneRead">%2$s, %1$s</string>
     <string name="taskTimeLaneReview">Posouzení</string>
+    <string name="taskTimeLaneWaitingForStart">Čeká na „Spustit“</string>
     <string name="taskTimeLaneWaitingInLine">Čeká ve frontě</string>
+    <string name="taskTimeLaneWaitingOnWork">Čeká na jinou práci</string>
     <string name="taskTimeLaneWaitingOnYou">Čeká na vás</string>
     <string name="taskTimeLaneWorking">Pracuje</string>
     <string name="taskTimeMinutes">%1$s min</string>

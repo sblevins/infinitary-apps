@@ -10004,7 +10004,9 @@
 "taskTimeLaneNothingRecorded" = "기록 없음";
 "taskTimeLaneRead" = "%2$@, %1$@";
 "taskTimeLaneReview" = "검토";
+"taskTimeLaneWaitingForStart" = "시작 대기 중";
 "taskTimeLaneWaitingInLine" = "줄 서서 대기";
+"taskTimeLaneWaitingOnWork" = "다른 작업을 기다림";
 "taskTimeLaneWaitingOnYou" = "선장님을 기다림";
 "taskTimeLaneWorking" = "작업 중";
 "taskTimeMinutes" = "%1$@분";

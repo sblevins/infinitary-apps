@@ -10363,7 +10363,9 @@ public enum PhoneMessages {
     public static func `taskTimeLaneNothingRecorded`() -> String { PhoneWords.format("taskTimeLaneNothingRecorded", []) }
     public static func `taskTimeLaneRead`(`duration`: String, `lane`: String) -> String { PhoneWords.format("taskTimeLaneRead", [`duration`, `lane`]) }
     public static func `taskTimeLaneReview`() -> String { PhoneWords.format("taskTimeLaneReview", []) }
+    public static func `taskTimeLaneWaitingForStart`() -> String { PhoneWords.format("taskTimeLaneWaitingForStart", []) }
     public static func `taskTimeLaneWaitingInLine`() -> String { PhoneWords.format("taskTimeLaneWaitingInLine", []) }
+    public static func `taskTimeLaneWaitingOnWork`() -> String { PhoneWords.format("taskTimeLaneWaitingOnWork", []) }
     public static func `taskTimeLaneWaitingOnYou`() -> String { PhoneWords.format("taskTimeLaneWaitingOnYou", []) }
     public static func `taskTimeLaneWorking`() -> String { PhoneWords.format("taskTimeLaneWorking", []) }
     public static func `taskTimeMinutes`(`minutes`: String) -> String { PhoneWords.format("taskTimeMinutes", [`minutes`]) }
@@ -21237,7 +21239,9 @@ extension PhoneWords {
         "taskTimeLaneNothingRecorded": [],
         "taskTimeLaneRead": ["duration", "lane"],
         "taskTimeLaneReview": [],
+        "taskTimeLaneWaitingForStart": [],
         "taskTimeLaneWaitingInLine": [],
+        "taskTimeLaneWaitingOnWork": [],
         "taskTimeLaneWaitingOnYou": [],
         "taskTimeLaneWorking": [],
         "taskTimeMinutes": ["minutes"],

@@ -11073,7 +11073,9 @@
     <string name="taskTimeLaneNothingRecorded">기록 없음</string>
     <string name="taskTimeLaneRead">%2$s, %1$s</string>
     <string name="taskTimeLaneReview">검토</string>
+    <string name="taskTimeLaneWaitingForStart">시작 대기 중</string>
     <string name="taskTimeLaneWaitingInLine">줄 서서 대기</string>
+    <string name="taskTimeLaneWaitingOnWork">다른 작업을 기다림</string>
     <string name="taskTimeLaneWaitingOnYou">선장님을 기다림</string>
     <string name="taskTimeLaneWorking">작업 중</string>
     <string name="taskTimeMinutes">%1$s분</string>

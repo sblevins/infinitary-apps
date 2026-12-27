@@ -1868,7 +1868,8 @@
         "on": [
           "ar-XB files",
           "ar-XB timeline",
-          "pl files"
+          "pl files",
+          "pl timeline"
         ],
         "issues": [
           "data-record-title vertical overflow",
@@ -1957,20 +1958,7 @@
           "data-record-title vertical overflow",
           "data-task-key-part text: SCR",
           "data-task-tabs vertical overflow",
-          "label horizontal overflow",
-          "label horizontal overflow",
-          "label horizontal overflow",
           "span text: <local time>"
-        ]
-      },
-      {
-        "on": [
-          "pl timeline"
-        ],
-        "issues": [
-          "data-record-title vertical overflow",
-          "data-task-tabs vertical overflow",
-          "label horizontal overflow"
         ]
       }
     ],

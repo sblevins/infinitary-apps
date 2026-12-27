@@ -11429,7 +11429,9 @@
     <string name="taskTimeLaneNothingRecorded">Nichts aufgezeichnet</string>
     <string name="taskTimeLaneRead">%2$s: %1$s</string>
     <string name="taskTimeLaneReview">Review</string>
+    <string name="taskTimeLaneWaitingForStart">Wartet auf Starten</string>
     <string name="taskTimeLaneWaitingInLine">Wartet in der Schlange</string>
+    <string name="taskTimeLaneWaitingOnWork">Wartet auf andere Arbeit</string>
     <string name="taskTimeLaneWaitingOnYou">Wartet auf dich</string>
     <string name="taskTimeLaneWorking">Arbeitet</string>
     <string name="taskTimeMinutes">%1$s Min</string>

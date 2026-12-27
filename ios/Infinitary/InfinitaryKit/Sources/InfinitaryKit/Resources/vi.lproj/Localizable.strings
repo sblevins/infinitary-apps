@@ -10002,7 +10002,9 @@
 "taskTimeLaneNothingRecorded" = "Không có ghi nhận";
 "taskTimeLaneRead" = "%2$@: %1$@";
 "taskTimeLaneReview" = "Rà soát";
+"taskTimeLaneWaitingForStart" = "Đang chờ Bắt đầu";
 "taskTimeLaneWaitingInLine" = "Đang xếp hàng";
+"taskTimeLaneWaitingOnWork" = "Đang chờ công việc khác";
 "taskTimeLaneWaitingOnYou" = "Đang chờ bạn";
 "taskTimeLaneWorking" = "Đang làm";
 "taskTimeMinutes" = "%1$@ phút";

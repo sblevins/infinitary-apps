@@ -11073,7 +11073,9 @@
     <string name="taskTimeLaneNothingRecorded">記録なし</string>
     <string name="taskTimeLaneRead">%2$s、%1$s</string>
     <string name="taskTimeLaneReview">レビュー</string>
+    <string name="taskTimeLaneWaitingForStart">開始待ち</string>
     <string name="taskTimeLaneWaitingInLine">順番待ち</string>
+    <string name="taskTimeLaneWaitingOnWork">ほかの作業待ち</string>
     <string name="taskTimeLaneWaitingOnYou">あなた待ち</string>
     <string name="taskTimeLaneWorking">作業中</string>
     <string name="taskTimeMinutes">%1$s分</string>

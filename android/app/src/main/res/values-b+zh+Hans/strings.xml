@@ -11073,7 +11073,9 @@
     <string name="taskTimeLaneNothingRecorded">无记录</string>
     <string name="taskTimeLaneRead">%2$s，%1$s</string>
     <string name="taskTimeLaneReview">审查</string>
+    <string name="taskTimeLaneWaitingForStart">等待开始</string>
     <string name="taskTimeLaneWaitingInLine">排队等候</string>
+    <string name="taskTimeLaneWaitingOnWork">等待其他工作</string>
     <string name="taskTimeLaneWaitingOnYou">等你处理</string>
     <string name="taskTimeLaneWorking">工作中</string>
     <string name="taskTimeMinutes">%1$s分</string>
