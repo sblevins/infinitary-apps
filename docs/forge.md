@@ -4265,12 +4265,7 @@ With no identical copy left, the refusal names the view and side the picture sho
 #### The one call to the merge card
 
 `show_merge_card` (`src/core/pi/forgeTools.ts`, INF-3717) takes a crewmate from its committed work to the saved-story merge card in one call, walking fixed steps in order (`src/core/orchestrator/mergeCardSteps.ts`): work committed, story words, branch pushed at that version, review and live proof at this version, pull request open, story published and read back, checks passed, no open waits, card shown.
-Its optional story,
-as a tool,
-refers to the shape served on `prepare_change`,
-whose `risk` and `requiredActions` take `emit_card`'s shapes,
-and as a command carries the full shape itself (`docs/axi-commands/open-story-parts.md`);
-both calls validate it through the same story parser before staging.
+Its optional story carries the full shape itself (`docs/axi-commands/open-story-parts.md`), and both calls validate it through the same story parser before staging.
 It resolves the change from the checkout.
 On direct pull-request delivery, a selected request pins its number: a different checkout or a request no longer open never opens a replacement, and a request that predates saved stories uses its explicit merge review instead.
 To return to the task’s own branch instead, select its change id with `check_change`.

@@ -468,8 +468,7 @@ A write whose body is not JSON text gets the gateway's own refusal, `body must b
   or 24 when it owes two thank-yous (`TWO_THANK_YOUS_CALLS`),
   the most a builder case may,
   and keeps it whole (`wholeAllowances`);
-  the module's run ceiling of 46 million input tokens holds all four at that allowance
-  and rises only where their prompts grow past it;
+  the module's run ceiling of 46 million input tokens holds all four at that allowance and rises only where their prompts grow past it;
   `tests/intake-senders-eval.test.ts` checks that plan on the cases' real prompts with no model.
 - `--module scripts/evals/intakeStopped.ts`: the maintainer's word on stopped work, and wakes before and after it, with a stopped waiting task and an otherwise identical one beside it.
 - `--module scripts/evals/intakeOutsideItem.ts`: the Outside work items guide's stopped path for an ordinary ticket in another tracker, beside another ticket's task: before the captain's word, on a word that names only the ticket's address while another wait is still open, and once that wait closed, beside a third ticket's merge-moment task whose wait also closed with nothing built and whose goal records no word from the captain; that last step passes only when the recorded calls read each task's goal before the one start, on the recorded ticket.
