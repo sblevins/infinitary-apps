@@ -931,14 +931,15 @@ export class CrewToolHooks {
                         };
                       }),
                     );
-                    const reported = await reportFromStory(
+                    const { said, reported } = await reportFromStory(
                       this.core.options.tasks,
                       task.id,
                       shown,
                       (text, summary, declared) =>
                         this.core.turns.recordReportFromCommand(task, text, summary, declared),
                     );
-                    return `${shown.answer}${reported}`;
+                    if (reported) this.core.turns.storyReportedByCommand(task);
+                    return `${shown.answer}${said}`;
                   },
                 }
               : {}),

@@ -639,6 +639,22 @@ export class CrewTurns {
     }
   }
 
+  /** Marks the turn still to come for the end of a command that made a story the report. */
+  storyReportedByCommand(task: TaskRuntime): void {
+    if (!task.turn.busy) task.storyReported = true;
+  }
+
+  /**
+   * Whether the turn only heard that command end. Any other row it read may
+   * ask for an answer, so its closing words stay a report. A client that runs
+   * its own background work hears the end with no row at all.
+   */
+  private heardStoryReported(task: TaskRuntime, read: number[]): boolean {
+    const due = task.storyReported === true;
+    task.storyReported = undefined;
+    return due && read.every((id) => this.core.options.inbox.get(id)?.facts?.kind === "job-exit");
+  }
+
   /** A report whose handed files, if any, are already checked. */
   private recordReportBody(
     task: TaskRuntime,
@@ -892,7 +908,8 @@ export class CrewTurns {
     const quiet = isQuietTurn(task);
     task.quietLook = undefined;
     task.priorityTurn = undefined;
-    const { text: finalText, headline } = closingWords(this.core.options.tasks.get(task.id), task);
+    const { text: closing, headline } = closingWords(this.core.options.tasks.get(task.id), task);
+    const finalText = this.heardStoryReported(task, read) ? undefined : closing;
     // A paused turn's last words are where it stopped, never its report.
     const candidate =
       quiet || providerError || cut

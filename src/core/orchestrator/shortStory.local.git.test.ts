@@ -47,6 +47,17 @@ const reports = (lab: LocalTask) => lab.at.tasks.lastReportEntries(lab.taskId);
 const asked = (lab: LocalTask) =>
   reports(lab).map(({ declared }) => (declared as { needsFirstmate?: string }).needsFirstmate);
 
+/** The command, run as a background job, exits. */
+const commandEnds = (lab: LocalTask) =>
+  lab.at.supervisor.watch.deliverJobEnd({
+    jobId: "j7",
+    ownerId: lab.taskId,
+    command: "infinitary-change-axi merge-card",
+    exitCode: 0,
+    durationMs: 4_000,
+    tail: "Story revision 1 is your report",
+  });
+
 describe("a change ended with a short story", () => {
   it("shows the merge card and records the story as the report, once", async () => {
     const lab = await localTask();
@@ -119,7 +130,12 @@ describe("a change ended with a short story", () => {
     await lab.spec.onPrepareChange?.(await stage(lab));
     const stop: MergeCardStop = { step: "sign-in", missing: "It waits.", by };
     const record = vi.fn(() => "");
-    const said = await reportFromStory(lab.at.tasks, lab.taskId, { branch: lab.own, stop }, record);
+    const { said } = await reportFromStory(
+      lab.at.tasks,
+      lab.taskId,
+      { branch: lab.own, stop },
+      record,
+    );
     expect(record).toHaveBeenCalledTimes(count);
     expect(said.includes("is your report")).toBe(count === 1);
   });
@@ -128,7 +144,7 @@ describe("a change ended with a short story", () => {
     const lab = await localTask();
     await lab.spec.onPrepareChange?.(await stage(lab));
     const record = vi.fn(() => "");
-    expect(await reportFromStory(lab.at.tasks, lab.taskId, {}, record)).toBe("");
+    expect((await reportFromStory(lab.at.tasks, lab.taskId, {}, record)).said).toBe("");
     expect(record).not.toHaveBeenCalled();
   });
 
@@ -174,18 +190,40 @@ describe("a change ended with a short story", () => {
 
       await lab.showMergeCard("merge-meter", await stage(lab, { why }));
       expect(reports(lab)).toHaveLength(count);
-      lab.at.supervisor.watch.deliverJobEnd({
-        jobId: "j7",
-        ownerId: lab.taskId,
-        command: "infinitary-change-axi merge-card",
-        exitCode: 0,
-        durationMs: 4_000,
-        tail: "Story revision 1 is your report",
-      });
+      commandEnds(lab);
       await tick();
       expect(lab.crewmate.promptCalls.filter((prompt) => prompt.includes("j7"))).toHaveLength(1);
     },
   );
+
+  // The scripted crewmate of tests/e2e/short-story-card.spec.ts ends so: its command runs in the
+  // background, and it says one line once it hears the end.
+  it("stays the one report when the crewmate's turn only hears its background command end", async () => {
+    const lab = await localTask();
+    await endTurn(lab.crewmate, lab.taskId);
+    for (const said of ["The card is up.", "I wait for the merge."]) {
+      await lab.showMergeCard("merge-meter", await stage(lab));
+      commandEnds(lab);
+      await tick();
+      await endTurn(lab.crewmate, lab.taskId, said);
+    }
+    expect(reports(lab)).toHaveLength(1);
+
+    await lab.at.supervisor.steer.steerCrewmate(lab.taskId, "Is the gauge right?");
+    await tick();
+    await endTurn(lab.crewmate, lab.taskId, "The gauge reads high.");
+    expect(reports(lab).map(({ text }) => text)).toContain("The gauge reads high.");
+  });
+
+  it("keeps the answer to a message that arrives before the background command's end", async () => {
+    const lab = await localTask();
+    await endTurn(lab.crewmate, lab.taskId);
+    await lab.showMergeCard("merge-meter", await stage(lab));
+    await lab.at.supervisor.steer.steerCrewmate(lab.taskId, "Is the gauge right?");
+    await tick();
+    await endTurn(lab.crewmate, lab.taskId, "The gauge reads high.");
+    expect(reports(lab).map(({ text }) => text)).toContain("The gauge reads high.");
+  });
 
   it("keeps the first base for a later story after the branch moved onto a newer main", async () => {
     const lab = await localTask();

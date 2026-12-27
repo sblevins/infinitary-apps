@@ -417,6 +417,12 @@ export type TaskRuntime = {
    */
   quietLook?: number;
   /**
+   * A command that recorded the task's short story as its report
+   * (`reportFromStory`) ended between turns, and the turn that hears its end
+   * is still to come: that turn's closing words are no second report.
+   */
+  storyReported?: true;
+  /**
    * The running turn reads a priority notice (`priorityNotice.ts`) and no row
    * that moves the task, so it leaves the task as it was, as a look does. Cleared as `quietLook` is.
    */

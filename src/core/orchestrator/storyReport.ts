@@ -42,7 +42,8 @@ function stillAtWork(stop: MergeCardStop | undefined): boolean {
  * Ends a change with one telling (docs/forge.md, "The short story"): once
  * nothing is left for the crewmate, its short story is recorded as its
  * report, once per revision, and what it leaves open goes to the first mate
- * to file. Answers what the crewmate is told, empty when nothing was due.
+ * to file. Answers what the crewmate is told, empty when nothing was due,
+ * and whether the story now stands as its report.
  */
 export async function reportFromStory(
   tasks: TaskService,
@@ -53,17 +54,18 @@ export async function reportFromStory(
     summary: string,
     declared?: { needsFirstmate: string },
   ) => string | Promise<string>,
-): Promise<string> {
+): Promise<{ said: string; reported: boolean }> {
+  const nothing = { said: "", reported: false };
   // A walk that names no short story's branch has none to report: the task's
   // current change may be another branch with a story of its own.
-  if (stillAtWork(ended.stop) || !ended.branch) return "";
+  if (stillAtWork(ended.stop) || !ended.branch) return nothing;
   const ledger = tasks.delivery.changePresentation(taskId, ended.branch);
   const story = ledger?.revisions.at(-1);
-  if (!story?.brief) return "";
+  if (!story?.brief) return nothing;
   // i18n-exempt: served to the crewmate in show_merge_card's answer
   const isReport = ` Story revision ${story.revision} is your report, recorded for the first mate: send no other for this change.`;
   const before = ledger?.reported;
-  if (before && before.revision >= story.revision) return isReport;
+  if (before && before.revision >= story.revision) return { said: isReport, reported: true };
   const open = story.unfinished.filter((line) => !before?.open.includes(line));
   const { text, summary } = storyReport(story);
   try {
@@ -79,7 +81,8 @@ export async function reportFromStory(
     );
   } catch (caught) {
     // i18n-exempt: served to the crewmate in show_merge_card's answer
-    return ` The story could not be recorded as your report (${caught instanceof Error ? caught.message : String(caught)}): send it with ${appTool("report")}.`;
+    const said = ` The story could not be recorded as your report (${caught instanceof Error ? caught.message : String(caught)}): send it with ${appTool("report")}.`;
+    return { said, reported: false };
   }
   const reported = { revision: story.revision, open: story.unfinished };
   tasks.delivery.updateChangePresentation(
@@ -89,5 +92,5 @@ export async function reportFromStory(
   );
   // i18n-exempt: served to the crewmate in show_merge_card's answer
   const filed = open.length ? " The first mate files what it leaves open." : "";
-  return `${isReport}${filed}`;
+  return { said: `${isReport}${filed}`, reported: true };
 }

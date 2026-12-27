@@ -4351,6 +4351,7 @@ Before and After would repeat Why and What changed, so a `brief` story's card an
 
 Once nothing is left for the crewmate, the call records the story as its report, under the five headings, once per revision (`reportFromStory`, `src/core/orchestrator/storyReport.ts`).
 A step the crewmate or the app still owes records none, and neither does a stop its answer asks the crewmate to report: a sign-in, a closed pull request, a review or work the task waits on.
+When the command ran as a background job, the turn that hears only its end leaves no second report, whatever its closing words say (`CrewTurns.storyReportedByCommand`); a turn that also read a message reports as any turn does.
 What `open` lists goes in that report as its ask of the first mate, who files it; a later revision asks only for lines the last recorded one did not have.
 
 These keep the full story:
