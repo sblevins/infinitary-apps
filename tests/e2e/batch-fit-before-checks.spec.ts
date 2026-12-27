@@ -1,7 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { CHECK_REFRESH_MS } from "../../src/core/orchestrator/checkWatch";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
+import { TaskService } from "../../src/core/tasks/taskService";
+import { MERGE_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
+import { seedDelivery } from "../helpers/taskDelivery";
 import { hostRepo, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
 import { launchApp, SHORT_TICK } from "./launch";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
@@ -61,7 +65,7 @@ test("a change approved while its own checks run hears of a clash at once and go
     rigor: "quick",
   });
   seedHostedOrigins(db, userDataDir);
-  db.close();
+  const tasks = new TaskService({ db });
 
   const changes = ["dates", "legend", "tint", "export"] as const;
   type Change = (typeof changes)[number];
@@ -114,8 +118,32 @@ test("a change approved while its own checks run hears of a clash at once and go
       .toEqual([ownBatchTitle("legend")]);
 
     // Two more are approved while their own checks run again.
-    for (const change of ["tint", "export"] as const)
-      github.setCommitChecks(headOf(change), RUNNING);
+    // The host reads a change's checks on the first tick after its crewmate's turn, then again once
+    // that reading is a refresh interval old: its card offers the merge the new reading allows.
+    const early = ["tint", "export"] as const;
+    const saved = (change: Change) =>
+      readSavedData(userDataDir, (data) => new TaskStore(data).get(idOf(change)));
+    for (const change of early)
+      await expect
+        .poll(
+          () => {
+            const task = saved(change);
+            return task?.idleSince != null && (task.delivery?.ciAt ?? 0) >= task.idleSince;
+          },
+          { timeout: 30_000 },
+        )
+        .toBe(true);
+    for (const change of early) github.setCommitChecks(headOf(change), RUNNING);
+    // e2e-writer-ok: the journey ages the green reading by a refresh interval, the way waiting would
+    for (const change of early)
+      seedDelivery(tasks, idOf(change), { ciAt: Date.now() - CHECK_REFRESH_MS });
+    const offers = async () =>
+      (await page.evaluate(() => window.infinitary.cards.list())).map(
+        (card) => card.actions.find((action) => action.effect?.kind === "merge")?.label,
+      );
+    await expect
+      .poll(offers, { timeout: 60_000 })
+      .toEqual([MERGE_WORDS.whenChecksPass, MERGE_WORDS.whenChecksPass]);
     await approve("export");
     await approve("tint");
     await expect
@@ -165,5 +193,6 @@ test("a change approved while its own checks run hears of a clash at once and go
   } finally {
     await launched.close();
     await github.close();
+    db.close();
   }
 });
