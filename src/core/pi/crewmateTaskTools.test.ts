@@ -391,6 +391,43 @@ describe("the crewmate tool spec", () => {
     }
   });
 
+  // INF-19186, "lose no rule": a story with a malformed risk or required action is refused, naming
+  // its field, before the host acts on it.
+  it.each([
+    [
+      "risk.undo.level",
+      { risk: { ...RISK, undo: { level: "severe", why: "Saved receipts change shape." } } },
+    ],
+    [
+      "requiredActions[0].title",
+      { requiredActions: [{ id: "enter-code", target: "The person's phone" }] },
+    ],
+  ])("refuses a prepared story whose %s is wrong on both runtimes", async (field, wrong) => {
+    const media = scratchDir("infinitary-invalid-story-part-");
+    const params = {
+      story: { ...(CALLS.prepare_change?.params.story as object), ...wrong },
+    };
+    for (const runtime of ["pi", "claude"] as const) {
+      const delegate = { ...crewmateToolDelegate(), picturesDir: media, cwd: media };
+      const answer =
+        runtime === "pi"
+          ? runPi(
+              createCrewmateTools(delegate).find(
+                (entry) => entry.name === "prepare_change",
+              ) as PiTool,
+              params,
+            )
+          : runClaude(
+              claudeCrewmateTools(delegate).find(
+                (entry) => entry.name === "prepare_change",
+              ) as ClaudeTool,
+              params,
+            );
+      await expect(answer, runtime).rejects.toThrow(field);
+      expect(delegate.calls, runtime).toEqual([]);
+    }
+  });
+
   it("carries a report's declarations to the host on both runtimes (FI3-435, FI3-710)", async () => {
     const declared: unknown[] = [];
     const delegate = {
