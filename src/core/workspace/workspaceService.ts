@@ -32,7 +32,6 @@ import { CLONE_SETTINGS_FOLDER } from "./cloneSettings";
 import { forgeAuthRequired } from "./forgeAuth";
 import {
   APP_GIT_EMAIL,
-  APP_GIT_IDENTITY,
   APP_GIT_NAME,
   git,
   gitFailure,
@@ -43,6 +42,7 @@ import {
   releaseTaskRemote,
   taskRemoteName,
 } from "./git";
+import { saveKeptCommit } from "./keptSave";
 import { batchCountBase, countChangeLines, type LineTotals } from "./lineCount";
 import { linkOutOf, NODE_MODULES_LEADS_OUT } from "./linkOut";
 import {
@@ -79,7 +79,6 @@ import {
   makeTaskClone,
   repositoryAt,
   syncTaskClone,
-  withTree,
 } from "./taskClone";
 import { taskCloneAt } from "./taskCloneFile";
 import { trackedIntegrationRefs } from "./trackedIntegrationRefs";
@@ -98,7 +97,7 @@ import {
   OLDER_SEEDED_REF,
   SEEDED_REF,
 } from "./workspaceRefs";
-import { isMatchingWorktree, worktreePlace } from "./worktreePlace";
+import { isMatchingWorktree, pruneWorktrees, worktreePlace } from "./worktreePlace";
 import {
   copyToTakeBack,
   dropHandoverMark,
@@ -1436,7 +1435,7 @@ export class WorkspaceService {
     workspace: TaskWorkspace,
     options: { keepAlways?: boolean } = {},
   ): Promise<KeptWork | null> {
-    const { cwd, repoDir, branch, taskId } = workspace;
+    const { cwd, repoDir, taskId } = workspace;
     await syncTaskClone(cwd);
     const tips = await workTips(workspace);
     const tip = tips[0];
@@ -1481,21 +1480,7 @@ export class WorkspaceService {
       ]
         .filter(Boolean)
         .join(" and ") || "nothing unlanded";
-    const save = async () => {
-      const sha = await git(repoDir, [
-        ...APP_GIT_IDENTITY,
-        "commit-tree",
-        tree,
-        ...parents,
-        "-m",
-        `keep work of task ${taskId}${branch ? ` (${branch})` : ""}`,
-        "-m",
-        `Saved when the task closed and its working copy was removed: ${held}.`,
-      ]);
-      await git(repoDir, ["update-ref", "-m", `keep task ${taskId}`, ref, sha]);
-      return sha;
-    };
-    const sha = dirty ? await withTree(cwd, tree, save) : await save();
+    const sha = await saveKeptCommit(workspace, { tree, parents, ref, held, dirty });
     return { ref, sha, dirty, unlandedCommits };
   }
 
@@ -1592,9 +1577,7 @@ export class WorkspaceService {
       if (trashed) {
         // The worktree's path is gone, so prune drops its bookkeeping.
         void this.deleteInBackground(trashed);
-        await git(workspace.repoDir, ["worktree", "prune"]).catch((error: unknown) => {
-          console.warn("[workspace] worktree metadata cleanup was unavailable:", gitFailure(error));
-        });
+        await pruneWorktrees(workspace.repoDir);
       } else {
         try {
           await git(workspace.repoDir, ["worktree", "remove", "--force", workspace.cwd]);
@@ -1607,12 +1590,7 @@ export class WorkspaceService {
           if (dirname(resolve(workspace.cwd)) === resolve(this.paths.worktreesDir)) {
             await removeInPlace(workspace.cwd);
           }
-          await git(workspace.repoDir, ["worktree", "prune"]).catch((error: unknown) => {
-            console.warn(
-              "[workspace] worktree metadata cleanup was unavailable:",
-              gitFailure(error),
-            );
-          });
+          await pruneWorktrees(workspace.repoDir);
         }
       }
     }
