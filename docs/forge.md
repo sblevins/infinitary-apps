@@ -2593,7 +2593,7 @@ no batch and no version another change is told to rebuild on carries it,
 and once its checks pass it goes in line and is tried there.
 A clash tells its crewmate then,
 with a `batch-rebuild` wake and a line on its task that say its own checks still run (`early`),
-whichever version it is told to rebuild on,
+whichever version it is told to rebuild on (the short wake of an approval bound to its exact offer leaves it to that line),
 and it is not told again in line at the same version.
 Checks that failed or an approval that ended drop the try.
 These changes are kept in memory alone,
