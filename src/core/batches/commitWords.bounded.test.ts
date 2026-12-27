@@ -1,5 +1,5 @@
 import { type BatchChange, repairTrialOf } from "@shared/batches";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { failed, passed, REPO, running, setup } from "../../../tests/helpers/batchesHarness";
 
 // Intent: the outside request #1080 and the captain's approved plan for it (INF-19800): a batch
@@ -115,6 +115,8 @@ describe("a story revised where a batch carries its change (bounded check)", () 
   it.each(PLACES)(
     "gives %s a new version exactly when the commit message changed, and shows the newest title",
     async (place) => {
+      // Each cut push is logged, 48 times over.
+      vi.spyOn(console, "warn").mockImplementation(() => {});
       const wrong: string[] = [];
       let kept = 0;
       let restarted = 0;

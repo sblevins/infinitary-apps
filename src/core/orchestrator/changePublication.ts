@@ -277,7 +277,10 @@ export class ChangePublication {
           ?.revisions.find((entry) => entry.revision === revision);
         const destination = saved?.destination;
         const fallback = await this.options.presentations.recordFallbackWords(taskId, revision);
-        const restarts = saved && this.willRestartChecks(located, branch, saved);
+        const restarts =
+          saved && !(fork && isForkReview(fork))
+            ? this.willRestartChecks(located, branch, saved)
+            : undefined;
         return {
           revision,
           ...(fallback ? { fallback } : {}),
@@ -303,8 +306,8 @@ export class ChangePublication {
 
   /**
    * What prepare_change says when confirming `story` would start its batch's checks again for its
-   * commit words alone. A change with a pull request of its own publishes there, and its batch
-   * keeps the words it was approved with.
+   * commit words alone. A change with a pull request of its own, an outside contributor's
+   * included, publishes there, and its batch keeps the words it was approved with.
    */
   private willRestartChecks(
     located: Located,
