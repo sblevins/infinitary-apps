@@ -15,9 +15,17 @@ import { scratchDir } from "./scratchDirs";
 
 export const TITLE = "The meter reads true";
 
-/** A task of a project that merges locally, started on its own branch in a real working copy. */
-export async function localTask(automatic = false, rigor: "quick" | "reviewed" = "quick") {
+/**
+ * A task of a project that merges locally, started on its own branch in a real working copy;
+ * `into` names a branch of its own to go into, one commit past main.
+ */
+export async function localTask(
+  automatic = false,
+  rigor: "quick" | "reviewed" = "quick",
+  into?: string,
+) {
   const crewmate = fakeCrewmate();
+  const media = scratchDir("local-rebuild-media-");
   let delivery: ChangeDelivery | undefined;
   const service = () => {
     if (!delivery) throw new Error("The change delivery is wired after the harness.");
@@ -45,7 +53,7 @@ export async function localTask(automatic = false, rigor: "quick" | "reviewed" =
     },
     presentations: new ChangePresentations({
       tasks: at.tasks,
-      mediaDir: () => scratchDir("local-rebuild-media-"),
+      mediaDir: () => media,
       head: (id) => service().publication.presentationHead(id),
       branch: (id) => service().publication.presentationBranch(id),
     }),
@@ -53,11 +61,19 @@ export async function localTask(automatic = false, rigor: "quick" | "reviewed" =
   const { dir } = gitRepo("meter");
   const { repo } = await at.repos.setup({ kind: "adopt", path: dir, name: "meter" });
   at.repos.configure(repo.id, { delivery: "local-only", rigor });
+  if (into) {
+    const tree = execFileSync("git", ["-C", dir, "rev-parse", "HEAD^{tree}"], { encoding: "utf8" });
+    const args = ["-c", "user.name=T", "-c", "user.email=t@l", "commit-tree", tree.trim()];
+    const tip = execFileSync("git", ["-C", dir, ...args, "-p", "HEAD", "-m", "chore: open"], {
+      encoding: "utf8",
+    });
+    execFileSync("git", ["-C", dir, "branch", into, tip.trim()]);
+  }
   const { taskId, started } = await at.supervisor.intake.commission({
     title: "Fix the meter",
     intent: intentOf("Fix the meter reading"),
     repoId: repo.id,
-    shape: { rigor_ask: rigor },
+    shape: { rigor_ask: rigor, ...(into ? { into } : {}) },
   });
   await started;
   await tick();
@@ -129,6 +145,7 @@ export async function localTask(automatic = false, rigor: "quick" | "reviewed" =
     spec,
     git,
     commit,
+    media,
     stage,
     prepare,
     showMergeCard,

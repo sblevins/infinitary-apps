@@ -1,9 +1,14 @@
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import type { ShortStory } from "@shared/changePresentation";
 import { RISK_DIMENSIONS } from "@shared/risk";
 import { describe, expect, it, vi } from "vitest";
+import { AUTHOR_MEDIA } from "../../../tests/helpers/authorStory";
 import { endTurn, fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
 import { type LocalTask, localTask } from "../../../tests/helpers/localMergeTask";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { stageChangePresentation } from "../pi/changePresentation";
+import type { MergeCardStop } from "./mergeCardSteps";
+import { reportFromStory } from "./storyReport";
 
 // Intent: INF-15990's approved plan, "One story, one report": a builder ends a change with one
 // call of six short fields, the app reads the versions itself and draws the same merge card, and
@@ -31,10 +36,11 @@ const SHORT = {
   open: [OPEN],
 };
 
-const stage = (lab: LocalTask, story: Partial<typeof SHORT> = {}) =>
+type Story = Omit<typeof SHORT, "views"> & { views?: ShortStory["views"] };
+const stage = (lab: LocalTask, story: Partial<Story> = {}) =>
   stageChangePresentation(
     { ...SHORT, ...story },
-    { taskId: lab.taskId, worktree: lab.worktree, dir: scratchDir("short-story-stage-") },
+    { taskId: lab.taskId, worktree: lab.worktree, dir: lab.media },
   );
 const ledger = (lab: LocalTask) => lab.at.tasks.delivery.changePresentation(lab.taskId);
 const reports = (lab: LocalTask) => lab.at.tasks.lastReportEntries(lab.taskId);
@@ -101,23 +107,85 @@ describe("a change ended with a short story", () => {
     expect(reports(lab)).toEqual([]);
   });
 
-  it("counts the report and still delivers the job's end when the command finished between turns", async () => {
+  // The answer of each such stop asks the crewmate to report it, so the story may not stand as its
+  // one report (docs/forge.md, "The short story").
+  it.each([
+    ["captain", 0],
+    ["reviewer", 0],
+    ["first-mate", 0],
+    ["checks", 1],
+  ] as const)("at a stop the %s supplies, records %i reports", async (by, count) => {
     const lab = await localTask();
-    await endTurn(lab.crewmate, lab.taskId);
-
-    await lab.showMergeCard("merge-meter", await stage(lab));
-    expect(reports(lab)).toHaveLength(1);
-    lab.at.supervisor.watch.deliverJobEnd({
-      jobId: "j7",
-      ownerId: lab.taskId,
-      command: "infinitary-change-axi merge-card",
-      exitCode: 0,
-      durationMs: 4_000,
-      tail: "Story revision 1 is your report",
-    });
-    await tick();
-    expect(lab.crewmate.promptCalls.filter((prompt) => prompt.includes("j7"))).toHaveLength(1);
+    await lab.spec.onPrepareChange?.(await stage(lab));
+    const stop: MergeCardStop = { step: "sign-in", missing: "It waits.", by };
+    const record = vi.fn(() => "");
+    const said = await reportFromStory(lab.at.tasks, lab.taskId, { branch: lab.own, stop }, record);
+    expect(record).toHaveBeenCalledTimes(count);
+    expect(said.includes("is your report")).toBe(count === 1);
   });
+
+  it("names no other branch's short story when the walk's own branch has none", async () => {
+    const lab = await localTask();
+    await lab.spec.onPrepareChange?.(await stage(lab));
+    const record = vi.fn(() => "");
+    expect(await reportFromStory(lab.at.tasks, lab.taskId, {}, record)).toBe("");
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it("keeps a changed screen's pictures, each at the version it shows", async () => {
+    const lab = await localTask(false, "quick", "release");
+    for (const name of ["before", "after"] as const)
+      writeFileSync(join(lab.worktree, `${name}.png`), AUTHOR_MEDIA[name].bytes);
+    const media = (path: string) => ({ path, alt: "The meter", inspected: true as const });
+    const story = await stage(lab, {
+      views: [
+        {
+          id: "meter",
+          caption: "Meter",
+          kind: "changed",
+          before: [media("before.png")],
+          after: [{ ...media("after.png"), faults: [] }],
+        },
+      ],
+    });
+    // Measured from main at first; the task goes into a branch one commit past it.
+    expect(story.base).not.toBe(lab.start);
+    expect(await lab.showMergeCard("merge-meter", story)).toContain("Showed the merge card");
+
+    const [saved] = ledger(lab)?.revisions ?? [];
+    expect(saved).toMatchObject({ base: lab.start, head: lab.oldHead });
+    expect(saved?.noPicture).toBeUndefined();
+    expect(saved?.views[0]?.before[0]).toMatchObject({ captureHead: lab.start, alt: "The meter" });
+    expect(saved?.views[0]?.after[0]).toMatchObject({ captureHead: lab.oldHead });
+    await tick();
+    const card = lab.at.cards().find((shown) => shown.title === SHORT.title);
+    expect(card?.body.match(/<img /g)).toHaveLength(2);
+  });
+
+  it.each([
+    ["counts the report", SHORT.why, 1],
+    // A Cyrillic letter inside a Latin word, which the report check sets aside.
+    ["has its report refused", "The m\u0435ter read high.", 0],
+  ])(
+    "%s and still hears the job end when the command finished between turns",
+    async (_, why, count) => {
+      const lab = await localTask();
+      await endTurn(lab.crewmate, lab.taskId);
+
+      await lab.showMergeCard("merge-meter", await stage(lab, { why }));
+      expect(reports(lab)).toHaveLength(count);
+      lab.at.supervisor.watch.deliverJobEnd({
+        jobId: "j7",
+        ownerId: lab.taskId,
+        command: "infinitary-change-axi merge-card",
+        exitCode: 0,
+        durationMs: 4_000,
+        tail: "Story revision 1 is your report",
+      });
+      await tick();
+      expect(lab.crewmate.promptCalls.filter((prompt) => prompt.includes("j7"))).toHaveLength(1);
+    },
+  );
 
   it("keeps the first base for a later story after the branch moved onto a newer main", async () => {
     const lab = await localTask();

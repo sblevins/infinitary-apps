@@ -347,8 +347,9 @@ export class ChangePublication {
     )
       return builtOn;
     const repo = record?.repoId ? this.options.repos.get(record.repoId) : undefined;
-    if (!repo?.workingBranch) return base;
-    const measured = await reviewDiffBase(repo.path, undefined, repo.workingBranch)
+    const goesInto = branchWorkGoesInto(record, repo);
+    if (!repo || !goesInto) return base;
+    const measured = await reviewDiffBase(repo.path, undefined, goesInto)
       .then((onto) => git(repo.path, ["merge-base", onto, head]))
       .catch(() => "");
     return measured.trim() || base;

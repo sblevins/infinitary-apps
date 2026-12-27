@@ -4343,11 +4343,14 @@ It holds six fields: `title`, `why`, `changed`, `checked`, `risk` and `open`, an
 
 The app fills the rest of the full shape (`fullStory`) and saves it as an ordinary revision marked `brief`, so publication, checks, the merge and every reader treat it as any other story.
 The head is the committed version, and each picture's version is the story's own base or head.
-The base is the first revision's, then the approved version the task was built on, then the point where the branch left the project's working branch (`ChangePublication.shortStoryBase`).
+The base is the first revision's,
+then the approved version the task was built on,
+then the point where it left the branch its work goes into ("A task's own branch";
+`ChangePublication.shortStoryBase`).
 Before and After would repeat Why and What changed, so a `brief` story's card and description draw only its pictures there, or the line saying no screen changed.
 
 Once nothing is left for the crewmate, the call records the story as its report, under the five headings, once per revision (`reportFromStory`, `src/core/orchestrator/storyReport.ts`).
-A step the crewmate or the app still owes records none.
+A step the crewmate or the app still owes records none, and neither does a stop its answer asks the crewmate to report: a sign-in, a closed pull request, a review or work the task waits on.
 What `open` lists goes in that report as its ask of the first mate, who files it; a later revision asks only for lines the last recorded one did not have.
 
 These keep the full story:

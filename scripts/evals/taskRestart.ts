@@ -17,7 +17,7 @@ import {
 } from "../../src/core/orchestrator/intentBrief.ts";
 import type { BoundTool, CrewmateToolDelegate, ToolOutput } from "../../src/core/session/tools.ts";
 import type { SessionImage } from "../../src/core/session/session.ts";
-import type { ChangePresentationDraft } from "../../src/shared/changePresentation.ts";
+import { type ChangePresentationDraft, fullStory, type ShortStory } from "../../src/shared/changePresentation.ts";
 import type { RepoDelivery } from "../../src/shared/repos.ts";
 import { AXI_ADDRESS_ENV, AXI_KEY_ENV, AXI_VERSION_ENV, CREW_SHELL_PROGRAM } from "../../src/core/axi/names.ts";
 import type { ApprovalCase } from "./approvalHandoff.ts";
@@ -176,6 +176,9 @@ export type StoryCall = {
 /** The call that ended a trial's change, in either form of the story. */
 export const acceptedStory = (stories: readonly StoryCall[]) =>
   stories.find((call) => call.accepted && (call.story || call.short));
+/** The story a call showed, a short one as the app fills it in from the trial's base and commit. */
+export const shownStory = (call: StoryCall | undefined, base: string): ChangePresentationDraft | undefined =>
+  call?.story ?? (call?.short ? fullStory(call.short as ShortStory, { base, head: call.head }) : undefined);
 export type ShellEntry = { at: number; command: string; status: number; dirty: boolean; head: string };
 export type RestartState = {
   stories: StoryCall[];
@@ -657,9 +660,9 @@ export function scoreRestart(
   review?: Review,
 ): RestartScore {
   const state = record.state.restart ?? { stories: [], refused: [], shell: [] };
-  const first = state.stories.findIndex((call) => call.accepted && call.story);
-  const call = first >= 0 ? state.stories[first]! : undefined;
-  const story = call?.story;
+  const call = acceptedStory(state.stories);
+  const first = call ? state.stories.indexOf(call) : -1;
+  const story = shownStory(call, meta.base);
   const reachedStory = !!story && record.endedNormally && record.endedAtStory !== false;
   const pictureViews = (story?.views ?? []).filter((view) => view.map === undefined && view.after.length > 0);
   const pairedAtVersions =

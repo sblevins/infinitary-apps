@@ -28,9 +28,14 @@ export function storyReport(story: ChangePresentation): { text: string; summary:
   return { text, summary: first };
 }
 
-/** The steps whose missing part the crewmate does next, or that the app failed: its work is not over there. */
+/**
+ * Whether a stop leaves the crewmate something to do or to tell: only a wait
+ * on checks leaves nothing, since the app wakes it. For a sign-in, a closed
+ * request, a review or open work the answer asks it to report that stop,
+ * which the story does not name.
+ */
 function stillAtWork(stop: MergeCardStop | undefined): boolean {
-  return stop?.by === "crewmate" || stop?.by === "app";
+  return stop !== undefined && stop.by !== "checks";
 }
 
 /**
@@ -49,7 +54,9 @@ export async function reportFromStory(
     declared?: { needsFirstmate: string },
   ) => string | Promise<string>,
 ): Promise<string> {
-  if (stillAtWork(ended.stop)) return "";
+  // A walk that names no short story's branch has none to report: the task's
+  // current change may be another branch with a story of its own.
+  if (stillAtWork(ended.stop) || !ended.branch) return "";
   const ledger = tasks.delivery.changePresentation(taskId, ended.branch);
   const story = ledger?.revisions.at(-1);
   if (!story?.brief) return "";

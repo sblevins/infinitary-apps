@@ -622,8 +622,8 @@ export class CrewTurns {
   /**
    * A report a command's effect records (`reportFromStory`). A command that
    * became a background job can finish between turns, where no model run
-   * follows to end the turn the report opens: that turn ends here, so the
-   * report counts and the job's own end reaches the crewmate.
+   * follows to end the turn the report opens: that turn ends here, for a
+   * refused report too, so the job's own end reaches the crewmate.
    */
   async recordReportFromCommand(
     task: TaskRuntime,
@@ -632,9 +632,11 @@ export class CrewTurns {
     declared?: ReportDeclaration,
   ): Promise<string> {
     const betweenTurns = !task.turn.busy;
-    const receipt = await this.recordReportFromSession(task, text, summary, declared);
-    if (betweenTurns && task.session && !task.session.isStreaming()) this.endAutonomousTurn(task);
-    return receipt;
+    try {
+      return await this.recordReportFromSession(task, text, summary, declared);
+    } finally {
+      if (betweenTurns && task.session && !task.session.isStreaming()) this.endAutonomousTurn(task);
+    }
   }
 
   /** A report whose handed files, if any, are already checked. */

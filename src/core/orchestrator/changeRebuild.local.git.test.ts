@@ -1,4 +1,3 @@
-import { join } from "node:path";
 import type { Card } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
 import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
