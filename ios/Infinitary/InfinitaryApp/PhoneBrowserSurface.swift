@@ -60,7 +60,6 @@ struct PhoneBrowserSurface: UIViewRepresentable {
         guard takesInput else { return }
         keys.page = page
         keys.glass = self
-        page.onFinishWords = { [weak keys] in keys?.finish() }
         addSubview(keys)
         addInteraction(menu)
         let tap = UITapGestureRecognizer(target: self, action: #selector(tapped))
