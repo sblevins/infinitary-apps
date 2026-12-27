@@ -288,6 +288,8 @@ Each line is one frame, in both directions:
 
 The relay opens a connection, each side sends any number of data frames, and each side sends one end.
 [`helpers/relay.sh`](helpers/relay.sh) is a relay for images with BusyBox.
+[`helpers/relay.pl`](helpers/relay.pl) is the same relay for images with Perl.
+[`helpers/dial.sh`](helpers/dial.sh) goes the other way: it joins its own streams to one port on loopback inside, for a server that a command started.
 
 Three rules bind every way a worker calls its orchestrator, and the draft defines no commands of its own:
 

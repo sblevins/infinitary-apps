@@ -9,7 +9,7 @@ A project can keep its crew's commands in a local container (below, "In the app"
 
 - `worker-environments/schemas/`: one JSON schema for each part, which the drivers, the host and the kit all read through `lib/schema.ts`.
 - `worker-environments/lib/`: the protocol's types and rules, both ends of the serve and exec faces, and the outside half of carried services.
-- `worker-environments/helpers/`: the shell scripts an orchestrator copies inside, for the journal, for a carried service and for one connection to a port inside.
+- `worker-environments/helpers/`: the scripts an orchestrator copies inside, in shell and one in Perl, for the journal, for a carried service and for one connection to a port inside.
 - `worker-environments/drivers/container/`: the driver for the `docker`, `podman` and Apple `container` command lines.
 - `worker-environments/kit/`: the checks that run against any driver.
 - `src/core/environments/driverHost.ts`: the one way the app's code reaches a driver.

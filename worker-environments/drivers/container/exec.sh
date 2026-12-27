@@ -84,8 +84,8 @@ done
 sweep "$1" KILL
 exit 0
 '
-# As the command's own user: root in a container without every capability can
-# neither read nor end another user's processes.
+# As the command's own user: root in a container cannot read the variables of
+# another user's processes, so it would not find the tag.
 sweep() {
   "$runtime" exec ${user:+--user "$user"} "$container" /bin/sh -c "$SWEEP" workenv "$tag" \
     </dev/null >/dev/null 2>&1
