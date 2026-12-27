@@ -4045,6 +4045,7 @@ The saved story is a soft hold (`story`): when the captain's recorded override p
 The same override passes the story at the merge, ordinary or past the branch rules, at the version it covers (INF-1365): the merge goes without a current published story, while its checks, review, approval, version and the host's rules still hold.
 It marks no story published, uploads, refreshes and rewrites nothing, and is read after the merge's last wait, so an override taken back before the send holds the merge.
 A merge card that names a story revision still needs its destination's current readiness: a hosted description published and read back, a pushed plain branch confirmed, or local committed work checked.
+An ordinary change is told in six short fields the app expands into this shape ("The short story" below); the rest of this section is about the full form.
 New stories use version 2: the same title on the card and pull request, chosen by the author, up to two short Why sentences, five change bullets, one Before and After sentence, and six typed `checked` facts (`check`, `result`).
 The story's words ask for less than those counts allow: one Why sentence, change bullets of one clause naming what a person gains, and a Before and After carrying any measured number; commands, file names and counts go in folded verification.
 Aim for 150 open words on the card and 250 on the pull request.
@@ -4210,7 +4211,8 @@ With no identical copy left, the refusal names the view and side the picture sho
 #### The one call to the merge card
 
 `show_merge_card` (`src/core/pi/forgeTools.ts`, INF-3717) takes a crewmate from its committed work to the saved-story merge card in one call, walking fixed steps in order (`src/core/orchestrator/mergeCardSteps.ts`): work committed, story words, branch pushed at that version, review and live proof at this version, pull request open, story published and read back, checks passed, no open waits, card shown.
-Its optional story,
+It takes its words as a full `story` or as a `short_story` ("The short story" below).
+The full story, optional,
 as a tool,
 refers to the shape served on `prepare_change`,
 whose `risk` and `requiredActions` take `emit_card`'s shapes,
@@ -4324,6 +4326,40 @@ Before that publication CardService refuses the card before creating or revising
 Every merge offer, the crewmate's or the first mate's, names the change it was shown for (`shownFor`); once another change is current its click refuses, so an offer shown for one pull request never merges another.
 The first mate's offer names no head, so its click approves nothing kept and is one attempt.
 Only a crewmate-authored merge card counts as a replacement for a kept merge approval, including at the final merge boundary; a first-mate card restored from an older run does not end that approval.
+
+#### The short story
+
+An ordinary change ends with one short story,
+given to `show_merge_card` as `short_story` (`--short-story` as a command):
+the merge card,
+the pull request's description and the crewmate's report all come from it (INF-18951;
+INF-15990's approved plan,
+"One story,
+one report").
+`story` and `short_story` are two parameters of one call, and a call that gives both is refused.
+It holds six fields: `title`, `why`, `changed`, `checked`, `risk` and `open`, and `views` only for a changed screen (`shortStorySchema`, `src/shared/changePresentation.ts`).
+`risk` names all seven dimensions, each `low`, or `medium: why` or `high: why`; one left out is refused by name, since a dimension nobody assessed never counts as low.
+`src/shared/shortStory.bounded.test.ts` runs every combination of ratings and omissions, and checks that the saved story keeps each field's words.
+
+The app fills the rest of the full shape (`fullStory`) and saves it as an ordinary revision marked `brief`, so publication, checks, the merge and every reader treat it as any other story.
+The head is the committed version, and each picture's version is the story's own base or head.
+The base is the first revision's, then the approved version the task was built on, then the point where the branch left the project's working branch (`ChangePublication.shortStoryBase`).
+Before and After would repeat Why and What changed, so a `brief` story's card and description draw only its pictures there, or the line saying no screen changed.
+
+Once nothing is left for the crewmate, the call records the story as its report, under the five headings, once per revision (`reportFromStory`, `src/core/orchestrator/storyReport.ts`).
+A step the crewmate or the app still owes records none.
+What `open` lists goes in that report as its ask of the first mate, who files it; a later revision asks only for lines the last recorded one did not have.
+
+These keep the full story:
+
+- Careful work, whose story needs a validation row for each recorded scenario: the short form is refused, and one saved before the task was raised to Careful shows no card (`CAREFUL_STORY_WORDS`).
+- A change that needs required actions, steps after the merge, sections, files, its own commit text or a map view.
+
+A crewmate's prompt writes the whole command out where the task has a change to merge and is not Careful, so it reads no help first (`shortStoryGuide`, `src/core/pi/piResources.ts`).
+A home on a version before the `short-story` contract change is sent the story without `brief` (`storyForHome`,
+`src/core/helper/toolCallbacks.ts`):
+its card draws the repeated sentences,
+and the crewmate sends its own report.
 
 ### Description hosts, plain branches and local work
 

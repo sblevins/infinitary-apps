@@ -78,6 +78,7 @@ import { holdsGithubPair } from "./githubPair";
 import { persistentAskFor, persistentNote, startPersistentBudget } from "./persistentAsk";
 import { READER_HIGH_REFUSED, readerReport, readerReportRefusal } from "./readerData";
 import { servedNewestBody, servedNewestWords, servedResolutionForTask } from "./readerResolution";
+import { reportFromStory } from "./storyReport";
 import { deliverableOf } from "./workShape";
 
 /** A crewmate's query over the record's views, asked of the home there (`agent-sql.md`). */
@@ -916,17 +917,29 @@ export class CrewToolHooks {
               ? {
                   onShowMergeCard: async (
                     input: import("@shared/changePresentation").ShowMergeCardInput,
-                  ) =>
-                    this.core.crewmateCards.whileShowing(task.id, () =>
+                  ) => {
+                    const shown = await this.core.crewmateCards.whileShowing(task.id, () =>
                       // The showing mark is let go at the request's limit,
                       // so a stuck gate never stops the app's redraws.
                       untilLimit(async () => {
                         const steps = await mergeCardSteps(task.id, input.story);
                         // A card written after the home gave up would race the redraw the mark kept apart.
                         throwIfGivenUp();
-                        return this.core.crewmateCards.showMergeCard(task, steps, input.card);
+                        return {
+                          branch: steps.branch,
+                          ...(await this.core.crewmateCards.showMergeCard(task, steps, input.card)),
+                        };
                       }),
-                    ),
+                    );
+                    const reported = await reportFromStory(
+                      this.core.options.tasks,
+                      task.id,
+                      shown,
+                      (text, summary, declared) =>
+                        this.core.turns.recordReportFromCommand(task, text, summary, declared),
+                    );
+                    return `${shown.answer}${reported}`;
+                  },
                 }
               : {}),
             onCheckChange: async (input?: CheckChangeInput) => {

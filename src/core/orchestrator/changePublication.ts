@@ -34,6 +34,7 @@ import { noteStep } from "../session/requestLimit";
 import { currentChange, storyNeverSent } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
 import { earlyPublication, unresolvedPublication } from "../tasks/liveValidation";
+import { reviewDiffBase } from "../workspace/changeReading";
 import { git, gitFailure, renamedFrom } from "../workspace/git";
 import { checkLocalMergeTree, LocalMergeConflict, landingBranch } from "../workspace/localLand";
 import { checkedOutRefFor } from "../workspace/workspaceService";
@@ -149,6 +150,14 @@ export const LOCAL_BRANCH_WORDS = {
     `No merge card was shown${passed ? ", and the story words you passed were not saved" : ""}. ${LOCAL_BRANCH_WORDS.elsewhere(own, checkedOut)}`,
 } as const;
 
+/**
+ * What Careful work is told when it gives a short story: its reader and the
+ * captain judge it from the full one, with a row per live scenario.
+ */
+export const CAREFUL_STORY_WORDS = (base?: string) =>
+  // i18n-exempt: served to the crewmate in show_merge_card's and prepare_change's answers, never shown to a person
+  `This task is Careful, so its story keeps the full form: pass story in ${appTool("prepare_change")}'s whole shape, with a validation row for each recorded scenario${base ? `, and keep its base ${base}` : ""}. The short story was not used.`;
+
 function reconciledMessage(forge: Forge, change: ForgeChange): string {
   return `Recorded the squash message for ${changeWords(forge, change)} at the current reading. No public text or merge approval changed.`;
 }
@@ -181,11 +190,16 @@ export class ChangePublication {
    */
   async prepareStory(
     taskId: string,
-    staged: StagedChangePresentation,
+    given: StagedChangePresentation,
     how: { reuseSame?: boolean } = {},
   ): Promise<{ revision?: number; said: string; fallback?: string }> {
     const said = (text: string) => ({ said: text });
+    let staged = given;
     try {
+      if (given.brief) {
+        if (this.takesFullStory(taskId)) return said(CAREFUL_STORY_WORDS());
+        staged = await this.fromItsStart(taskId, given);
+      }
       const fork = this.options.tasks.get(taskId)?.delivery?.checkTarget;
       if (!fork || !isForkReview(fork)) {
         const contribution = await this.options.prepareContribution?.(taskId);
@@ -282,6 +296,62 @@ export class ChangePublication {
     } finally {
       await this.options.presentations?.discardStaged(taskId, staged);
     }
+  }
+
+  /** Whether the task's change keeps the full story form (docs/forge.md, "The short story"). */
+  takesFullStory(taskId: string): boolean {
+    const record = this.options.tasks.get(taskId);
+    return !!record && this.options.tasks.policiesOf(record)?.rigor.value === "reviewed";
+  }
+
+  /**
+   * A short story from the commit its change started from. The crewmate's
+   * working copy measured that against the default branch; only the home
+   * knows an earlier revision's base, the approved version this task was
+   * built on and the project's working branch.
+   */
+  private async fromItsStart(
+    taskId: string,
+    staged: StagedChangePresentation,
+  ): Promise<StagedChangePresentation> {
+    const base = await this.shortStoryBase(taskId, staged);
+    if (base === staged.base) return staged;
+    return {
+      ...staged,
+      base,
+      views: staged.views.map((view) => ({
+        ...view,
+        before: view.before.map((media) =>
+          media.captureHead === staged.base ? { ...media, captureHead: base } : media,
+        ),
+      })),
+    };
+  }
+
+  private async shortStoryBase(taskId: string, staged: StagedChangePresentation): Promise<string> {
+    const { base, head } = staged;
+    // The branch's own first base stands for every later revision (`ChangePresentations.prepare`).
+    const branch = await this.presentationBranch(taskId).catch(() => undefined);
+    const first = this.options.tasks.delivery
+      .changePresentation(taskId, branch)
+      ?.revisions.at(-1)?.base;
+    if (first && (await this.startingCommit(taskId, first, head)) !== "missing") return first;
+    const record = this.options.tasks.get(taskId);
+    // Once the branch work goes into holds the approved version, the
+    // measured base is past it and is the truer start.
+    const builtOn = this.options.tasks.graph.startedOn(record)?.head;
+    if (
+      builtOn &&
+      (await this.startingCommit(taskId, builtOn, head)) === "descends" &&
+      (await this.startingCommit(taskId, base, builtOn)) === "descends"
+    )
+      return builtOn;
+    const repo = record?.repoId ? this.options.repos.get(record.repoId) : undefined;
+    if (!repo?.workingBranch) return base;
+    const measured = await reviewDiffBase(repo.path, undefined, repo.workingBranch)
+      .then((onto) => git(repo.path, ["merge-base", onto, head]))
+      .catch(() => "");
+    return measured.trim() || base;
   }
 
   /**

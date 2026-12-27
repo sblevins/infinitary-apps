@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import type { ApprovalMode } from "@shared/approvalMode";
+import { RISK_DIMENSIONS, RISK_WHY_MAX } from "@shared/cards";
 import { HERE, HOME } from "@shared/deviceNames";
 import { FILES_COMMAND } from "@shared/files";
 import { STOPS_COMMAND } from "@shared/leftoverPrograms";
@@ -31,7 +32,7 @@ import {
   FIRSTMATE_HANDOFF,
   ordinaryNoteReadGuidance,
 } from "../prompts/cardContract";
-import { crewPassage, withRadarGuide } from "../prompts/crewGuides";
+import { crewGuideCommand, crewPassage, withRadarGuide } from "../prompts/crewGuides";
 import { GUIDE_READ } from "../prompts/firstmateGuides";
 import { FLEET_WORK } from "../prompts/fleetWork";
 import { PUBLIC_WRITING } from "../prompts/publicWriting";
@@ -319,6 +320,39 @@ export function crewmateProcedureFor(
 const PROCEDURE_POINTER =
   "Follow this task's brief for delivery and care. A passage that does not apply to those facts is not served here. Every rule still written in this prompt applies.";
 
+/** Careful work keeps the full story, and work with no change to merge has none. */
+function endsWithShortStory(procedure?: CrewmateProcedureFacts): boolean {
+  return !procedure || (procedure.delivery !== "none" && procedure.rigor !== "reviewed");
+}
+
+/**
+ * How ordinary work ends (docs/forge.md, "The short story"): the one command
+ * written out whole, so no help is read before it. The heredoc keeps an
+ * apostrophe in the words from ending the shell's quotes.
+ */
+export function shortStoryGuide(
+  guides = false,
+  mode: AppToolWordsMode = appToolWordsMode(),
+): string {
+  const story = `{"title": "fix(cart): keep the total when a line is removed",
+ "why": "One sentence: the need this meets.",
+ "changed": ["What people using the project gain, 1-5 lines"],
+ "checked": [{"check": "What you ran or tried", "result": "What it showed"}],
+ "risk": {${RISK_DIMENSIONS.map((key) => `"${key}": "low"`).join(", ")}},
+ "open": []}`;
+  // i18n-exempt: served only to crewmate models
+  const call =
+    mode === "commands"
+      ? `Run it as written, with no help read first:\n\n${appTool("show_merge_card", mode)} --id merge-change --short-story "$(cat <<'STORY'\n${story}\nSTORY\n)"`
+      : `Call ${appTool("show_merge_card", mode)} with id merge-change and this short_story:\n\n${story}`;
+  // A crewmate that cannot open the guides carries the card rules in this prompt.
+  const pictures = guides ? `\`${crewGuideCommand("cards")}\`` : "CARD AUTHORING";
+  // i18n-exempt: served only to crewmate models
+  return `ENDING A CHANGE Once your change is committed, and pushed where it goes through a pull request, one short story ends it: it is the merge card, the pull request's description and your report, in place of one under five headings. ${call}
+
+The app reads the versions, branch and files itself. Rate each risk yourself: "low", or "medium: why" or "high: why" (${RISK_WHY_MAX} characters). Sending it says you read it once as a stranger would. List in open what is unfinished and each finding outside your change: the first mate files them, so file and report none of those yourself. When the answer says the story is your report, send no other. Only a changed screen adds views: ${pictures} says how its pictures are taken, and the call's own shape names their fields. Use ${appTool("prepare_change", mode)}'s full story instead when it needs required actions, after-merge steps, validation rows, sections, files or its own commit text.`;
+}
+
 /**
  * The default rule on tests (FI3-1756's approved plan): served to every
  * crewmate when its runbook selection is unknown, and yielding to the
@@ -508,6 +542,7 @@ The user sees cards and their threads, never a chat of your own. Follow ${appToo
     core,
     FLEET_WORK,
     PUBLIC_WRITING,
+    ...(endsWithShortStory(procedure) ? [shortStoryGuide(guides)] : []),
     ...(runbookText === undefined
       ? [
           ...careGuideFor(procedure, guides),
