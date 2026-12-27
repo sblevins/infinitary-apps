@@ -726,9 +726,7 @@ function waitingOn(asks: readonly WriteAsk[] | undefined, cardId: string): Write
 /** Every ask of a row's still waiting on any approval card, one waiting its turn included. */
 export function waitingOnCards(asks: readonly WriteAsk[] | undefined): WriteAsk[] {
   return inArrival(asks).filter(
-    (ask) =>
-      ask.sentAt === undefined &&
-      (ask.kind === "integration" || ask.card !== undefined),
+    (ask) => ask.sentAt === undefined && (ask.kind === "integration" || ask.card !== undefined),
   );
 }
 
