@@ -1,4 +1,10 @@
-import type { BatchChange, BatchLeftOut, BatchRecord } from "@shared/batches";
+import type {
+  BatchChange,
+  BatchLeftOut,
+  BatchRebuild,
+  BatchRecord,
+  OpenBatch,
+} from "@shared/batches";
 import type { RepoView } from "@shared/repos";
 import { resolvedWorkBranch } from "@shared/workingBranch";
 import type { Forge } from "../forge";
@@ -29,6 +35,26 @@ import {
 } from "./line";
 import { turnGitRead } from "./turns";
 import { BATCH_WORDS } from "./words";
+
+/** What `BatchesOptions.rebuild` hears of a change its crewmate rebuilds. */
+export type RebuildFacts = {
+  change: Pick<BatchChange, "taskId" | "head">;
+  reason: string;
+  told: BatchRebuild;
+  /** The open batch, where one is open. */
+  open?: OpenBatch;
+  /** The changes the version to rebuild on carries, in order, with their titles. */
+  carries: { taskId: string; title: string }[];
+  /**
+   * The batch it was told to rebuild on merged while it still sat at the
+   * version told (`BatchRebuilds.wakeStanding`): its crewmate hears it even
+   * with no approval covering that version, and then needs a new merge card.
+   */
+  merged?: true;
+  cancelled?: true;
+  /** Its own checks still run, so it is not in line yet (`Batches.tryEarly`). */
+  early?: true;
+};
 
 /**
  * A change rebuilt on an open batch (docs/forge.md, "A change rebuilt on an

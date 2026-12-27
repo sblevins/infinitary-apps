@@ -1,4 +1,3 @@
-import type { BatchChange } from "@shared/batches";
 import { currentCheckStatus } from "@shared/checkSnapshot";
 import { CONTRIBUTION_MERGE_REFUSAL } from "@shared/contributions";
 import { forgeOf, hasChangeRequests } from "@shared/forge";
@@ -40,13 +39,13 @@ import { currentChange, storyNumberOf } from "../storage/changeProjection";
 import { mergeResult } from "../storage/mergeReceipt";
 import type { QueueApprovalRemoval, TaskRecord } from "../storage/taskRecords";
 import type { SettleRefusal } from "../tasks/taskGraph";
+import { batchChange, stackedOn, tryEarly } from "./batchEntry";
 import { batchPlaceAttempt, heldInLine } from "./batchPlaceAttempt";
 import { branchCheckTarget } from "./branchCheckException";
 import type { ChangeChecks } from "./changeChecks";
 import {
   type ChangeContext,
   type ChangeDeliveryOptions,
-  type Located,
   numberLabel,
   projectOf,
 } from "./changeContext";
@@ -89,7 +88,6 @@ import {
 } from "./publicationRepo";
 import { carryPassedReview, taskChangeReader } from "./reviewCarry";
 import { sendForReview } from "./reviewDraftSend";
-import { admittedStack } from "./stackApproval";
 import { taskContributesUpstream } from "./workShape";
 
 export {
@@ -730,6 +728,7 @@ export class ChangeMerge {
     const located = repo ? this.context.locate(taskId) : undefined;
     if (!batches || !repo || !located || "said" in located) return undefined;
     const { forge } = located;
+    const entry = { tasks: this.options.tasks, context: this.context };
     if (!guard)
       return {
         ok: false,
@@ -790,7 +789,7 @@ export class ChangeMerge {
       );
       const reason = englishOf(plainSaid);
       if (checked && status.recorded && reading?.overall === "pending")
-        await this.tryEarly(taskId, repo, located, checked.change, guard, boundary);
+        await tryEarly(entry, taskId, repo, located, checked.change, guard, boundary);
       return {
         ok: false,
         text: `Cannot merge yet - ${reason}. ${status.text}${unfinished ? ` ${seatWords(softHoldWords("checks", "firstmate"))}` : ""}`,
@@ -858,7 +857,7 @@ export class ChangeMerge {
           head: change.headSha,
           read: taskChangeReader(this.options, fresh),
         });
-      const stacked = await this.stackedOn(located, change);
+      const stacked = await stackedOn(located, change);
       const held = guard.held?.();
       if (held) return guidanceOutcome(held);
       // The settle's own last look follows the approval's, as before a merge
@@ -870,7 +869,7 @@ export class ChangeMerge {
       if (withdrawn) return withdrawnOutcome(withdrawn);
       await batches.enqueue(
         repo.id,
-        this.batchChange(taskId, repo, change, guard, { heldBase, rangeBase, stacked }, commit),
+        batchChange(entry, taskId, repo, change, guard, { heldBase, rangeBase, stacked }, commit),
       );
       // The reading now carries the change's place in the batch, so the
       // check watch follows it and wakes its crewmate if the batch fails it.
@@ -915,93 +914,6 @@ export class ChangeMerge {
           ? { signIn: this.context.signInFact(forge, repo.id), stop: "sign-in" as const }
           : {}),
       };
-    }
-  }
-
-  /** The branch a stacked pull request joins the combine behind, until that branch's work is in. */
-  private async stackedOn(located: Located, change: ForgeChange): Promise<string | undefined> {
-    const into = await resolvedWorkBranch(located.repo?.workingBranch, () =>
-      located.forge.defaultBranch(),
-    );
-    return change.number !== undefined && change.base && change.base !== into
-      ? change.base
-      : undefined;
-  }
-
-  /** The approved version as the project's batch takes it, in line or tried before it is. */
-  private batchChange(
-    taskId: string,
-    repo: RepoView,
-    change: ForgeChange,
-    guard: MergeGuard,
-    from: { heldBase?: string; rangeBase?: string; stacked?: string },
-    commit: { title: string; body: string; squashSubject?: string },
-  ): BatchChange {
-    const { heldBase, rangeBase, stacked } = from;
-    const task = this.options.tasks.get(taskId);
-    // A part built on an earlier part's approved version waits in line
-    // behind it until that work is in (docs/task-graph.md, "A part that
-    // starts at approval"), and keeps naming it once it merged, so the
-    // combine carries only the part's own difference from it (INF-6854).
-    const builtOn = stacked ? undefined : this.options.tasks.graph.startedOn(task);
-    const admitted =
-      !stacked && !heldBase && rangeBase
-        ? admittedStack(this.options.tasks, task, repo, change.branch, change.headSha, rangeBase)
-        : undefined;
-    return {
-      ...(admitted ? { admission: admitted } : {}),
-      taskId,
-      branch: change.branch,
-      head: change.headSha,
-      ...commit,
-      // The line keeps the order of the approvals, not of the runs that carry them here.
-      at: guard.approvedAt ?? this.context.now(),
-      ...(change.number !== undefined ? { number: change.number } : {}),
-      ...(stacked ? { base: stacked } : {}),
-      ...(builtOn ? { base: builtOn.branch, after: builtOn.task.id } : {}),
-      // The held version this approval verified the fix on goes with its repair as it enters the line.
-      ...(heldBase ? { heldBase } : {}),
-    };
-  }
-
-  /**
-   * Has an approved version whose own checks still run tried on the project's waiting batch, so a
-   * clash reaches its crewmate before those checks end (docs/forge.md, "A change rebuilt while it
-   * waits"). It passes the same last looks as one that goes in line and changes nothing about this
-   * merge, which waits for the checks either way: one that cannot be read here is tried in line.
-   */
-  private async tryEarly(
-    taskId: string,
-    repo: RepoView,
-    located: Located,
-    change: ForgeChange,
-    guard: MergeGuard,
-    boundary: MergeBoundary | undefined,
-  ): Promise<void> {
-    try {
-      const record = this.options.tasks.get(taskId);
-      const { heldBase, rangeBase } = await this.context.checkRange(
-        record,
-        change.branch,
-        located.forge,
-        change.headSha,
-        record && change.branch === record.branch ? taskId : undefined,
-        change.base,
-      );
-      const stacked = await this.stackedOn(located, change);
-      if (
-        guard.held?.() ||
-        guard.beforeDispatch(change.headSha, true) ||
-        boundary?.beforeDispatch(change.headSha, true)
-      )
-        return;
-      const words = { title: change.title ?? record?.title ?? "", body: "" };
-      this.context.batches?.tryEarly(
-        repo.id,
-        this.batchChange(taskId, repo, change, guard, { heldBase, rangeBase, stacked }, words),
-      );
-    } catch (caught) {
-      console.warn("[batches] trying a change while its checks run:", caught);
     }
   }
 
