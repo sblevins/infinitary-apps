@@ -61,7 +61,10 @@ const CARD_CODE_FILES: ReadonlySet<string> = new Set([
   // How a page keeps the board and the feed current, and words their rows.
   "batchMoves.ts", "boardDelta.ts", "feedRule.ts", "limitBand.ts", "recordBarRule.ts", "stepWaits.ts", "taskMoves.ts",
   "taskPresentation.ts", "taskWaiting.ts", "workPostureWords.ts",
-].map((name) => `src/shared/${name}`));
+].map((name) => `src/shared/${name}`).concat(
+  // What each message of a card's frame needs before it leaves, which the frame controller asks on every page.
+  "src/renderer/src/capture/captureGate.ts",
+));
 
 export const cardCode = (path: string) =>
   CARD_CODE_FILES.has(path) || (CARD_CODE_FOLDERS.some((folder) => path.startsWith(folder)) && !CATALOG_WORDS.test(path));

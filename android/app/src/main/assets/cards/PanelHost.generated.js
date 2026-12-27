@@ -1002,7 +1002,7 @@
   }
   const anyString = /^[\s\S]{0,}$/;
   const integer = /^-?\d+$/;
-  const number$1 = /^-?\d+(?:\.\d+)?$/;
+  const number$2 = /^-?\d+(?:\.\d+)?$/;
   const boolean$1 = /^(?:true|false)$/i;
   const _null$2 = /^null$/i;
   const _undefined$2 = /^undefined$/i;
@@ -1860,7 +1860,7 @@ ${content.join("\n")}
   });
   const $ZodNumber = /* @__PURE__ */ $constructor("$ZodNumber", (inst, def) => {
     $ZodType.init(inst, def);
-    inst._zod.pattern = number$1;
+    inst._zod.pattern = number$2;
     inst._zod.parse = (payload, _ctx) => {
       if (def.coerce)
         try {
@@ -2686,7 +2686,7 @@ ${content.join("\n")}
           if (keyResult instanceof Promise) {
             throw new Error("Async schemas not supported in object keys currently");
           }
-          const checkNumericKey = typeof key === "string" && number$1.test(key) && keyResult.issues.length;
+          const checkNumericKey = typeof key === "string" && number$2.test(key) && keyResult.issues.length;
           if (checkNumericKey) {
             const retryResult = def.keyType._zod.run({ value: Number(key), issues: [] }, ctx);
             if (retryResult instanceof Promise) {
@@ -4933,7 +4933,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       return rest;
     rest.type = "string";
     if (!values)
-      rest.pattern = (types.includes("number") ? number$1 : integer).source;
+      rest.pattern = (types.includes("number") ? number$2 : integer).source;
     return rest;
   }
   const pendingRecords = /* @__PURE__ */ new WeakMap();
@@ -5647,7 +5647,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       }
     })
   );
-  function number(params) {
+  function number$1(params) {
     return /* @__PURE__ */ _number(ZodNumber, params);
   }
   const ZodNumberFormat = /* @__PURE__ */ $constructor("ZodNumberFormat", (inst, def) => {
@@ -6112,7 +6112,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     () => union([
       _null(),
       boolean(),
-      number().finite(),
+      number$1().finite(),
       string(),
       array(storeValueSchema$1),
       record(string(), storeValueSchema$1)
@@ -6341,24 +6341,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const knowledgeConceptsArgsSchema = strictObject({
     scope: scopeSchema,
     query: string().max(QUERY_MAX).optional(),
-    page: number().int().min(0).max(1e4).optional()
+    page: number$1().int().min(0).max(1e4).optional()
   });
   const knowledgeFindingFilterSchema = _enum(["all", "recheck", "differing"]);
   const knowledgeFindingsArgsSchema = strictObject({
     scope: scopeSchema,
     query: string().max(QUERY_MAX).optional(),
     filter: knowledgeFindingFilterSchema.optional(),
-    page: number().int().min(0).max(1e4).optional()
+    page: number$1().int().min(0).max(1e4).optional()
   });
   const knowledgeDirectionsArgsSchema = knowledgeConceptsArgsSchema;
   const knowledgeDirectionArgsSchema = strictObject({
     id: string().min(1).max(64),
-    page: number().int().min(0).max(1e4).optional()
+    page: number$1().int().min(0).max(1e4).optional()
   });
   const knowledgeEntryArgsSchema = strictObject({
     id: entryIdSchema,
     /** An earlier revision to read instead of the current one. */
-    revision: number().int().positive().optional()
+    revision: number$1().int().positive().optional()
   });
   const KNOWLEDGE_ID_IN_TEXT = "(?<![A-Za-z0-9_-])[cf]-[a-z0-9]{6}(?![A-Za-z0-9_-])";
   const KNOWLEDGE_ID_EXACT = /^[cf]-[a-z0-9]{6}$/;
@@ -6376,6 +6376,70 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const LOCALHOST_SUFFIX = ".localhost";
   const TASK_KEY_IN_TEXT = "(?<![A-Za-z0-9_-])[A-Z0-9]{2,4}-[0-9]{1,9}(?![A-Za-z0-9_-])";
   const TASK_KEY_EXACT = /^[A-Z0-9]{2,4}-[0-9]{1,9}$/;
+  const ID_MAX = 256;
+  const text = string().max(ID_MAX);
+  const number = number$1().finite();
+  const constrainNumber = union([
+    number,
+    object({
+      exact: number.optional(),
+      ideal: number.optional(),
+      min: number.optional(),
+      max: number.optional()
+    })
+  ]);
+  const texts = union([text, array(text).max(16)]);
+  const constrainText = union([
+    texts,
+    object({ exact: texts.optional(), ideal: texts.optional() })
+  ]);
+  const constrainBoolean = union([
+    boolean(),
+    object({ exact: boolean().optional(), ideal: boolean().optional() })
+  ]);
+  const constraintSet = {
+    width: constrainNumber.optional(),
+    height: constrainNumber.optional(),
+    aspectRatio: constrainNumber.optional(),
+    frameRate: constrainNumber.optional(),
+    facingMode: constrainText.optional(),
+    resizeMode: constrainText.optional(),
+    deviceId: constrainText.optional(),
+    groupId: constrainText.optional(),
+    sampleRate: constrainNumber.optional(),
+    sampleSize: constrainNumber.optional(),
+    channelCount: constrainNumber.optional(),
+    latency: constrainNumber.optional(),
+    echoCancellation: constrainBoolean.optional(),
+    noiseSuppression: constrainBoolean.optional(),
+    autoGainControl: constrainBoolean.optional()
+  };
+  const CAPTURE_CONSTRAINT_NAMES = Object.keys(
+    constraintSet
+  );
+  const captureConstraintSetSchema = object(constraintSet);
+  const captureConstraintsSchema = object({
+    ...constraintSet,
+    advanced: array(captureConstraintSetSchema).max(16).optional()
+  });
+  const trackId = number$1().int().positive();
+  const captureAskSchema = discriminatedUnion("op", [
+    object({
+      op: literal("open"),
+      camera: captureConstraintsSchema.optional(),
+      microphone: captureConstraintsSchema.optional()
+    }),
+    object({ op: literal("devices") }),
+    object({
+      op: literal("constrain"),
+      track: trackId,
+      constraints: captureConstraintsSchema
+    })
+  ]);
+  discriminatedUnion("type", [
+    object({ type: literal("taken"), track: trackId }),
+    object({ type: literal("stop"), track: trackId })
+  ]);
   const NET_METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"];
   const NET_BOUNDS = { responseMaxBytes: 1048576 };
   const HEADER_NAME = /^[A-Za-z0-9-]{1,64}$/;
@@ -6414,7 +6478,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   discriminatedUnion("ok", [
     object({
       ok: literal(true),
-      status: number().int().min(100).max(599),
+      status: number$1().int().min(100).max(599),
       headers: record(string(), string()),
       /** Text, bounded by NET_BOUNDS.responseMaxBytes at the executor. */
       body: string().max(NET_BOUNDS.responseMaxBytes)
@@ -6529,7 +6593,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const PICTURE_STRIP_SHOWN = 6;
   const AS_BUILT_WORDS = "As built";
   const DEFAULT_WORDS = "Default";
-  const correlationId = number().int().positive().max(Number.MAX_SAFE_INTEGER);
+  const correlationId = number$1().int().positive().max(Number.MAX_SAFE_INTEGER);
   const fmMarker = literal(FRAME_BRIDGE_VERSION);
   const FRAME_STORE_OPS = ["get", "set", "delete", "list"];
   const FRAME_STORE_KEY_MAX = 128;
@@ -6565,27 +6629,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // A card's own binary file by the address its body names
     // (docs/card-authoring.md, "Code and binary files by reference"): the host
     // answers its bytes as an ArrayBuffer.
-    object({ verb: literal("bytes"), src: string().min(1).max(FRAME_DATA_SRC_MAX) })
+    object({ verb: literal("bytes"), src: string().min(1).max(FRAME_DATA_SRC_MAX) }),
+    // The card's own code called the web's camera or microphone (./frameCaptureScript.ts).
+    object({ verb: literal("capture"), ask: captureAskSchema })
   ]);
   const framePictureSchema = object({
     src: string().min(1).max(FRAME_PICTURE_SRC_MAX),
     alt: string().max(FRAME_PICTURE_ALT_MAX),
-    width: number().int().nonnegative(),
-    height: number().int().nonnegative(),
+    width: number$1().int().nonnegative(),
+    height: number$1().int().nonnegative(),
     /**
      * Where the part the picture is in starts in the body (`data-inf-target`), when the host marked
      * the body's parts: what a place marked in the viewer is a note on.
      */
-    part: number().int().nonnegative().optional(),
+    part: number$1().int().nonnegative().optional(),
     /** Which of that part's pictures this is, counted from 1; absent when the picture is the part. */
-    of: number().int().positive().optional(),
+    of: number$1().int().positive().optional(),
     /**
      * What the card calls the picture's place: the header cell above its table column, else the
      * nearest heading before it (INF-7148). Absent when the card names neither.
      */
     where: string().min(1).max(FRAME_PICTURE_WHERE_MAX).optional()
   });
-  const answerCount = number().int().nonnegative().max(CARD_MAX_ANSWERS);
+  const answerCount = number$1().int().nonnegative().max(CARD_MAX_ANSWERS);
   const frameAnswerSchema = cardAnswerSchema.extend({
     written: string().min(1).max(CARD_WRITTEN_MAX).optional()
   });
@@ -6603,19 +6669,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const FRAME_TASK_GESTURES = ["rest", "leave", "open"];
   const FRAME_TASK_KEY_PARTS = ["project", "number"];
   const frameBoxSchema = object({
-    top: number().finite(),
-    right: number().finite(),
-    bottom: number().finite(),
-    left: number().finite()
+    top: number$1().finite(),
+    right: number$1().finite(),
+    bottom: number$1().finite(),
+    left: number$1().finite()
   });
   const frameAnnotationTargetSchema = object({
-    start: number().int().nonnegative(),
+    start: number$1().int().nonnegative(),
     kind: string().min(1).max(32),
     excerpt: string().max(240),
     span: object({
-      start: number().int().nonnegative(),
-      end: number().int().nonnegative(),
-      endPart: number().int().nonnegative().optional()
+      start: number$1().int().nonnegative(),
+      end: number$1().int().nonnegative(),
+      endPart: number$1().int().nonnegative().optional()
     }).refine((s) => s.endPart !== void 0 || s.end > s.start).optional()
   });
   const frameMessageSchema = discriminatedUnion("type", [
@@ -6637,10 +6703,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       fm: fmMarker,
       type: literal("visual-moved"),
       document: string(),
-      top: number().finite().nonnegative().max(1e6),
-      height: number().finite().nonnegative().max(1e6),
+      top: number$1().finite().nonnegative().max(1e6),
+      height: number$1().finite().nonnegative().max(1e6),
       mode: _enum(["cursor", "visual"]).optional(),
-      options: number().int().nonnegative().max(9).optional(),
+      options: number$1().int().nonnegative().max(9).optional(),
       field: boolean().optional(),
       focus: _enum(["frame", "buttons", "card"]).optional(),
       carry: boolean().optional()
@@ -6653,10 +6719,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       document: string(),
       seq: correlationId,
       offerId: string().min(1).max(64),
-      top: number().finite().nonnegative().max(1e6).optional(),
-      height: number().finite().nonnegative().max(1e6).optional(),
+      top: number$1().finite().nonnegative().max(1e6).optional(),
+      height: number$1().finite().nonnegative().max(1e6).optional(),
       /** The pictures the revealed part's picture opens with, when the host asked for them (`picture`). */
-      index: number().int().nonnegative().optional(),
+      index: number$1().int().nonnegative().optional(),
       pictures: array(framePictureSchema).min(1).max(FRAME_MAX_PICTURES).optional()
     }),
     /**
@@ -6671,8 +6737,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       type: literal("questioned"),
       document: string(),
       seq: correlationId.optional(),
-      top: number().finite().nonnegative().max(1e6).optional(),
-      height: number().finite().nonnegative().max(1e6).optional(),
+      top: number$1().finite().nonnegative().max(1e6).optional(),
+      height: number$1().finite().nonnegative().max(1e6).optional(),
       end: boolean().optional()
     }),
     /**
@@ -6697,8 +6763,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       seq: correlationId,
       /** The `find-mark` this answers, so a late answer never stands for a newer one. */
       mark: correlationId,
-      top: number().finite().nonnegative().max(1e6).optional(),
-      height: number().finite().nonnegative().max(1e6).optional()
+      top: number$1().finite().nonnegative().max(1e6).optional(),
+      height: number$1().finite().nonnegative().max(1e6).optional()
     }),
     object({
       fm: fmMarker,
@@ -6710,15 +6776,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     object({
       fm: fmMarker,
       type: literal("resize"),
-      height: number().finite().nonnegative(),
+      height: number$1().finite().nonnegative(),
       document: string().optional(),
-      width: number().finite().nonnegative().optional(),
+      width: number$1().finite().nonnegative().optional(),
       initialized: boolean().optional(),
       live: boolean().optional(),
       /** A held page's drawing: its scripts and animations wait for `activate`. */
       held: boolean().optional(),
       /** The width a card's facts take on one line; absent for facts that need lines of their own. */
-      line: number().finite().nonnegative().optional()
+      line: number$1().finite().nonnegative().optional()
     }),
     object({
       fm: fmMarker,
@@ -6746,7 +6812,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     object({
       fm: fmMarker,
       type: literal("image"),
-      index: number().int().nonnegative(),
+      index: number$1().int().nonnegative(),
       pictures: array(framePictureSchema).min(1).max(FRAME_MAX_PICTURES),
       /**
        * The body's own script asked for this drawing (`inf.picture`), rather
@@ -6762,8 +6828,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     object({
       fm: fmMarker,
       type: literal("expand"),
-      index: number().int().nonnegative(),
-      state: string().refine((text) => new TextEncoder().encode(text).length <= FRAME_EXPAND_STATE_MAX)
+      index: number$1().int().nonnegative(),
+      state: string().refine((text2) => new TextEncoder().encode(text2).length <= FRAME_EXPAND_STATE_MAX)
     }),
     object({
       fm: fmMarker,
@@ -6773,7 +6839,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       poster: framePictureSchema,
       caption: string().max(FRAME_DEMO_CAPTION_MAX),
       /** The length the host wrote on the figure; the player reads the real one. */
-      durationMs: number().int().nonnegative(),
+      durationMs: number$1().int().nonnegative(),
       /** The Play button (true) or the poster (false), which opens it paused. */
       play: boolean(),
       /** The host's mark that the recording keeps a sound track; absent from an older frame, silent. */
@@ -6787,7 +6853,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       src: string().min(1).max(FRAME_DEMO_SRC_MAX),
       caption: string().max(FRAME_DEMO_CAPTION_MAX),
       /** The length the host wrote on the figure; the strip reads the real one. */
-      durationMs: number().int().nonnegative()
+      durationMs: number$1().int().nonnegative()
     }),
     /** A press on a `data-inf-log` line: a kept proof log, for the log reader (docs/card-authoring.md "Proof logs"). */
     object({
@@ -6797,7 +6863,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       src: string().min(1).max(FRAME_LOG_SRC_MAX),
       name: string().max(FRAME_LOG_NAME_MAX),
       /** The size the host wrote on the line; the reader shows what it reads. */
-      bytes: number().int().nonnegative()
+      bytes: number$1().int().nonnegative()
     }),
     object({ fm: fmMarker, type: literal("interaction"), document: string() }),
     /** The frame's own window gained or lost the window's focus. */
@@ -7011,6 +7077,253 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   var annotationStyle = document.createElement('style');
   annotationStyle.textContent = 'body:has([data-inf-target]){padding-block:var(--space-1)}[data-inf-point-lit]{background:var(--accent-dim)!important;border-radius:var(--radius-xs);box-shadow:0 0 0 3px var(--accent-dim),0 0 0 4px var(--line-2)}[data-inf-point-queued]:not(tr),tr[data-inf-point-queued]>:first-child{position:relative}[data-inf-point-queued]:not(tr)::before,tr[data-inf-point-queued]>:first-child::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--space-1));top:2px;bottom:2px;width:2px;background:var(--accent);pointer-events:none}img[data-inf-point-queued]{box-shadow:calc(-2px - var(--radius-s)) 0 0 calc(-1 * var(--radius-s)) var(--accent)}img[data-inf-point-queued]:dir(rtl){box-shadow:calc(2px + var(--radius-s)) 0 0 calc(-1 * var(--radius-s)) var(--accent)}::highlight(inf-point),::highlight(inf-point-reveal){background:var(--accent-dim);text-decoration:underline;text-decoration-color:var(--accent)}::highlight(inf-point-queued){text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}';
   document.head.appendChild(annotationStyle);
+`;
+  const FRAME_CAPTURE_SCRIPT = `  var capture = { tracks: new WeakMap(), asked: [], permissions: { camera: "prompt", microphone: "prompt" } };
+  var CONSTRAINT_NAMES = ${JSON.stringify(CAPTURE_CONSTRAINT_NAMES)};
+  function plainConstraint(value) {
+    if (value === null || typeof value !== "object") return value;
+    if (Array.isArray(value)) return value.map(String);
+    var plain = {};
+    ["exact", "ideal", "min", "max"].forEach(function (name) {
+      if (value[name] !== undefined) plain[name] = Array.isArray(value[name]) ? value[name].map(String) : value[name];
+    });
+    return plain;
+  }
+  function plainConstraints(value) {
+    var plain = {};
+    if (value === null || typeof value !== "object") return plain;
+    CONSTRAINT_NAMES.forEach(function (name) {
+      if (value[name] !== undefined && value[name] !== null) plain[name] = plainConstraint(value[name]);
+    });
+    if (Array.isArray(value.advanced)) {
+      plain.advanced = value.advanced.map(function (set) {
+        var one = plainConstraints(set);
+        delete one.advanced;
+        return one;
+      });
+    }
+    return plain;
+  }
+  function copied(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+  function captureRefused(answer) {
+    if (answer.name === "OverconstrainedError" && typeof OverconstrainedError === "function")
+      return new OverconstrainedError(answer.constraint || "", answer.message);
+    return new DOMException(answer.message, answer.name);
+  }
+  // An ask the host cannot read is the card's own mistake; any other refusal of the bridge's, such as too many asks at once, reads as the standard's.
+  function askCapture(payload) {
+    return request("capture", { ask: payload }).then(function (answer) {
+      if (answer.ok) return answer;
+      throw captureRefused(answer);
+    }, function (error) {
+      throw error.code === "bad_request" ? new TypeError(error.message) : new DOMException(error.message, "NotAllowedError");
+    });
+  }
+  function sayTrack(source, type) {
+    source.copies.slice().forEach(function (track) { track.dispatchEvent(new Event(type)); });
+  }
+  // Silence stands in for a microphone something else has, so a recorder and an audio graph keep their time.
+  function writeSilence(source) {
+    var now = performance.now();
+    var frames = Math.floor((now - source.silentSince) * source.rate / 1000);
+    if (frames <= 0) return;
+    source.silentSince += frames * 1000 / source.rate;
+    writeSound(source, new Float32Array(frames), 1, source.rate, source.next);
+  }
+  function writeSound(source, samples, channels, rate, at) {
+    var frames = samples.length / channels;
+    var from = Math.max(at, source.next);
+    source.next = from + Math.round(frames * 1000000 / rate);
+    source.rate = rate;
+    return source.writer.write(new AudioData({
+      format: "f32-planar", sampleRate: rate, numberOfFrames: frames, numberOfChannels: channels, timestamp: from, data: samples
+    }));
+  }
+  function setMuted(source, muted) {
+    if (source.muted === muted) return;
+    source.muted = muted;
+    clearInterval(source.silence);
+    if (muted && source.kind === "microphone") {
+      source.silentSince = performance.now();
+      source.silence = setInterval(function () { writeSilence(source); }, 50);
+    }
+  }
+  function endSource(source) {
+    clearInterval(source.silence);
+    delete source.stream.sources[source.id];
+    if (!Object.keys(source.stream.sources).length) source.stream.port.close();
+  }
+  function heardCapture(stream, data) {
+    var source = stream.sources[data.track];
+    if (!source) {
+      if (data.picture) data.picture.close();
+      return;
+    }
+    var taken = function () { stream.port.postMessage({ type: "taken", track: source.id }); };
+    if (data.type === "picture") {
+      // Chromium drops a picture stamped no later than the one before it, as after a change of camera.
+      source.next = Math.max(data.at, source.next + 1);
+      var frame = new VideoFrame(data.picture, { timestamp: source.next });
+      data.picture.close();
+      source.writer.write(frame).then(taken, taken);
+    } else if (data.type === "sound") {
+      writeSound(source, data.samples, data.channels, data.rate, data.at).then(taken, taken);
+    } else if (data.type === "mute") {
+      setMuted(source, true);
+      sayTrack(source, "mute");
+    } else if (data.type === "unmute" || data.type === "facts") {
+      source.facts = { label: data.label, settings: data.settings, capabilities: data.capabilities };
+      if (data.type === "unmute" && source.muted) {
+        setMuted(source, false);
+        sayTrack(source, "unmute");
+      }
+    } else if (data.type === "end") {
+      endSource(source);
+      // Closing the writer ends the track and fires its own ended event.
+      source.writer.close().catch(function () {});
+    }
+  }
+  function openedStream(answer, asked) {
+    var stream = { port: answer.port, sources: {} };
+    var tracks = answer.tracks.map(function (track) {
+      var generator = new MediaStreamTrackGenerator({ kind: track.kind === "camera" ? "video" : "audio" });
+      var source = {
+        id: track.id, kind: track.kind, stream: stream, writer: generator.writable.getWriter(),
+        facts: { label: track.label, settings: track.settings, capabilities: track.capabilities },
+        constraints: asked[track.kind], copies: [generator], muted: false, silence: 0, silentSince: 0, next: 0, rate: 48000
+      };
+      Object.setPrototypeOf(generator, MediaStreamTrack.prototype);
+      capture.tracks.set(generator, source);
+      stream.sources[track.id] = source;
+      setMuted(source, track.muted);
+      return generator;
+    });
+    answer.port.onmessage = function (event) { heardCapture(stream, event.data); };
+    return new MediaStream(tracks);
+  }
+  function setPermissions(next) {
+    var before = capture.permissions;
+    capture.permissions = next;
+    capture.asked.slice().forEach(function (entry) {
+      if (before[entry.name] !== next[entry.name]) entry.status.dispatchEvent(new Event("change"));
+    });
+  }
+  function devicesChanged() {
+    if (caps.capture && navigator.mediaDevices) navigator.mediaDevices.dispatchEvent(new Event("devicechange"));
+  }
+  (function () {
+    if (typeof MediaDevices !== "function" || typeof MediaStreamTrackGenerator !== "function") return;
+    var call = Reflect.apply;
+    function method(owner, name, make) {
+      var own = Object.getOwnPropertyDescriptor(owner, name);
+      if (!own || typeof own.value !== "function") return;
+      var made = make(own.value);
+      Object.defineProperty(made, "name", { value: name, configurable: true });
+      Object.defineProperty(owner, name, { value: made, writable: true, enumerable: own.enumerable, configurable: true });
+    }
+    function getter(owner, name, read) {
+      var own = Object.getOwnPropertyDescriptor(owner, name);
+      if (!own || !own.get) return;
+      Object.defineProperty(owner, name, {
+        get: function () {
+          var source = capture.tracks.get(this);
+          return source ? read(source) : call(own.get, this, []);
+        },
+        set: own.set, enumerable: own.enumerable, configurable: true
+      });
+    }
+    function trackMethod(name, answer) {
+      method(MediaStreamTrack.prototype, name, function (own) {
+        return function () {
+          var source = capture.tracks.get(this);
+          return source ? answer(source, this, arguments, own) : call(own, this, arguments);
+        };
+      });
+    }
+    method(MediaDevices.prototype, "getUserMedia", function () {
+      return function getUserMedia(constraints) {
+        var payload = { op: "open" };
+        var asked = {};
+        try {
+          if (constraints && constraints.video) asked.camera = plainConstraints(constraints.video);
+          if (constraints && constraints.audio) asked.microphone = plainConstraints(constraints.audio);
+          if (!asked.camera && !asked.microphone)
+            throw new TypeError("Failed to execute 'getUserMedia' on 'MediaDevices': At least one of audio and video must be requested");
+        } catch (error) {
+          return Promise.reject(error);
+        }
+        // The browser's own call answers a frame like this one with a SecurityError, which no website is given.
+        if (!caps.capture) return Promise.reject(new DOMException("Permission denied", "NotAllowedError"));
+        if (asked.camera) payload.camera = asked.camera;
+        if (asked.microphone) payload.microphone = asked.microphone;
+        return askCapture(payload).then(function (answer) { return openedStream(answer, asked); });
+      };
+    });
+    method(MediaDevices.prototype, "enumerateDevices", function (own) {
+      return function enumerateDevices() {
+        if (!caps.capture) return call(own, this, arguments);
+        return askCapture({ op: "devices" }).then(function (answer) {
+          return answer.devices.map(function (device) {
+            var info = Object.create(InputDeviceInfo.prototype);
+            Object.keys(device).forEach(function (name) {
+              Object.defineProperty(info, name, { value: device[name], enumerable: true });
+            });
+            Object.defineProperty(info, "toJSON", { value: function () { return copied(device); } });
+            return info;
+          });
+        });
+      };
+    });
+    method(Permissions.prototype, "query", function (own) {
+      return function query(descriptor) {
+        var name = descriptor && descriptor.name;
+        var asked = call(own, this, arguments);
+        if (!caps.capture || (name !== "camera" && name !== "microphone")) return asked;
+        return asked.then(function (status) {
+          Object.defineProperty(status, "state", { get: function () { return capture.permissions[name]; }, enumerable: true });
+          capture.asked.push({ name: name, status: status });
+          return status;
+        });
+      };
+    });
+    getter(MediaStreamTrack.prototype, "label", function (source) { return source.facts.label; });
+    getter(MediaStreamTrack.prototype, "muted", function (source) { return source.muted; });
+    trackMethod("getSettings", function (source) { return copied(source.facts.settings); });
+    trackMethod("getCapabilities", function (source) { return copied(source.facts.capabilities); });
+    trackMethod("getConstraints", function (source) { return copied(source.constraints); });
+    trackMethod("applyConstraints", function (source, track, args) {
+      if (track.readyState === "ended") return Promise.resolve();
+      var constraints = plainConstraints(args[0]);
+      return askCapture({ op: "constrain", track: source.id, constraints: constraints }).then(function (answer) {
+        source.constraints = constraints;
+        source.facts = answer.facts;
+      });
+    });
+    trackMethod("stop", function (source, track, args, own) {
+      call(own, track, []);
+      source.copies = source.copies.filter(function (copy) { return copy !== track; });
+      if (source.copies.length || !source.stream.sources[source.id]) return;
+      source.stream.port.postMessage({ type: "stop", track: source.id });
+      endSource(source);
+    });
+    trackMethod("clone", function (source, track, args, own) {
+      var copy = call(own, track, []);
+      Object.setPrototypeOf(copy, MediaStreamTrack.prototype);
+      capture.tracks.set(copy, source);
+      if (copy.readyState === "live") source.copies.push(copy);
+      return copy;
+    });
+    // The browser's own clone copies each track without calling the track's clone above.
+    method(MediaStream.prototype, "clone", function (own) {
+      return function clone() {
+        var tracks = this.getTracks();
+        if (!tracks.some(function (track) { return capture.tracks.has(track); })) return call(own, this, arguments);
+        return new MediaStream(tracks.map(function (track) { return track.clone(); }));
+      };
+    });
+  })();
 `;
   const FRAME_COMPARE_SCALE = `function compareScale(before, after, room, maxHeight) {
     var shape = after.w / after.h;
@@ -9650,14 +9963,13 @@ ${FRAME_TAG_SCRIPT}
   const OCTET = String.raw`(?:25[0-5]|2[0-4]\d|[01]?\d?\d)`;
   const V6_BEFORE = String.raw`(?:(?<![\p{L}\p{N}_:])|(?<=[\p{L}\p{N}_]:)|${AFTER_CODE})`;
   const V6_AFTER = String.raw`(?![\p{L}\p{N}_]|:[\p{L}\p{N}_:])`;
-  const NUMBERED_ADDRESSES = [
+  const V6_GROUPS = "[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*";
+  const V6_SHORT = `${V6_BEFORE}${V6_GROUPS}::(?:${V6_GROUPS})?${V6_AFTER}`;
+  const WHOLE_ADDRESSES = [
     new RegExp(String.raw`(?<![\d.])${OCTET}(?:\.${OCTET}){3}(?![\d.]*\d)`, "gu"),
-    new RegExp(`${V6_BEFORE}(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}${V6_AFTER}`, "gu"),
-    new RegExp(
-      `${V6_BEFORE}[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*::(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?${V6_AFTER}`,
-      "gu"
-    )
+    new RegExp(`${V6_BEFORE}(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}${V6_AFTER}`, "gu")
   ];
+  const NUMBERED_ADDRESSES = [...WHOLE_ADDRESSES, new RegExp(V6_SHORT, "gu")];
   const LOCAL_SUFFIX = String.raw`\.(?:local|lan|internal|home\.arpa)(?![${LETTER}-]|\.[${LETTER}])`;
   const SCREEN_EMAIL = new RegExp(
     String.raw`[${LETTER}._%+-]+@(?![${LETTER}.-]*${LOCAL_SUFFIX})[${LETTER}.-]+\.\p{L}{2,}`,
@@ -10840,7 +11152,7 @@ ${FRAME_PRIVATE_FINDER}
   var keys = { known: null, rested: null, quiet: null, lit: null };
   var entries = { known: null };
   var addresses = { on: false };
-  var caps = { pictures: false, escape: false, expand: false, sound: false };
+  var caps = { pictures: false, escape: false, expand: false, sound: false, capture: false };
   var held = { element: null, start: null, end: null, direction: null };
   var listen = EventTarget.prototype.addEventListener;
   // A hook in another spelling of the app's code names - Firstmate 3000's
@@ -11035,7 +11347,17 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       post(message);
     });
   }
+${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sender gone since has no source, and counts as another's.
+  function ownWindow(source) {
+    for (var at = source; at; at = at.parent) {
+      if (at === window) return true;
+      if (at === at.parent) return false;
+    }
+    return false;
+  }
   window.addEventListener("message", function (event) {
+    // Another card or a panel wrote to this document: nothing in it may hear that, so this listens in the capture phase, ahead of the document's own (docs/live-prototype-security.md, "Camera and microphone").
+    if (event.isTrusted && event.source !== parent && !ownWindow(event.source)) event.stopImmediatePropagation();
     if (event.source !== parent) return;
     var data = event.data;
     if (!data || data.fm !== VERSION || typeof data.type !== "string") return;
@@ -11083,6 +11405,10 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
         subscription.value = receiveReadValue(subscription.value, data);
         subscription.onValue(subscription.value);
       }
+    } else if (data.type === "capture") {
+      if (data.document !== documentId) return;
+      if (data.permissions) setPermissions(data.permissions);
+      if (data.devicesChanged === true) devicesChanged();
     } else if (data.type === "ping") {
       post({ type: "pong", seq: data.seq });
     } else if (data.type === "state") {
@@ -11131,6 +11457,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       caps.escape = data.escape === true;
       caps.expand = data.expand === true;
       caps.sound = data.sound === true;
+      caps.capture = data.capture === true;
       addresses.on = data.addresses === true;
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tagPictures, { once: true });
       else tagPictures();
@@ -11267,7 +11594,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       // The window's choice on personal details rides with its look (FRAME_PRIVATE_SCRIPT).
       privateSet(data.private);
     }
-  });
+  }, true);
   var fm = {
     version: VERSION,
     get theme() { return theme; },
@@ -11657,7 +11984,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-IBeE8e+xoUQ2wwVB/cXMPYKA7OpPbx2qLTfCBXoK1m0=";
+  const FRAME_BRIDGE_SHA256 = "sha256-7fP+oFxj4UmtsTQ4IMHz5wgVIn3juI9GA9FbpXTTsXY=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -11686,7 +12013,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       act: _enum(["unvote", "why", "name"]),
       name: voteWordSchema.min(1),
       part: strictObject({
-        start: number().int().nonnegative(),
+        start: number$1().int().nonnegative(),
         kind: literal("question"),
         excerpt: voteWordSchema
       }).optional()
@@ -11762,12 +12089,12 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** UTF-8 bytes of one string param. */
     paramBytes: 4096
   };
-  function utf8Bytes(text) {
-    return new TextEncoder().encode(text).byteLength;
+  function utf8Bytes(text2) {
+    return new TextEncoder().encode(text2).byteLength;
   }
   const sqlParamSchema = union([
     string().refine((value) => utf8Bytes(value) <= SQL_LIMITS.paramBytes, "a param is at most 4 KB"),
-    number().finite(),
+    number$1().finite(),
     _null()
   ]);
   const sqlTextSchema = string().min(1).refine((value) => utf8Bytes(value) <= SQL_LIMITS.textBytes, "a query is at most 4 KB");
@@ -11787,12 +12114,12 @@ ${FRAME_KEYBOARD_SCRIPT}
     "sql_timeout",
     "sql_too_large"
   ];
-  const sqlValueSchema = union([string(), number(), _null()]);
+  const sqlValueSchema = union([string(), number$1(), _null()]);
   const sqlRowsSchema = object({
     columns: array(string()),
     rows: array(record(string(), sqlValueSchema)),
     truncated: boolean(),
-    elapsedMs: number()
+    elapsedMs: number$1()
   });
   const sqlRefusalSchema = object({
     refused: _enum(SQL_REFUSAL_CODES),
@@ -11823,7 +12150,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     () => union([
       _null(),
       boolean(),
-      number().finite(),
+      number$1().finite(),
       string(),
       array(storeValueSchema),
       record(string(), storeValueSchema)
@@ -11849,7 +12176,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const FRAME_TITLE_MAX = 120;
   function withoutClosingTag(tag) {
     const closing = new RegExp(`</${tag}`, "i");
-    return (text) => !closing.test(text);
+    return (text2) => !closing.test(text2);
   }
   const frameTemplateSchema = strictObject({
     /** Body markup. Scripts inside it never run: only `script` is hash-pinned. */
@@ -11989,8 +12316,8 @@ ${FRAME_KEYBOARD_SCRIPT}
   function frameFontUrl(file) {
     return `${APP_FRAME_SCHEME}://fonts/${file}`;
   }
-  function escapeAttribute(text) {
-    return text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+  function escapeAttribute(text2) {
+    return text2.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
   }
   const FRAME_LOCALE_ATTRIBUTE = "data-locale";
   function languageAttributes(language = PhoneCardCatalog_current.currentLanguage()) {
@@ -12040,7 +12367,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   ];
   const PANEL_DRAFT_ACTION = "point.draft";
   const PANEL_OPEN_SETTINGS_ACTION = "point.openSettings";
-  const panelDraftSchema = string().max(PANEL_DRAFT_MAX).refine((text) => text.trim().length > 0 && !/[\r\n]/.test(text));
+  const panelDraftSchema = string().max(PANEL_DRAFT_MAX).refine((text2) => text2.trim().length > 0 && !/[\r\n]/.test(text2));
   const PANEL_LINE_PEEK_ACTION = "point.peekLine";
   const PANEL_KEPT_FILE_ID = /^[0-9a-f]{32}$/;
   const settingsSectionSchema = string().trim().min(1).max(64);
@@ -12049,6 +12376,92 @@ ${FRAME_KEYBOARD_SCRIPT}
     section: settingsSectionSchema,
     item: settingsItemSchema.optional()
   });
+  const REQUEST_NEEDS = {
+    action: "press",
+    // A read's words and the store's keys go to the first mate's computer.
+    subscribe: "press",
+    store: "press",
+    fetch: "press",
+    unsubscribe: "none",
+    // Each answers only a file the body names.
+    data: "none",
+    bytes: "none",
+    capture: "none"
+  };
+  const MESSAGE_NEEDS = {
+    // The card's unsent answers are kept on the first mate's computer and shown on the person's others.
+    answers: "held",
+    draft: "press",
+    copy: "press",
+    link: "address",
+    // Pictures, words and state another part of this window draws; what leaves from there is the person's own press.
+    annotate: "none",
+    image: "none",
+    expand: "none",
+    // Each names one of the body's own kept files, task keys or knowledge entries, checked against the body.
+    demo: "none",
+    sound: "none",
+    log: "none",
+    task: "none",
+    entry: "none",
+    // A key the main process saw the person press.
+    key: "none",
+    send: "none",
+    // Where the document stands: sizes, places and yes or no.
+    ready: "none",
+    resize: "none",
+    pong: "none",
+    interaction: "none",
+    focused: "none",
+    pressed: "none",
+    typing: "none",
+    asking: "none",
+    escape: "none",
+    "private-shown": "none",
+    "private-hide": "none",
+    "point-exit": "none",
+    "visual-exit": "none",
+    "visual-moved": "none",
+    "selection-cleared": "none",
+    "pointer-down": "none",
+    revealed: "none",
+    questioned: "none",
+    found: "none",
+    // Words the window searches for the person's own find.
+    "find-text": "none"
+  };
+  const requestNeeds = (verb) => REQUEST_NEEDS[verb];
+  const messageNeeds = (type) => MESSAGE_NEEDS[type];
+  const NO_CAPTURE = "this frame has no camera or microphone";
+  const HELD_REQUEST = (
+    // i18n-exempt: not shown (an error for the card's code)
+    "this card has used the camera or microphone, so it sends only on the person's own press in it, once a press"
+  );
+  async function captureAnswer(capture, ask2, stillThere) {
+    if (!capture) return { refused: NO_CAPTURE };
+    try {
+      const answer = await capture.ask(ask2);
+      const port = "port" in answer ? answer.port : void 0;
+      if (!stillThere()) port?.close();
+      return { answer, transfer: port ? [port] : [] };
+    } catch (caught) {
+      return { refused: caught instanceof Error ? caught.message : String(caught) };
+    }
+  }
+  function heldMessage(spec, message, asked) {
+    if (message.type === "request") return null;
+    const needs = messageNeeds(message.type);
+    if (needs === "none" || asked) return null;
+    return spec.holdSends?.(needs, message.type === "link" ? message.href : void 0) ?? null;
+  }
+  function heldRequest(spec, verb) {
+    const needs = requestNeeds(verb);
+    return needs === "none" ? null : spec.holdSends?.(needs) ?? null;
+  }
+  function onceAllowed(held, run) {
+    if (held) void held.then(run);
+    else run(true);
+  }
   function noteFrameLink(href, what) {
     console.info(`[infinitary] link ${href}: ${what}`);
   }
@@ -12058,6 +12471,17 @@ ${FRAME_KEYBOARD_SCRIPT}
     const href = "href" in data ? data.href : void 0;
     const shown = typeof href === "string" ? href.slice(0, 2048) : JSON.stringify(href ?? null);
     noteFrameLink(shown, `not opened, ${why}`);
+  }
+  function questionsOf(message) {
+    if (message.questions === void 0) {
+      return message.questionsGap ? { questionsGap: message.questionsGap } : {};
+    }
+    const questions = cardQuestionsSchema.safeParse(message.questions);
+    if (!questions.success) return { questionsGap: "invalid" };
+    if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
+      return { questionsGap: "too-large" };
+    }
+    return { questions: questions.data };
   }
   const steppedByView = /* @__PURE__ */ new WeakMap();
   function tasksStepped(view) {
@@ -12295,7 +12719,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const usageTasksQuerySchema = strictObject({
     period: usagePeriodSchema,
     scope: usageScopeSchema,
-    limit: number().int().min(1).max(USAGE_TASKS_MAX),
+    limit: number$1().int().min(1).max(USAGE_TASKS_MAX),
     sort: usageTaskSortSchema.optional()
   });
   const usageTaskCostsQuerySchema = strictObject({ period: usagePeriodSchema });
@@ -13280,6 +13704,22 @@ ${FRAME_KEYBOARD_SCRIPT}
   function viewsOf(grant) {
     return (grant?.sql ?? []).join(",");
   }
+  function byteLength(value) {
+    const text2 = JSON.stringify(value) ?? "";
+    return new TextEncoder().encode(text2).byteLength;
+  }
+  function plainAnswer(answer) {
+    if (answer === void 0) return void 0;
+    try {
+      const text2 = JSON.stringify(answer);
+      return text2 === void 0 ? void 0 : JSON.parse(text2);
+    } catch {
+      return void 0;
+    }
+  }
+  function widthMessage(width, maximized) {
+    return { fm: FRAME_BRIDGE_VERSION, type: "width", width, ...maximized ? { maximized } : {} };
+  }
   const CARD_DATA_HOST = "data";
   const CARD_CODE_HOST = "code";
   const CARD_BINARY_HOST = "binary";
@@ -13320,11 +13760,11 @@ ${FRAME_KEYBOARD_SCRIPT}
   }
   const ABSENT = "absent";
   function fingerprint(value) {
-    const text = JSON.stringify(value) ?? "";
+    const text2 = JSON.stringify(value) ?? "";
     let h1 = 3735928559;
     let h2 = 1103547991;
-    for (let i = 0; i < text.length; i++) {
-      const code = text.charCodeAt(i);
+    for (let i = 0; i < text2.length; i++) {
+      const code = text2.charCodeAt(i);
       h1 = Math.imul(h1 ^ code, 2654435761);
       h2 = Math.imul(h2 ^ code, 1597334677);
     }
@@ -13397,25 +13837,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     clearInterval: (handle) => globalThis.clearInterval(handle)
   };
   const V = FRAME_BRIDGE_VERSION;
-  function widthMessage(width, maximized) {
-    return { fm: V, type: "width", width, ...maximized ? { maximized } : {} };
-  }
   const hostUpdates = /* @__PURE__ */ new Set();
-  function byteLength(value) {
-    const text = JSON.stringify(value) ?? "";
-    return new TextEncoder().encode(text).byteLength;
-  }
-  function questionsOf(message) {
-    if (message.questions === void 0) {
-      return message.questionsGap ? { questionsGap: message.questionsGap } : {};
-    }
-    const questions = cardQuestionsSchema.safeParse(message.questions);
-    if (!questions.success) return { questionsGap: "invalid" };
-    if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
-      return { questionsGap: "too-large" };
-    }
-    return { questions: questions.data };
-  }
   class FrameController {
     constructor(spec, theme, deps, port) {
       this.deps = deps;
@@ -13616,6 +14038,13 @@ ${FRAME_KEYBOARD_SCRIPT}
           );
         return;
       }
+      const asked = message.type === "answers" && message.seq !== void 0 && this.collecting.has(message.seq);
+      const birth = this.births;
+      onceAllowed(heldMessage(this.spec, message, asked), (allowed) => {
+        if (allowed && !this.disposed && birth === this.births) this.take(message);
+      });
+    }
+    take(message) {
       switch (message.type) {
         case "ready":
           if (message.document && this.retiredDocuments.has(message.document)) return;
@@ -13624,6 +14053,7 @@ ${FRAME_KEYBOARD_SCRIPT}
             this.retireDocument();
             this.spec.form?.onDocumentChange?.();
           }
+          this.spec.capture?.documentGone();
           this.dropSubscriptions();
           this.storeSeen.forget();
           this.births += 1;
@@ -13646,7 +14076,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           if (this.spec.inset) this.port.post({ fm: V, type: "inset", ...this.spec.inset });
           if (this.spec.markup !== void 0)
             this.port.post({ fm: V, type: "markup", html: this.spec.markup });
-          if (this.spec.onImage || this.spec.onEscape || this.spec.onExpand || this.spec.onSound || this.spec.addresses) {
+          if (this.spec.onImage || this.spec.onEscape || this.spec.onExpand || this.spec.onSound || this.spec.addresses || this.spec.capture) {
             this.port.post({
               fm: V,
               type: "keys",
@@ -13654,7 +14084,8 @@ ${FRAME_KEYBOARD_SCRIPT}
               escape: this.spec.onEscape !== void 0,
               ...this.spec.onExpand ? { expand: true } : {},
               ...this.spec.onSound ? { sound: true } : {},
-              ...this.spec.addresses ? { addresses: true } : {}
+              ...this.spec.addresses ? { addresses: true } : {},
+              ...this.spec.capture ? { capture: true } : {}
             });
           }
           if (this.spec.taskKeys) {
@@ -13936,10 +14367,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       const seq = ++this.findSeq;
       return new Promise((resolve) => {
         const timer = globalThis.setTimeout(() => finish(void 0), FRAME_COLLECT_TIMEOUT_MS);
-        const finish = (text) => {
+        const finish = (text2) => {
           globalThis.clearTimeout(timer);
           if (this.finding?.seq === seq) this.finding = { seq };
-          resolve(text === void 0 ? void 0 : { seq, text });
+          resolve(text2 === void 0 ? void 0 : { seq, text: text2 });
         };
         this.finding = { seq, read: finish };
         this.port.post({ fm: V, type: "find-read", document: this.documentId, seq });
@@ -14115,6 +14546,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     dispose() {
       if (this.disposed) return;
       this.disposed = true;
+      this.spec.capture?.documentGone();
       if (this.documentId !== void 0) {
         this.spec.onTyping?.(void 0);
         this.spec.onAsking?.(void 0);
@@ -14199,6 +14631,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       this.spec.form?.onDocumentChange?.();
       this.births += 1;
       this.ready = false;
+      this.spec.capture?.documentGone();
       this.dropSubscriptions();
       this.armWatchdog();
     }
@@ -14328,6 +14761,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     unresponsive() {
       this.disarmWatchdog();
       this.ready = false;
+      this.spec.capture?.documentGone();
       for (const heard of this.hearing.values()) heard();
       this.dropSubscriptions();
       this.spec.onUnresponsive?.();
@@ -14358,6 +14792,13 @@ ${FRAME_KEYBOARD_SCRIPT}
       });
     }
     handle(asker, request) {
+      onceAllowed(heldRequest(this.spec, request.verb), (allowed) => {
+        if (this.disposed || asker.birth !== this.births) return;
+        if (allowed) this.answer(asker, request);
+        else this.refuse(asker, "capability_not_granted", HELD_REQUEST);
+      });
+    }
+    answer(asker, request) {
       switch (request.verb) {
         case "subscribe":
           this.answerRead(asker, this.subscriptions.subscribe(this.spec, request));
@@ -14378,7 +14819,23 @@ ${FRAME_KEYBOARD_SCRIPT}
         case "bytes":
           void this.fileRequest(asker, request);
           return;
+        case "capture":
+          void this.capture(asker, request.ask);
+          return;
       }
+    }
+    async capture(asker, ask2) {
+      if (!this.admit(asker)) return;
+      const stillThere = () => this.addressed(asker) !== void 0;
+      const given = await captureAnswer(this.spec.capture, ask2, stillThere);
+      this.inFlight -= 1;
+      if ("refused" in given) this.refuse(asker, "capability_not_granted", given.refused);
+      else this.respond(asker, given.answer, given.transfer);
+    }
+    /** Tells the document what it may use now, or that the computer's cameras or microphones changed. */
+    tellCapture(change) {
+      if (this.disposed || !this.ready || !this.documentId || !this.spec.capture) return;
+      this.port.post({ fm: V, type: "capture", document: this.documentId, ...change });
     }
     async fileRequest(asker, request) {
       const read = namedCardFile(request, this.spec, this.deps);
@@ -14487,11 +14944,12 @@ ${FRAME_KEYBOARD_SCRIPT}
       if (this.disposed || asker.birth !== this.births) return void 0;
       return asker.document === void 0 ? { id: asker.id } : { id: asker.id, document: asker.document };
     }
-    respond(asker, result) {
+    respond(asker, result, transfer = []) {
       const to = this.addressed(asker);
       if (!to) return;
       this.port.post(
-        result === void 0 ? { fm: V, type: "response", ...to, ok: true } : { fm: V, type: "response", ...to, ok: true, result }
+        result === void 0 ? { fm: V, type: "response", ...to, ok: true } : { fm: V, type: "response", ...to, ok: true, result },
+        transfer
       );
     }
     refuse(asker, code, message) {
@@ -14501,15 +14959,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     }
     dropSubscriptions() {
       this.subscriptions.drop();
-    }
-  }
-  function plainAnswer(answer) {
-    if (answer === void 0) return void 0;
-    try {
-      const text = JSON.stringify(answer);
-      return text === void 0 ? void 0 : JSON.parse(text);
-    } catch {
-      return void 0;
     }
   }
   const revealsCss = `/* Shared by the shell and frame documents; no geometry or close choreography. */
@@ -14950,8 +15399,8 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
   function pageScheme(theme) {
     document.documentElement.style.colorScheme = theme;
   }
-  const saidTimeSchema = strictObject({ time: number() });
-  const leafFillSchema = union([string(), number(), saidTimeSchema]);
+  const saidTimeSchema = strictObject({ time: number$1() });
+  const leafFillSchema = union([string(), number$1(), saidTimeSchema]);
   const saidPartSchema = strictObject({
     m: string(),
     a: record(string(), leafFillSchema).optional()
@@ -15010,8 +15459,8 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
       return typeof words2 === "string" ? words2 : void 0;
     }
     if (fact.m === SAID_NOTED) {
-      const text = wordNumbered(fact.a)?.[0];
-      return text === void 0 ? void 0 : m.MESSAGES.feedNoted({ text });
+      const text2 = wordNumbered(fact.a)?.[0];
+      return text2 === void 0 ? void 0 : m.MESSAGES.feedNoted({ text: text2 });
     }
     if (!isMessage(fact.m)) return void 0;
     const given = fact.a ?? {};
@@ -15329,7 +15778,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     return task.kind === "work" && task.status === "open" && task.startedAt == null && task.activity == null;
   }
   const OK = Object.freeze({ ok: true });
-  const no = (text) => ({ ok: false, text });
+  const no = (text2) => ({ ok: false, text: text2 });
   function keyList(keys) {
     if (keys.length === 0) return "What it waits on";
     if (keys.length === 1) return keys[0];
@@ -15927,8 +16376,8 @@ svg { ${pinned} }
       })
     );
     const worst = dark ? bg3 : bg0;
-    const text = toLch(seed.text);
-    const textHue = text.C < 4e-3 ? hue : text.H;
+    const text2 = toLch(seed.text);
+    const textHue = text2.C < 4e-3 ? hue : text2.H;
     const hold = (name, color, floor, ground = worst) => {
       const r = lift(color, ground, floor, dark);
       if (r.moved > 4e-3) moved.push(`${name} ${color} → ${r.color} to reach ${floor}:1`);
@@ -15939,8 +16388,8 @@ svg { ${pinned} }
       // i18n-exempt: a theme author's report, never in the window
       "quiet text",
       fromLch({
-        L: dark ? text.L - 0.23 : text.L + 0.243,
-        C: Math.max(text.C, 0.035),
+        L: dark ? text2.L - 0.23 : text2.L + 0.243,
+        C: Math.max(text2.C, 0.035),
         H: textHue
       }),
       FLOORS.quietText
@@ -15949,8 +16398,8 @@ svg { ${pinned} }
       // i18n-exempt: a theme author's report, never in the window
       "faint text",
       fromLch({
-        L: dark ? text.L - 0.328 : text.L + 0.348,
-        C: Math.max(text.C, 0.035),
+        L: dark ? text2.L - 0.328 : text2.L + 0.348,
+        C: Math.max(text2.C, 0.035),
         H: textHue
       }),
       FLOORS.faintText
@@ -16069,8 +16518,8 @@ svg { ${pinned} }
   function phoneThemeRule(base, theme) {
     return theme && typeof theme === "object" ? themeRule(theme) : frameThemeRule(base, theme);
   }
-  function onSite(text, site) {
-    return site ? text.replace(/app-frame:\/\/([a-z0-9-]+)\//g, (_match, host) => `https://${host}.${site}/`) : text;
+  function onSite(text2, site) {
+    return site ? text2.replace(/app-frame:\/\/([a-z0-9-]+)\//g, (_match, host) => `https://${host}.${site}/`) : text2;
   }
   function cspOnSite(csp, site) {
     return site ? onSite(csp, site).replace(/app-frame:(?=[\s;]|$)/g, `https://*.${site}`) : csp;
