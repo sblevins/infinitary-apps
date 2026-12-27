@@ -113,5 +113,6 @@ it("says how the change would go in, on its own and with the project's other app
   expect(await toldFor("direct-pr", "mlopez-dev")).toContain("It makes a squash merge.");
   const batched = await toldFor("queue-pr", "mlopez-dev");
   expect(batched).toContain("each as one commit of its own, by a rebase merge or a merge commit");
-  expect(batched).not.toContain("squash");
+  expect(batched).toContain("never a squash");
+  expect(batched).not.toContain("It makes a squash merge");
 });
