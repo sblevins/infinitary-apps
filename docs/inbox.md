@@ -897,7 +897,25 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   or its start has claimed it while its crewmate's conversation is still opening (`CrewSteer.opensNow`) - which stays on its lane and reaches the crewmate right after its brief,
   and `after-files` for a first mate message sent while its earlier message with files is still being handed over,
   which waits on the lane behind it so the two arrive in the order sent).
-  A wake carries new information or it does not fire (interaction P0, WI-1/WI-2): a crewmate turn is routed only when it REPORTED - the crewmate `report` tool, else the turn's final message text (never a quiet look's, "A quiet look's row" above, or a priority notice's, `docs/report-sort.md`, "The priority notice"), which is its session's closing words (`turn_closed`: on Claude, the client's final assistant text, never what its earlier messages streamed), never an earlier turn's text re-sent - so an empty-text end (job result, card click) wakes nobody and the quiet watchdog covers a stuck turn; a report failing `reportPlausibility.ts` is a failed turn, never an outcome.
+  A wake carries new information or it does not fire (interaction P0,
+  WI-1/WI-2):
+  a crewmate turn is routed only when it REPORTED - the crewmate `report` tool,
+  else the turn's final message text (never a quiet look's,
+  "A quiet look's row" above,
+  a priority notice's,
+  `docs/report-sort.md`,
+  "The priority notice",
+  or the turn that hears only a short story command's end,
+  `docs/forge.md`,
+  "The short story"),
+  which is its session's closing words (`turn_closed`:
+  on Claude,
+  the client's final assistant text,
+  never what its earlier messages streamed),
+  never an earlier turn's text re-sent - so an empty-text end (job result,
+  card click) wakes nobody and the quiet watchdog covers a stuck turn;
+  a report failing `reportPlausibility.ts` is a failed turn,
+  never an outcome.
   Closing a task purges its lane and every wake whose `ref` names it (`InboxStore.purgeTask`, in the close's own transaction via `closeAndPurge`), a wake already in flight for a closed task is acked into a feed line, and a job outliving its task is a feed line; the replays in `tests/fixtures/replay/` pin the counts.
   A wake repeating its lane's last one (same recipient and ref: the newest row, or the newest ack inside `INBOX_DEDUPE_WINDOW_MS`) is not recorded (WI-3, `InboxStore.enqueueWake`, migration 22) - only wake paths use it; steers, briefs, and job results always `enqueue`, a job's end once by its job's id (`InboxStore.enqueueOnce`), and delivery attempts are never deduped.
   The wake diet (P3, WI-13, `WAKE_COALESCE_MS`): the first mate's drain holds the first pending wake 3s for its siblings, then drains pending operational rows as ONE turn (reports, crew failures/stalls, script-fired card choices, queued-task changes, host settles - the five families, `routeCrewEvent` the one router for everything but a report, which `sortReport` answers first); a captain turn is never delayed and carries the pending rows before its `[user]` line, except a Chrome click on a first mate card: that closing choice is its own captain turn with the card id/title and task id, separate from pending operational wakes.

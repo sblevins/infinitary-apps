@@ -47,12 +47,16 @@ const reports = (lab: LocalTask) => lab.at.tasks.lastReportEntries(lab.taskId);
 const asked = (lab: LocalTask) =>
   reports(lab).map(({ declared }) => (declared as { needsFirstmate?: string }).needsFirstmate);
 
-/** The command, run as a background job, exits. */
-const commandEnds = (lab: LocalTask) =>
+/** The client says how many background jobs of its own it holds. */
+const jobsRun = (lab: LocalTask, count: number) =>
+  lab.crewmate.emit({ type: "background_work_changed", count });
+
+/** A background job, the story's command unless another is named, exits. */
+const commandEnds = (lab: LocalTask, jobId = "j7", command = "infinitary-change-axi merge-card") =>
   lab.at.supervisor.watch.deliverJobEnd({
-    jobId: "j7",
+    jobId,
     ownerId: lab.taskId,
-    command: "infinitary-change-axi merge-card",
+    command,
     exitCode: 0,
     durationMs: 4_000,
     tail: "Story revision 1 is your report",
@@ -202,6 +206,7 @@ describe("a change ended with a short story", () => {
     const lab = await localTask();
     await endTurn(lab.crewmate, lab.taskId);
     for (const said of ["The card is up.", "I wait for the merge."]) {
+      jobsRun(lab, 1);
       await lab.showMergeCard("merge-meter", await stage(lab));
       commandEnds(lab);
       await tick();
@@ -218,11 +223,54 @@ describe("a change ended with a short story", () => {
   it("keeps the answer to a message that arrives before the background command's end", async () => {
     const lab = await localTask();
     await endTurn(lab.crewmate, lab.taskId);
+    jobsRun(lab, 1);
     await lab.showMergeCard("merge-meter", await stage(lab));
     await lab.at.supervisor.steer.steerCrewmate(lab.taskId, "Is the gauge right?");
     await tick();
     await endTurn(lab.crewmate, lab.taskId, "The gauge reads high.");
     expect(reports(lab).map(({ text }) => text)).toContain("The gauge reads high.");
+  });
+
+  // Found in review: another job's result was lost with the turn that heard it.
+  it("keeps what the crewmate says of another job that ends beside the command", async () => {
+    const lab = await localTask();
+    await endTurn(lab.crewmate, lab.taskId);
+    jobsRun(lab, 2);
+    await lab.showMergeCard("merge-meter", await stage(lab));
+    commandEnds(lab, "j8", "pnpm test");
+    await tick();
+    await endTurn(lab.crewmate, lab.taskId, "Two meter tests fail.");
+    expect(reports(lab).map(({ text }) => text)).toContain("Two meter tests fail.");
+  });
+
+  it("keeps it too when the client hears that job end by itself, with no row", async () => {
+    const lab = await localTask();
+    await endTurn(lab.crewmate, lab.taskId);
+    jobsRun(lab, 2);
+    await lab.showMergeCard("merge-meter", await stage(lab));
+    lab.crewmate.emit({ type: "continuation_started" });
+    await endTurn(lab.crewmate, lab.taskId, "Two meter tests fail.");
+    lab.crewmate.emit({ type: "continuation_ended" });
+    await tick();
+    expect(reports(lab).map(({ text }) => text)).toContain("Two meter tests fail.");
+  });
+
+  it("keeps what is said of a job whose end waits for a second try", async () => {
+    const lab = await localTask();
+    await endTurn(lab.crewmate, lab.taskId);
+    commandEnds(lab, "j8", "pnpm test");
+    await tick();
+    const error = "The other computer quit before this turn finished.";
+    lab.crewmate.emit({ type: "turn_failed", taskId: lab.taskId, error, cut: true });
+    await endTurn(lab.crewmate, lab.taskId);
+    jobsRun(lab, 1);
+    await lab.showMergeCard("merge-meter", await stage(lab));
+    vi.setSystemTime(Date.now() + 120_000);
+    commandEnds(lab);
+    await tick();
+    expect(lab.crewmate.promptCalls.at(-1)).toContain("pnpm test");
+    await endTurn(lab.crewmate, lab.taskId, "Two meter tests fail.");
+    expect(reports(lab).map(({ text }) => text)).toContain("Two meter tests fail.");
   });
 
   it("keeps the first base for a later story after the branch moved onto a newer main", async () => {

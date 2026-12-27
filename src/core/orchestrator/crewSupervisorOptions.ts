@@ -692,6 +692,8 @@ export type CrewSupervisorOptions = {
   quotaGateRefValid?: (ref: string) => boolean;
   /** A task's running background jobs count as liveness (R2 + P4). */
   hasRunningJobs?: (taskId: string) => boolean;
+  /** How many background jobs of a task run on this computer. */
+  runningJobCount?: (taskId: string) => number;
   /** The free disk space at a folder, in bytes; the disk's own reading unless a test names one. */
   freeBytes?: (dir: string) => number;
   /**

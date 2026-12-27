@@ -535,6 +535,7 @@ export function startHomeCrew({
     hasRunningJobs: (taskId) =>
       jobs.hasRunningJobs(taskId) ||
       computerLoads.hasTask(taskId, tasks.get(taskId)?.deviceId ?? null),
+    runningJobCount: (taskId) => jobs.runningJobCount(taskId),
     lineRun: (taskId) => computerLoads.waitingRun(taskId, tasks.get(taskId)?.deviceId ?? null),
     moveChangedLine: (computerId) =>
       computerLoads.confirm(computerId === RUNS_ON_THIS_MAC ? null : computerId),

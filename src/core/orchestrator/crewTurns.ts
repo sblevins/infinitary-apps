@@ -639,15 +639,23 @@ export class CrewTurns {
     }
   }
 
-  /** Marks the turn still to come for the end of a command that made a story the report. */
+  /**
+   * Marks the turn still to come for the end of a command that made a story
+   * the report. A client's own background work ends with no row, so which job
+   * a turn heard cannot be read afterwards: only a command that is the task's
+   * one job, with no other job's end still to be told, marks it.
+   */
   storyReportedByCommand(task: TaskRuntime): void {
-    if (!task.turn.busy) task.storyReported = true;
+    if (task.turn.busy) return;
+    const { inbox, runningJobCount } = this.core.options;
+    const running = (runningJobCount?.(task.id) ?? 0) + (task.clientJobs ?? 0);
+    if (running === 1 && !inbox.allFor(task.id).some(({ facts }) => facts?.kind === "job-exit"))
+      task.storyReported = true;
   }
 
   /**
-   * Whether the turn only heard that command end. Any other row it read may
-   * ask for an answer, so its closing words stay a report. A client that runs
-   * its own background work hears the end with no row at all.
+   * Whether the turn heard nothing but that command's end. Any other row it
+   * read may ask for an answer, so its closing words stay a report.
    */
   private heardStoryReported(task: TaskRuntime, read: number[]): boolean {
     const due = task.storyReported === true;
