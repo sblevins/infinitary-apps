@@ -770,7 +770,9 @@ export class CrewSupervisor {
     this.stopDirectionWatch =
       options.knowledge?.onChange(() =>
         queueMicrotask(() => {
-          if (!this.disposed) this.directionsChanged();
+          if (this.disposed) return;
+          this.readDirectionsAhead();
+          this.directionsChanged();
         }),
       ) ?? (() => {});
     this.briefs = new CrewBrief(options, {
@@ -1024,6 +1026,8 @@ export class CrewSupervisor {
         this.integrationAsks.showWaiting(record.id, true);
       for (const record of this.options.tasks.listLive())
         this.cardActions.writeAsks.tellCutShares(record.id);
+      // Before any approval runs again, so a ban not read yet holds it.
+      this.readDirectionsAhead();
       this.settling.settle.resumePendingSettles();
       this.settling.kept.resumeMergeAuthorizations();
       // A direction revised or retired while the app was closed ends the
@@ -1056,10 +1060,8 @@ export class CrewSupervisor {
 
   /**
    * `CaptainOverrides.directionsChanged`, and each kept approval a direction
-   * issued that asks its question again (`KeptMerge.directionsChanged`), and
-   * the risk radar reading of each direction whose words have none kept
-   * (`MergeDirections.readAhead`), run from a hook or at start where a throw
-   * would be lost.
+   * issued that asks its question again (`KeptMerge.directionsChanged`), run
+   * from a hook or at start where a throw would be lost.
    */
   private directionsChanged(): void {
     try {
@@ -1072,9 +1074,22 @@ export class CrewSupervisor {
     } catch (caught) {
       console.warn("[crew] approvals issued under a direction could not be checked:", caught);
     }
-    this.mergeDirections?.readAhead().catch((caught) => {
-      console.warn("[crew] directions' risk radar readings could not be read ahead:", caught);
-    });
+  }
+
+  /**
+   * The readings of each direction whose words have none kept
+   * (`MergeDirections.readAhead`), which run the kept approvals again, since
+   * one the project's setting issued ends on a ban first read there.
+   */
+  private readDirectionsAhead(): void {
+    this.mergeDirections
+      ?.readAhead()
+      .then((read) => {
+        if (read && !this.disposed) this.settling.kept.directionsChanged();
+      })
+      .catch((caught) => {
+        console.warn("[crew] what directions say about merging could not be read ahead:", caught);
+      });
   }
 
   /**

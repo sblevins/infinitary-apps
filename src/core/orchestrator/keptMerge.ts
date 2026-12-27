@@ -3,6 +3,7 @@ import { currentCheckStatus } from "@shared/checkSnapshot";
 import { forgePlace } from "@shared/forge";
 import { englishOf, type Said, type SaidPart, said, saidPart } from "@shared/i18n/said";
 import type { ForgePull } from "../forge";
+import { answerAsks } from "../storage/decisionStore";
 import type { MergeAuthorization, MergeWait } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { adoptCarefulHistory, detachedRepairAssessment } from "./carefulRepair";
@@ -199,7 +200,10 @@ export class KeptMerge {
     const reading = offerHead(authorization)
       ? this.host.mergeDecision?.(record, authorization.review?.id, authorization.approvedHead)
       : undefined;
-    if (reading === "checking") return true;
+    if (reading === "checking") {
+      this.putOff.add(taskId);
+      return true;
+    }
     if (
       authorization.issuer === "direction" &&
       (!authorization.direction ||
@@ -242,10 +246,18 @@ export class KeptMerge {
         decision: authorization.direction?.row,
       });
       if (held) {
+        const now = this.host.mergeDecision?.(
+          record,
+          authorization.review?.id,
+          authorization.approvedHead,
+        );
+        const asks = now && now !== "checking" && answerAsks(now) ? now.direction : undefined;
         this.approvals.endAuthorization(
           taskId,
           "revoked",
-          saidPart("recordNoteMergeWhyNotOwnMerge"),
+          asks
+            ? saidPart("mergeDirectionHolds", { id: `d:${asks.id}` })
+            : saidPart("recordNoteMergeWhyNotOwnMerge"),
         );
         this.reportEnded(taskId, title);
         return true;
@@ -777,9 +789,11 @@ export class KeptMerge {
   }
 
   /**
-   * A standing direction was recorded, revised or retired: each approval a
-   * direction issued whose answer no longer matches runs now, so its
-   * question is asked again before its batch or a tick reads it.
+   * A standing direction was recorded, revised, retired or first read: each
+   * approval a direction issued whose answer no longer matches runs now, so
+   * its question is asked again before its batch or a tick reads it, and so
+   * does each the setting issued that a direction now leaves to the person,
+   * and each a run put off while what it rests on was still being read.
    */
   directionsChanged(): void {
     const reading = this.host.approvalsRead?.();
@@ -794,15 +808,24 @@ export class KeptMerge {
       });
   }
 
+  /** Tasks whose approval's last run found its answer or a direction still being read. */
+  private readonly putOff = new Set<string>();
+
   private runStale(): void {
+    const putOff = new Set(this.putOff);
+    this.putOff.clear();
     // One projection for every reading: each reads the project, whose row holds the whole batch.
     const stale = this.host.tasks.readProjection(() =>
       this.host.tasks.listLive().filter((record) => {
+        if (putOff.has(record.id)) return true;
         const front = standingAuthorization(record.delivery);
         return [...(front ? [front] : []), ...(front?.queued ?? [])].some((entry) => {
-          if (entry.issuer !== "direction" || !entry.direction) return false;
+          if (entry.issuer === "captain") return false;
           const reading = this.host.mergeDecision?.(record, entry.review?.id, entry.approvedHead);
-          return reading !== "checking" && reading?.row !== entry.direction.row;
+          if (reading === "checking") return false;
+          return entry.direction
+            ? reading?.row !== entry.direction.row
+            : entry.issuer === "autonomy" && !!reading && answerAsks(reading);
         });
       }),
     );

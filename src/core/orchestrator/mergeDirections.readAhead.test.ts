@@ -2,6 +2,7 @@ import type { DecisionAnswer, DecisionQuestion, DecisionState } from "@shared/de
 import { setCurrentLanguage } from "@shared/i18n/current";
 import { afterEach, expect, it } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
+import { wordsRead } from "../../../tests/helpers/mergeReadings";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
@@ -41,8 +42,16 @@ const sweep: MergeDirection = {
   scope: "meter",
 };
 
-/** A merge-directions owner whose model answers every reading merge-all-low and records what it was asked. */
-function owner(directions: MergeDirection[], on = { use: true }) {
+/**
+ * A merge-directions owner whose model answers every reading merge-all-low and
+ * records what it was asked; `words`, where given, answers what a direction says about merging.
+ */
+function owner(
+  directions: MergeDirection[],
+  on = { use: true },
+  words?: (questions: Record<string, DecisionQuestion>) => Promise<Record<string, DecisionAnswer>>,
+  autonomy = false,
+) {
   const h = setup(fakeCrewmate());
   const project = seedProject(h.db, {
     id: "meter",
@@ -50,6 +59,7 @@ function owner(directions: MergeDirection[], on = { use: true }) {
     path: scratchDir("infinitary-meter-"),
     origin: "https://github.com/octo/meter.git",
     delivery: "queue-pr",
+    autonomy,
   });
   const asked: { questions: Record<string, DecisionQuestion>; state: DecisionState }[] = [];
   const ledger = new DecisionStore(h.db);
@@ -80,6 +90,9 @@ function owner(directions: MergeDirection[], on = { use: true }) {
         switchMark: () => 0,
         decide: async (_caller, state, questions): Promise<Record<string, DecisionAnswer>> => {
           asked.push({ questions, state });
+          if (words && questions.words) return words(questions);
+          const said = wordsRead(questions);
+          if (said) return said;
           const serving = nativeServing(questions, "meter-decision-model");
           if (questions.merge)
             return {
@@ -103,10 +116,12 @@ function owner(directions: MergeDirection[], on = { use: true }) {
   return { h, project, merge, asked, ledger };
 }
 
+/** What was read of a direction's words, in order: which question, and of which direction. */
 const readsOf = (asked: { questions: Record<string, DecisionQuestion>; state: DecisionState }[]) =>
   asked
-    .filter((a) => a.questions.reading)
-    .map((a) => JSON.parse(String(a.state.facts.direction)).id);
+    .filter((a) => !a.questions.merge)
+    .map((a) => `${Object.keys(a.questions)} ${JSON.parse(String(a.state.facts.direction)).id}`);
+const votes = (read: string) => Array<string>(READING_VOTES).fill(read);
 
 // The captain chose "Read each direction once, when its words are added or
 // change, and keep the reading" (INF-14691): a read ahead reads each direction
@@ -114,7 +129,10 @@ const readsOf = (asked: { questions: Record<string, DecisionQuestion>; state: De
 it("reads ahead each direction without a kept reading, and skips one already kept", async () => {
   const { merge, asked } = owner([lowMerges]);
   await merge.readAhead();
-  expect(readsOf(asked)).toEqual(Array(READING_VOTES).fill("d:d-meter-low"));
+  expect(readsOf(asked)).toEqual([
+    ...votes("words d:d-meter-low"),
+    ...votes("reading d:d-meter-low"),
+  ]);
 
   const directions = [lowMerges, undoAsks];
   const both = owner(directions);
@@ -122,7 +140,10 @@ it("reads ahead each direction without a kept reading, and skips one already kep
   both.asked.length = 0;
   directions.push(sweep);
   await both.merge.readAhead();
-  expect(readsOf(both.asked)).toEqual(Array(READING_VOTES).fill("d:d-meter-sweep"));
+  expect(readsOf(both.asked)).toEqual([
+    ...votes("words d:d-meter-sweep"),
+    ...votes("reading d:d-meter-sweep"),
+  ]);
 });
 
 it("reads nothing ahead while the merge use is off", async () => {
@@ -228,3 +249,56 @@ it("serves the run that started a backlog task, not only the one that filed it",
     schedule: "Every day at 2:00 AM",
   });
 });
+
+// INF-18256's report: a merge the project makes by itself went ahead although
+// a direction forbade it. A ban just recorded, or any after an update, is not
+// read yet, so the merge waits for that read; where the read fails, the
+// project's own choice to merge stands (INF-15048).
+it.each([
+  ["reads a ban on every merge", "bans-all", { choice: "ask:d:d-meter-ban" }],
+  ["reads words that say nothing about merging", "nothing", undefined],
+  ["fails", undefined, undefined],
+] as const)(
+  "holds a merge the project makes by itself while a direction is first read, until that read %s",
+  async (_name, reading, after) => {
+    const answers: (() => void)[] = [];
+    const ban: MergeDirection = {
+      ...lowMerges,
+      id: "d-meter-ban",
+      text: "In meter, never merge anything yourself.",
+    };
+    const { h, project, merge } = owner(
+      [ban],
+      { use: true },
+      (questions) =>
+        new Promise((resolve, reject) =>
+          answers.push(() =>
+            reading
+              ? resolve(wordsRead(questions, reading) ?? {})
+              : reject(new Error("The model answered nothing.")),
+          ),
+        ),
+      true,
+    );
+    const task = seedTask(h.tasks, {
+      id: "export-format",
+      title: "Fix the meter export's date format",
+      status: "running",
+      repoId: project.id,
+      branch: "inf/export-format",
+    });
+    h.tasks.delivery.recordChangeEvidence(task.id, { headSha: HEAD });
+    const now = () => {
+      const record = h.tasks.get(task.id);
+      return record && merge.current(record, undefined, HEAD);
+    };
+    expect(now()).toBeUndefined();
+    const read = merge.readAhead();
+    expect(now()).toBe("checking");
+    expect(answers).toHaveLength(READING_VOTES);
+    for (const answer of answers) answer();
+    expect(await read).toBe(true);
+    if (after) expect(now()).toMatchObject(after);
+    else expect(now()).toBeUndefined();
+  },
+);
