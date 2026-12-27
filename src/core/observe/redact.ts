@@ -49,6 +49,11 @@ const SECRET_PATTERNS: ReadonlyArray<readonly [RegExp, string]> = [
 
 const KEY_PATTERNS: ReadonlySet<RegExp> = new Set(Object.values(KEY_FORMATS));
 
+/** The marks only a key in a known format gets. */
+const KEY_MARKS: ReadonlySet<string> = new Set(
+  SECRET_PATTERNS.flatMap(([pattern, mark]) => (KEY_PATTERNS.has(pattern) ? [mark] : [])),
+);
+
 /** The marks the redaction writes over a secret, as a text kept after it holds them. */
 const MARKS = new RegExp(
   [...new Set([...SECRET_PATTERNS.map(([, mark]) => mark), CREDENTIAL])]
@@ -63,7 +68,7 @@ export function marksIn(text: string): (ValueRange & { kind: HiddenKind })[] {
   return Array.from(text.matchAll(MARKS), (match) => ({
     start: match.index,
     end: match.index + match[0].length,
-    kind: match[0] === CREDENTIAL || match[0].startsWith("Bearer") ? "secret" : "key",
+    kind: KEY_MARKS.has(match[0]) ? "key" : "secret",
   }));
 }
 
