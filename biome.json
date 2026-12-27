@@ -1099,7 +1099,8 @@
         "!tests/intake-owed-items.test.ts",
         "!tests/file-sizes-tree.test.ts",
         "!tests/helpers/networkFence.test.ts",
-        "!src/core/environments/taskEnvironments.integration.test.ts"
+        "!src/core/environments/taskEnvironments.integration.test.ts",
+        "!src/core/homeMove/joinedContainers.integration.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]
     }

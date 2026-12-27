@@ -327,8 +327,8 @@ export const MOVE_CROSSING = {
     },
     home: {
       staysBehind:
-        "they stay in the task's folder on the first mate's computer and run at the task's close",
-      told: "the stops you registered there, which run at your task's close",
+        "they stay in the task's folder on the first mate's computer and run at the task's close, but for those registered in a container, which run in it before the old copy's retire destroys it",
+      told: "the stops you registered there, which run at your task's close, or in your container there before it goes",
     },
     away: {
       ends: "the close of the kept copy runs them once that computer is back",

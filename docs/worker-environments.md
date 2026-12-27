@@ -60,6 +60,9 @@ A repository's `.infinitary/settings.json` never sets it, and one that names it 
 A task settles its own in the write that begins its start (`TaskStarts.claimForDispatch`),
 and `runsInOf` in `src/core/tasks/taskRunsIn.ts` is the one reader,
 so a later change of the setting moves no started task.
+Each container app not installed or not running on the project's chosen computer is marked in the list.
+The window asks `inf:computers:container-apps`, the home answers for itself or asks that computer (`containerAppsOf`), and Automatic or a computer that cannot say marks nothing.
+A mark refuses nothing: each start reads the app again.
 The personal workspace, a folder repair and a reader of unsafe data never have a container.
 
 ### What is inside and what stays out
@@ -96,6 +99,7 @@ Its folders are the task's clone and the task's evidence, temporary, card body, 
 The task's own folder is never shared, and neither are its sessions.
 
 The container's processors and memory are counted once in the computer's line of heavy runs, as it starts, so a full computer can make it wait.
+The line marks that place as a container, so an open container never reads as a command its task still runs.
 While it waits, its own computer takes the resource readings the line needs, whenever nothing else there asks for one.
 No command inside waits in that line (`docs/heavy-runs.md`).
 
@@ -115,32 +119,46 @@ the app fetches,
 and the container never writes to the project.
 
 - Git refuses to bring commits to a branch the person has checked out in the project's folder; the commits then wait in the clone.
+- A person can commit to the task's branch in the project's folder, which a worktree's checkout would have kept from them.
+  That branch is then left as it stands, the clone's own commits go on a ref of the task's (`refs/infinitary/clone/<task>/`), and the task's timeline names the branch.
+  A merge, a move and a sync from another computer refuse until the clone has those commits (`bringTaskBranch`).
+- Of the project's remotes the clone has only their addresses, without a sign-in, and what they fetch and push.
 - The project's own git hooks are not copied.
+- The app reads a clone by git settings of its own (`src/core/workspace/cloneSettings.ts`).
+  A command inside can write the clone's `.git/config`, and git starts the filters, text converters, external diffs, file watchers and SSH commands such a file names.
+  So the settings the clone was made with stay in `.clone-settings/<task>` beside the working copies,
+  which no container is given,
+  and every git the app starts in the clone names that folder as its common one,
+  the Claude client's own reads included.
+  A setting a crewmate saves in its clone is read by its own git inside and never by the app's.
+  A repository checked out inside the clone, such as a submodule, is asked by itself with plain settings, since the outer git would start one that reads the inner settings (`cloneCommands.ts`).
 - Dependencies are not installed ahead: what the computer installs can be wrong for the container's system, so the crewmate installs them inside.
 
 ### Where it ends
 
 A container is not a promise of safety from hostile code.
-The app reads the clone with the computer's own git, and a command inside can write the clone's git settings.
-The app turns off the file watcher such a setting could start,
-but a filter,
-a text converter,
-an external diff,
-an SSH command or an included file named there can still make the computer's git run a program.
+The app reads the clone with the computer's own git, but by the settings it kept,
+so a program the clone's settings name is never started on the computer.
 Files written inside are also the ones a person opens, builds or merges later.
 
 ### Its life
 
 One task has one container, made as its conversation opens and found again after a restart from `environment.json` in the task's folder.
 One that stopped, as with its computer, is replaced: the clone and the folders stay, and only what a command installed is lost.
-A close runs the task's stops inside, then destroys that container and no other; a runtime that does not answer keeps the record, and `sweep` destroys what a closed task left once it answers.
+A close runs the stops registered inside there,
+then destroys that container and no other;
+a runtime that does not answer keeps the record,
+and `sweep` destroys what a closed task left once it answers.
 The owner in each container's labels is a hash of the profile's folder, so two profiles on one computer never touch each other's.
 
 A computer whose runtime is missing or stopped refuses the start in words that say what to do, before anything is made.
 Automatic asks each computer for the runtime as a required program (`runtimeTool`), and an older Infinitary answers that it has none.
 A Windows computer has no container, since its folders have no such path inside.
-A task that moves to another computer destroys its container and opens a new one there.
-When the home itself moves onto a computer that already ran one of its tasks, that computer's `environment.json` is not carried, so the old container stays until a person removes it.
+A task that moves to another computer runs the stops registered inside, destroys its container and opens a new one there.
+When the home itself moves onto a computer that already ran its tasks,
+those tasks open new containers,
+and the first mate's next start destroys the ones that computer's service had opened (`endJoinedContainers`).
+A command the app starts for a task, such as a page's saved start, fails while the task's container is not open, and never runs on the computer instead.
 
 ## The kit on every change
 
@@ -159,6 +177,10 @@ The same workflow runs `tests/containers/task-container.spec.ts` on Docker and o
 the real app opens a crewmate's container, its command, commit, push, page and stop run inside, and closing its task removes that container and no other.
 `tests/containers/placed-container.spec.ts` does the same with the app as another computer that runs work:
 Claude's client works in a container there, the task's commit comes home as it closes, and a runtime that does not answer there refuses the task by that computer's name.
+`tests/containers/moved-container.spec.ts` moves a task's work from one such app to another and back,
+then closes it:
+each stop runs in the container it was registered in,
+and no container stays behind.
 The journey suite's machines have no container runtime, so it has a configuration of its own, and `INFINITARY_CONTAINER_RUNTIME` names the runtime.
 A change to the container driver also runs it on Apple `container`, after `pnpm build`:
 

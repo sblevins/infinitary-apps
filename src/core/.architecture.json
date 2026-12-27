@@ -3423,6 +3423,16 @@
       "why": "runs the bundled helper program"
     },
     {
+      "from": "homeMove",
+      "to": "environments",
+      "why": "destroys the containers a computer's work service opened, once the first mate took over its work"
+    },
+    {
+      "from": "claude",
+      "to": "workspace",
+      "why": "hands the client the git settings the app keeps for a task's clone"
+    },
+    {
       "from": "browser",
       "to": "environments",
       "why": "opens a page on a container's own loopback"

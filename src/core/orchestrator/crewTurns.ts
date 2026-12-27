@@ -1437,9 +1437,20 @@ export class CrewTurns {
     if (task) task.turnEndedAt = this.core.now();
     this.core.options.browsers?.turn?.(taskId, false);
     // A clone's commits are read in the project's repository once its crewmate rests.
-    void syncTaskClone(this.core.options.tasks.get(taskId)?.worktreeDir ?? "").catch((caught) =>
-      console.warn(`[crew] the commits of ${taskId}'s clone did not come home:`, caught),
-    );
+    void syncTaskClone(this.core.options.tasks.get(taskId)?.worktreeDir ?? "")
+      .then((apart) => {
+        if (task && apart && task.branchApartAt !== apart.tip) {
+          this.core.options.tasks.note(
+            taskId,
+            said("crewmateCloneBranchApart", { branch: apart.branch }),
+            { news: true },
+          );
+        }
+        if (task) task.branchApartAt = apart?.tip;
+      })
+      .catch((caught) =>
+        console.warn(`[crew] the commits of ${taskId}'s clone did not come home:`, caught),
+      );
   }
 
   /** Every idle boundary hands off its deferred work through this one exit. */

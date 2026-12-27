@@ -31,7 +31,6 @@ async function started(runsIn: "docker" | null, state: "ready" | "missing" = "re
         opened.push({ cwd, runtime });
         return { runtime, enter: ENTER, size: { cpus: 2, memoryMiB: 4096 } };
       },
-      close: async () => {},
     },
   });
   seedProject(h.db, {

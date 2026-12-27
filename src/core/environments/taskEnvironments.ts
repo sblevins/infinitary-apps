@@ -70,6 +70,8 @@ export type TaskEnvironmentsOptions = {
   owner: string;
   /** A task's own folder on this computer. Nothing directly in it is shared. */
   folderOf: (taskId: string) => string;
+  /** Whether the task's commands run in a container, as its own record says, whether or not one is open. */
+  runsInside: (taskId: string) => boolean;
   /** The computer's line of heavy runs, which counts each container once; none where it has no line. */
   load?: (taskId: string) => Pick<TaskLoad, "claim"> | undefined;
   /** Asks this computer for the reading a waiting container's place needs (`holdRoom`). */
@@ -321,19 +323,25 @@ export class TaskEnvironments {
     };
   }
 
-  /** The program that runs this task's commands inside, for a command the app starts itself. */
+  /**
+   * The program that runs this task's commands inside, for a command the app
+   * starts itself, or nothing for a task in a working copy. It throws for a
+   * container that is not open now, so such a command never runs here instead.
+   */
   enterOf(taskId: string): string | undefined {
-    return this.#live.get(taskId)?.enter;
+    const live = this.#live.get(taskId);
+    if (!live && this.#options.runsInside(taskId)) throw new Error(WORDS.gone);
+    return live?.enter;
   }
 
   /**
    * The loopback the task's browser reaches in place of this computer's, or
    * nothing for a task in a working copy. A container that is not open now
    * answers nothing, and is never replaced by whatever listens on that port
-   * here, so this reads the task's own record and not only what is open.
+   * here.
    */
   async loopback(taskId: string): Promise<InsideLoopback | undefined> {
-    if (!this.#live.has(taskId) && !(await pathExists(this.#keptFile(taskId)))) return undefined;
+    if (!this.#live.has(taskId) && !this.#options.runsInside(taskId)) return undefined;
     const connect = (port: number): Duplex => {
       const live = this.#live.get(taskId);
       return live ? this.#dial(live.host, live.id, port) : nothingThere();

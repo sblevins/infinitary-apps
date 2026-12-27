@@ -112,6 +112,7 @@ function environments(more: Partial<TaskEnvironmentsOptions> = {}): TaskEnvironm
     scriptsDir: join(root, "scripts"),
     owner: "this-app",
     folderOf: (taskId) => join(root, taskId),
+    runsInside: () => false,
     hostOf: hostOf(stateDir, "this-app"),
     ...more,
   });
@@ -242,6 +243,24 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
     expect(here.enterOf("t2")).toBeDefined();
   });
 
+  // The review of INF-18976: "it never falls back" holds for what the app starts itself, too.
+  it("gives a command no shell on this computer while its container is not open", async () => {
+    const one = task("t1");
+    const here = environments({ runsInside: (taskId) => taskId === "t1" });
+    const notHere = "This task's container is gone";
+    expect(() => here.enterOf("t1")).toThrow(notHere);
+    const { enter } = await here.open(one);
+    expect(here.enterOf("t1")).toBe(enter);
+    await here.close("t1");
+    expect(() => here.enterOf("t1")).toThrow(notHere);
+
+    // This computer's own port answers, which must not count for the container's.
+    const loopback = await here.loopback("t1");
+    expect(await loopback?.probe("127.0.0.1", port)).toBe("unknown");
+    expect(here.enterOf("t2")).toBeUndefined();
+    expect(await here.loopback("t2")).toBeUndefined();
+  });
+
   it("is destroyed at the next start when its close could not reach the runtime", async () => {
     await environments().open(task("closed"));
     await environments().open(task("open"));
@@ -329,8 +348,6 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
     await expect.poll(holder).toBeUndefined();
   });
 
-  // INF-18976: a container opens before its task counts as crew work, so no reading came
-  // for it on a computer nothing else was reading, and it waited in the line for good.
   // INF-18976 asks that the client's record of its working folder keeps working; the client
   // names its scratch folder by its real path, as on a Mac whose temporary folder is a link.
   it("shares a folder behind a link at both of its paths", async () => {
@@ -349,6 +366,9 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
     ]);
   });
 
+  // INF-18976's goal: a container's size is counted "once, at its start". The line admits only
+  // against a fresh reading, so the container's own wait asks for one: before its start, no
+  // crew work is there for the computer to read for.
   it("gets its room on a computer nothing else is reading", async () => {
     const line = new LoadLine({ stateFile: join(root, "holds.json") });
     let readings = 0;
@@ -358,6 +378,7 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
         dataDir: join(root, "app"),
         resourcesDir: root,
         folderOf: (taskId) => join(root, taskId),
+        runsInside: () => true,
         load: line,
         sample: async () => {
           readings += 1;
@@ -368,7 +389,9 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
       });
       opened.push(here);
       const { enter } = await here.open(task("t1"));
-      expect(line.snapshot().runs).toMatchObject([{ taskId: "t1", state: "running" }]);
+      expect(line.snapshot().runs).toMatchObject([
+        { taskId: "t1", state: "running", container: true },
+      ]);
       expect((await run(enter, "echo inside", root)).out).toBe("inside\n");
       // Later openings use the reading the line still has.
       await here.open(task("t2"));

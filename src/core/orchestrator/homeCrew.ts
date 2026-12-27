@@ -635,7 +635,13 @@ export function startHomeCrew({
           // Every crewmate here registers how to stop what it leaves running.
           stops: {
             forTask: (taskId: string) =>
-              taskStopsCommand(join(paths.crewmatesDir, taskId), ticker.now, leftBehind),
+              taskStopsCommand(
+                join(paths.crewmatesDir, taskId),
+                ticker.now,
+                leftBehind,
+                undefined,
+                Boolean(tasks.get(taskId)?.runsIn),
+              ),
           },
           ...(feedback
             ? { feedback: { forTask: (taskId: string) => taskFeedback(feedback, taskId) } }

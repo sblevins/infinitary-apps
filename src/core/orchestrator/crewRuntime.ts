@@ -340,6 +340,8 @@ export type TaskRuntime = {
   clientLetGo?: true;
   /** When its last turn ended: a turn can settle well after its last event. */
   turnEndedAt?: number;
+  /** The commit someone else put on its clone's branch in the project that its timeline named last. */
+  branchApartAt?: string;
   /**
    * When its model last answered in this runtime: a word or a tool call it
    * streamed, which only an answering provider sends. The still-down wake

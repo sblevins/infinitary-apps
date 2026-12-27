@@ -17,11 +17,13 @@ import { containedOpen } from "./containedOpen";
 // container ... Pi's bash tool, the Claude client's shell wrapper", "A missing runtime refuses the
 // start ... and never falls back to a working copy", "Antigravity runs its own commands on the
 // computer, so such a project refuses its crewmates by name".
-// Rule: a crewmate's command runs in its task's container exactly when its task has one, and a
-// container that cannot be had opens no session.
+// Rule: the shell command of a crewmate's Pi or Claude session runs in its task's container exactly
+// when its task has one, and a container that cannot be had opens no session.
 // Bound: a working copy and each runtime; each kind of session; a computer that opens containers,
 // one that cannot, a runtime that stopped and a start that failed; a person with and without a
 // shell prefix of their own. The container here is a script that marks each command it is given.
+// Not reached: the commands the app starts itself, such as stops and page starts, and a container
+// that goes while its session is open.
 
 // Integration budget: some twenty short real shells.
 vi.setConfig({ testTimeout: 30_000 });

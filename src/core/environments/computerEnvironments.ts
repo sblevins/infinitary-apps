@@ -12,19 +12,21 @@ export function computerEnvironments(options: {
   dataDir: string;
   /** The folder the app's `worker-environments` scripts ship in (electron-builder.yml). */
   resourcesDir: string;
-  folderOf: (taskId: string) => string;
+  folderOf: TaskEnvironmentsOptions["folderOf"];
+  runsInside: TaskEnvironmentsOptions["runsInside"];
   load?: LoadLine;
   /** Takes a resource reading here, which the line then hears (`ResourceSampler.readAgain`). */
   sample?: () => Promise<unknown>;
   log: (line: string) => void;
   hostOf?: TaskEnvironmentsOptions["hostOf"];
 }): TaskEnvironments {
-  const { dataDir, resourcesDir, folderOf, load, sample, log, hostOf } = options;
+  const { dataDir, resourcesDir, folderOf, runsInside, load, sample, log, hostOf } = options;
   return new TaskEnvironments({
     stateDir: join(dataDir, "environments"),
     scriptsDir: join(resourcesDir, "worker-environments"),
     owner: `infinitary-${createHash("sha256").update(dataDir).digest("hex").slice(0, 12)}`,
     folderOf,
+    runsInside,
     ...(load ? { load: (taskId: string) => load.forTask(taskId) } : {}),
     // A reading someone else asked for serves the line too, so none is taken beside it.
     ...(load && sample

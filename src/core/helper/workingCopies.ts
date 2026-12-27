@@ -52,7 +52,7 @@ import { diskFreeBytes, spaceSaid } from "../workspace/landingRehearsal";
 import { clearOtherFormat, initRepository } from "../workspace/objectFormat";
 import type { ApprovedVersion } from "../workspace/stackedBase";
 import { branchOfTask, defaultTaskBranch, taskBranches } from "../workspace/taskBranches";
-import { bindCloneRemote, giveToClone } from "../workspace/taskClone";
+import { bindCloneRemote, bringTaskBranch, giveToClone } from "../workspace/taskClone";
 import { taskCloneAt } from "../workspace/taskCloneFile";
 import { type MovedFolders, packWork, readManifest, unpackWork } from "../workspace/workMove";
 import {
@@ -962,6 +962,7 @@ export class WorkingCopies {
         await git(workspace.repoDir, ["check-ref-format", "--branch", branch]);
       const own = branch ?? workspace.branch;
       if (ref === "branch" && !own) return { sha: null };
+      if (ref === "branch" && own === workspace.branch) await bringTaskBranch(workspace.cwd);
       const name =
         ref === "branch"
           ? `refs/heads/${own}`
@@ -1125,6 +1126,7 @@ export class WorkingCopies {
       const workspace = await this.workspaceOf(task);
       if (!workspace) throw new Error("No working copy is here for this task.");
       const branch = workspace.branch || (await branchOfTask(workspace.repoDir, task));
+      await bringTaskBranch(workspace.cwd);
       const { manifest, pack } = await packWork(
         workspace.cwd,
         branch,

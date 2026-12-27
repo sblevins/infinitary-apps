@@ -54,7 +54,7 @@ import { TaskService } from "../tasks/taskService";
 import { installSaid } from "../workspace/installText";
 import type { LandingRefusal } from "../workspace/landingRehearsal";
 import { defaultTaskBranch } from "../workspace/taskBranches";
-import { syncTaskClone } from "../workspace/taskClone";
+import { bringTaskBranch } from "../workspace/taskClone";
 import { type MovedFolders, packHomeCopy, packWork, unpackWork } from "../workspace/workMove";
 import type { DependencyInstall } from "../workspace/workspaceService";
 import { pathExists } from "../workspace/worktreeLink";
@@ -751,7 +751,7 @@ export class ComputerMoves {
           out = { head: home.head, branch: home.branch, repoDir: home.repoDir };
         } else if (move.from === RUNS_ON_THIS_MAC) {
           const cwd = record.worktreeDir || "";
-          await syncTaskClone(cwd);
+          await bringTaskBranch(cwd);
           const { manifest } = await packWork(
             cwd,
             record.branch || "",
@@ -1214,7 +1214,9 @@ export class ComputerMoves {
     this.clearingMoves.add(taskId);
     try {
       if (move.from === RUNS_ON_THIS_MAC) {
-        await this.options.environments?.close(taskId);
+        const left = await this.options.leftovers?.leave?.(taskId);
+        if (left && reportsAnything(left))
+          this.tellLeftComputer(taskId, RUNS_ON_THIS_MAC, left, String(move.at));
         if (move.fromDir && (await pathExists(move.fromDir)))
           await this.options.workspace.removeTaskWorktree({
             taskId,

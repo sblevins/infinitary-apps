@@ -387,6 +387,8 @@ export async function startConversations(options: {
         dataDir: options.dataDir,
         resourcesDir: options.resourcesDir,
         folderOf: (task) => tasks.folders(task).root,
+        // A clone is made only for a task that runs in one.
+        runsInside: (task) => taskCloneAt(tasks.folders(task).work) !== null,
         ...(options.load ? { load: options.load } : {}),
         ...(options.sample ? { sample: options.sample } : {}),
         log: (line) => log(`environments: ${line}`),

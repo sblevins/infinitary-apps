@@ -741,6 +741,8 @@ export type CrewSupervisorOptions = {
   leftovers?: {
     begin(taskId: string, after?: Promise<unknown>): Promise<void>;
     settled(taskId: string): Promise<void>;
+    /** Ends the container of an open task that left this computer (`LeftoverPrograms.leave`). */
+    leave?(taskId: string): Promise<LeftoversReport | undefined>;
   };
   /**
    * Runs each part of a task's close, and each crewmate turn's end, as a
@@ -994,10 +996,7 @@ export type CrewSupervisorOptions = {
     scheduled?: (machine: string) => boolean;
   };
   /** This computer's task containers; absent, a task whose commands run in one is refused here. */
-  environments?: Pick<
-    import("../environments/taskEnvironments").TaskEnvironments,
-    "open" | "fact" | "close"
-  >;
+  environments?: Pick<import("../environments/taskEnvironments").TaskEnvironments, "open" | "fact">;
   /**
    * The task channel (docs/axi-commands.md): a task granted its browser gets
    * `infinitary-browser-axi` in its shell. Absent, no crewmate has a browser.
