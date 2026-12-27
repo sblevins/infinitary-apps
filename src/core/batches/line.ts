@@ -781,6 +781,24 @@ export function carried(
   ].map(based);
 }
 
+/**
+ * The changes that joined the line since a combine began at `at`, while others waited. They
+ * wait for the next batch: taking them in would combine every change again each time another is
+ * approved. A declared fix is none of them, since a batch never forms again without its fix.
+ */
+export function joinedSince(record: BatchRecord, at: number): BatchChange[] {
+  const late = record.line.filter(
+    (change) => (change.admitted ?? 0) > at && declarationsOf(record, change).length === 0,
+  );
+  return late.length < record.line.length ? late : [];
+}
+
+/** Whether a change is one of `changes`, at the same version. */
+export const versionIn =
+  (changes: readonly BatchChange[]) =>
+  ({ taskId, head }: BatchChange): boolean =>
+    changes.some((entry) => entry.taskId === taskId && entry.head === head);
+
 /** Whether a version in line came back from a rebuild, or was built on a batch unprompted. */
 const wasRebuilt = (entry: BatchChange) => entry.onBatch !== undefined || entry.rebuilt === true;
 
