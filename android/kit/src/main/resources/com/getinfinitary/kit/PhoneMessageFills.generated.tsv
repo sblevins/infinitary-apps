@@ -1791,19 +1791,39 @@ commandViewsRight
 commandViewsRightWords		
 commandWhatsNewShow		
 commandWhatsNewShowWords		
+communityAbout		
 communityAdd		
 communityAddNamed	name	
 communityAdded		
 communityAddedNoPanels		
 communityAddedNoRunbooks		
+communityAllFiles		
 communityAllKinds		
+communityBackTo	tab	
 communityBy	author,version	
+communityByAuthor	author	
+communityCrewCare		
+communityCrewChanges	files	
+communityCrewCondition	values,what	
+communityCrewEvery		
+communityCrewFiles	files	
+communityCrewInProject		
+communityCrewKind		
+communityCrewNone		
+communityCrewPersonal		
+communityCrewPlace		
+communityCrewProject		
+communityCrewProjects	projects	
+communityCrewSkills		
+communityCrewWho		
 communityDoorPanels		
 communityDoorPanelsLine		
 communityDoorRunbooks		
 communityDoorRunbooksLine		
-communityFiles		
+communityFileCount	count	count
 communityFind		
+communityGuideWhen		
+communityInside		
 communityLicense		
 communityMine		
 communityMineFailed		
@@ -1817,6 +1837,7 @@ communityMineSharing
 communityMineSignedOut		
 communityMineTakenBack		
 communityMineTakingBack		
+communityMoreBy	author	
 communityNewestPanels		
 communityNewestRunbooks		
 communityNoMatch	words	
@@ -1825,13 +1846,16 @@ communityNoMatchRunbooks	words
 communityNoPanels		
 communityNoRunbooks		
 communityNotRead		
+communityNothing		
 communityOtherFiles	files	
 communityOutOfReach	ago	
 communityOutOfReachNever		
+communityPanelCount	count	count
 communityPanels		
 communityPanelsBest	count	count
 communityPanelsNewest	count	count
 communityPanelsPlace		
+communityPartCount	count	count
 communityPlaceWords		
 communityReading		
 communityReadingFiles		
@@ -1844,9 +1868,12 @@ communityRunbooksNewest	count	count
 communityRunbooksPlace		
 communityShareNewVersion		
 communityShareNewVersionNamed	name	
+communityShowAllCount	count	count
 communityShowAllPanels	count	count
 communityShowAllRunbooks	count	count
+communityShowAllVersions	count	count
 communityShowMoreCount	count	count
+communitySkillCount	count	count
 communityTabFind		
 communityTabMine		
 communityTabsUpdateThere	computer	
@@ -1856,6 +1883,8 @@ communityTakeBackNamed	name
 communityTryAgain		
 communityUnreadable		
 communityUpdateThere	computer	
+communityVersionShared	day,version	
+communityVersions	count	count
 communityWhichKind		
 communityWhyGone		
 communityWhyMoved		

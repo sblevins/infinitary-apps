@@ -1207,6 +1207,34 @@
       <string>設定 · %1$ld項目</string>
     </dict>
   </dict>
+  <key>communityFileCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld件のファイル</string>
+    </dict>
+  </dict>
+  <key>communityPanelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld件のパネル</string>
+    </dict>
+  </dict>
   <key>communityPanelsBest</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1233,6 +1261,20 @@
       <string>ld</string>
       <key>other</key>
       <string>パネル%1$ld件（新しい順）</string>
+    </dict>
+  </dict>
+  <key>communityPartCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld件のカードパーツ</string>
     </dict>
   </dict>
   <key>communityRunbooksBest</key>
@@ -1263,6 +1305,20 @@
       <string>ランブック%1$ld件（新しい順）</string>
     </dict>
   </dict>
+  <key>communityShowAllCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld件をすべて表示</string>
+    </dict>
+  </dict>
   <key>communityShowAllPanels</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1291,6 +1347,20 @@
       <string>%1$ld件のランブックをすべて表示</string>
     </dict>
   </dict>
+  <key>communityShowAllVersions</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld件のバージョンをすべて表示</string>
+    </dict>
+  </dict>
   <key>communityShowMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1303,6 +1373,34 @@
       <string>ld</string>
       <key>other</key>
       <string>さらに%1$ld件表示</string>
+    </dict>
+  </dict>
+  <key>communitySkillCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld件のスキル</string>
+    </dict>
+  </dict>
+  <key>communityVersions</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>バージョン</string>
     </dict>
   </dict>
   <key>composerLines</key>

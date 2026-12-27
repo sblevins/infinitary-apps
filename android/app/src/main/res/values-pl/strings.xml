@@ -2225,19 +2225,44 @@
     <string name="commandViewsRightWords">lista, stos, rozmowa, widok, w prawo</string>
     <string name="commandWhatsNewShow">Pokaż nowości</string>
     <string name="commandWhatsNewShowWords">wydanie, informacje, zmiany, wersja, nowości</string>
+    <string name="communityAbout">Informacje</string>
     <string name="communityAdd">Dodaj</string>
     <string name="communityAddNamed">Dodaj %1$s</string>
     <string name="communityAdded">Dodano</string>
     <string name="communityAddedNoPanels">Nie masz jeszcze dodanych paneli.</string>
     <string name="communityAddedNoRunbooks">Nie masz jeszcze dodanych procedur.</string>
+    <string name="communityAllFiles">Wszystkie pliki</string>
     <string name="communityAllKinds">Wszystko</string>
+    <string name="communityBackTo">Wróć do: %1$s</string>
     <string name="communityBy">od %1$s · v%2$s</string>
+    <string name="communityByAuthor">od %1$s</string>
+    <string name="communityCrewCare">Staranność</string>
+    <string name="communityCrewChanges">Recenzje zmiany w %1$s</string>
+    <string name="communityCrewCondition">%2$s: %1$s</string>
+    <string name="communityCrewEvery">Każdy członek załogi</string>
+    <string name="communityCrewFiles">Tylko w nowym projekcie lub w projekcie z plikiem o nazwie %1$s</string>
+    <string name="communityCrewInProject">Projekt</string>
+    <string name="communityCrewKind">Rodzaj zadania</string>
+    <string name="communityCrewNone">Żaden członek załogi</string>
+    <string name="communityCrewPersonal">Twoja osobista przestrzeń robocza</string>
+    <string name="communityCrewPlace">Miejsce</string>
+    <string name="communityCrewProject">Projekt</string>
+    <string name="communityCrewProjects">Tylko w tych projektach: %1$s</string>
+    <string name="communityCrewSkills">Każdy członek załogi może otworzyć jej umiejętności.</string>
+    <string name="communityCrewWho">Kto z załogi ją dostaje</string>
     <string name="communityDoorPanels">Panele udostępniane przez innych</string>
     <string name="communityDoorPanelsLine">Znajdź panel, który ktoś przygotował, i dodaj go.</string>
     <string name="communityDoorRunbooks">Procedury udostępniane przez innych</string>
     <string name="communityDoorRunbooksLine">Znajdź procedurę, którą ktoś napisał, i dodaj ją.</string>
-    <string name="communityFiles">Pliki</string>
+    <plurals name="communityFileCount">
+        <item quantity="one">%1$s plik</item>
+        <item quantity="few">%1$s pliki</item>
+        <item quantity="many">%1$s plików</item>
+        <item quantity="other">%1$s pliku</item>
+    </plurals>
     <string name="communityFind">Znajdź procedurę lub panel</string>
+    <string name="communityGuideWhen">Pierwszy oficer używa jej, gdy</string>
+    <string name="communityInside">Co zawiera</string>
     <string name="communityLicense">Licencja</string>
     <string name="communityMine">Moje</string>
     <string name="communityMineFailed">Nie udało się odczytać tego, co masz utworzone.</string>
@@ -2251,6 +2276,7 @@
     <string name="communityMineSignedOut">Zaloguj się do GitHuba w Ustawieniach, aby zobaczyć, czy jest udostępnione.</string>
     <string name="communityMineTakenBack">Wycofano na twoje polecenie. Kto to dodał, zachowuje swoją kopię.</string>
     <string name="communityMineTakingBack">Trwa wycofywanie. Zanim cokolwiek się zmieni, zapyta cię karta.</string>
+    <string name="communityMoreBy">Więcej od %1$s</string>
     <string name="communityNewestPanels">Najnowsze panele</string>
     <string name="communityNewestRunbooks">Najnowsze procedury</string>
     <string name="communityNoMatch">Nic z udostępnionych nie pasuje do „%1$s”.</string>
@@ -2259,9 +2285,16 @@
     <string name="communityNoPanels">Nie udostępniono jeszcze żadnych paneli.</string>
     <string name="communityNoRunbooks">Nie udostępniono jeszcze żadnych procedur.</string>
     <string name="communityNotRead">Jeszcze nie odczytano.</string>
+    <string name="communityNothing">Nic</string>
     <string name="communityOtherFiles">Niepokazywane jako tekst: %1$s.</string>
     <string name="communityOutOfReach">Nie można połączyć się z listą. Ostatni odczyt: %1$s.</string>
     <string name="communityOutOfReachNever">Nie można połączyć się z listą. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
+    <plurals name="communityPanelCount">
+        <item quantity="one">%1$s panel</item>
+        <item quantity="few">%1$s panele</item>
+        <item quantity="many">%1$s paneli</item>
+        <item quantity="other">%1$s panelu</item>
+    </plurals>
     <string name="communityPanels">Panele</string>
     <plurals name="communityPanelsBest">
         <item quantity="one">%1$s panel, od najlepiej pasujących</item>
@@ -2276,6 +2309,12 @@
         <item quantity="other">%1$s panelu, od najnowszych</item>
     </plurals>
     <string name="communityPanelsPlace">Udostępnione panele</string>
+    <plurals name="communityPartCount">
+        <item quantity="one">%1$s część karty</item>
+        <item quantity="few">%1$s części kart</item>
+        <item quantity="many">%1$s części kart</item>
+        <item quantity="other">%1$s części karty</item>
+    </plurals>
     <string name="communityPlaceWords">znajdź, dodaj, przeglądaj, inni</string>
     <string name="communityReading">Odczytywanie listy…</string>
     <string name="communityReadingFiles">Odczytywanie plików…</string>
@@ -2298,6 +2337,12 @@
     <string name="communityRunbooksPlace">Udostępnione procedury</string>
     <string name="communityShareNewVersion">Udostępnij nową wersję</string>
     <string name="communityShareNewVersionNamed">Udostępnij nową wersję: %1$s</string>
+    <plurals name="communityShowAllCount">
+        <item quantity="one">Pokaż wszystkie (%1$s)</item>
+        <item quantity="few">Pokaż wszystkie (%1$s)</item>
+        <item quantity="many">Pokaż wszystkie (%1$s)</item>
+        <item quantity="other">Pokaż wszystkie (%1$s)</item>
+    </plurals>
     <plurals name="communityShowAllPanels">
         <item quantity="one">Pokaż %1$s panel</item>
         <item quantity="few">Pokaż wszystkie %1$s panele</item>
@@ -2310,11 +2355,23 @@
         <item quantity="many">Pokaż wszystkie %1$s procedur</item>
         <item quantity="other">Pokaż wszystkie %1$s procedury</item>
     </plurals>
+    <plurals name="communityShowAllVersions">
+        <item quantity="one">Pokaż %1$s wersję</item>
+        <item quantity="few">Pokaż wszystkie wersje (%1$s)</item>
+        <item quantity="many">Pokaż wszystkie wersje (%1$s)</item>
+        <item quantity="other">Pokaż wszystkie wersje (%1$s)</item>
+    </plurals>
     <plurals name="communityShowMoreCount">
         <item quantity="one">Pokaż jeszcze %1$s</item>
         <item quantity="few">Pokaż jeszcze %1$s</item>
         <item quantity="many">Pokaż jeszcze %1$s</item>
         <item quantity="other">Pokaż jeszcze %1$s</item>
+    </plurals>
+    <plurals name="communitySkillCount">
+        <item quantity="one">%1$s umiejętność</item>
+        <item quantity="few">%1$s umiejętności</item>
+        <item quantity="many">%1$s umiejętności</item>
+        <item quantity="other">%1$s umiejętności</item>
     </plurals>
     <string name="communityTabFind">Znajdź</string>
     <string name="communityTabMine">Moje</string>
@@ -2325,6 +2382,13 @@
     <string name="communityTryAgain">Spróbuj ponownie</string>
     <string name="communityUnreadable">Ta wersja Infinitary nie może odczytać najnowszej listy. Zaktualizuj Infinitary, aby ją zobaczyć.</string>
     <string name="communityUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, aby zobaczyć, co udostępniają inni.</string>
+    <string name="communityVersionShared">%2$s, udostępniono %1$s</string>
+    <plurals name="communityVersions">
+        <item quantity="one">Wersja</item>
+        <item quantity="few">Wersje</item>
+        <item quantity="many">Wersje</item>
+        <item quantity="other">Wersje</item>
+    </plurals>
     <string name="communityWhichKind">Rodzaj</string>
     <string name="communityWhyGone">Nie jest już udostępniane.</string>
     <string name="communityWhyMoved">Lista wskazuje teraz inne pliki dla tej wersji, więc nie można jej dodać.</string>

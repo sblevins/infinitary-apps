@@ -1551,6 +1551,42 @@
       <string>réglages · %1$ld valeurs</string>
     </dict>
   </dict>
+  <key>communityFileCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld fichier</string>
+      <key>many</key>
+      <string>%1$ld fichiers</string>
+      <key>other</key>
+      <string>%1$ld fichiers</string>
+    </dict>
+  </dict>
+  <key>communityPanelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld panneau</string>
+      <key>many</key>
+      <string>%1$ld panneaux</string>
+      <key>other</key>
+      <string>%1$ld panneaux</string>
+    </dict>
+  </dict>
   <key>communityPanelsBest</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1585,6 +1621,24 @@
       <string>%1$ld panneaux, les plus récents d’abord</string>
       <key>other</key>
       <string>%1$ld panneaux, les plus récents d’abord</string>
+    </dict>
+  </dict>
+  <key>communityPartCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld partie de carte</string>
+      <key>many</key>
+      <string>%1$ld parties de carte</string>
+      <key>other</key>
+      <string>%1$ld parties de carte</string>
     </dict>
   </dict>
   <key>communityRunbooksBest</key>
@@ -1623,6 +1677,24 @@
       <string>%1$ld procédures, les plus récentes d’abord</string>
     </dict>
   </dict>
+  <key>communityShowAllCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Afficher %1$ld</string>
+      <key>many</key>
+      <string>Tout afficher (%1$ld)</string>
+      <key>other</key>
+      <string>Tout afficher (%1$ld)</string>
+    </dict>
+  </dict>
   <key>communityShowAllPanels</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1659,6 +1731,24 @@
       <string>Afficher les %1$ld procédures</string>
     </dict>
   </dict>
+  <key>communityShowAllVersions</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Afficher %1$ld version</string>
+      <key>many</key>
+      <string>Afficher les %1$ld versions</string>
+      <key>other</key>
+      <string>Afficher les %1$ld versions</string>
+    </dict>
+  </dict>
   <key>communityShowMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1675,6 +1765,42 @@
       <string>Afficher %1$ld de plus</string>
       <key>other</key>
       <string>Afficher %1$ld de plus</string>
+    </dict>
+  </dict>
+  <key>communitySkillCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld compétence</string>
+      <key>many</key>
+      <string>%1$ld compétences</string>
+      <key>other</key>
+      <string>%1$ld compétences</string>
+    </dict>
+  </dict>
+  <key>communityVersions</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Version</string>
+      <key>many</key>
+      <string>Versions</string>
+      <key>other</key>
+      <string>Versions</string>
     </dict>
   </dict>
   <key>composerLines</key>

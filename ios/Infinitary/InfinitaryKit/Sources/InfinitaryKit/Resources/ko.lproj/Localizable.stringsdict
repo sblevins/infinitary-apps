@@ -1207,6 +1207,34 @@
       <string>설정 · 값 %1$ld개</string>
     </dict>
   </dict>
+  <key>communityFileCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>파일 %1$ld개</string>
+    </dict>
+  </dict>
+  <key>communityPanelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>패널 %1$ld개</string>
+    </dict>
+  </dict>
   <key>communityPanelsBest</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1233,6 +1261,20 @@
       <string>ld</string>
       <key>other</key>
       <string>패널 %1$ld개, 최신순</string>
+    </dict>
+  </dict>
+  <key>communityPartCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>카드 조각 %1$ld개</string>
     </dict>
   </dict>
   <key>communityRunbooksBest</key>
@@ -1263,6 +1305,20 @@
       <string>런북 %1$ld개, 최신순</string>
     </dict>
   </dict>
+  <key>communityShowAllCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld개 모두 보기</string>
+    </dict>
+  </dict>
   <key>communityShowAllPanels</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1291,6 +1347,20 @@
       <string>런북 %1$ld개 모두 보기</string>
     </dict>
   </dict>
+  <key>communityShowAllVersions</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>버전 %1$ld개 모두 보기</string>
+    </dict>
+  </dict>
   <key>communityShowMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1303,6 +1373,34 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld개 더 보기</string>
+    </dict>
+  </dict>
+  <key>communitySkillCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>스킬 %1$ld개</string>
+    </dict>
+  </dict>
+  <key>communityVersions</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>버전</string>
     </dict>
   </dict>
   <key>composerLines</key>

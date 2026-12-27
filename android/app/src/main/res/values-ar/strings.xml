@@ -2397,19 +2397,46 @@
     <string name="commandViewsRightWords">قائمة, كومة, محادثة, عرض, يمين</string>
     <string name="commandWhatsNewShow">عرض ما الجديد</string>
     <string name="commandWhatsNewShowWords">إصدار, ملاحظات, تغييرات, نسخة</string>
+    <string name="communityAbout">حول</string>
     <string name="communityAdd">إضافة</string>
     <string name="communityAddNamed">إضافة %1$s</string>
     <string name="communityAdded">مضاف</string>
     <string name="communityAddedNoPanels">لم تُضف أي لوحات بعد.</string>
     <string name="communityAddedNoRunbooks">لم تُضف أي أدلة تشغيل بعد.</string>
+    <string name="communityAllFiles">كل الملفات</string>
     <string name="communityAllKinds">الكل</string>
+    <string name="communityBackTo">العودة إلى %1$s</string>
     <string name="communityBy">من %1$s · v%2$s</string>
+    <string name="communityByAuthor">من %1$s</string>
+    <string name="communityCrewCare">العناية</string>
+    <string name="communityCrewChanges">مراجعات تغيير يمس %1$s</string>
+    <string name="communityCrewCondition">%2$s: %1$s</string>
+    <string name="communityCrewEvery">كل أفراد الطاقم</string>
+    <string name="communityCrewFiles">فقط في مشروع جديد أو في مشروع فيه ملف باسم %1$s</string>
+    <string name="communityCrewInProject">المشروع</string>
+    <string name="communityCrewKind">نوع المهمة</string>
+    <string name="communityCrewNone">لا أحد من أفراد الطاقم</string>
+    <string name="communityCrewPersonal">مساحة عملك الشخصية</string>
+    <string name="communityCrewPlace">المكان</string>
+    <string name="communityCrewProject">مشروع</string>
+    <string name="communityCrewProjects">فقط في هذه المشاريع: %1$s</string>
+    <string name="communityCrewSkills">يمكن لكل أفراد الطاقم فتح مهاراته.</string>
+    <string name="communityCrewWho">من يحصل عليه من الطاقم</string>
     <string name="communityDoorPanels">لوحات يشاركها الآخرون</string>
     <string name="communityDoorPanelsLine">ابحث عن لوحة صنعها شخص آخر وأضفها.</string>
     <string name="communityDoorRunbooks">أدلة تشغيل يشاركها الآخرون</string>
     <string name="communityDoorRunbooksLine">ابحث عن دليل تشغيل كتبه شخص آخر وأضفه.</string>
-    <string name="communityFiles">الملفات</string>
+    <plurals name="communityFileCount">
+        <item quantity="zero">%1$s ملف</item>
+        <item quantity="one">ملف واحد (%1$s)</item>
+        <item quantity="two">ملفان (%1$s)</item>
+        <item quantity="few">%1$s ملفات</item>
+        <item quantity="many">%1$s ملفًا</item>
+        <item quantity="other">%1$s ملف</item>
+    </plurals>
     <string name="communityFind">البحث عن دليل تشغيل أو لوحة</string>
+    <string name="communityGuideWhen">يستخدمه نائب القبطان عند</string>
+    <string name="communityInside">ما بداخله</string>
     <string name="communityLicense">الترخيص</string>
     <string name="communityMine">من صنعي</string>
     <string name="communityMineFailed">تعذّرت قراءة ما صنعته.</string>
@@ -2423,6 +2450,7 @@
     <string name="communityMineSignedOut">سجّل الدخول إلى GitHub من الإعدادات لمعرفة ما إذا كان مُشارَكًا.</string>
     <string name="communityMineTakenBack">لقد سحبته. يحتفظ من أضافه بنسخته.</string>
     <string name="communityMineTakingBack">يجري سحبه. ستسألك بطاقة قبل تغيير أي شيء.</string>
+    <string name="communityMoreBy">المزيد من %1$s</string>
     <string name="communityNewestPanels">أحدث اللوحات</string>
     <string name="communityNewestRunbooks">أحدث أدلة التشغيل</string>
     <string name="communityNoMatch">لا شيء مما يشاركه الآخرون يطابق «%1$s».</string>
@@ -2431,9 +2459,18 @@
     <string name="communityNoPanels">لم تُشارَك أي لوحات بعد.</string>
     <string name="communityNoRunbooks">لم تُشارَك أي أدلة تشغيل بعد.</string>
     <string name="communityNotRead">لم تُقرأ بعد.</string>
+    <string name="communityNothing">لا شيء</string>
     <string name="communityOtherFiles">لا تُعرض كنص: %1$s.</string>
     <string name="communityOutOfReach">تعذّر الوصول إلى القائمة. آخر قراءة: %1$s.</string>
     <string name="communityOutOfReachNever">تعذّر الوصول إلى القائمة. تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى.</string>
+    <plurals name="communityPanelCount">
+        <item quantity="zero">%1$s لوحة</item>
+        <item quantity="one">لوحة واحدة (%1$s)</item>
+        <item quantity="two">لوحتان (%1$s)</item>
+        <item quantity="few">%1$s لوحات</item>
+        <item quantity="many">%1$s لوحة</item>
+        <item quantity="other">%1$s لوحة</item>
+    </plurals>
     <string name="communityPanels">اللوحات</string>
     <plurals name="communityPanelsBest">
         <item quantity="zero">اللوحات: %1$s، الأكثر تطابقًا أولًا</item>
@@ -2452,6 +2489,14 @@
         <item quantity="other">اللوحات: %1$s، الأحدث أولًا</item>
     </plurals>
     <string name="communityPanelsPlace">اللوحات المشتركة</string>
+    <plurals name="communityPartCount">
+        <item quantity="zero">%1$s جزء بطاقة</item>
+        <item quantity="one">جزء بطاقة واحد (%1$s)</item>
+        <item quantity="two">جزءا بطاقة (%1$s)</item>
+        <item quantity="few">%1$s أجزاء بطاقات</item>
+        <item quantity="many">%1$s جزء بطاقة</item>
+        <item quantity="other">%1$s جزء بطاقة</item>
+    </plurals>
     <string name="communityPlaceWords">بحث, إضافة, تصفح, أشخاص آخرون</string>
     <string name="communityReading">جارٍ قراءة القائمة…</string>
     <string name="communityReadingFiles">جارٍ قراءة ملفاته…</string>
@@ -2478,6 +2523,14 @@
     <string name="communityRunbooksPlace">أدلة التشغيل المشتركة</string>
     <string name="communityShareNewVersion">مشاركة نسخة جديدة</string>
     <string name="communityShareNewVersionNamed">مشاركة نسخة جديدة من %1$s</string>
+    <plurals name="communityShowAllCount">
+        <item quantity="zero">عرض %1$s</item>
+        <item quantity="one">عرض %1$s</item>
+        <item quantity="two">عرض الكل (%1$s)</item>
+        <item quantity="few">عرض الكل (%1$s)</item>
+        <item quantity="many">عرض الكل (%1$s)</item>
+        <item quantity="other">عرض الكل (%1$s)</item>
+    </plurals>
     <plurals name="communityShowAllPanels">
         <item quantity="zero">عرض %1$s لوحة</item>
         <item quantity="one">عرض %1$s لوحة</item>
@@ -2494,6 +2547,14 @@
         <item quantity="many">عرض كل أدلة التشغيل (%1$s)</item>
         <item quantity="other">عرض كل أدلة التشغيل (%1$s)</item>
     </plurals>
+    <plurals name="communityShowAllVersions">
+        <item quantity="zero">عرض %1$s نسخة</item>
+        <item quantity="one">عرض %1$s نسخة</item>
+        <item quantity="two">عرض النسختين (%1$s)</item>
+        <item quantity="few">عرض كل النسخ (%1$s)</item>
+        <item quantity="many">عرض كل النسخ (%1$s)</item>
+        <item quantity="other">عرض كل النسخ (%1$s)</item>
+    </plurals>
     <plurals name="communityShowMoreCount">
         <item quantity="zero">عرض %1$s أخرى</item>
         <item quantity="one">عرض %1$s أخرى</item>
@@ -2501,6 +2562,14 @@
         <item quantity="few">عرض %1$s أخرى</item>
         <item quantity="many">عرض %1$s أخرى</item>
         <item quantity="other">عرض %1$s أخرى</item>
+    </plurals>
+    <plurals name="communitySkillCount">
+        <item quantity="zero">%1$s مهارة</item>
+        <item quantity="one">مهارة واحدة (%1$s)</item>
+        <item quantity="two">مهارتان (%1$s)</item>
+        <item quantity="few">%1$s مهارات</item>
+        <item quantity="many">%1$s مهارة</item>
+        <item quantity="other">%1$s مهارة</item>
     </plurals>
     <string name="communityTabFind">بحث</string>
     <string name="communityTabMine">من صنعي</string>
@@ -2511,6 +2580,15 @@
     <string name="communityTryAgain">المحاولة مجددًا</string>
     <string name="communityUnreadable">لا تستطيع هذه النسخة من Infinitary قراءة أحدث قائمة. حدّث Infinitary لرؤيتها.</string>
     <string name="communityUpdateThere">حدّث Infinitary على %1$s لرؤية ما يشاركه الآخرون.</string>
+    <string name="communityVersionShared">%2$s، شورك في %1$s</string>
+    <plurals name="communityVersions">
+        <item quantity="zero">النسخ</item>
+        <item quantity="one">النسخة</item>
+        <item quantity="two">النسختان</item>
+        <item quantity="few">النسخ</item>
+        <item quantity="many">النسخ</item>
+        <item quantity="other">النسخ</item>
+    </plurals>
     <string name="communityWhichKind">النوع</string>
     <string name="communityWhyGone">لم يعد مشاركًا.</string>
     <string name="communityWhyMoved">تذكر القائمة الآن ملفات أخرى لهذه النسخة، لذا لا يمكن إضافتها.</string>

@@ -1967,19 +1967,41 @@
     <string name="commandViewsRightWords">列表, 卡片堆, 对话, 视图, 右</string>
     <string name="commandWhatsNewShow">显示新功能</string>
     <string name="commandWhatsNewShowWords">发布, 说明, 更新内容, 版本</string>
+    <string name="communityAbout">关于</string>
     <string name="communityAdd">添加</string>
     <string name="communityAddNamed">添加 %1$s</string>
     <string name="communityAdded">已添加</string>
     <string name="communityAddedNoPanels">你还没有添加面板。</string>
     <string name="communityAddedNoRunbooks">你还没有添加操作手册。</string>
+    <string name="communityAllFiles">所有文件</string>
     <string name="communityAllKinds">全部</string>
+    <string name="communityBackTo">返回%1$s</string>
     <string name="communityBy">作者 %1$s · v%2$s</string>
+    <string name="communityByAuthor">作者 %1$s</string>
+    <string name="communityCrewCare">把关</string>
+    <string name="communityCrewChanges">对 %1$s 的更改所做的审查</string>
+    <string name="communityCrewCondition">%2$s：%1$s</string>
+    <string name="communityCrewEvery">所有船员</string>
+    <string name="communityCrewFiles">仅限新项目，或有名为 %1$s 的文件的项目</string>
+    <string name="communityCrewInProject">项目</string>
+    <string name="communityCrewKind">任务类型</string>
+    <string name="communityCrewNone">没有船员</string>
+    <string name="communityCrewPersonal">你的个人工作区</string>
+    <string name="communityCrewPlace">位置</string>
+    <string name="communityCrewProject">项目</string>
+    <string name="communityCrewProjects">仅限这些项目：%1$s</string>
+    <string name="communityCrewSkills">所有船员都可以打开它的技能。</string>
+    <string name="communityCrewWho">哪些船员会收到</string>
     <string name="communityDoorPanels">大家分享的面板</string>
     <string name="communityDoorPanelsLine">查找别人制作的面板并添加。</string>
     <string name="communityDoorRunbooks">大家分享的操作手册</string>
     <string name="communityDoorRunbooksLine">查找别人编写的操作手册并添加。</string>
-    <string name="communityFiles">文件</string>
+    <plurals name="communityFileCount">
+        <item quantity="other">%1$s 个文件</item>
+    </plurals>
     <string name="communityFind">查找操作手册或面板</string>
+    <string name="communityGuideWhen">大副何时使用</string>
+    <string name="communityInside">包含内容</string>
     <string name="communityLicense">许可证</string>
     <string name="communityMine">我的</string>
     <string name="communityMineFailed">无法读取你制作的内容。</string>
@@ -1993,6 +2015,7 @@
     <string name="communityMineSignedOut">请在设置中登录 GitHub，以查看它是否已分享。</string>
     <string name="communityMineTakenBack">你已撤回。添加过它的人会保留自己的副本。</string>
     <string name="communityMineTakingBack">正在撤回。更改任何内容之前，会有卡片先问你。</string>
+    <string name="communityMoreBy">%1$s 的更多分享</string>
     <string name="communityNewestPanels">最新面板</string>
     <string name="communityNewestRunbooks">最新操作手册</string>
     <string name="communityNoMatch">没有与“%1$s”匹配的分享内容。</string>
@@ -2001,9 +2024,13 @@
     <string name="communityNoPanels">还没有人分享面板。</string>
     <string name="communityNoRunbooks">还没有人分享操作手册。</string>
     <string name="communityNotRead">尚未读取。</string>
+    <string name="communityNothing">无</string>
     <string name="communityOtherFiles">未以文本显示：%1$s。</string>
     <string name="communityOutOfReach">无法访问列表。上次读取：%1$s。</string>
     <string name="communityOutOfReachNever">无法访问列表。请检查网络连接，然后重试。</string>
+    <plurals name="communityPanelCount">
+        <item quantity="other">%1$s 个面板</item>
+    </plurals>
     <string name="communityPanels">面板</string>
     <plurals name="communityPanelsBest">
         <item quantity="other">%1$s 个面板，最匹配在前</item>
@@ -2012,6 +2039,9 @@
         <item quantity="other">%1$s 个面板，最新在前</item>
     </plurals>
     <string name="communityPanelsPlace">分享的面板</string>
+    <plurals name="communityPartCount">
+        <item quantity="other">%1$s 个卡片部件</item>
+    </plurals>
     <string name="communityPlaceWords">查找, 添加, 浏览, 其他人</string>
     <string name="communityReading">正在读取列表…</string>
     <string name="communityReadingFiles">正在读取文件…</string>
@@ -2028,14 +2058,23 @@
     <string name="communityRunbooksPlace">分享的操作手册</string>
     <string name="communityShareNewVersion">分享新版本</string>
     <string name="communityShareNewVersionNamed">分享 %1$s 的新版本</string>
+    <plurals name="communityShowAllCount">
+        <item quantity="other">显示全部 %1$s 个</item>
+    </plurals>
     <plurals name="communityShowAllPanels">
         <item quantity="other">显示全部 %1$s 个面板</item>
     </plurals>
     <plurals name="communityShowAllRunbooks">
         <item quantity="other">显示全部 %1$s 个操作手册</item>
     </plurals>
+    <plurals name="communityShowAllVersions">
+        <item quantity="other">显示全部 %1$s 个版本</item>
+    </plurals>
     <plurals name="communityShowMoreCount">
         <item quantity="other">再显示 %1$s 个</item>
+    </plurals>
+    <plurals name="communitySkillCount">
+        <item quantity="other">%1$s 个技能</item>
     </plurals>
     <string name="communityTabFind">查找</string>
     <string name="communityTabMine">我的</string>
@@ -2046,6 +2085,10 @@
     <string name="communityTryAgain">重试</string>
     <string name="communityUnreadable">此版本的 Infinitary 无法读取最新列表。请更新 Infinitary 后查看。</string>
     <string name="communityUpdateThere">请更新 %1$s 上的 Infinitary，以查看大家分享的内容。</string>
+    <string name="communityVersionShared">%2$s，%1$s分享</string>
+    <plurals name="communityVersions">
+        <item quantity="other">版本</item>
+    </plurals>
     <string name="communityWhichKind">类型</string>
     <string name="communityWhyGone">它已不再分享。</string>
     <string name="communityWhyMoved">列表中此版本对应的文件已改变，因此无法添加。</string>

@@ -1967,19 +1967,41 @@
     <string name="commandViewsRightWords">danh sách, xếp chồng, cuộc trò chuyện, chế độ xem, phải</string>
     <string name="commandWhatsNewShow">Xem có gì mới</string>
     <string name="commandWhatsNewShowWords">phát hành, ghi chú, thay đổi, phiên bản</string>
+    <string name="communityAbout">Giới thiệu</string>
     <string name="communityAdd">Thêm</string>
     <string name="communityAddNamed">Thêm %1$s</string>
     <string name="communityAdded">Đã thêm</string>
     <string name="communityAddedNoPanels">Bạn chưa thêm bảng nào.</string>
     <string name="communityAddedNoRunbooks">Bạn chưa thêm quy trình nào.</string>
+    <string name="communityAllFiles">Tất cả tệp</string>
     <string name="communityAllKinds">Tất cả</string>
+    <string name="communityBackTo">Quay lại %1$s</string>
     <string name="communityBy">của %1$s · v%2$s</string>
+    <string name="communityByAuthor">của %1$s</string>
+    <string name="communityCrewCare">Độ kỹ lưỡng</string>
+    <string name="communityCrewChanges">Rà soát một thay đổi ở %1$s</string>
+    <string name="communityCrewCondition">%2$s: %1$s</string>
+    <string name="communityCrewEvery">Mọi thuyền viên</string>
+    <string name="communityCrewFiles">Chỉ trong dự án mới, hoặc dự án có tệp tên %1$s</string>
+    <string name="communityCrewInProject">Dự án</string>
+    <string name="communityCrewKind">Loại tác vụ</string>
+    <string name="communityCrewNone">Không thuyền viên nào</string>
+    <string name="communityCrewPersonal">Không gian làm việc cá nhân của bạn</string>
+    <string name="communityCrewPlace">Nơi làm</string>
+    <string name="communityCrewProject">Một dự án</string>
+    <string name="communityCrewProjects">Chỉ trong các dự án này: %1$s</string>
+    <string name="communityCrewSkills">Mọi thuyền viên đều mở được các kỹ năng này.</string>
+    <string name="communityCrewWho">Thuyền viên nhận được</string>
     <string name="communityDoorPanels">Bảng mọi người chia sẻ</string>
     <string name="communityDoorPanelsLine">Tìm một bảng người khác đã tạo và thêm vào.</string>
     <string name="communityDoorRunbooks">Quy trình mọi người chia sẻ</string>
     <string name="communityDoorRunbooksLine">Tìm một quy trình người khác đã viết và thêm vào.</string>
-    <string name="communityFiles">Tệp</string>
+    <plurals name="communityFileCount">
+        <item quantity="other">%1$s tệp</item>
+    </plurals>
     <string name="communityFind">Tìm quy trình hoặc bảng</string>
+    <string name="communityGuideWhen">Thuyền phó dùng khi</string>
+    <string name="communityInside">Có gì bên trong</string>
     <string name="communityLicense">Giấy phép</string>
     <string name="communityMine">Của tôi</string>
     <string name="communityMineFailed">Không thể đọc những gì bạn đã tạo.</string>
@@ -1993,6 +2015,7 @@
     <string name="communityMineSignedOut">Đăng nhập GitHub trong Cài đặt để xem mục này đã được chia sẻ chưa.</string>
     <string name="communityMineTakenBack">Bạn đã rút lại. Những người đã thêm vẫn giữ bản của họ.</string>
     <string name="communityMineTakingBack">Đang rút lại. Một thẻ sẽ hỏi bạn trước khi có gì thay đổi.</string>
+    <string name="communityMoreBy">Mục khác của %1$s</string>
     <string name="communityNewestPanels">Bảng mới nhất</string>
     <string name="communityNewestRunbooks">Quy trình mới nhất</string>
     <string name="communityNoMatch">Không có mục nào được chia sẻ khớp với \"%1$s\".</string>
@@ -2001,9 +2024,13 @@
     <string name="communityNoPanels">Chưa có bảng nào được chia sẻ.</string>
     <string name="communityNoRunbooks">Chưa có quy trình nào được chia sẻ.</string>
     <string name="communityNotRead">Chưa đọc.</string>
+    <string name="communityNothing">Không có gì</string>
     <string name="communityOtherFiles">Không hiển thị dạng văn bản: %1$s.</string>
     <string name="communityOutOfReach">Không truy cập được danh sách. Lần đọc gần nhất: %1$s.</string>
     <string name="communityOutOfReachNever">Không truy cập được danh sách. Hãy kiểm tra kết nối internet rồi thử lại.</string>
+    <plurals name="communityPanelCount">
+        <item quantity="other">%1$s bảng</item>
+    </plurals>
     <string name="communityPanels">Bảng</string>
     <plurals name="communityPanelsBest">
         <item quantity="other">%1$s bảng, khớp nhất trước</item>
@@ -2012,6 +2039,9 @@
         <item quantity="other">%1$s bảng, mới nhất trước</item>
     </plurals>
     <string name="communityPanelsPlace">Bảng được chia sẻ</string>
+    <plurals name="communityPartCount">
+        <item quantity="other">%1$s thành phần thẻ</item>
+    </plurals>
     <string name="communityPlaceWords">tìm, thêm, duyệt, người khác</string>
     <string name="communityReading">Đang đọc danh sách…</string>
     <string name="communityReadingFiles">Đang đọc các tệp…</string>
@@ -2028,14 +2058,23 @@
     <string name="communityRunbooksPlace">Quy trình được chia sẻ</string>
     <string name="communityShareNewVersion">Chia sẻ phiên bản mới</string>
     <string name="communityShareNewVersionNamed">Chia sẻ phiên bản mới của %1$s</string>
+    <plurals name="communityShowAllCount">
+        <item quantity="other">Hiện tất cả %1$s mục</item>
+    </plurals>
     <plurals name="communityShowAllPanels">
         <item quantity="other">Hiện tất cả %1$s bảng</item>
     </plurals>
     <plurals name="communityShowAllRunbooks">
         <item quantity="other">Hiện tất cả %1$s quy trình</item>
     </plurals>
+    <plurals name="communityShowAllVersions">
+        <item quantity="other">Hiện tất cả %1$s phiên bản</item>
+    </plurals>
     <plurals name="communityShowMoreCount">
         <item quantity="other">Xem thêm %1$s</item>
+    </plurals>
+    <plurals name="communitySkillCount">
+        <item quantity="other">%1$s kỹ năng</item>
     </plurals>
     <string name="communityTabFind">Tìm</string>
     <string name="communityTabMine">Của tôi</string>
@@ -2046,6 +2085,10 @@
     <string name="communityTryAgain">Thử lại</string>
     <string name="communityUnreadable">Phiên bản Infinitary này không đọc được danh sách mới nhất. Hãy cập nhật Infinitary để xem.</string>
     <string name="communityUpdateThere">Cập nhật Infinitary trên %1$s để xem những gì mọi người chia sẻ.</string>
+    <string name="communityVersionShared">%2$s, chia sẻ ngày %1$s</string>
+    <plurals name="communityVersions">
+        <item quantity="other">Phiên bản</item>
+    </plurals>
     <string name="communityWhichKind">Loại</string>
     <string name="communityWhyGone">Mục này không còn được chia sẻ.</string>
     <string name="communityWhyMoved">Danh sách hiện nêu các tệp khác cho phiên bản này nên không thể thêm.</string>

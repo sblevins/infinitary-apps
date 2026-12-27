@@ -2225,19 +2225,44 @@
     <string name="commandViewsRightWords">список, стопка, разговор, вид, справа</string>
     <string name="commandWhatsNewShow">Показать, что нового</string>
     <string name="commandWhatsNewShowWords">выпуск, заметки, изменения, версия</string>
+    <string name="communityAbout">Сведения</string>
     <string name="communityAdd">Добавить</string>
     <string name="communityAddNamed">Добавить %1$s</string>
     <string name="communityAdded">Добавлено</string>
     <string name="communityAddedNoPanels">Вы пока не добавили ни одной панели.</string>
     <string name="communityAddedNoRunbooks">Вы пока не добавили ни одного руководства.</string>
+    <string name="communityAllFiles">Все файлы</string>
     <string name="communityAllKinds">Все</string>
+    <string name="communityBackTo">Назад: %1$s</string>
     <string name="communityBy">автор %1$s · v%2$s</string>
+    <string name="communityByAuthor">автор %1$s</string>
+    <string name="communityCrewCare">Тщательность</string>
+    <string name="communityCrewChanges">Ревью изменения в %1$s</string>
+    <string name="communityCrewCondition">%2$s: %1$s</string>
+    <string name="communityCrewEvery">Все члены экипажа</string>
+    <string name="communityCrewFiles">Только в новом проекте или в проекте с файлом %1$s</string>
+    <string name="communityCrewInProject">Проект</string>
+    <string name="communityCrewKind">Вид задачи</string>
+    <string name="communityCrewNone">Никто из экипажа</string>
+    <string name="communityCrewPersonal">Ваше личное рабочее пространство</string>
+    <string name="communityCrewPlace">Место</string>
+    <string name="communityCrewProject">Проект</string>
+    <string name="communityCrewProjects">Только в этих проектах: %1$s</string>
+    <string name="communityCrewSkills">Все члены экипажа могут открывать его навыки.</string>
+    <string name="communityCrewWho">Кто из экипажа его получает</string>
     <string name="communityDoorPanels">Панели, которыми делятся люди</string>
     <string name="communityDoorPanelsLine">Найдите панель, которую кто-то сделал, и добавьте её.</string>
     <string name="communityDoorRunbooks">Руководства, которыми делятся люди</string>
     <string name="communityDoorRunbooksLine">Найдите руководство, которое кто-то написал, и добавьте его.</string>
-    <string name="communityFiles">Файлы</string>
+    <plurals name="communityFileCount">
+        <item quantity="one">%1$s файл</item>
+        <item quantity="few">%1$s файла</item>
+        <item quantity="many">%1$s файлов</item>
+        <item quantity="other">%1$s файла</item>
+    </plurals>
     <string name="communityFind">Найти руководство или панель</string>
+    <string name="communityGuideWhen">Старпом использует его, когда</string>
+    <string name="communityInside">Что внутри</string>
     <string name="communityLicense">Лицензия</string>
     <string name="communityMine">Моё</string>
     <string name="communityMineFailed">Не удалось прочитать, что вы создали.</string>
@@ -2251,6 +2276,7 @@
     <string name="communityMineSignedOut">Войдите в GitHub в настройках, чтобы узнать, опубликовано ли это.</string>
     <string name="communityMineTakenBack">Вы отозвали публикацию. У тех, кто добавил это, копия остаётся.</string>
     <string name="communityMineTakingBack">Отзывается. Прежде чем что-либо изменится, вас спросит карточка.</string>
+    <string name="communityMoreBy">Ещё от автора %1$s</string>
     <string name="communityNewestPanels">Новейшие панели</string>
     <string name="communityNewestRunbooks">Новейшие руководства</string>
     <string name="communityNoMatch">Среди общего ничего не найдено по запросу «%1$s».</string>
@@ -2259,9 +2285,16 @@
     <string name="communityNoPanels">Панелями пока никто не поделился.</string>
     <string name="communityNoRunbooks">Руководствами пока никто не поделился.</string>
     <string name="communityNotRead">Ещё не прочитано.</string>
+    <string name="communityNothing">Ничего</string>
     <string name="communityOtherFiles">Не показаны как текст: %1$s.</string>
     <string name="communityOutOfReach">Список недоступен. Последнее чтение: %1$s.</string>
     <string name="communityOutOfReachNever">Список недоступен. Проверьте подключение к интернету и повторите попытку.</string>
+    <plurals name="communityPanelCount">
+        <item quantity="one">%1$s панель</item>
+        <item quantity="few">%1$s панели</item>
+        <item quantity="many">%1$s панелей</item>
+        <item quantity="other">%1$s панели</item>
+    </plurals>
     <string name="communityPanels">Панели</string>
     <plurals name="communityPanelsBest">
         <item quantity="one">%1$s панель, сначала самые подходящие</item>
@@ -2276,6 +2309,12 @@
         <item quantity="other">%1$s панели, сначала новые</item>
     </plurals>
     <string name="communityPanelsPlace">Общие панели</string>
+    <plurals name="communityPartCount">
+        <item quantity="one">%1$s часть карточки</item>
+        <item quantity="few">%1$s части карточек</item>
+        <item quantity="many">%1$s частей карточек</item>
+        <item quantity="other">%1$s части карточки</item>
+    </plurals>
     <string name="communityPlaceWords">найти, добавить, обзор, другие люди</string>
     <string name="communityReading">Чтение списка…</string>
     <string name="communityReadingFiles">Чтение файлов…</string>
@@ -2298,6 +2337,12 @@
     <string name="communityRunbooksPlace">Общие руководства</string>
     <string name="communityShareNewVersion">Опубликовать новую версию</string>
     <string name="communityShareNewVersionNamed">Опубликовать новую версию: %1$s</string>
+    <plurals name="communityShowAllCount">
+        <item quantity="one">Показать все (%1$s)</item>
+        <item quantity="few">Показать все (%1$s)</item>
+        <item quantity="many">Показать все (%1$s)</item>
+        <item quantity="other">Показать все (%1$s)</item>
+    </plurals>
     <plurals name="communityShowAllPanels">
         <item quantity="one">Показать %1$s панель</item>
         <item quantity="few">Показать все %1$s панели</item>
@@ -2310,11 +2355,23 @@
         <item quantity="many">Показать все %1$s руководств</item>
         <item quantity="other">Показать все %1$s руководства</item>
     </plurals>
+    <plurals name="communityShowAllVersions">
+        <item quantity="one">Показать %1$s версию</item>
+        <item quantity="few">Показать все версии (%1$s)</item>
+        <item quantity="many">Показать все версии (%1$s)</item>
+        <item quantity="other">Показать все версии (%1$s)</item>
+    </plurals>
     <plurals name="communityShowMoreCount">
         <item quantity="one">Показать ещё %1$s</item>
         <item quantity="few">Показать ещё %1$s</item>
         <item quantity="many">Показать ещё %1$s</item>
         <item quantity="other">Показать ещё %1$s</item>
+    </plurals>
+    <plurals name="communitySkillCount">
+        <item quantity="one">%1$s навык</item>
+        <item quantity="few">%1$s навыка</item>
+        <item quantity="many">%1$s навыков</item>
+        <item quantity="other">%1$s навыка</item>
     </plurals>
     <string name="communityTabFind">Найти</string>
     <string name="communityTabMine">Мои</string>
@@ -2325,6 +2382,13 @@
     <string name="communityTryAgain">Повторить</string>
     <string name="communityUnreadable">Эта версия Infinitary не может прочитать новейший список. Обновите Infinitary, чтобы увидеть его.</string>
     <string name="communityUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы увидеть, чем делятся люди.</string>
+    <string name="communityVersionShared">%2$s, опубликована %1$s</string>
+    <plurals name="communityVersions">
+        <item quantity="one">Версия</item>
+        <item quantity="few">Версии</item>
+        <item quantity="many">Версии</item>
+        <item quantity="other">Версии</item>
+    </plurals>
     <string name="communityWhichKind">Тип</string>
     <string name="communityWhyGone">Этим больше не делятся.</string>
     <string name="communityWhyMoved">Теперь в списке для этой версии указаны другие файлы, поэтому её нельзя добавить.</string>

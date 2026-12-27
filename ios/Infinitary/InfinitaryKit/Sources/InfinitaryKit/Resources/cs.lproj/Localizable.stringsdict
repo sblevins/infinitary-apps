@@ -1723,6 +1723,46 @@
       <string>nastavení · %1$ld hodnot</string>
     </dict>
   </dict>
+  <key>communityFileCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld soubor</string>
+      <key>few</key>
+      <string>%1$ld soubory</string>
+      <key>many</key>
+      <string>%1$ld souboru</string>
+      <key>other</key>
+      <string>%1$ld souborů</string>
+    </dict>
+  </dict>
+  <key>communityPanelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld panel</string>
+      <key>few</key>
+      <string>%1$ld panely</string>
+      <key>many</key>
+      <string>%1$ld panelu</string>
+      <key>other</key>
+      <string>%1$ld panelů</string>
+    </dict>
+  </dict>
   <key>communityPanelsBest</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1761,6 +1801,26 @@
       <string>%1$ld panelu, od nejnovějších</string>
       <key>other</key>
       <string>%1$ld panelů, od nejnovějších</string>
+    </dict>
+  </dict>
+  <key>communityPartCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld část karty</string>
+      <key>few</key>
+      <string>%1$ld části karet</string>
+      <key>many</key>
+      <string>%1$ld části karty</string>
+      <key>other</key>
+      <string>%1$ld částí karet</string>
     </dict>
   </dict>
   <key>communityRunbooksBest</key>
@@ -1803,6 +1863,26 @@
       <string>%1$ld postupů, od nejnovějších</string>
     </dict>
   </dict>
+  <key>communityShowAllCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Zobrazit vše (%1$ld)</string>
+      <key>few</key>
+      <string>Zobrazit vše (%1$ld)</string>
+      <key>many</key>
+      <string>Zobrazit vše (%1$ld)</string>
+      <key>other</key>
+      <string>Zobrazit vše (%1$ld)</string>
+    </dict>
+  </dict>
   <key>communityShowAllPanels</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1843,6 +1923,26 @@
       <string>Zobrazit všech %1$ld postupů</string>
     </dict>
   </dict>
+  <key>communityShowAllVersions</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Zobrazit %1$ld verzi</string>
+      <key>few</key>
+      <string>Zobrazit všechny verze (%1$ld)</string>
+      <key>many</key>
+      <string>Zobrazit všechny verze (%1$ld)</string>
+      <key>other</key>
+      <string>Zobrazit všechny verze (%1$ld)</string>
+    </dict>
+  </dict>
   <key>communityShowMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1861,6 +1961,46 @@
       <string>Zobrazit %1$ld dalšího</string>
       <key>other</key>
       <string>Zobrazit %1$ld dalších</string>
+    </dict>
+  </dict>
+  <key>communitySkillCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld dovednost</string>
+      <key>few</key>
+      <string>%1$ld dovednosti</string>
+      <key>many</key>
+      <string>%1$ld dovednosti</string>
+      <key>other</key>
+      <string>%1$ld dovedností</string>
+    </dict>
+  </dict>
+  <key>communityVersions</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Verze</string>
+      <key>few</key>
+      <string>Verze</string>
+      <key>many</key>
+      <string>Verze</string>
+      <key>other</key>
+      <string>Verze</string>
     </dict>
   </dict>
   <key>composerLines</key>

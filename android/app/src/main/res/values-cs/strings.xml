@@ -2225,19 +2225,44 @@
     <string name="commandViewsRightWords">seznam, stoh, konverzace, zobrazení, vpravo</string>
     <string name="commandWhatsNewShow">Zobrazit novinky</string>
     <string name="commandWhatsNewShowWords">vydání, poznámky, změny, verze</string>
+    <string name="communityAbout">O položce</string>
     <string name="communityAdd">Přidat</string>
     <string name="communityAddNamed">Přidat %1$s</string>
     <string name="communityAdded">Přidáno</string>
     <string name="communityAddedNoPanels">Zatím jste nepřidali žádné panely.</string>
     <string name="communityAddedNoRunbooks">Zatím jste nepřidali žádné postupy.</string>
+    <string name="communityAllFiles">Všechny soubory</string>
     <string name="communityAllKinds">Vše</string>
+    <string name="communityBackTo">Zpět na %1$s</string>
     <string name="communityBy">od %1$s · v%2$s</string>
+    <string name="communityByAuthor">od %1$s</string>
+    <string name="communityCrewCare">Důkladnost</string>
+    <string name="communityCrewChanges">Posouzení změny v %1$s</string>
+    <string name="communityCrewCondition">%2$s: %1$s</string>
+    <string name="communityCrewEvery">Všichni členové posádky</string>
+    <string name="communityCrewFiles">Jen v novém projektu nebo v projektu se souborem s názvem %1$s</string>
+    <string name="communityCrewInProject">Projekt</string>
+    <string name="communityCrewKind">Druh úkolu</string>
+    <string name="communityCrewNone">Žádný člen posádky</string>
+    <string name="communityCrewPersonal">Váš osobní pracovní prostor</string>
+    <string name="communityCrewPlace">Místo</string>
+    <string name="communityCrewProject">Projekt</string>
+    <string name="communityCrewProjects">Jen v těchto projektech: %1$s</string>
+    <string name="communityCrewSkills">Jeho dovednosti může otevřít každý člen posádky.</string>
+    <string name="communityCrewWho">Kdo z posádky jej dostane</string>
     <string name="communityDoorPanels">Panely, které lidé sdílejí</string>
     <string name="communityDoorPanelsLine">Najděte panel, který někdo vytvořil, a přidejte si ho.</string>
     <string name="communityDoorRunbooks">Postupy, které lidé sdílejí</string>
     <string name="communityDoorRunbooksLine">Najděte postup, který někdo napsal, a přidejte si ho.</string>
-    <string name="communityFiles">Soubory</string>
+    <plurals name="communityFileCount">
+        <item quantity="one">%1$s soubor</item>
+        <item quantity="few">%1$s soubory</item>
+        <item quantity="many">%1$s souboru</item>
+        <item quantity="other">%1$s souborů</item>
+    </plurals>
     <string name="communityFind">Najít postup nebo panel</string>
+    <string name="communityGuideWhen">První důstojník jej použije, když</string>
+    <string name="communityInside">Co obsahuje</string>
     <string name="communityLicense">Licence</string>
     <string name="communityMine">Moje</string>
     <string name="communityMineFailed">Nepodařilo se načíst, co jste vytvořili.</string>
@@ -2251,6 +2276,7 @@
     <string name="communityMineSignedOut">Přihlaste se v Nastavení ke GitHubu, abyste viděli, zda se položka sdílí.</string>
     <string name="communityMineTakenBack">Stáhli jste to. Kdo si to přidal, má svou kopii dál.</string>
     <string name="communityMineTakingBack">Stahuje se. Než se cokoli změní, zeptá se vás karta.</string>
+    <string name="communityMoreBy">Další od %1$s</string>
     <string name="communityNewestPanels">Nejnovější panely</string>
     <string name="communityNewestRunbooks">Nejnovější postupy</string>
     <string name="communityNoMatch">Nic sdíleného neodpovídá hledání „%1$s“.</string>
@@ -2259,9 +2285,16 @@
     <string name="communityNoPanels">Zatím nejsou sdíleny žádné panely.</string>
     <string name="communityNoRunbooks">Zatím nejsou sdíleny žádné postupy.</string>
     <string name="communityNotRead">Zatím nenačteno.</string>
+    <string name="communityNothing">Nic</string>
     <string name="communityOtherFiles">Nezobrazeno jako text: %1$s.</string>
     <string name="communityOutOfReach">Seznam není dostupný. Naposledy načteno: %1$s.</string>
     <string name="communityOutOfReachNever">Seznam není dostupný. Zkontrolujte připojení k internetu a zkuste to znovu.</string>
+    <plurals name="communityPanelCount">
+        <item quantity="one">%1$s panel</item>
+        <item quantity="few">%1$s panely</item>
+        <item quantity="many">%1$s panelu</item>
+        <item quantity="other">%1$s panelů</item>
+    </plurals>
     <string name="communityPanels">Panely</string>
     <plurals name="communityPanelsBest">
         <item quantity="one">%1$s panel, od nejlepší shody</item>
@@ -2276,6 +2309,12 @@
         <item quantity="other">%1$s panelů, od nejnovějších</item>
     </plurals>
     <string name="communityPanelsPlace">Sdílené panely</string>
+    <plurals name="communityPartCount">
+        <item quantity="one">%1$s část karty</item>
+        <item quantity="few">%1$s části karet</item>
+        <item quantity="many">%1$s části karty</item>
+        <item quantity="other">%1$s částí karet</item>
+    </plurals>
     <string name="communityPlaceWords">najít, přidat, procházet, ostatní lidé</string>
     <string name="communityReading">Načítání seznamu…</string>
     <string name="communityReadingFiles">Načítání souborů…</string>
@@ -2298,6 +2337,12 @@
     <string name="communityRunbooksPlace">Sdílené postupy</string>
     <string name="communityShareNewVersion">Sdílet novou verzi</string>
     <string name="communityShareNewVersionNamed">Sdílet novou verzi: %1$s</string>
+    <plurals name="communityShowAllCount">
+        <item quantity="one">Zobrazit vše (%1$s)</item>
+        <item quantity="few">Zobrazit vše (%1$s)</item>
+        <item quantity="many">Zobrazit vše (%1$s)</item>
+        <item quantity="other">Zobrazit vše (%1$s)</item>
+    </plurals>
     <plurals name="communityShowAllPanels">
         <item quantity="one">Zobrazit %1$s panel</item>
         <item quantity="few">Zobrazit všechny %1$s panely</item>
@@ -2310,11 +2355,23 @@
         <item quantity="many">Zobrazit všech %1$s postupu</item>
         <item quantity="other">Zobrazit všech %1$s postupů</item>
     </plurals>
+    <plurals name="communityShowAllVersions">
+        <item quantity="one">Zobrazit %1$s verzi</item>
+        <item quantity="few">Zobrazit všechny verze (%1$s)</item>
+        <item quantity="many">Zobrazit všechny verze (%1$s)</item>
+        <item quantity="other">Zobrazit všechny verze (%1$s)</item>
+    </plurals>
     <plurals name="communityShowMoreCount">
         <item quantity="one">Zobrazit %1$s další</item>
         <item quantity="few">Zobrazit %1$s další</item>
         <item quantity="many">Zobrazit %1$s dalšího</item>
         <item quantity="other">Zobrazit %1$s dalších</item>
+    </plurals>
+    <plurals name="communitySkillCount">
+        <item quantity="one">%1$s dovednost</item>
+        <item quantity="few">%1$s dovednosti</item>
+        <item quantity="many">%1$s dovednosti</item>
+        <item quantity="other">%1$s dovedností</item>
     </plurals>
     <string name="communityTabFind">Najít</string>
     <string name="communityTabMine">Moje</string>
@@ -2325,6 +2382,13 @@
     <string name="communityTryAgain">Zkusit znovu</string>
     <string name="communityUnreadable">Tato verze Infinitary neumí načíst nejnovější seznam. Aktualizujte Infinitary, abyste ho viděli.</string>
     <string name="communityUpdateThere">Aktualizujte Infinitary na počítači %1$s, abyste viděli, co lidé sdílejí.</string>
+    <string name="communityVersionShared">%2$s, sdíleno %1$s</string>
+    <plurals name="communityVersions">
+        <item quantity="one">Verze</item>
+        <item quantity="few">Verze</item>
+        <item quantity="many">Verze</item>
+        <item quantity="other">Verze</item>
+    </plurals>
     <string name="communityWhichKind">Druh</string>
     <string name="communityWhyGone">Už se nesdílí.</string>
     <string name="communityWhyMoved">Seznam teď pro tuto verzi uvádí jiné soubory, takže ji nelze přidat.</string>

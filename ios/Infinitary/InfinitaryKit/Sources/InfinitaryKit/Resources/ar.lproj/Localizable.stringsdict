@@ -2067,6 +2067,54 @@
       <string>الإعدادات · %1$ld قيمة</string>
     </dict>
   </dict>
+  <key>communityFileCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld ملف</string>
+      <key>one</key>
+      <string>ملف واحد (%1$ld)</string>
+      <key>two</key>
+      <string>ملفان (%1$ld)</string>
+      <key>few</key>
+      <string>%1$ld ملفات</string>
+      <key>many</key>
+      <string>%1$ld ملفًا</string>
+      <key>other</key>
+      <string>%1$ld ملف</string>
+    </dict>
+  </dict>
+  <key>communityPanelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld لوحة</string>
+      <key>one</key>
+      <string>لوحة واحدة (%1$ld)</string>
+      <key>two</key>
+      <string>لوحتان (%1$ld)</string>
+      <key>few</key>
+      <string>%1$ld لوحات</string>
+      <key>many</key>
+      <string>%1$ld لوحة</string>
+      <key>other</key>
+      <string>%1$ld لوحة</string>
+    </dict>
+  </dict>
   <key>communityPanelsBest</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2113,6 +2161,30 @@
       <string>اللوحات: %1$ld، الأحدث أولًا</string>
       <key>other</key>
       <string>اللوحات: %1$ld، الأحدث أولًا</string>
+    </dict>
+  </dict>
+  <key>communityPartCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld جزء بطاقة</string>
+      <key>one</key>
+      <string>جزء بطاقة واحد (%1$ld)</string>
+      <key>two</key>
+      <string>جزءا بطاقة (%1$ld)</string>
+      <key>few</key>
+      <string>%1$ld أجزاء بطاقات</string>
+      <key>many</key>
+      <string>%1$ld جزء بطاقة</string>
+      <key>other</key>
+      <string>%1$ld جزء بطاقة</string>
     </dict>
   </dict>
   <key>communityRunbooksBest</key>
@@ -2163,6 +2235,30 @@
       <string>أدلة التشغيل: %1$ld، الأحدث أولًا</string>
     </dict>
   </dict>
+  <key>communityShowAllCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>عرض %1$ld</string>
+      <key>one</key>
+      <string>عرض %1$ld</string>
+      <key>two</key>
+      <string>عرض الكل (%1$ld)</string>
+      <key>few</key>
+      <string>عرض الكل (%1$ld)</string>
+      <key>many</key>
+      <string>عرض الكل (%1$ld)</string>
+      <key>other</key>
+      <string>عرض الكل (%1$ld)</string>
+    </dict>
+  </dict>
   <key>communityShowAllPanels</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2211,6 +2307,30 @@
       <string>عرض كل أدلة التشغيل (%1$ld)</string>
     </dict>
   </dict>
+  <key>communityShowAllVersions</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>عرض %1$ld نسخة</string>
+      <key>one</key>
+      <string>عرض %1$ld نسخة</string>
+      <key>two</key>
+      <string>عرض النسختين (%1$ld)</string>
+      <key>few</key>
+      <string>عرض كل النسخ (%1$ld)</string>
+      <key>many</key>
+      <string>عرض كل النسخ (%1$ld)</string>
+      <key>other</key>
+      <string>عرض كل النسخ (%1$ld)</string>
+    </dict>
+  </dict>
   <key>communityShowMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2233,6 +2353,54 @@
       <string>عرض %1$ld أخرى</string>
       <key>other</key>
       <string>عرض %1$ld أخرى</string>
+    </dict>
+  </dict>
+  <key>communitySkillCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld مهارة</string>
+      <key>one</key>
+      <string>مهارة واحدة (%1$ld)</string>
+      <key>two</key>
+      <string>مهارتان (%1$ld)</string>
+      <key>few</key>
+      <string>%1$ld مهارات</string>
+      <key>many</key>
+      <string>%1$ld مهارة</string>
+      <key>other</key>
+      <string>%1$ld مهارة</string>
+    </dict>
+  </dict>
+  <key>communityVersions</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>النسخ</string>
+      <key>one</key>
+      <string>النسخة</string>
+      <key>two</key>
+      <string>النسختان</string>
+      <key>few</key>
+      <string>النسخ</string>
+      <key>many</key>
+      <string>النسخ</string>
+      <key>other</key>
+      <string>النسخ</string>
     </dict>
   </dict>
   <key>composerLines</key>

@@ -1,11 +1,14 @@
 import * as m from "@shared/i18n/messages.generated";
+import type { ListedRow } from "@shared/listings";
 import { DISCORD_INVITE_URL, STAR_PAGE_URL, X_PAGE_URL } from "@shared/releaseTracking";
 import type React from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { TabStrip } from "../design/core/TabStrip";
 import { openPage } from "./AddressLink";
 import { CommunityAdded } from "./CommunityAdded";
+import { CommunityItem, type OpenedItem } from "./CommunityItem";
 import { CommunityLists } from "./CommunityLists";
 import { CommunityMine } from "./CommunityMine";
 import {
@@ -46,6 +49,8 @@ export function CommunityTab() {
     { id: "mine", label: m.communityTabMine() },
     { id: "links", label: m.settingsCommunityGroup() },
   ] satisfies { id: CommunityTabId; label: string }[];
+  const box = useRef<HTMLDivElement>(null);
+  const page = useItemPage(box);
   const panel = (id: CommunityTabId, drawn: React.ReactNode) => (
     <div
       id={panelDomId(id)}
@@ -58,27 +63,103 @@ export function CommunityTab() {
     </div>
   );
   return (
-    <div data-community>
-      <TabStrip
-        label={m.panelSettingsCommunity()}
-        tabs={tabs}
-        chosen={shown}
-        onChoose={(id) => {
-          const tab = COMMUNITY_TABS.find((one) => one === id);
-          if (tab) showCommunityTab(tab);
-        }}
-        tabId={tabDomId}
-        panelId={panelDomId}
-        data="community-tab"
-      />
-      <div style={{ marginTop: "var(--space-5)" }}>
-        {panel("find", <CommunityLists community={community} />)}
-        {panel("added", <CommunityAdded community={community} />)}
-        {panel("mine", <CommunityMine community={community} />)}
-        {panel("links", <CommunityLinks />)}
+    <div ref={box} data-community>
+      {/* Kept under the page, so the words typed, the rows read and each tab's state are there after it. */}
+      <div hidden={page.item !== null}>
+        <TabStrip
+          label={m.panelSettingsCommunity()}
+          tabs={tabs}
+          chosen={shown}
+          onChoose={(id) => {
+            const tab = COMMUNITY_TABS.find((one) => one === id);
+            if (tab) showCommunityTab(tab);
+          }}
+          tabId={tabDomId}
+          panelId={panelDomId}
+          data="community-tab"
+        />
+        <div style={{ marginTop: "var(--space-5)" }}>
+          {panel(
+            "find",
+            <CommunityLists community={community} onOpen={(row) => page.open(openedRow(row))} />,
+          )}
+          {panel("added", <CommunityAdded community={community} onOpen={page.open} />)}
+          {panel("mine", <CommunityMine community={community} onOpen={page.open} />)}
+          {panel("links", <CommunityLinks />)}
+        </div>
       </div>
+      {page.item && (
+        <CommunityItem
+          item={page.item}
+          community={community}
+          backTo={tabs.find(({ id }) => id === shown)?.label ?? m.communityTabFind()}
+          onBack={page.close}
+          onOpen={(row) => page.open(openedRow(row))}
+        />
+      )}
     </div>
   );
+}
+
+const openedRow = (row: ListedRow): OpenedItem => ({
+  id: row.id,
+  kind: row.kind,
+  name: row.name,
+  author: row.author,
+  row,
+});
+
+/**
+ * The open item's page over the tabs. Back returns to the row it was first
+ * opened from, at the same scroll, however many of the author's other items
+ * were read on the way.
+ */
+function useItemPage(box: React.RefObject<HTMLElement | null>) {
+  const [item, setItem] = useState<OpenedItem | null>(null);
+  const from = useRef<{ door: Element | null; top: number } | null>(null);
+  // A landing on a list or a link shows it, in the render that first reads the landing: the screen
+  // looks for the landed row right after, and a hidden row takes no focus.
+  const landed = useShellStore((s) => s.settingsLanding?.section === "community");
+  useEffect(() => {
+    if (landed) setItem(null);
+  }, [landed]);
+  const shown = landed ? null : item;
+  useLayoutEffect(() => {
+    if (landed) {
+      from.current = null;
+      return;
+    }
+    const scroller = scrollerOf(box.current);
+    if (shown) {
+      scroller?.scrollTo({ top: 0 });
+      return;
+    }
+    const back = from.current;
+    from.current = null;
+    if (!back) return;
+    scroller?.scrollTo({ top: back.top });
+    if (back.door instanceof HTMLElement && back.door.isConnected)
+      back.door.focus({ preventScroll: true });
+    // The row went while its page was open, so the tab it was in takes the focus.
+    else box.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
+  }, [shown, landed, box]);
+  return {
+    item: shown,
+    open: (next: OpenedItem) => {
+      from.current ??= {
+        door: document.activeElement,
+        top: scrollerOf(box.current)?.scrollTop ?? 0,
+      };
+      setItem(next);
+    },
+    close: () => setItem(null),
+  };
+}
+
+function scrollerOf(element: Element | null | undefined): Element | null {
+  let at = element?.parentElement ?? null;
+  while (at && !/auto|scroll/.test(getComputedStyle(at).overflowY)) at = at.parentElement;
+  return at;
 }
 
 /**

@@ -2053,19 +2053,42 @@
     <string name="commandViewsRightWords">list, stack, conversation, view, right</string>
     <string name="commandWhatsNewShow">Show what\'s new</string>
     <string name="commandWhatsNewShowWords">release, notes, changes, version</string>
+    <string name="communityAbout">About</string>
     <string name="communityAdd">Add</string>
     <string name="communityAddNamed">Add %1$s</string>
     <string name="communityAdded">Added</string>
     <string name="communityAddedNoPanels">You added no panels yet.</string>
     <string name="communityAddedNoRunbooks">You added no runbooks yet.</string>
+    <string name="communityAllFiles">All files</string>
     <string name="communityAllKinds">All</string>
+    <string name="communityBackTo">Back to %1$s</string>
     <string name="communityBy">by %1$s · v%2$s</string>
+    <string name="communityByAuthor">by %1$s</string>
+    <string name="communityCrewCare">Rigor</string>
+    <string name="communityCrewChanges">Reviews of a change to %1$s</string>
+    <string name="communityCrewCondition">%2$s: %1$s</string>
+    <string name="communityCrewEvery">Every crewmate</string>
+    <string name="communityCrewFiles">Only in a new project, or one with a file named %1$s</string>
+    <string name="communityCrewInProject">Project</string>
+    <string name="communityCrewKind">Kind of task</string>
+    <string name="communityCrewNone">No crewmate</string>
+    <string name="communityCrewPersonal">Your personal workspace</string>
+    <string name="communityCrewPlace">Place</string>
+    <string name="communityCrewProject">A project</string>
+    <string name="communityCrewProjects">Only in these projects: %1$s</string>
+    <string name="communityCrewSkills">Every crewmate can open its skills.</string>
+    <string name="communityCrewWho">Crew who get it</string>
     <string name="communityDoorPanels">Panels people share</string>
     <string name="communityDoorPanelsLine">Find a panel someone made and add it.</string>
     <string name="communityDoorRunbooks">Runbooks people share</string>
     <string name="communityDoorRunbooksLine">Find a runbook someone wrote and add it.</string>
-    <string name="communityFiles">Files</string>
+    <plurals name="communityFileCount">
+        <item quantity="one">%1$s file</item>
+        <item quantity="other">%1$s files</item>
+    </plurals>
     <string name="communityFind">Find a runbook or panel</string>
+    <string name="communityGuideWhen">First mate uses it when</string>
+    <string name="communityInside">What is in it</string>
     <string name="communityLicense">License</string>
     <string name="communityMine">Mine</string>
     <string name="communityMineFailed">Could not read what you made.</string>
@@ -2079,6 +2102,7 @@
     <string name="communityMineSignedOut">Sign in to GitHub in Settings to see whether it is shared.</string>
     <string name="communityMineTakenBack">You took it back. People who added it keep their copy.</string>
     <string name="communityMineTakingBack">Being taken back. A card asks you before anything changes.</string>
+    <string name="communityMoreBy">More by %1$s</string>
     <string name="communityNewestPanels">Newest panels</string>
     <string name="communityNewestRunbooks">Newest runbooks</string>
     <string name="communityNoMatch">Nothing shared matches “%1$s”.</string>
@@ -2087,9 +2111,14 @@
     <string name="communityNoPanels">No panels are shared yet.</string>
     <string name="communityNoRunbooks">No runbooks are shared yet.</string>
     <string name="communityNotRead">Not read yet.</string>
+    <string name="communityNothing">Nothing</string>
     <string name="communityOtherFiles">Not shown as text: %1$s.</string>
     <string name="communityOutOfReach">Could not reach the list. Last read: %1$s.</string>
     <string name="communityOutOfReachNever">Could not reach the list. Check the internet connection, then try again.</string>
+    <plurals name="communityPanelCount">
+        <item quantity="one">%1$s panel</item>
+        <item quantity="other">%1$s panels</item>
+    </plurals>
     <string name="communityPanels">Panels</string>
     <plurals name="communityPanelsBest">
         <item quantity="one">%1$s panel, best match first</item>
@@ -2100,6 +2129,10 @@
         <item quantity="other">%1$s panels, newest first</item>
     </plurals>
     <string name="communityPanelsPlace">Shared panels</string>
+    <plurals name="communityPartCount">
+        <item quantity="one">%1$s card part</item>
+        <item quantity="other">%1$s card parts</item>
+    </plurals>
     <string name="communityPlaceWords">find, add, browse, other people</string>
     <string name="communityReading">Reading the list…</string>
     <string name="communityReadingFiles">Reading its files…</string>
@@ -2118,6 +2151,10 @@
     <string name="communityRunbooksPlace">Shared runbooks</string>
     <string name="communityShareNewVersion">Share new version</string>
     <string name="communityShareNewVersionNamed">Share a new version of %1$s</string>
+    <plurals name="communityShowAllCount">
+        <item quantity="one">Show %1$s</item>
+        <item quantity="other">Show all %1$s</item>
+    </plurals>
     <plurals name="communityShowAllPanels">
         <item quantity="one">Show %1$s panel</item>
         <item quantity="other">Show all %1$s panels</item>
@@ -2126,9 +2163,17 @@
         <item quantity="one">Show %1$s runbook</item>
         <item quantity="other">Show all %1$s runbooks</item>
     </plurals>
+    <plurals name="communityShowAllVersions">
+        <item quantity="one">Show %1$s version</item>
+        <item quantity="other">Show all %1$s versions</item>
+    </plurals>
     <plurals name="communityShowMoreCount">
         <item quantity="one">Show %1$s more</item>
         <item quantity="other">Show %1$s more</item>
+    </plurals>
+    <plurals name="communitySkillCount">
+        <item quantity="one">%1$s skill</item>
+        <item quantity="other">%1$s skills</item>
     </plurals>
     <string name="communityTabFind">Find</string>
     <string name="communityTabMine">Mine</string>
@@ -2139,6 +2184,11 @@
     <string name="communityTryAgain">Try again</string>
     <string name="communityUnreadable">This version of Infinitary cannot read the newest list. Update Infinitary to see it.</string>
     <string name="communityUpdateThere">Update Infinitary on %1$s to see what people share.</string>
+    <string name="communityVersionShared">%2$s, shared %1$s</string>
+    <plurals name="communityVersions">
+        <item quantity="one">Version</item>
+        <item quantity="other">Versions</item>
+    </plurals>
     <string name="communityWhichKind">Which kind</string>
     <string name="communityWhyGone">It is no longer shared.</string>
     <string name="communityWhyMoved">The list now names other files for this version, so it cannot be added.</string>
