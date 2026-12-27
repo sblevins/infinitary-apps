@@ -93,7 +93,13 @@ Google Chrome's request pausing never sees a websocket open, so there its websoc
 An address is only what it names, and a public name can resolve to a private address, or change to one between a check and a connection.
 So every connection off this Mac's loopback goes through the browser's own connection guard (`startConnectionGuard`, `src/core/browser/connectionGuard.ts`), its session's one proxy.
 The guard resolves the name itself, reads each answer's kind (`addressKind`, `src/core/browser/addresses.ts`): public, this computer, a private network such as an office or VPN network, or reserved.
-It dials only the answers it checked, in the order the name server gave them, and never resolves the name again: a public answer, or for a listed name a private one too.
+It dials only the answers it checked and never resolves the name again: a public answer, or for a listed name a private one too.
+The name server's first answer is dialed first,
+then IPv6 and IPv4 answers take turns,
+each a quarter second after the last (`NEXT_ADDRESS_MS`) or at once when one fails,
+so a network that hands out IPv6 addresses and drops their traffic holds a site back by a quarter second.
+Each address keeps ten seconds of its own (`CONNECT_MS`); the first to answer carries the connection, and every other try is closed.
+Once the browser lets go of a connection it asked for, or closes, every try for it ends and nothing more is dialed.
 A name that is not listed with public and private answers connects through its public ones alone; its private answers are skipped and never dialed.
 A name with no answer it may dial is refused at the connection, before anything reaches it, and named in the next answer.
 The guard carries `CONNECT` tunnels, and the page's own TLS runs end to end through them; it neither reads nor ends it.
@@ -1954,8 +1960,24 @@ a port nothing listens on answers nothing,
 and in 200 generated exchanges the server's answer arrives byte for byte whichever side finishes first,
 and so does what the page sends when it finishes first.
 `addresses.test.ts` holds which addresses are public, however they are written, and each address's kind, and `connectionGuard.test.ts` the guard against a stand-in site on loopback: only its own browser's sign-in is answered, a public name tunnels to the one address it checked and is resolved once, a name that leads only to this Mac or a private network is refused before any connection with each answer's kind, a name with public and private answers tunnels to its public one alone, and one whose public answer does not respond reports what it skipped, a private address written out is refused unresolved, this Mac's loopback is carried, unresolved, only to a host and port its browser registered, and a request to a registered port with nothing listening dropped, a server that drops the connection dropping the browser's request too, a name not found and a server that does not answer are told apart, and closing ends its tunnels.
-For Open over http, `destinations.test.ts` holds which typed addresses are offered it, what `captainHttp` reads, and every request in a grid of pages and allowances changing only an allowed origin's own top-level move and its same-origin requests; `connectionGuard.test.ts` holds an allowed host and port carried to its public answer alone, a name with only private answers refused before any connection, every answer list up to three long never dialing a private one, and Return control ending a connection it carried; `taskBrowsers.handoff.test.ts` holds the offer and the allowance ending at Return control, and `tests/e2e/task-browser-handoff.spec.ts` the captain's click letting a held page through while a name that leads only to this computer is never dialed, and the same link stopping again after Return control.
+For Open over http,
+`destinations.test.ts` holds which typed addresses are offered it,
+what `captainHttp` reads,
+and every request in a grid of pages and allowances changing only an allowed origin's own top-level move and its same-origin requests;
+`connectionGuard.test.ts` holds an allowed host and port carried to its public answer alone,
+a name with only private answers refused before any connection,
+every answer list up to three long dialing its public ones in turns and never a private one,
+and Return control ending a connection it carried;
+`taskBrowsers.handoff.test.ts` holds the offer and the allowance ending at Return control,
+and `tests/e2e/task-browser-handoff.spec.ts` the captain's click letting a held page through while a name that leads only to this computer is never dialed,
+and the same link stopping again after Return control.
 It also holds a name whose every address the network has no route to told apart from one whose server refused.
+For a name with several addresses it moves a clock by hand over stand-in addresses that answer,
+fail or stay silent:
+IPv4 dialed a quarter second after the first of eight dropped IPv6 addresses,
+the first to answer carrying the page alone with every other try closed for every list up to three long,
+every try ended when the browser lets go or the guard closes,
+and a Remove or the end of Open over http that lands mid-dial refused whichever address answers.
 It also holds a listed name and a name under a listed suffix tunnelling to their private answers while the suffix's bare name is refused, a listed name whose answers no task browser reaches refused, a plain http request for a listed name forwarded to its checked address without the guard's sign-in, a plain request without the sign-in refused before any lookup, a listed name's open tunnel ended once the name is removed while a public one stays, and a Remove that lands mid-dial refused.
 `privateSites.test.ts` holds the list's file, what an entry may be and each change being heard, `destinations.test.ts` a listed site opening over http and https from any page and never by its address, and `taskBrowsers.reading.test.ts` a crewmate opening a listed site, its pages reaching it, an unreadable list keeping the last read, and a Remove refusing its pages at once and asking the guard to end its connections; `placedCallbacks.test.ts` holds the home's answer to a computer that runs work, `placedBrowsers.test.ts` the home sending each change to a computer with an open browser, and again when one is back in reach, and only logging an older one's refusal, and whether the captain's window is on that computer with each take and input, and an ask's answer refused for an older one, `actions.test.ts` the Allow card, and `cardActions.test.ts` its click landing on Integrations.
 `tests/e2e/private-sites.spec.ts` has the first mate offer the Allow card, the captain's key on Allow add the site and land on Integrations with the box in focus, and the captain open the field with + Site, add a suffix with Enter, be refused an address with its reason, close the field with Escape, and remove the first site by key, each change saved.
