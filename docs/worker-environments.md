@@ -126,7 +126,7 @@ and the container never writes to the project.
   The app replaces the project's branch only where its tip is one the clone brought before, by a list kept beside its settings (`broughtTips`), or one the clone's branch holds.
 - Of the project's remotes the clone has only their addresses, and what they fetch and push, and of its branches what they follow.
   A sign-in in any of them, a remote's name included, stays out.
-- The project's own git hooks are not copied.
+- The project's own git hooks are not copied, and the person's Git configuration, with the hooks it sets, stays outside the container.
 - The app reads a clone by git settings of its own (`src/core/workspace/cloneSettings.ts`).
   A command inside can write the clone's `.git/config`, and git starts the filters, text converters, external diffs, file watchers and SSH commands such a file names.
   So the settings the clone was made with stay in `.clone-settings/<task>` beside the working copies,

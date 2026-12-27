@@ -1270,6 +1270,8 @@ The owner's verdict: git is bundled with the app, the GitHub Desktop model, beca
   the ones set in their Git configuration included (`hook.<name>.event`,
   which git reads from 2.54 on),
   so a hook that refuses a push stops a crewmate's push.
+  A task whose commands run in a container has none of the person's hooks or Git configuration there,
+  so no hook of theirs stops its push (`docs/worker-environments.md`).
   The app's own git steps run none of them,
   on every git:
   `core.hooksPath=/dev/null` turns off hook files,
