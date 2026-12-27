@@ -636,7 +636,6 @@ struct PhoneBrowserTab: View {
                 PhoneBrowserAbsent(page: page, session: session).padding(-PhoneTheme.space4)
             }
         }
-        .modifier(PhoneBrowserCover())
         .modifier(PhoneBrowserWatch(page: page, session: session, viewer: "tab", active: !covered))
     }
 
