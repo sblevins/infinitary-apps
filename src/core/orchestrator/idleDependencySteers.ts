@@ -94,8 +94,9 @@ export class DependencySteers {
    * and "Following the part under it"), hearing once for each fact: the
    * part's approval ended while it is live, so its own merge waits; the
    * part is approved at a newer version than the recorded base, so it
-   * replays its own commits unless its approved batch handles the move; or the part closed without
-   * merging, so it reports to the first mate. Each steer is named so the
+   * brings its branch onto that version, by replaying its own commits or by a merge where the
+   * project's rules ask for one, unless its approved batch handles the move; or the part closed
+   * without merging, so it reports to the first mate. Each steer is named so the
    * inbox queues it once, even across a restart. Returns the earlier part
    * when its close was told here, so its wait's own close steer is not sent.
    */

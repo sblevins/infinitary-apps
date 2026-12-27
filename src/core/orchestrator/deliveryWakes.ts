@@ -143,7 +143,8 @@ export type DeliveryFacts =
        * The earlier part whose approved version this task started on is
        * approved at a newer version (docs/task-graph.md, "Following the part
        * under it"): its one steer per newer version, naming both, so the
-       * part replays only its own commits.
+       * part brings its branch onto the newer one: by replaying only its own
+       * commits, or by a merge where the project's rules ask for one.
        */
       kind: "base-moved";
       base: { key: string; title: string; branch: string };
