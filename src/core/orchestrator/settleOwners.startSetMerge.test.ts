@@ -121,9 +121,7 @@ async function offered(
   h.supervisor.closeCard(h.card.id, { kind: "crewmate", taskId: h.taskId }, "replaced");
   await h.supervisor.steer.steerCrewmate(h.taskId, "show the merge card again");
   // Another settle holding the task keeps the app's approval standing, as a place in line does.
-  const settling = waiting
-    ? h.supervisor.settling.locks.claim(h.taskId, "merge-pr")
-    : undefined;
+  const settling = waiting ? h.supervisor.settling.locks.claim(h.taskId, "merge-pr") : undefined;
   await h.emit("Ready to merge the batch fix");
   h.crewmate.finishPrompt();
   await tick();
