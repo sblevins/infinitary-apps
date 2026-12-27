@@ -22,6 +22,7 @@ describe("the Crewmate tab's transcript of the app's commands", () => {
     });
     const shell = (at: number, id: string, command: string, name = "Bash") => ({
       type: "assistant",
+      sessionId: SESSION,
       uuid: `a${at}`,
       timestamp: iso(at),
       message: {
@@ -35,6 +36,7 @@ describe("the Crewmate tab's transcript of the app's commands", () => {
       [
         {
           type: "user",
+          sessionId: SESSION,
           uuid: "u1",
           timestamp: iso(1),
           message: { role: "user", content: "Goal: add a Theme toggle to Settings." },
@@ -53,8 +55,8 @@ describe("the Crewmate tab's transcript of the app's commands", () => {
         ),
         shell(5, "m4", "infinitary-task-axi report --help | head -5"),
       ]
-        .map((line) => JSON.stringify(line))
-        .join("\n"),
+        .map((line) => `${JSON.stringify(line)}\n`)
+        .join(""),
     );
     const { lines } = transcripts.of(TASK, [], false);
     expect(lines).toMatchObject([
