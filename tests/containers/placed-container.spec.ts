@@ -115,7 +115,13 @@ test("a task on another computer runs in a container there, and is refused by th
     await test.step("the client's commands run in a container there, and a cd carries to the next", async () => {
       await start(TASK);
       await expect
-        .poll(() => home.tasks.get(TASK)?.outcome, { timeout: 4 * 60_000 })
+        .poll(
+          () => {
+            const task = home.tasks.get(TASK);
+            return couldNotStartOf(task) ?? task?.outcome;
+          },
+          { timeout: 4 * 60_000 },
+        )
         .toBe(PLACED_REPORT);
       const made = containers().filter((name) => !before.includes(name));
       expect(made).toHaveLength(1);
