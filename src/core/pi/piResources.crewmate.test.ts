@@ -11,6 +11,7 @@ import {
   CREWMATE_EMIT_CARD_DESCRIPTION,
 } from "../prompts/cardContract";
 import { PUBLIC_WRITING } from "../prompts/publicWriting";
+import { LOCAL_MACHINE_ID } from "../session/session";
 import { CREWMATE_TOOLS } from "./crewmateTaskTools";
 import { createCrewTools } from "./crewTools";
 import { CHECK_CHANGE_TOOL_DESCRIPTION } from "./forgeTools";
