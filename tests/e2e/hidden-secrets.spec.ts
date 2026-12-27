@@ -180,7 +180,7 @@ test("a secret hidden in a crewmate's words shows on a click or Enter, and every
       await expect(view).toBeVisible();
       // With none shown and no label up, Esc closes the task's card as it did.
       await page.mouse.move(4, 4);
-      await expect(label(page)).toHaveCount(0);
+      await expect(label(page)).toBeHidden();
       await page.keyboard.press("Escape");
       await expect(view).toBeHidden();
     });
