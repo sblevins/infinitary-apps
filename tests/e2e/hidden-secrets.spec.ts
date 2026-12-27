@@ -83,7 +83,7 @@ const answers = (page: Page, taskId: string) =>
     const { tasks, plugins } = window.infinitary;
     const read = await plugins.read("tasks.crewmate", { id });
     const results = await Promise.all(
-      (read?.lines ?? []).flatMap((line) =>
+      (read && "lines" in read ? read.lines : []).flatMap((line) =>
         line.kind === "tool" && line.result?.ref ? [tasks.crewmateResult(id, line.result.ref)] : [],
       ),
     );

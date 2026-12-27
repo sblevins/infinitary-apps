@@ -275,8 +275,11 @@ describe("the home's connection", () => {
       await expect(phone.invoke("inf:tasks:secret", ask)).rejects.toThrow(
         `answered only on ${HOME.the}`,
       );
-    expect(at.asked.map(({ channel, actor }) => [channel, actor?.kind])).toEqual([
-      ["inf:tasks:secret", "captain"],
+    expect(at.asked).toEqual([
+      expect.objectContaining({
+        channel: "inf:tasks:secret",
+        actor: expect.objectContaining({ kind: "captain" }),
+      }),
     ]);
   });
 
