@@ -39,7 +39,7 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeAccounts } from "./homeAccountStartup";
-import { endJoinedContainers } from "./homeMove/joinedContainers";
+import { sweepHomeContainers } from "./homeMove/joinedContainers";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
 import { startHomeProjects } from "./homeProjects";
@@ -1129,18 +1129,7 @@ async function buildServices(
     },
   });
   sweepAtBoot({ supervisor, workspace, now: ticker.now, version: host.app.version });
-  void environments
-    .sweep((taskId) => {
-      const status = tasks.get(taskId)?.status;
-      return status === "open" || status === "active";
-    })
-    .then(() =>
-      endJoinedContainers({
-        homeData: paths.userData,
-        log: (line) => console.warn(`[environments] ${line}`),
-      }),
-    )
-    .catch((error: unknown) => console.warn("[environments] sweep failed:", error));
+  sweepHomeContainers({ environments, tasks, homeData: paths.userData });
   // What a closed task left on disk goes on its owners' clocks (docs/task-retention.md).
   const keptFiles = startHomeTaskFiles(homeDevices, homeName, supervisor, jobs, {
     paths,

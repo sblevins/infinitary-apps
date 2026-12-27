@@ -1587,43 +1587,33 @@ export class WorkspaceService {
     if (taskCloneAt(workspace.cwd)) {
       await this.discardDir(workspace.cwd);
       await forgetTaskClone(workspace.cwd);
-      if (!options.keepBranch)
-        await git(workspace.repoDir, ["branch", "-D", workspace.branch]).catch(() => {
-          // Branch already gone.
-        });
-      return;
-    }
-    if (await this.parkInPool(workspace)) {
-      if (options.keepBranch) return;
-      try {
-        await git(workspace.repoDir, ["branch", "-D", workspace.branch]);
-      } catch {
-        // Branch already gone.
-      }
-      return;
-    }
-    const trashed = await this.moveToTrash(workspace.cwd);
-    if (trashed) {
-      // The worktree's path is gone, so prune drops its bookkeeping.
-      void this.deleteInBackground(trashed);
-      await git(workspace.repoDir, ["worktree", "prune"]).catch((error: unknown) => {
-        console.warn("[workspace] worktree metadata cleanup was unavailable:", gitFailure(error));
-      });
-    } else {
-      try {
-        await git(workspace.repoDir, ["worktree", "remove", "--force", workspace.cwd]);
-      } catch {
-        // The worktree dir may already be gone; prune bookkeeping either way.
-        // Only a tree under the worktrees area is deleted without git: any
-        // other directory git refused is not this repository's worktree,
-        // such as the folder a repair started in before its project's
-        // folder was named somewhere else (INF-585).
-        if (dirname(resolve(workspace.cwd)) === resolve(this.paths.worktreesDir)) {
-          await removeInPlace(workspace.cwd);
-        }
+    } else if (!(await this.parkInPool(workspace))) {
+      const trashed = await this.moveToTrash(workspace.cwd);
+      if (trashed) {
+        // The worktree's path is gone, so prune drops its bookkeeping.
+        void this.deleteInBackground(trashed);
         await git(workspace.repoDir, ["worktree", "prune"]).catch((error: unknown) => {
           console.warn("[workspace] worktree metadata cleanup was unavailable:", gitFailure(error));
         });
+      } else {
+        try {
+          await git(workspace.repoDir, ["worktree", "remove", "--force", workspace.cwd]);
+        } catch {
+          // The worktree dir may already be gone; prune bookkeeping either way.
+          // Only a tree under the worktrees area is deleted without git: any
+          // other directory git refused is not this repository's worktree,
+          // such as the folder a repair started in before its project's
+          // folder was named somewhere else (INF-585).
+          if (dirname(resolve(workspace.cwd)) === resolve(this.paths.worktreesDir)) {
+            await removeInPlace(workspace.cwd);
+          }
+          await git(workspace.repoDir, ["worktree", "prune"]).catch((error: unknown) => {
+            console.warn(
+              "[workspace] worktree metadata cleanup was unavailable:",
+              gitFailure(error),
+            );
+          });
+        }
       }
     }
     if (options.keepBranch) return;
