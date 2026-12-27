@@ -456,7 +456,7 @@ describe("a reader's offer rows on its automation's standing answer", () => {
     expect(f.filed()).toEqual([]);
   });
 
-  it("keeps rows for the card again once a reader filed a card's worth on its standing answer", async () => {
+  it("keeps rows for the card again once a reader filed the round's cap on its standing answer", async () => {
     const f = fixture(() => "later");
     for (let row = 1; row <= WRITE_ASK_CAP; row += 1)
       expect(await f.keep({ title: `Negative reading case ${row}` })).toContain("Filed as");
@@ -466,7 +466,7 @@ describe("a reader's offer rows on its automation's standing answer", () => {
     expect(f.kept()).toHaveLength(1);
   });
 
-  it("shares a card's worth across the readers of one round", async () => {
+  it("shares the round's cap across the readers of one round", async () => {
     const round = () => ["reader", "reader-2"];
     const f = fixture(() => "later", round);
     const half = WRITE_ASK_CAP / 2;
