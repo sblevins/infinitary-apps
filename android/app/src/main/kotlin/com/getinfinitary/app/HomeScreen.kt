@@ -1360,7 +1360,7 @@ internal fun CardPage(
                         NoteEditor(
                             pick, compact = onItsSide, enabled = refusal == null && !busy,
                             onComment = { words -> notes.pick?.let { notes.pick = it.copy(comment = words) } },
-                            onCancel = { notes.pick = null },
+                            onCancel = notes::cancel,
                             onQueue = { andSend -> notes.queue(); if (andSend) send() },
                             modifier = Modifier.padding(start = PhoneTheme.space3, end = PhoneTheme.space3, top = pick.box.bottom.dp + PhoneTheme.space2)
                                 .onPlaced { placed -> placedIn(placed)?.let { noteAt = it } },
