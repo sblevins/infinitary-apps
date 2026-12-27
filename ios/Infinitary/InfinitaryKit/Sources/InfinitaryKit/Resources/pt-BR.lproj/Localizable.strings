@@ -1714,6 +1714,7 @@
 "communityAdded" = "Adicionado";
 "communityAddedNoPanels" = "Você ainda não adicionou painéis.";
 "communityAddedNoRunbooks" = "Você ainda não adicionou manuais.";
+"communityAllKinds" = "Tudo";
 "communityBy" = "por %1$@ · v%2$@";
 "communityDoorPanels" = "Painéis que as pessoas compartilham";
 "communityDoorPanelsLine" = "Encontre um painel que alguém fez e adicione-o.";
@@ -1734,7 +1735,11 @@
 "communityMineSignedOut" = "Entre no GitHub nos Ajustes para ver se está compartilhado.";
 "communityMineTakenBack" = "Você retirou. Quem adicionou continua com a própria cópia.";
 "communityMineTakingBack" = "Sendo retirado. Um cartão pergunta antes de qualquer mudança.";
+"communityNewestPanels" = "Painéis mais recentes";
+"communityNewestRunbooks" = "Manuais mais recentes";
 "communityNoMatch" = "Nada compartilhado corresponde a \"%1$@\".";
+"communityNoMatchPanels" = "Nenhum painel corresponde a \"%1$@\".";
+"communityNoMatchRunbooks" = "Nenhum manual corresponde a \"%1$@\".";
 "communityNoPanels" = "Ainda não há painéis compartilhados.";
 "communityNoRunbooks" = "Ainda não há manuais compartilhados.";
 "communityNotRead" = "Ainda não lido.";
@@ -1753,7 +1758,6 @@
 "communityRunbooksPlace" = "Manuais compartilhados";
 "communityShareNewVersion" = "Compartilhar nova versão";
 "communityShareNewVersionNamed" = "Compartilhar uma nova versão de %1$@";
-"communityShowMore" = "Mostrar mais";
 "communityTabFind" = "Buscar";
 "communityTabMine" = "Meus";
 "communityTabsUpdateThere" = "Atualize o Infinitary em %1$@ para ver o que você adicionou e criou.";
@@ -1763,6 +1767,7 @@
 "communityTryAgain" = "Tentar de novo";
 "communityUnreadable" = "Esta versão do Infinitary não consegue ler a lista mais recente. Atualize o Infinitary para vê-la.";
 "communityUpdateThere" = "Atualize o Infinitary em %1$@ para ver o que as pessoas compartilham.";
+"communityWhichKind" = "Tipo";
 "communityWhyGone" = "Não está mais compartilhado.";
 "communityWhyMoved" = "A lista agora indica outros arquivos para esta versão, então ela não pode ser adicionada.";
 "communityWhyTaken" = "Já existe algo com este nome aqui. Remova-o primeiro e depois adicione este.";

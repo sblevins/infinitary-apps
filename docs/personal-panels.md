@@ -632,11 +632,10 @@ or an id two listings claim,
 is left out alone (`readListingIndex`,
 `src/shared/listings.ts`).
 A reading more than a day old still answers a search, which says so, but adds nothing, since it may miss a withdrawal.
-Every window, and a phone, reads the same list from that computer over `inf:settings:listings:get`.
+A list that has not changed is not downloaded again: the request names the version kept, and GitHub answers that it still stands.
 
-The first mate searches it with `app_state`'s `community.listings` read (`src/core/pi/listingSearch.ts`):
-at most 20 rows,
-each word of theirs between marks as data from outside (`docs/integrations.md`,
+The first mate finds one with `app_state`'s `community.listings` read (`src/core/pi/listingSearch.ts`, "Finding one"),
+each word of a listing between marks as data from outside (`docs/integrations.md`,
 "Data from outside"),
 each held to `listingSchema`'s length.
 `install_plugin`'s own text says to search when asked to find or build one, to offer a match, and never to add one unasked.
@@ -664,11 +663,35 @@ The feed, the card and Settings name the author's GitHub login, never the name t
 An item added by its listing takes a newer version after its repository is renamed, since GitHub's number for the repository stays; the same id over another repository is refused.
 The record keeps the listing's id, version, author, repository number and folder (`plugins.listing_json`, `docs/saved-data/plugin-listing.md`).
 
+### Finding one
+
+One search in the core answers every window, a phone and the first mate (`searchListed`, `src/core/plugins/listingSearch.ts`), so the same words find the same items in the same order everywhere.
+It takes words, a kind and a place to continue from over `inf:settings:listings:find`, and answers how many are shared and found of each kind and 20 rows, or the first six of each kind.
+A row is the item's newest version with how it stands here: added, blocked, the person's own, or the newer version Update takes.
+No window receives the whole list, so it may hold thousands of items.
+
+- With no words, the item first listed latest comes first.
+  A new version never moves an item up.
+- With words, an item is found when it holds every one of them, in its name, line, author or id.
+  Those holding them in the name come first, then those that need the line, then those that need the author or id; the newest settles a tie.
+- When nothing holds every word, those holding the most of them follow instead.
+
+An answer's `next` is its last row's own place in that order, never a count of rows,
+so a reader who continues after the list was read again misses and repeats nothing that stayed as it was.
+
+A key typed is answered from the list as last read; opening the page, Try again and a closed share task ask for the newest first, and the first mate's read when the kept one is a day old.
+Nothing counts or keeps what is searched for.
+
+A window or a phone from before this search still gets the whole list over `inf:settings:listings:get`.
+
 ### In Community
 
 Settings, Community is four tabs (`src/renderer/src/settings/CommunityTab.tsx`):
 
-- **Find** (`CommunityLists.tsx`) is one search field over a list of runbooks and a list of panels.
+- **Find** (`CommunityLists.tsx`) is one search field over a list of runbooks and a list of panels,
+  each opening on its six newest.
+  Once either holds more than six, All, Runbooks and Panels under the field choose a kind, which stays while words are typed.
+  A list's last button says Show all with its total and opens that kind alone, 20 rows at a time, each next page continuing from the last row (`useFound.ts`).
   A row says the item's name, author, version and one line, with Add.
   In place of Add, the person's own listed item says Mine, an added one says Added, and an added one with a newer version listed offers Update.
 - **Added** (`CommunityAdded.tsx`) is every runbook and panel added from elsewhere,
@@ -676,7 +699,7 @@ Settings, Community is four tabs (`src/renderer/src/settings/CommunityTab.tsx`):
   Runbooks and Settings,
   Panels ("Updates and withdrawals"),
   which stay.
-  Its address opens the page of the files at the version added while the list names that version, and otherwise the folder as it is now; a source that is not on GitHub is plain text.
+  Its address opens the page of the files at the commit added, or the folder as it is now for one added some other way than by its listing; a source that is not on GitHub is plain text.
 - **Mine** (`CommunityMine.tsx`) is every runbook and panel the person made, shared or not (`docs/listing-share.md`, "Mine").
 - **GitHub, Discord and X** is the project's own pages (`docs/release-notes.md`, "The star ask").
 
@@ -687,9 +710,7 @@ Find and Mine draw one reading (`useCommunity.ts`), so an item never stands diff
 
 `communityLists` (`src/core/plugins/communityLists.ts`) answers the window over three channels, at the first mate's computer whichever window asks:
 
-- `inf:settings:listings:get` gives the list,
-  with the ids this home added (`added`) and the ids its organization's `allowedInstallSources` blocks (`blocked`).
-  Opening the tab asks for the newest list.
+- `inf:settings:listings:find` gives a page of rows ("Finding one").
 - `inf:settings:listings:look` gives an item's details, read from the files at the listed commit, never from the index:
   a runbook's files as text, or what a panel reaches, in the words of its consent card.
   The files are fetched into a folder of their own that goes once they are read, so looking adds, stages and asks nothing.
@@ -709,12 +730,16 @@ and Report opens the issue form with the item and version filled in (`listingRep
 
 ### What is checked across cases
 
-Two rules are checked across cases against the real installer.
+Two rules are checked across cases against the real installer, and the order of what is found against the real search.
 `src/core/plugins/listedAdd.bounded.test.ts` runs every mix of what the index and the repository say at the ask and at the click:
 an add never keeps files from a commit other than the one the index lists for that version,
 and a look shows only that commit's files and changes nothing.
 `src/core/plugins/listedAdd.property.test.ts` tries generated listing words:
 no index text changes what a card says an item reaches.
+`src/core/plugins/listingSearch.property.test.ts` tries generated lists, words and changes between two pages:
+reading on page by page never loses or repeats an item that stayed as it was,
+a new version never moves an item among the newest,
+and every item found stands where its words put it.
 `tests/e2e/listed-adds.spec.ts` drives the whole path through the first mate and `tests/e2e/community-lists.spec.ts` through Community, each from another computer's window too.
 
 ## Updates and withdrawals

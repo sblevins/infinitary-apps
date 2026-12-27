@@ -1714,6 +1714,7 @@
 "communityAdded" = "Added";
 "communityAddedNoPanels" = "You added no panels yet.";
 "communityAddedNoRunbooks" = "You added no runbooks yet.";
+"communityAllKinds" = "All";
 "communityBy" = "by %1$@ · v%2$@";
 "communityDoorPanels" = "Panels people share";
 "communityDoorPanelsLine" = "Find a panel someone made and add it.";
@@ -1734,7 +1735,11 @@
 "communityMineSignedOut" = "Sign in to GitHub in Settings to see whether it is shared.";
 "communityMineTakenBack" = "You took it back. People who added it keep their copy.";
 "communityMineTakingBack" = "Being taken back. A card asks you before anything changes.";
+"communityNewestPanels" = "Newest panels";
+"communityNewestRunbooks" = "Newest runbooks";
 "communityNoMatch" = "Nothing shared matches “%1$@”.";
+"communityNoMatchPanels" = "No panels match “%1$@”.";
+"communityNoMatchRunbooks" = "No runbooks match “%1$@”.";
 "communityNoPanels" = "No panels are shared yet.";
 "communityNoRunbooks" = "No runbooks are shared yet.";
 "communityNotRead" = "Not read yet.";
@@ -1753,7 +1758,6 @@
 "communityRunbooksPlace" = "Shared runbooks";
 "communityShareNewVersion" = "Share new version";
 "communityShareNewVersionNamed" = "Share a new version of %1$@";
-"communityShowMore" = "Show more";
 "communityTabFind" = "Find";
 "communityTabMine" = "Mine";
 "communityTabsUpdateThere" = "Update Infinitary on %1$@ to see what you added and made.";
@@ -1763,6 +1767,7 @@
 "communityTryAgain" = "Try again";
 "communityUnreadable" = "This version of Infinitary cannot read the newest list. Update Infinitary to see it.";
 "communityUpdateThere" = "Update Infinitary on %1$@ to see what people share.";
+"communityWhichKind" = "Which kind";
 "communityWhyGone" = "It is no longer shared.";
 "communityWhyMoved" = "The list now names other files for this version, so it cannot be added.";
 "communityWhyTaken" = "Something with this name is already here. Remove it first, then add this one.";

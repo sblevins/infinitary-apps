@@ -864,6 +864,7 @@ export function createApi(ipc: BridgeIpc, electron: BridgeElectron): FirstmateAp
     },
     listings: {
       get: (fresh = false) => invoke("inf:settings:listings:get", fresh),
+      find: (ask) => invoke("inf:settings:listings:find", ask),
       mine: () => invoke("inf:settings:listings:mine"),
       look: (id) => invoke("inf:settings:listings:look", id),
       add: (id) => invoke("inf:settings:listings:add", id),

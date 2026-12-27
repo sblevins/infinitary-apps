@@ -1975,6 +1975,7 @@
     <string name="communityAdded">추가됨</string>
     <string name="communityAddedNoPanels">아직 추가한 패널이 없어요.</string>
     <string name="communityAddedNoRunbooks">아직 추가한 런북이 없어요.</string>
+    <string name="communityAllKinds">전체</string>
     <string name="communityBy">%1$s 제작 · v%2$s</string>
     <string name="communityDoorPanels">사람들이 공유한 패널</string>
     <string name="communityDoorPanelsLine">누군가 만든 패널을 찾아 추가하세요.</string>
@@ -1995,7 +1996,11 @@
     <string name="communityMineSignedOut">공유 여부를 보려면 설정에서 GitHub에 로그인하세요.</string>
     <string name="communityMineTakenBack">직접 내렸어요. 추가한 사람의 사본은 그대로 남아요.</string>
     <string name="communityMineTakingBack">내리는 중이에요. 바꾸기 전에 카드로 먼저 물어봐요.</string>
+    <string name="communityNewestPanels">최신 패널</string>
+    <string name="communityNewestRunbooks">최신 런북</string>
     <string name="communityNoMatch">“%1$s”와 일치하는 공유 항목이 없어요.</string>
+    <string name="communityNoMatchPanels">“%1$s”와 일치하는 패널이 없어요.</string>
+    <string name="communityNoMatchRunbooks">“%1$s”와 일치하는 런북이 없어요.</string>
     <string name="communityNoPanels">아직 공유된 패널이 없어요.</string>
     <string name="communityNoRunbooks">아직 공유된 런북이 없어요.</string>
     <string name="communityNotRead">아직 읽지 않았어요.</string>
@@ -2003,6 +2008,12 @@
     <string name="communityOutOfReach">목록에 연결하지 못했어요. 마지막으로 읽은 때: %1$s.</string>
     <string name="communityOutOfReachNever">목록에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 보세요.</string>
     <string name="communityPanels">패널</string>
+    <plurals name="communityPanelsBest">
+        <item quantity="other">패널 %1$s개, 일치도순</item>
+    </plurals>
+    <plurals name="communityPanelsNewest">
+        <item quantity="other">패널 %1$s개, 최신순</item>
+    </plurals>
     <string name="communityPanelsPlace">공유 패널</string>
     <string name="communityPlaceWords">찾기, 추가, 둘러보기, 다른 사람</string>
     <string name="communityReading">목록 읽는 중…</string>
@@ -2011,10 +2022,24 @@
     <string name="communityReportNamed">%1$s 신고</string>
     <string name="communityRepository">저장소</string>
     <string name="communityRunbooks">런북</string>
+    <plurals name="communityRunbooksBest">
+        <item quantity="other">런북 %1$s개, 일치도순</item>
+    </plurals>
+    <plurals name="communityRunbooksNewest">
+        <item quantity="other">런북 %1$s개, 최신순</item>
+    </plurals>
     <string name="communityRunbooksPlace">공유 런북</string>
     <string name="communityShareNewVersion">새 버전 공유</string>
     <string name="communityShareNewVersionNamed">%1$s 새 버전 공유</string>
-    <string name="communityShowMore">더 보기</string>
+    <plurals name="communityShowAllPanels">
+        <item quantity="other">패널 %1$s개 모두 보기</item>
+    </plurals>
+    <plurals name="communityShowAllRunbooks">
+        <item quantity="other">런북 %1$s개 모두 보기</item>
+    </plurals>
+    <plurals name="communityShowMoreCount">
+        <item quantity="other">%1$s개 더 보기</item>
+    </plurals>
     <string name="communityTabFind">찾기</string>
     <string name="communityTabMine">만든 항목</string>
     <string name="communityTabsUpdateThere">추가하고 만든 항목을 보려면 %1$s에서 Infinitary를 업데이트하세요.</string>
@@ -2024,6 +2049,7 @@
     <string name="communityTryAgain">다시 시도</string>
     <string name="communityUnreadable">이 버전의 Infinitary는 최신 목록을 읽을 수 없어요. 보려면 Infinitary를 업데이트하세요.</string>
     <string name="communityUpdateThere">사람들이 공유한 항목을 보려면 %1$s에서 Infinitary를 업데이트하세요.</string>
+    <string name="communityWhichKind">종류</string>
     <string name="communityWhyGone">더 이상 공유되지 않아요.</string>
     <string name="communityWhyMoved">목록에 적힌 이 버전의 파일이 바뀌어서 추가할 수 없어요.</string>
     <string name="communityWhyTaken">같은 이름의 항목이 이미 있어요. 먼저 제거한 다음 추가하세요.</string>

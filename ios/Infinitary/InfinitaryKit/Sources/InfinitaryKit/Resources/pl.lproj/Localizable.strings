@@ -1714,6 +1714,7 @@
 "communityAdded" = "Dodano";
 "communityAddedNoPanels" = "Nie masz jeszcze dodanych paneli.";
 "communityAddedNoRunbooks" = "Nie masz jeszcze dodanych procedur.";
+"communityAllKinds" = "Wszystko";
 "communityBy" = "od %1$@ · v%2$@";
 "communityDoorPanels" = "Panele udostępniane przez innych";
 "communityDoorPanelsLine" = "Znajdź panel, który ktoś przygotował, i dodaj go.";
@@ -1734,7 +1735,11 @@
 "communityMineSignedOut" = "Zaloguj się do GitHuba w Ustawieniach, aby zobaczyć, czy jest udostępnione.";
 "communityMineTakenBack" = "Wycofano na twoje polecenie. Kto to dodał, zachowuje swoją kopię.";
 "communityMineTakingBack" = "Trwa wycofywanie. Zanim cokolwiek się zmieni, zapyta cię karta.";
+"communityNewestPanels" = "Najnowsze panele";
+"communityNewestRunbooks" = "Najnowsze procedury";
 "communityNoMatch" = "Nic z udostępnionych nie pasuje do „%1$@”.";
+"communityNoMatchPanels" = "Żaden panel nie pasuje do „%1$@”.";
+"communityNoMatchRunbooks" = "Żadna procedura nie pasuje do „%1$@”.";
 "communityNoPanels" = "Nie udostępniono jeszcze żadnych paneli.";
 "communityNoRunbooks" = "Nie udostępniono jeszcze żadnych procedur.";
 "communityNotRead" = "Jeszcze nie odczytano.";
@@ -1753,7 +1758,6 @@
 "communityRunbooksPlace" = "Udostępnione procedury";
 "communityShareNewVersion" = "Udostępnij nową wersję";
 "communityShareNewVersionNamed" = "Udostępnij nową wersję: %1$@";
-"communityShowMore" = "Pokaż więcej";
 "communityTabFind" = "Znajdź";
 "communityTabMine" = "Moje";
 "communityTabsUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, aby zobaczyć, co masz dodane i utworzone.";
@@ -1763,6 +1767,7 @@
 "communityTryAgain" = "Spróbuj ponownie";
 "communityUnreadable" = "Ta wersja Infinitary nie może odczytać najnowszej listy. Zaktualizuj Infinitary, aby ją zobaczyć.";
 "communityUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, aby zobaczyć, co udostępniają inni.";
+"communityWhichKind" = "Rodzaj";
 "communityWhyGone" = "Nie jest już udostępniane.";
 "communityWhyMoved" = "Lista wskazuje teraz inne pliki dla tej wersji, więc nie można jej dodać.";
 "communityWhyTaken" = "Coś o tej nazwie już tu jest. Najpierw to usuń, a potem dodaj tę pozycję.";
