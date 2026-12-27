@@ -81,11 +81,8 @@ export function phoneReads(ask: PhoneAsk): PhoneReads {
 
   const readApi: ReadApi = {
     read: async (name: ReadName, args, grant) => {
-      const entry = readCatalog[name] as unknown as {
-        channel: string; toRequest: (args: unknown, grant: ReadGrant) => unknown[]; invalidate: { presentation?: boolean };
-      };
-      // The same mark tells native code to hand a panel that declares this read the cards (`readPushes`).
-      if (entry.invalidate.presentation) needCards();
+      const entry = readCatalog[name] as unknown as { channel: string; toRequest: (args: unknown, grant: ReadGrant) => unknown[] };
+      if (name === "tasks.board" || name === "tasks.detail") needCards();
       if (grant.panel && (name === "feed.recent" || name === "tasks.detail")) {
         // A home without `panel-read-names` refuses the argument, and answers the read without it as recorded.
         const { panel: _named, ...recorded } = grant;
@@ -97,6 +94,7 @@ export function phoneReads(ask: PhoneAsk): PhoneReads {
       }
       if (name === "projects.list") {
         // Its waiting counts are the board's, as the window presents them, so the board is read beside it.
+        needCards();
         const value = await ask(entry.channel, entry.toRequest(args, grant));
         const boardRead = readCatalog["tasks.board"];
         rememberBoard((await ask(boardRead.channel, boardRead.toRequest({ closed: false }, undefined as never))
