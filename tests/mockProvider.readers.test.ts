@@ -25,6 +25,7 @@ import { type CrewDelegate, createCrewTools } from "../src/core/pi/crewTools";
 import { createTasksQueryTool } from "../src/core/pi/taskTools";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../src/core/storage/sessionReader";
 import type { TaskQueryRow } from "../src/core/tasks/taskQuery";
+import { SHARE_COMMAND } from "../src/shared/listingShare";
 import {
   browser,
   browserShellMessages,
@@ -1079,6 +1080,25 @@ describe("a slow app command's answer reaches the script that made the call", ()
         calls: ["prepare_change", "check_change"],
         answers: [PREPARED, brought],
       });
+    });
+
+    // Intent: the same ask. A share's script reads its slow draft with `status`; run again, that
+    // line answered "not sent" in the draft's place, and the journey's card said it was blocked.
+    it("leaves a share's script the kept draft its own status line read", () => {
+      const running = "exit 0\nrunning: draft\n";
+      const brought =
+        'exit 0\nearlier: "Your earlier draft finished, so this command was not run; run it again if you still need it"\nask: waccf3f7763ef6\n';
+      expect(
+        read([
+          [
+            {
+              command: `cp -R ./clock ./tokyo && ${SHARE_COMMAND} draft --folder ./tokyo`,
+              printed: running,
+            },
+          ],
+          [{ command: `${SHARE_COMMAND} status`, printed: brought }],
+        ]),
+      ).toMatchObject({ next: undefined, answers: [running, brought] });
     });
 
     // Intent: the same ask. Under load Pi's shell moved the read to the background, and the

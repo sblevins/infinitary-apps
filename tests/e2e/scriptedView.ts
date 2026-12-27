@@ -65,7 +65,9 @@ export function asScripted(body: string): string {
  * same line again, for one that was not run because an earlier answer was
  * waiting (`renderAppToolReply`). The stand-in runs it before it asks a script,
  * so no script answers a command that has not answered yet. A journey's browser
- * scripts read their own slow commands (`browserScript.ts`).
+ * and share scripts read their own slow commands (`browserScript.ts`,
+ * `shareItem.ts`), a share's with `status`: that line is the read, not a call
+ * to run again.
  */
 export function slowCommandLine(body: string): string | undefined {
   const request = requestOf(body);
@@ -134,9 +136,9 @@ function eventsOf(item: WireItem): WireEvent[] {
   ];
 }
 
-/** One app command and its arguments; undefined for any other line, the browser's included. */
+/** One app command and its arguments; undefined for any other line, the browser's and a share's included. */
 const appCommandOf = (line: string) =>
-  /^(infinitary-(?!browser-)[a-z]+-axi)(?=\s|$)/.exec(line)?.[1];
+  /^(infinitary-(?!browser-|share-)[a-z]+-axi)(?=\s|$)/.exec(line)?.[1];
 
 /** What a kept answer opens with: the command's own header where it was run alone, then which command it answers. */
 const EARLIER = /^(?:bin: .*\ndescription: .*\n)?earlier: .*\n/m;
