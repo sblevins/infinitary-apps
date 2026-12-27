@@ -183,11 +183,8 @@ The first mate's computer reads the crewmate's saved session again, from its own
 It keeps, stores and logs nothing of the answer.
 The window shows the value everywhere it draws that secret, and holds it only until Esc.
 
-Only the app's own Crewmate tab and task record ask:
-a card,
-a panel and the command line have no way to,
-and the first mate's computer refuses a phone (`askerOf`,
-`src/core/connection/connection.ts`).
+Only the app's own Crewmate tab and task record ask: a card, a panel, a phone and the command line cannot.
+The first mate's computer refuses the request from a phone itself (`askerOf`).
 
 `privateOnScreen.ts` owns what is shown for both kinds, so every Esc hides secrets and details alike, as "Showing a detail" says.
 **Show personal details** shows no secret: each waits for its own press whatever the switch says, and Esc hides a shown one while the switch is on too.
