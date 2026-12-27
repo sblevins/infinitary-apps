@@ -6,6 +6,7 @@ import type { ClaudeAccessSource } from "@shared/claudeAccess";
 import type { ComputerReach } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
 import type { IntegrationApprovalChoice, IntegrationRule } from "@shared/integrations";
+import type { LeftoversReport } from "@shared/leftoverPrograms";
 import type { LoadRun } from "@shared/load";
 import type { RepoView } from "@shared/repos";
 import type { ServedWakeOrigin } from "@shared/servedFrame";

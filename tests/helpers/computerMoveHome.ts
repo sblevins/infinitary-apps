@@ -87,6 +87,8 @@ export function computerMoveHome() {
       opening?: () => void;
       install?: () => Promise<DependencyInstall>;
       retire?: () => Promise<void>;
+      /** Ends the container a task leaves here (`LeftoverPrograms.leave`); absent, it had none. */
+      leave?: NonNullable<CrewSupervisorOptions["leftovers"]>["leave"];
       browser?: { current: TaskBrowserFact | undefined; withCaptain?: boolean };
       crewmates?: FakeCrewmate[];
       /** Whether a command the task started still runs, as the home's job list and lines read it. */
@@ -252,6 +254,9 @@ export function computerMoveHome() {
       ...(options.jobs ? { hasRunningJobs: () => options.jobs?.running === true } : {}),
       ...(options.moveChangedLine ? { moveChangedLine: options.moveChangedLine } : {}),
       ...(options.accounts ? { accounts: options.accounts } : {}),
+      ...(options.leave
+        ? { leftovers: { begin: async () => {}, settled: async () => {}, leave: options.leave } }
+        : {}),
       ...(browser
         ? {
             browsers: {

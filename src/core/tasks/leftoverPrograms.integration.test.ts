@@ -573,7 +573,7 @@ describe("the leftovers of a task whose commands ran in a container", () => {
     const { crewmatesDir, taskFolder, add, environment, ran } = contained();
     add("machine", false);
     add("server", true);
-    let close = () => Promise.reject(new Error("no engine"));
+    let close = (): Promise<void> => Promise.reject(new Error("no engine"));
     const notes: string[] = [];
     const sweeps = new LeftoverPrograms({
       crewmatesDir,

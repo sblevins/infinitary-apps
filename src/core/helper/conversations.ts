@@ -37,6 +37,7 @@ import { placedLeftovers } from "../tasks/leftoverPrograms";
 import { RESTING_PASS_MS, RestingTaskFiles } from "../tasks/restingTaskFiles";
 import { VideoRequests } from "../video/videoRequests";
 import { sessionCommitName } from "../workspace/commitName";
+import { taskCloneAt } from "../workspace/taskCloneFile";
 import type { ComputerAccounts } from "./accounts";
 import { ComputerBrowsers, type ComputerBrowsersOptions } from "./browsers";
 import { claudeFoldersHere } from "./claudeFolders";

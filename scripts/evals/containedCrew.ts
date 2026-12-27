@@ -57,6 +57,7 @@ const containedHost: typeof crewHost = async (...args): Promise<WorkspaceHost> =
         scriptsDir: SCRIPTS,
         owner: "infinitary-evaluation",
         folderOf: () => own,
+        runsInside: () => true,
       });
       const shared = [folders.evidenceDir, folders.cardBodiesDir, folders.tempDir];
       git = await gitEndpoint(join(folders.dir, "git-key"));

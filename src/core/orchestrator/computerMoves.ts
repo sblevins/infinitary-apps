@@ -14,7 +14,7 @@ import {
   verbatim,
 } from "@shared/i18n/said";
 import { failureLine, failureSaid, SaidError } from "@shared/i18n/saidError";
-import type { LeftoversReport } from "@shared/leftoverPrograms";
+import { type LeftoversReport, reportsAnything } from "@shared/leftoverPrograms";
 import { AUTOMATIC_COMPUTER, type ComputerMove } from "@shared/placement";
 import { agoWords, leftBehindSaid, moveOutOfReach } from "@shared/recordBar";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
