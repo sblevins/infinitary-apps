@@ -30,6 +30,7 @@ export function computerEnvironments(options: {
     ...(load && sample
       ? {
           reading: () => {
+            // i18n-exempt: a log line
             if (load.unread)
               sample().catch((error: unknown) => log(`no resource reading: ${String(error)}`));
           },

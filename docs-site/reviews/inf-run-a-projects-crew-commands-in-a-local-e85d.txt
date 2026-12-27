@@ -31,3 +31,14 @@ reviewed zh-hans/project-files.md #what-stays-in-settings read=73d140bacfa48dbf 
 reviewed zh-hant/projects.md #working-copies read=62f93ff667256675 lines=ccf6ea00,26f21869,fd35572e,b13cfef1,521deeab
 reviewed zh-hant/projects.md #how-changes-reach-your-project read=497bd6192ade12f6 lines=80bbf392,ecbc2211,04ae71b0,87b71617
 reviewed zh-hant/project-files.md #what-stays-in-settings read=73d140bacfa48dbf lines=deaf9a5d,622c973b
+reviewed ar/project-files.md #what-stays-in-settings read=73d140bacfa48dbf lines=deaf9a5d,73228c74
+reviewed de/project-files.md #what-stays-in-settings read=73d140bacfa48dbf lines=deaf9a5d,73228c74
+reviewed es/project-files.md #what-stays-in-settings read=73d140bacfa48dbf lines=deaf9a5d,73228c74
+reviewed fr/project-files.md #what-stays-in-settings read=73d140bacfa48dbf lines=deaf9a5d,73228c74
+reviewed ja/project-files.md #what-stays-in-settings read=73d140bacfa48dbf lines=deaf9a5d,73228c74
+reviewed ko/project-files.md #what-stays-in-settings read=73d140bacfa48dbf lines=deaf9a5d,73228c74
+reviewed pt-br/project-files.md #what-stays-in-settings read=73d140bacfa48dbf lines=deaf9a5d,73228c74
+reviewed ru/project-files.md #what-stays-in-settings read=73d140bacfa48dbf lines=deaf9a5d,73228c74
+reviewed vi/project-files.md #what-stays-in-settings read=73d140bacfa48dbf lines=deaf9a5d,73228c74
+reviewed zh-hans/project-files.md #what-stays-in-settings read=73d140bacfa48dbf lines=deaf9a5d,73228c74
+reviewed zh-hant/project-files.md #what-stays-in-settings read=73d140bacfa48dbf lines=deaf9a5d,73228c74
