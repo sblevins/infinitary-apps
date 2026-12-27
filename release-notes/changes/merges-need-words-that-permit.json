@@ -5,8 +5,8 @@
       "kind": "fix",
       "area": "settings",
       "title": "Only a direction about merging can approve a merge",
-      "body": "The app now reads what each of your standing directions itself says about merging. A direction about how work is done, such as the order of your screenshots, no longer approves a merge, and one that forbids a merge, such as \"never merge billing changes yourself\", leaves that merge to you, also in a project that merges on its own. Some changes that used to merge by themselves will wait for your click, and the card names the direction that holds them.",
-      "noPicture": "No screen looks different; the merge card's usual line names the direction that leaves the merge to you.",
+      "body": "The app now reads what each of your standing directions itself says about merging. A direction about how work is done, such as the order of your screenshots, no longer approves a merge, and one that forbids a merge, such as \"never merge billing changes yourself\", leaves that merge to you, also in a project that merges on its own. Some changes that used to merge by themselves will wait for your click, and the merge card says why.",
+      "noPicture": "No screen looks different; the merge card's usual line says that no direction covers the merge, or names the one that leaves it to you.",
       "docsSite": [
         "projects"
       ],
