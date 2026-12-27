@@ -1855,6 +1855,7 @@
 "crewmateClaudeRanOutMoved" = "%2$@ の利用枠を使い切ったため、このタスクは自動で Claude アカウント %1$@ に移りました。会話はそのまま続きます";
 "crewmateClaudeRunOutMoveFailed" = "利用枠を使い切った %2$@ からこのタスクを移せませんでした: %1$@";
 "crewmateClaudeSwitched" = "このタスクを Claude アカウント %1$@ に移しました。会話はそのまま続きます";
+"crewmateCloneBranchApart" = "プロジェクトのブランチ %1$@ に、このタスクのコピーにはないコミットがあるため、タスクのコミットは別に保管されています。それらをプロジェクトの別のブランチに移すと、タスクのコミットが %1$@ に入ります。";
 "crewmateClosed" = "このタスクは終了しています。会話は実行時のまま表示されます。";
 "crewmateCompacted" = "会話は収まるように短縮されました。";
 "crewmateContainerMissing" = "%1$@ に %2$@ がインストールされていません。このタスクのコマンドはその中で実行されます。インストールしてから、タスクをもう一度開始してください。";
@@ -8404,6 +8405,9 @@
 "settingsProjectsRunsIn" = "実行環境";
 "settingsProjectsRunsInContainer" = "ローカルコンテナ";
 "settingsProjectsRunsInDescription" = "乗組員がコマンドを実行する場所です。コンテナ内のコマンドが触れられるのは、ネットワークとタスク専用のコピーとフォルダだけで、コンピューターのほかのファイルには届きません。タスクを実行する各コンピューターで、コンテナのアプリがインストールされて動いている必要があり、なければタスクは始まりません。すでに始まったタスクはそのままです。";
+"settingsProjectsRunsInMissing" = "インストールされていません";
+"settingsProjectsRunsInStopped" = "動いていません";
+"settingsProjectsRunsInUnsupported" = "Windows ではまだ使えません";
 "settingsProjectsRunsInWorkingCopy" = "作業コピー";
 "settingsProjectsSaveDetails" = "詳細を保存";
 "settingsProjectsScope" = "範囲";

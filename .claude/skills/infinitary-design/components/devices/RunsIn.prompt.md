@@ -11,7 +11,10 @@ Tasks already started keep what they have.", and one native select, the same as 
 It lists "Working copy", the default, then the group "Local container" with "Docker", "Podman" and "Apple container".
 A value this build does not know stays shown as a disabled option, never as a working copy.
 
-The select does not say which container apps are installed: a project can run on several computers, and each start checks its own.
+When Runs on names one computer, each container app that cannot hold a task there carries why after a middle dot, the way Runs on marks a computer: "Docker · not installed", "Podman · not running", or "Docker · not on Windows yet".
+A ready app carries nothing, and a marked one can still be chosen, since the app may be installed or started later.
+With Automatic, or a computer that is out of reach, gone or older than the read, no app is marked.
+The marks are what the computer said when the page opened or Runs on changed, so one can be a moment old; each start checks again.
 A start that finds none says which app, on which computer, and what to do.
 
 Collapsed, a project in a container adds "commands in Docker" after its other words.

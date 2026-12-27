@@ -2119,6 +2119,7 @@
     <string name="crewmateClaudeRanOutMoved">%2$s の利用枠を使い切ったため、このタスクは自動で Claude アカウント %1$s に移りました。会話はそのまま続きます</string>
     <string name="crewmateClaudeRunOutMoveFailed">利用枠を使い切った %2$s からこのタスクを移せませんでした: %1$s</string>
     <string name="crewmateClaudeSwitched">このタスクを Claude アカウント %1$s に移しました。会話はそのまま続きます</string>
+    <string name="crewmateCloneBranchApart">プロジェクトのブランチ %1$s に、このタスクのコピーにはないコミットがあるため、タスクのコミットは別に保管されています。それらをプロジェクトの別のブランチに移すと、タスクのコミットが %1$s に入ります。</string>
     <string name="crewmateClosed">このタスクは終了しています。会話は実行時のまま表示されます。</string>
     <string name="crewmateCompacted">会話は収まるように短縮されました。</string>
     <string name="crewmateContainerMissing">%1$s に %2$s がインストールされていません。このタスクのコマンドはその中で実行されます。インストールしてから、タスクをもう一度開始してください。</string>
@@ -9298,6 +9299,9 @@
     <string name="settingsProjectsRunsIn">実行環境</string>
     <string name="settingsProjectsRunsInContainer">ローカルコンテナ</string>
     <string name="settingsProjectsRunsInDescription">乗組員がコマンドを実行する場所です。コンテナ内のコマンドが触れられるのは、ネットワークとタスク専用のコピーとフォルダだけで、コンピューターのほかのファイルには届きません。タスクを実行する各コンピューターで、コンテナのアプリがインストールされて動いている必要があり、なければタスクは始まりません。すでに始まったタスクはそのままです。</string>
+    <string name="settingsProjectsRunsInMissing">インストールされていません</string>
+    <string name="settingsProjectsRunsInStopped">動いていません</string>
+    <string name="settingsProjectsRunsInUnsupported">Windows ではまだ使えません</string>
     <string name="settingsProjectsRunsInWorkingCopy">作業コピー</string>
     <string name="settingsProjectsSaveDetails">詳細を保存</string>
     <string name="settingsProjectsScope">範囲</string>

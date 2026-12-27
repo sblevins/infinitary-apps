@@ -12,6 +12,7 @@
   "crewmateClaudeRanOutMoved": "{from} hat kein Kontingent mehr, daher wurde diese Aufgabe von selbst auf das Claude-Konto {account} verschoben; die Unterhaltung bleibt erhalten",
   "crewmateClaudeRunOutMoveFailed": "Diese Aufgabe konnte nicht von {from} wechseln, dessen Kontingent aufgebraucht ist: {detail}",
   "crewmateClaudeSwitched": "Du hast diese Aufgabe auf das Claude-Konto {account} verschoben; die Unterhaltung bleibt erhalten",
+  "crewmateCloneBranchApart": "Der Branch {branch} des Projekts hat Commits, die in der Kopie dieser Aufgabe fehlen, deshalb bleiben die Commits der Aufgabe davon getrennt. Verschiebe sie auf einen anderen Branch des Projekts, dann kommen die Commits der Aufgabe auf {branch}.",
   "crewmateClosed": "Diese Aufgabe ist geschlossen; die Unterhaltung liest sich, wie sie ablief.",
   "crewmateCompacted": "Seine Unterhaltung wurde gekürzt, damit sie passt.",
   "crewmateContainerMissing": "{runtime} ist auf {computer} nicht installiert, und die Befehle dieser Aufgabe laufen darin. Installiere es dort und starte die Aufgabe dann erneut.",

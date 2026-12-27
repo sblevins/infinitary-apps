@@ -2206,6 +2206,7 @@
     <string name="crewmateClaudeRanOutMoved">%2$s ran out of allowance, so this task moved by itself to the Claude account %1$s; it keeps its conversation</string>
     <string name="crewmateClaudeRunOutMoveFailed">This task could not move off %2$s, which ran out of allowance: %1$s</string>
     <string name="crewmateClaudeSwitched">You moved this task to the Claude account %1$s; it keeps its conversation</string>
+    <string name="crewmateCloneBranchApart">The project’s own branch %1$s has commits this task’s copy does not hold, so the task’s commits are kept apart from it. Move those to another branch of the project, and the task’s own go onto %1$s.</string>
     <string name="crewmateClosed">This task is closed; its session reads as it ran.</string>
     <string name="crewmateCompacted">Its conversation was shortened to fit.</string>
     <string name="crewmateContainerMissing">%2$s is not installed on %1$s, and this task’s commands run in it. Install it there, then start the task again.</string>
@@ -9595,6 +9596,9 @@
     <string name="settingsProjectsRunsIn">Runs in</string>
     <string name="settingsProjectsRunsInContainer">Local container</string>
     <string name="settingsProjectsRunsInDescription">Where its crewmates run their commands. In a container, commands reach the network and the task’s own copy and folders, not the computer’s other files. The container app must be installed and running on each computer that runs its tasks, or they do not start. Tasks already started keep what they have.</string>
+    <string name="settingsProjectsRunsInMissing">not installed</string>
+    <string name="settingsProjectsRunsInStopped">not running</string>
+    <string name="settingsProjectsRunsInUnsupported">not on Windows yet</string>
     <string name="settingsProjectsRunsInWorkingCopy">Working copy</string>
     <string name="settingsProjectsSaveDetails">Save details</string>
     <string name="settingsProjectsScope">Scope</string>

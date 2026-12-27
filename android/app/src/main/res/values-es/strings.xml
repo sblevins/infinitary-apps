@@ -2293,6 +2293,7 @@
     <string name="crewmateClaudeRanOutMoved">%2$s agotó su asignación, así que esta tarea pasó sola a la cuenta de Claude %1$s; conserva su conversación</string>
     <string name="crewmateClaudeRunOutMoveFailed">Esta tarea no pudo salir de %2$s, que agotó su asignación: %1$s</string>
     <string name="crewmateClaudeSwitched">Moviste esta tarea a la cuenta de Claude %1$s; conserva su conversación</string>
+    <string name="crewmateCloneBranchApart">La rama %1$s del proyecto tiene commits que la copia de esta tarea no contiene, así que los commits de la tarea se guardan aparte. Mueve esos commits a otra rama del proyecto y los de la tarea pasarán a %1$s.</string>
     <string name="crewmateClosed">Esta tarea está cerrada; sus notas se leen tal como ocurrieron.</string>
     <string name="crewmateCompacted">Su conversación se acortó para que cupiera.</string>
     <string name="crewmateContainerMissing">%2$s no está instalado en %1$s, y los comandos de esta tarea se ejecutan dentro. Instálalo ahí y vuelve a iniciar la tarea.</string>
@@ -9892,6 +9893,9 @@
     <string name="settingsProjectsRunsIn">Se ejecuta dentro de</string>
     <string name="settingsProjectsRunsInContainer">Contenedor local</string>
     <string name="settingsProjectsRunsInDescription">Dónde ejecutan sus comandos los tripulantes. En un contenedor, los comandos llegan a la red y a la copia y las carpetas de la tarea, no a los demás archivos de la computadora. La app de contenedores debe estar instalada y en marcha en cada computadora que ejecute sus tareas; si no, no empiezan. Las tareas ya iniciadas siguen como están.</string>
+    <string name="settingsProjectsRunsInMissing">no está instalado</string>
+    <string name="settingsProjectsRunsInStopped">no está en marcha</string>
+    <string name="settingsProjectsRunsInUnsupported">todavía no en Windows</string>
     <string name="settingsProjectsRunsInWorkingCopy">Copia de trabajo</string>
     <string name="settingsProjectsSaveDetails">Guardar detalles</string>
     <string name="settingsProjectsScope">Alcance</string>

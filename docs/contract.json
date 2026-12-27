@@ -20753,6 +20753,10 @@
                               "runPart",
                               "overMs"
                             ]
+                          },
+                          "container": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -21017,6 +21021,66 @@
             "direction"
           ]
         }
+      }
+    },
+    "inf:computers:container-apps": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "runtime": {
+                  "type": "string",
+                  "enum": [
+                    "docker",
+                    "podman",
+                    "container"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "ready",
+                    "stopped",
+                    "missing",
+                    "unsupported"
+                  ]
+                }
+              },
+              "required": [
+                "runtime",
+                "state"
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "inf:devices:list": {
@@ -218403,6 +218467,10 @@
                               "runPart",
                               "overMs"
                             ]
+                          },
+                          "container": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -242552,6 +242620,10 @@
                       "runPart",
                       "overMs"
                     ]
+                  },
+                  "container": {
+                    "type": "boolean",
+                    "const": true
                   }
                 },
                 "required": [
@@ -243337,6 +243409,43 @@
             "can"
           ],
           "additionalProperties": false
+        }
+      },
+      "inf:computer:container-apps": {
+        "effect": "read",
+        "request": {
+          "type": "array",
+          "items": false,
+          "maxItems": 0
+        },
+        "response": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "runtime": {
+                "type": "string",
+                "enum": [
+                  "docker",
+                  "podman",
+                  "container"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "ready",
+                  "stopped",
+                  "missing",
+                  "unsupported"
+                ]
+              }
+            },
+            "required": [
+              "runtime",
+              "state"
+            ]
+          }
         }
       },
       "inf:computer:disk": {

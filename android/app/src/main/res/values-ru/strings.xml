@@ -2380,6 +2380,7 @@
     <string name="crewmateClaudeRanOutMoved">У аккаунта %2$s закончился лимит, поэтому эта задача сама перенеслась в аккаунт Claude %1$s; её разговор сохраняется</string>
     <string name="crewmateClaudeRunOutMoveFailed">Эту задачу не удалось перенести с аккаунта %2$s, у которого закончился лимит: %1$s</string>
     <string name="crewmateClaudeSwitched">Вы перенесли эту задачу в аккаунт Claude %1$s; её разговор сохраняется</string>
+    <string name="crewmateCloneBranchApart">В ветке проекта %1$s есть коммиты, которых нет в копии этой задачи, поэтому коммиты задачи хранятся отдельно. Перенесите их в другую ветку проекта, и коммиты задачи попадут в %1$s.</string>
     <string name="crewmateClosed">Эта задача закрыта; разговор показан так, как он шёл.</string>
     <string name="crewmateCompacted">Его разговор сокращён, чтобы уместиться.</string>
     <string name="crewmateContainerMissing">На компьютере %1$s не установлен %2$s, а команды этой задачи выполняются в нём. Установите его там и запустите задачу снова.</string>
@@ -10189,6 +10190,9 @@
     <string name="settingsProjectsRunsIn">Работает в</string>
     <string name="settingsProjectsRunsInContainer">Локальный контейнер</string>
     <string name="settingsProjectsRunsInDescription">Где члены экипажа выполняют команды. В контейнере командам доступны сеть, собственная копия и папки задачи, но не остальные файлы компьютера. Приложение для контейнеров должно быть установлено и запущено на каждом компьютере, где работают задачи проекта, иначе они не начнутся. Уже начатые задачи остаются как есть.</string>
+    <string name="settingsProjectsRunsInMissing">не установлено</string>
+    <string name="settingsProjectsRunsInStopped">не запущено</string>
+    <string name="settingsProjectsRunsInUnsupported">пока не на Windows</string>
     <string name="settingsProjectsRunsInWorkingCopy">Рабочая копия</string>
     <string name="settingsProjectsSaveDetails">Сохранить подробности</string>
     <string name="settingsProjectsScope">Область</string>

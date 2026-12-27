@@ -1941,6 +1941,7 @@ crewmateChange
 crewmateClaudeRanOutMoved	account,from	
 crewmateClaudeRunOutMoveFailed	detail,from	
 crewmateClaudeSwitched	account	
+crewmateCloneBranchApart	branch	
 crewmateClosed		
 crewmateCompacted		
 crewmateContainerMissing	computer,runtime	
@@ -8700,6 +8701,9 @@ settingsProjectsRowRunsIn	runtime
 settingsProjectsRunsIn		
 settingsProjectsRunsInContainer		
 settingsProjectsRunsInDescription		
+settingsProjectsRunsInMissing		
+settingsProjectsRunsInStopped		
+settingsProjectsRunsInUnsupported		
 settingsProjectsRunsInWorkingCopy		
 settingsProjectsSaveDetails		
 settingsProjectsScope		

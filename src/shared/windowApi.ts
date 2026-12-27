@@ -600,14 +600,14 @@ export type FirstmateApi = SignInsApi & {
     adminStep: (source: AdminSource) => Promise<AdminOffer | null>;
     runAdminStep: (offer: AdminOffer, password: Uint8Array<ArrayBuffer>) => Promise<AdminResult>;
     macPrompt: (taskId?: string) => Promise<MacPrompt | null>;
+    /** How the container apps of the first mate's computer (null) or one that runs work are now; null where it cannot say. */
+    containerApps: (deviceId: string | null) => Promise<import("./runsIn").RuntimeFact[] | null>;
     /** Each Mac whose macOS question still stands. */
     macQuestions: () => Promise<MacQuestion[]>;
     stopCommand: (taskId: string, token: string) => Promise<boolean>;
     /** Opens Screen Sharing to the first mate's Mac, or to a Mac that runs work by its id. */
     screenSharing: (computerId?: string) => Promise<boolean>;
-    /**
-     * Whether this computer offers the Devices tab and device cards.
-     */
+    /** Whether this computer offers the Devices tab and device cards. */
     shown: () => Promise<{ shown: boolean }>;
     list: () => Promise<DeviceView[]>;
     /** A one-use ten-minute link, for this window alone. */

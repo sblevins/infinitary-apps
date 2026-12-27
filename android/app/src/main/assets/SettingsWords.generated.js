@@ -29203,7 +29203,12 @@ ${events}` : prompt;
      * Absent while it does not, on a computer that cannot read its graphics chip
      * or whether someone is there, and from an older computer (`graphics-use.md`).
      */
-    fillsGraphics: loadFillsGraphicsSchema.optional()
+    fillsGraphics: loadFillsGraphicsSchema.optional(),
+    /**
+     * It holds room for its task's container, for as long as the container is open.
+     * Absent for a command, and from an older computer (`load-container.md`).
+     */
+    container: literal(true).optional()
   });
   const crewBytesSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
   const crewMemoryEventSchema = object({
@@ -29521,7 +29526,9 @@ ${events}` : prompt;
     /** The folder the crewmate's shell was in when it registered the stop. */
     cwd: string().max(4096).optional(),
     /** When it was registered, in ms since the epoch. */
-    at: number().int().nonnegative()
+    at: number().int().nonnegative(),
+    /** Registered by a task whose commands run in a container: it runs in one, and never on the computer. */
+    inside: literal(true).optional()
   });
   const taskKeepSchema = object({
     id: string().regex(/^s[1-9][0-9]*$/),
@@ -29700,6 +29707,25 @@ ${events}` : prompt;
         outcome: _enum(["ran", "failed", "timed-out"]),
         exitCode: number().int().optional()
       })
+    }
+  });
+  const containerRuntimeSchema = _enum(["docker", "podman", "container"]);
+  const runsInSchema = containerRuntimeSchema.nullable();
+  containerRuntimeSchema.options;
+  const RUNTIME_NAMES = {
+    docker: "Docker",
+    podman: "Podman",
+    container: "Apple container"
+  };
+  object({
+    runtime: containerRuntimeSchema,
+    /** `stopped`: installed, and its engine or service does not answer. `unsupported`: a Windows computer. */
+    state: _enum(["ready", "stopped", "missing", "unsupported"])
+  });
+  const CONTAINER_APPS_ORDER = "inf:computer:container-apps";
+  ({
+    [CONTAINER_APPS_ORDER]: {
+      request: tuple([])
     }
   });
   const setAsideMoveSchema = string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,127}$/);
@@ -31276,19 +31302,6 @@ ${events}` : prompt;
       removed: number().optional()
     }).optional(),
     told: literal(true).optional()
-  });
-  const containerRuntimeSchema = _enum(["docker", "podman", "container"]);
-  const runsInSchema = containerRuntimeSchema.nullable();
-  containerRuntimeSchema.options;
-  const RUNTIME_NAMES = {
-    docker: "Docker",
-    podman: "Podman",
-    container: "Apple container"
-  };
-  object({
-    runtime: containerRuntimeSchema,
-    /** `stopped`: installed, and its engine or service does not answer. `unsupported`: a Windows computer. */
-    state: _enum(["ready", "stopped", "missing", "unsupported"])
   });
   const repoSetupKindSchema = _enum(["clone", "init", "adopt"]);
   const projectKeyChoiceSchema = string().trim().min(1).max(16);

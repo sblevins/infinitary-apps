@@ -11,6 +11,7 @@ import type { OffPanel, PanelRemoveAnswer } from "@shared/personal/panelRemoval"
 import type { ComputerDirected } from "@shared/placement";
 import type { ProviderView } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
+import type { RuntimeFact } from "@shared/runsIn";
 import type { SavedResetResult } from "@shared/savedResets";
 import type { UnaskedStop } from "@shared/unaskedStop";
 import type {
@@ -412,6 +413,8 @@ export type CoreServices = {
   stopCrewWatch: () => void;
   /** What a window shows and does about the questions macOS asks on each Mac (docs/macos-privacy.md). */
   macQuestions: MacQuestions;
+  /** How the container apps of the home (null) or a computer that runs work are now (docs/worker-environments.md). */
+  containerApps: (deviceId: string | null) => Promise<RuntimeFact[] | null>;
   /** The freeze recorder (docs/freeze-recorder.md); null outside an alpha build. Stopped at dispose. */
   freezeRecorder: FreezeRecorder | null;
   /**

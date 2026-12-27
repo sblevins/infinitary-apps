@@ -1855,6 +1855,7 @@
 "crewmateClaudeRanOutMoved" = "نفد رصيد %2$@، لذا انتقلت هذه المهمة تلقائيًا إلى حساب Claude %1$@؛ وتحتفظ بمحادثتها";
 "crewmateClaudeRunOutMoveFailed" = "تعذّر نقل هذه المهمة من %2$@ الذي نفد رصيده: %1$@";
 "crewmateClaudeSwitched" = "نقلت هذه المهمة إلى حساب Claude %1$@؛ وتحتفظ بمحادثتها";
+"crewmateCloneBranchApart" = "يحتوي فرع المشروع %1$@ على إيداعات لا توجد في نسخة هذه المهمة، لذلك تُحفظ إيداعات المهمة منفصلة عنه. انقل تلك الإيداعات إلى فرع آخر في المشروع، فتنتقل إيداعات المهمة إلى %1$@.";
 "crewmateClosed" = "هذه المهمة مغلقة؛ تُقرأ محادثتها كما جرت.";
 "crewmateCompacted" = "اختُصرت محادثته ليتسع لها المجال.";
 "crewmateContainerMissing" = "%2$@ غير مثبت على %1$@، وأوامر هذه المهمة تعمل داخله. ثبّته هناك، ثم ابدأ المهمة من جديد.";
@@ -8404,6 +8405,9 @@
 "settingsProjectsRunsIn" = "تعمل داخل";
 "settingsProjectsRunsInContainer" = "حاوية محلية";
 "settingsProjectsRunsInDescription" = "المكان الذي يشغّل فيه أفراد الطاقم أوامرهم. داخل الحاوية تصل الأوامر إلى الشبكة وإلى نسخة المهمة ومجلداتها، لا إلى ملفات الحاسوب الأخرى. يجب أن يكون تطبيق الحاويات مثبتًا ويعمل على كل حاسوب يشغّل مهام المشروع، وإلا فلن تبدأ. المهام التي بدأت تبقى على حالها.";
+"settingsProjectsRunsInMissing" = "غير مثبّت";
+"settingsProjectsRunsInStopped" = "لا يعمل";
+"settingsProjectsRunsInUnsupported" = "غير متاح على Windows بعد";
 "settingsProjectsRunsInWorkingCopy" = "نسخة عمل";
 "settingsProjectsSaveDetails" = "حفظ التفاصيل";
 "settingsProjectsScope" = "النطاق";

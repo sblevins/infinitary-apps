@@ -12,6 +12,7 @@
   "crewmateClaudeRanOutMoved": "{from} 的額度已用完，這項任務已自動移到 Claude 帳號 {account}；它保留原來的對話",
   "crewmateClaudeRunOutMoveFailed": "這項任務無法從額度已用完的 {from} 移走：{detail}",
   "crewmateClaudeSwitched": "你已把這項任務移到 Claude 帳號 {account}；它保留原來的對話",
+  "crewmateCloneBranchApart": "專案的分支 {branch} 上有此任務副本中沒有的提交，因此任務的提交與它分開保存。把那些提交移到專案的另一個分支，任務的提交就會進入 {branch}。",
   "crewmateClosed": "這項任務已關閉；對話內容保持當時執行的樣子。",
   "crewmateCompacted": "它的對話已縮短以便容納。",
   "crewmateContainerMissing": "{computer} 上沒有安裝 {runtime}，而這個任務的指令要在其中執行。請在那台電腦上安裝，然後重新開始任務。",

@@ -1855,6 +1855,7 @@
 "crewmateClaudeRanOutMoved" = "%2$@의 사용 한도가 바닥나서 이 작업이 Claude 계정 %1$@(으)로 저절로 옮겨졌어요. 대화는 그대로 이어져요";
 "crewmateClaudeRunOutMoveFailed" = "사용 한도가 바닥난 %2$@에서 이 작업을 옮기지 못했어요: %1$@";
 "crewmateClaudeSwitched" = "이 작업을 Claude 계정 %1$@(으)로 옮겼어요. 대화는 그대로 이어져요";
+"crewmateCloneBranchApart" = "프로젝트의 브랜치 %1$@에 이 작업의 사본에 없는 커밋이 있어, 작업의 커밋은 따로 보관됩니다. 그 커밋을 프로젝트의 다른 브랜치로 옮기면 작업의 커밋이 %1$@에 들어갑니다.";
 "crewmateClosed" = "이 작업은 닫혔어요. 대화는 진행된 그대로 보여요.";
 "crewmateCompacted" = "대화가 맞도록 줄어들었어요.";
 "crewmateContainerMissing" = "%1$@에 %2$@이(가) 설치되어 있지 않아요. 이 작업의 명령은 그 안에서 실행돼요. 설치한 다음 작업을 다시 시작하세요.";
@@ -8406,6 +8407,9 @@
 "settingsProjectsRunsIn" = "실행 환경";
 "settingsProjectsRunsInContainer" = "로컬 컨테이너";
 "settingsProjectsRunsInDescription" = "선원이 명령을 실행하는 곳이에요. 컨테이너 안의 명령은 네트워크와 작업 전용 사본 및 폴더에만 닿고, 컴퓨터의 다른 파일에는 닿지 않아요. 작업을 실행하는 컴퓨터마다 컨테이너 앱이 설치되어 실행 중이어야 하며, 그렇지 않으면 작업이 시작되지 않아요. 이미 시작한 작업은 그대로예요.";
+"settingsProjectsRunsInMissing" = "설치되지 않음";
+"settingsProjectsRunsInStopped" = "실행 중이 아님";
+"settingsProjectsRunsInUnsupported" = "Windows에서는 아직 안 됨";
 "settingsProjectsRunsInWorkingCopy" = "작업 사본";
 "settingsProjectsSaveDetails" = "세부 정보 저장";
 "settingsProjectsScope" = "범위";

@@ -2293,6 +2293,7 @@
     <string name="crewmateClaudeRanOutMoved">%2$s a épuisé son allocation, donc cette tâche est passée d’elle-même au compte Claude %1$s ; elle garde sa conversation</string>
     <string name="crewmateClaudeRunOutMoveFailed">Cette tâche n’a pas pu quitter %2$s, qui a épuisé son allocation : %1$s</string>
     <string name="crewmateClaudeSwitched">Vous avez déplacé cette tâche vers le compte Claude %1$s ; elle garde sa conversation</string>
+    <string name="crewmateCloneBranchApart">La branche %1$s du projet contient des commits absents de la copie de cette tâche ; les commits de la tâche sont donc gardés à part. Déplacez-les vers une autre branche du projet, et ceux de la tâche iront sur %1$s.</string>
     <string name="crewmateClosed">Cette tâche est terminée ; sa conversation se lit telle qu’elle s’est déroulée.</string>
     <string name="crewmateCompacted">Sa conversation a été raccourcie pour tenir.</string>
     <string name="crewmateContainerMissing">%2$s n’est pas installé sur %1$s, et les commandes de cette tâche s’y exécutent. Installez-le là-bas, puis relancez la tâche.</string>
@@ -9892,6 +9893,9 @@
     <string name="settingsProjectsRunsIn">S’exécute dans</string>
     <string name="settingsProjectsRunsInContainer">Conteneur local</string>
     <string name="settingsProjectsRunsInDescription">Où les équipiers exécutent leurs commandes. Dans un conteneur, les commandes atteignent le réseau ainsi que la copie et les dossiers de la tâche, pas les autres fichiers de l’ordinateur. L’app de conteneurs doit être installée et lancée sur chaque ordinateur qui exécute ses tâches, sinon elles ne démarrent pas. Les tâches déjà commencées restent telles quelles.</string>
+    <string name="settingsProjectsRunsInMissing">non installé</string>
+    <string name="settingsProjectsRunsInStopped">non lancé</string>
+    <string name="settingsProjectsRunsInUnsupported">pas encore sous Windows</string>
     <string name="settingsProjectsRunsInWorkingCopy">Copie de travail</string>
     <string name="settingsProjectsSaveDetails">Enregistrer les détails</string>
     <string name="settingsProjectsScope">Périmètre</string>

@@ -1947,6 +1947,7 @@ public enum PhoneMessages {
     public static func `crewmateClaudeRanOutMoved`(`account`: String, `from`: String) -> String { PhoneWords.format("crewmateClaudeRanOutMoved", [`account`, `from`]) }
     public static func `crewmateClaudeRunOutMoveFailed`(`detail`: String, `from`: String) -> String { PhoneWords.format("crewmateClaudeRunOutMoveFailed", [`detail`, `from`]) }
     public static func `crewmateClaudeSwitched`(`account`: String) -> String { PhoneWords.format("crewmateClaudeSwitched", [`account`]) }
+    public static func `crewmateCloneBranchApart`(`branch`: String) -> String { PhoneWords.format("crewmateCloneBranchApart", [`branch`]) }
     public static func `crewmateClosed`() -> String { PhoneWords.format("crewmateClosed", []) }
     public static func `crewmateCompacted`() -> String { PhoneWords.format("crewmateCompacted", []) }
     public static func `crewmateContainerMissing`(`computer`: String, `runtime`: String) -> String { PhoneWords.format("crewmateContainerMissing", [`computer`, `runtime`]) }
@@ -8706,6 +8707,9 @@ public enum PhoneMessages {
     public static func `settingsProjectsRunsIn`() -> String { PhoneWords.format("settingsProjectsRunsIn", []) }
     public static func `settingsProjectsRunsInContainer`() -> String { PhoneWords.format("settingsProjectsRunsInContainer", []) }
     public static func `settingsProjectsRunsInDescription`() -> String { PhoneWords.format("settingsProjectsRunsInDescription", []) }
+    public static func `settingsProjectsRunsInMissing`() -> String { PhoneWords.format("settingsProjectsRunsInMissing", []) }
+    public static func `settingsProjectsRunsInStopped`() -> String { PhoneWords.format("settingsProjectsRunsInStopped", []) }
+    public static func `settingsProjectsRunsInUnsupported`() -> String { PhoneWords.format("settingsProjectsRunsInUnsupported", []) }
     public static func `settingsProjectsRunsInWorkingCopy`() -> String { PhoneWords.format("settingsProjectsRunsInWorkingCopy", []) }
     public static func `settingsProjectsSaveDetails`() -> String { PhoneWords.format("settingsProjectsSaveDetails", []) }
     public static func `settingsProjectsScope`() -> String { PhoneWords.format("settingsProjectsScope", []) }
@@ -12816,6 +12820,7 @@ extension PhoneWords {
         "crewmateClaudeRanOutMoved": ["account", "from"],
         "crewmateClaudeRunOutMoveFailed": ["detail", "from"],
         "crewmateClaudeSwitched": ["account"],
+        "crewmateCloneBranchApart": ["branch"],
         "crewmateClosed": [],
         "crewmateCompacted": [],
         "crewmateContainerMissing": ["computer", "runtime"],
@@ -19575,6 +19580,9 @@ extension PhoneWords {
         "settingsProjectsRunsIn": [],
         "settingsProjectsRunsInContainer": [],
         "settingsProjectsRunsInDescription": [],
+        "settingsProjectsRunsInMissing": [],
+        "settingsProjectsRunsInStopped": [],
+        "settingsProjectsRunsInUnsupported": [],
         "settingsProjectsRunsInWorkingCopy": [],
         "settingsProjectsSaveDetails": [],
         "settingsProjectsScope": [],

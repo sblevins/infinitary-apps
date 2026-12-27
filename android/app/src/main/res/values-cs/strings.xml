@@ -2380,6 +2380,7 @@
     <string name="crewmateClaudeRanOutMoved">Účet %2$s vyčerpal limit, takže se tento úkol sám přesunul na účet Claude %1$s; jeho konverzace zůstává zachována</string>
     <string name="crewmateClaudeRunOutMoveFailed">Tento úkol se nepodařilo přesunout z účtu %2$s, který vyčerpal limit: %1$s</string>
     <string name="crewmateClaudeSwitched">Tento úkol byl na váš pokyn přesunut na účet Claude %1$s; jeho konverzace zůstává zachována</string>
+    <string name="crewmateCloneBranchApart">Větev projektu %1$s má commity, které kopie tohoto úkolu neobsahuje, a proto jsou commity úkolu uloženy odděleně. Přesuňte je do jiné větve projektu a commity úkolu se dostanou do %1$s.</string>
     <string name="crewmateClosed">Tento úkol je uzavřený; jeho konverzace se zobrazuje tak, jak probíhala.</string>
     <string name="crewmateCompacted">Jeho konverzace byla zkrácena, aby se vešla.</string>
     <string name="crewmateContainerMissing">Na počítači %1$s není nainstalován %2$s, ve kterém běží příkazy tohoto úkolu. Nainstalujte ho tam a pak úkol spusťte znovu.</string>
@@ -10189,6 +10190,9 @@
     <string name="settingsProjectsRunsIn">Běží v</string>
     <string name="settingsProjectsRunsInContainer">Místní kontejner</string>
     <string name="settingsProjectsRunsInDescription">Kde členové posádky spouštějí příkazy. V kontejneru se příkazy dostanou k síti a k vlastní kopii a složkám úkolu, ne k ostatním souborům počítače. Aplikace pro kontejnery musí být nainstalovaná a spuštěná na každém počítači, kde běží úkoly projektu, jinak úkoly nezačnou. Už zahájené úkoly zůstanou, jak jsou.</string>
+    <string name="settingsProjectsRunsInMissing">není nainstalováno</string>
+    <string name="settingsProjectsRunsInStopped">neběží</string>
+    <string name="settingsProjectsRunsInUnsupported">na Windows zatím ne</string>
     <string name="settingsProjectsRunsInWorkingCopy">Pracovní kopie</string>
     <string name="settingsProjectsSaveDetails">Uložit podrobnosti</string>
     <string name="settingsProjectsScope">Rozsah</string>

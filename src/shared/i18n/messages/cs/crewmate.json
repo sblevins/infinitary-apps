@@ -12,6 +12,7 @@
   "crewmateClaudeRanOutMoved": "Účet {from} vyčerpal limit, takže se tento úkol sám přesunul na účet Claude {account}; jeho konverzace zůstává zachována",
   "crewmateClaudeRunOutMoveFailed": "Tento úkol se nepodařilo přesunout z účtu {from}, který vyčerpal limit: {detail}",
   "crewmateClaudeSwitched": "Tento úkol byl na váš pokyn přesunut na účet Claude {account}; jeho konverzace zůstává zachována",
+  "crewmateCloneBranchApart": "Větev projektu {branch} má commity, které kopie tohoto úkolu neobsahuje, a proto jsou commity úkolu uloženy odděleně. Přesuňte je do jiné větve projektu a commity úkolu se dostanou do {branch}.",
   "crewmateClosed": "Tento úkol je uzavřený; jeho konverzace se zobrazuje tak, jak probíhala.",
   "crewmateCompacted": "Jeho konverzace byla zkrácena, aby se vešla.",
   "crewmateContainerMissing": "Na počítači {computer} není nainstalován {runtime}, ve kterém běží příkazy tohoto úkolu. Nainstalujte ho tam a pak úkol spusťte znovu.",

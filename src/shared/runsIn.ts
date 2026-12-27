@@ -39,6 +39,16 @@ export const runtimeFactSchema = z.object({
 });
 export type RuntimeFact = z.infer<typeof runtimeFactSchema>;
 
+/** The order that asks a computer that runs work how its container apps are now (`container-app-states.md`). */
+export const CONTAINER_APPS_ORDER = "inf:computer:container-apps";
+export const containerAppOrders = {
+  [CONTAINER_APPS_ORDER]: {
+    effect: "read",
+    request: z.tuple([]),
+    response: z.array(runtimeFactSchema),
+  },
+} as const;
+
 const TOOL_PREFIX = "container-runtime.";
 
 /**

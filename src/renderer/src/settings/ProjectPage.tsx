@@ -65,7 +65,7 @@ import {
 } from "./projectsWords";
 import { RemoveProject } from "./RemoveProject";
 import { RowTitle } from "./RowTitle";
-import { RunsInControl } from "./RunsIn";
+import { ProjectRunsIn } from "./RunsIn";
 import { RunsOnControl, runsOnDescription } from "./RunsOn";
 import { ROW_GAP, SETTINGS_TOP_PAD_PX, SettingError } from "./settingRows";
 
@@ -880,7 +880,13 @@ function RepositorySettings({
         <PolicyRow
           title={m.settingsProjectsRunsIn()}
           note={m.settingsProjectsRunsInDescription()}
-          control={<RunsInControl repo={repo} onChoose={(runsIn) => onPatch({ runsIn })} />}
+          control={
+            <ProjectRunsIn
+              repo={repo}
+              computers={computers}
+              onChoose={(runsIn) => onPatch({ runsIn })}
+            />
+          }
         />
       )}
       {costLimit && repo.costLimit !== undefined && (

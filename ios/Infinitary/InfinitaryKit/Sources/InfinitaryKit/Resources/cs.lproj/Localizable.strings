@@ -1855,6 +1855,7 @@
 "crewmateClaudeRanOutMoved" = "Účet %2$@ vyčerpal limit, takže se tento úkol sám přesunul na účet Claude %1$@; jeho konverzace zůstává zachována";
 "crewmateClaudeRunOutMoveFailed" = "Tento úkol se nepodařilo přesunout z účtu %2$@, který vyčerpal limit: %1$@";
 "crewmateClaudeSwitched" = "Tento úkol byl na váš pokyn přesunut na účet Claude %1$@; jeho konverzace zůstává zachována";
+"crewmateCloneBranchApart" = "Větev projektu %1$@ má commity, které kopie tohoto úkolu neobsahuje, a proto jsou commity úkolu uloženy odděleně. Přesuňte je do jiné větve projektu a commity úkolu se dostanou do %1$@.";
 "crewmateClosed" = "Tento úkol je uzavřený; jeho konverzace se zobrazuje tak, jak probíhala.";
 "crewmateCompacted" = "Jeho konverzace byla zkrácena, aby se vešla.";
 "crewmateContainerMissing" = "Na počítači %1$@ není nainstalován %2$@, ve kterém běží příkazy tohoto úkolu. Nainstalujte ho tam a pak úkol spusťte znovu.";
@@ -8404,6 +8405,9 @@
 "settingsProjectsRunsIn" = "Běží v";
 "settingsProjectsRunsInContainer" = "Místní kontejner";
 "settingsProjectsRunsInDescription" = "Kde členové posádky spouštějí příkazy. V kontejneru se příkazy dostanou k síti a k vlastní kopii a složkám úkolu, ne k ostatním souborům počítače. Aplikace pro kontejnery musí být nainstalovaná a spuštěná na každém počítači, kde běží úkoly projektu, jinak úkoly nezačnou. Už zahájené úkoly zůstanou, jak jsou.";
+"settingsProjectsRunsInMissing" = "není nainstalováno";
+"settingsProjectsRunsInStopped" = "neběží";
+"settingsProjectsRunsInUnsupported" = "na Windows zatím ne";
 "settingsProjectsRunsInWorkingCopy" = "Pracovní kopie";
 "settingsProjectsSaveDetails" = "Uložit podrobnosti";
 "settingsProjectsScope" = "Rozsah";

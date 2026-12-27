@@ -656,6 +656,7 @@ describe("ipc contract", () => {
       "inf:cards:thread",
       "inf:cards:typeface",
       "inf:claude-policy:get",
+      "inf:computers:container-apps",
       "inf:computers:directions",
       "inf:computers:presence",
       "inf:computers:resources",

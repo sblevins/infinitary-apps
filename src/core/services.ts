@@ -39,6 +39,7 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeAccounts } from "./homeAccountStartup";
+import { endJoinedContainers } from "./homeMove/joinedContainers";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
 import { startHomeProjects } from "./homeProjects";
@@ -85,6 +86,7 @@ import { PanelOutsideData } from "./personal/panelOutsideData";
 import { PersonalStore } from "./personal/personalStore";
 import { standInCatalog } from "./pi/modelRuntime";
 import { PiAuthService } from "./pi/piAuth";
+import { containerAppsOf } from "./placed/containerApps";
 import { startHomeAutomaticPlacement } from "./placed/homeAutomaticPlacement";
 import { startHomeComputerWatches } from "./placed/homeComputerWatches";
 import { servePlacedToCrew } from "./placed/homePlacedCrew";
@@ -770,6 +772,7 @@ async function buildServices(
     dataDir: paths.userData,
     resourcesDir: host.app.packaged ? host.app.resourcesDir : host.app.appDir,
     folderOf: (taskId) => join(paths.crewmatesDir, taskId),
+    runsInside: (taskId) => Boolean(tasks.get(taskId)?.runsIn),
     load: loadLine,
     sample: sampleHere,
     log: (line) => console.warn(`[environments] ${line}`),
@@ -1131,6 +1134,13 @@ async function buildServices(
       const status = tasks.get(taskId)?.status;
       return status === "open" || status === "active";
     })
+    .then(() =>
+      endJoinedContainers({
+        homeData: paths.userData,
+        resourcesDir: host.app.packaged ? host.app.resourcesDir : host.app.appDir,
+        log: (line) => console.warn(`[environments] ${line}`),
+      }),
+    )
     .catch((error: unknown) => console.warn("[environments] sweep failed:", error));
   // What a closed task left on disk goes on its owners' clocks (docs/task-retention.md).
   const keptFiles = startHomeTaskFiles(homeDevices, homeName, supervisor, jobs, {
@@ -1532,6 +1542,11 @@ async function buildServices(
   startTimings.finish();
   return {
     paths,
+    containerApps: (deviceId) =>
+      containerAppsOf(deviceId, {
+        fact: (runtime) => environments.fact(runtime),
+        work: workDevices,
+      }),
     someoneHere,
     recordDatabase: db,
     cardFiles: homeCardFileReads((cardId) => cardStore.get(cardId), paths, files),

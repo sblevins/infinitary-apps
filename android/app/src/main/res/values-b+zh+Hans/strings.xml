@@ -2119,6 +2119,7 @@
     <string name="crewmateClaudeRanOutMoved">%2$s 的额度已用完，这项任务已自动移到 Claude 账户 %1$s；它保留原来的对话</string>
     <string name="crewmateClaudeRunOutMoveFailed">这项任务无法从额度已用完的 %2$s 移走：%1$s</string>
     <string name="crewmateClaudeSwitched">你已把这项任务移到 Claude 账户 %1$s；它保留原来的对话</string>
+    <string name="crewmateCloneBranchApart">项目的分支 %1$s 上有此任务副本中没有的提交，因此任务的提交与它分开保存。把那些提交移到项目的另一个分支，任务的提交就会进入 %1$s。</string>
     <string name="crewmateClosed">此任务已关闭；它的对话保持运行时的样子。</string>
     <string name="crewmateCompacted">它的对话已被缩短以便容纳。</string>
     <string name="crewmateContainerMissing">%1$s 上没有安装 %2$s，而这个任务的命令要在其中运行。请在那台电脑上安装，然后重新开始任务。</string>
@@ -9298,6 +9299,9 @@
     <string name="settingsProjectsRunsIn">运行环境</string>
     <string name="settingsProjectsRunsInContainer">本地容器</string>
     <string name="settingsProjectsRunsInDescription">船员运行命令的地方。在容器中，命令只能访问网络以及任务自己的副本和文件夹，不能访问电脑上的其他文件。运行该项目任务的每台电脑都必须安装并运行容器应用，否则任务不会开始。已开始的任务保持不变。</string>
+    <string name="settingsProjectsRunsInMissing">未安装</string>
+    <string name="settingsProjectsRunsInStopped">未运行</string>
+    <string name="settingsProjectsRunsInUnsupported">尚不支持 Windows</string>
     <string name="settingsProjectsRunsInWorkingCopy">工作副本</string>
     <string name="settingsProjectsSaveDetails">保存详细信息</string>
     <string name="settingsProjectsScope">范围</string>

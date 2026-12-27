@@ -9,7 +9,7 @@ import { hostPlatform } from "../platform";
 import { onSearchPath } from "../userBin";
 
 /** How long a runtime's own program may take to say how it is before it counts as not answering. */
-const FACT_MS = 10_000;
+export const FACT_MS = 10_000;
 
 /** What a container runtime of this computer says of itself now. Podman's first answer in a home makes its store there. */
 export async function runtimeFact(

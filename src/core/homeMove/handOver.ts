@@ -57,6 +57,8 @@ const KEPT_IN_WORK = new Set([
   // Each kept job runs in its kept folder, which the record of kept jobs and
   // the task's keeps name by its path (docs/leftover-programs.md, "A first mate's move").
   "kept",
+  // The containers the service opened, which the first mate destroys by this record (`endJoinedContainers`).
+  "environments",
   // The running service's own: its lock, its note, its logs, its guard's record and its Chromium folder.
   "running.lock",
   "run-note.json",
