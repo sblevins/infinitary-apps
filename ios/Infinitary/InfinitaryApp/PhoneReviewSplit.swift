@@ -68,7 +68,7 @@ struct PhoneReviewSplit: View {
         .background {
             if keys && enabled {
                 Button(PhoneMessages.commandCardsReviewModel()) { chevron.open() }
-                    .keyboardShortcut("2", modifiers: [.command, .option]).hidden()
+                    .hidden()
             }
         }
     }
