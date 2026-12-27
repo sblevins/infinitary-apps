@@ -6418,26 +6418,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return { url, trailing };
   }
-  function isSafeCardHref(value) {
+  function listsPrivateSite(sites, hostname) {
+    const host = hostname.toLowerCase().replace(/\.$/, "");
+    if (host.length === 0) return false;
+    return sites.some((site) => site.startsWith(".") ? host.endsWith(site) : host === site);
+  }
+  function isWrittenOutHost(hostname) {
+    const host = hostname.toLowerCase().replace(/\.$/, "");
+    if (host.includes(":") || host.startsWith("[")) return true;
+    const last = host.slice(host.lastIndexOf(".") + 1);
+    return /^[0-9]+$/.test(last) || /^0x[0-9a-f]*$/.test(last);
+  }
+  function isSafeCardHref(value, privateSites2 = []) {
     try {
       const url = new URL(value);
       if (url.protocol === "https:") return true;
       if (url.protocol === "http:") {
         const host = url.hostname.toLowerCase();
-        return LOOPBACK_HOSTS.includes(host) || host.endsWith(LOCALHOST_SUFFIX);
+        if (LOOPBACK_HOSTS.includes(host) || host.endsWith(LOCALHOST_SUFFIX)) return true;
+        return !isWrittenOutHost(host) && listsPrivateSite(privateSites2, host);
       }
       return false;
     } catch {
       return false;
     }
   }
-  function splitCardBodyUrls(body, max = OPEN_EXTERNAL_HREF_MAX) {
+  function splitCardBodyUrls(body, max = OPEN_EXTERNAL_HREF_MAX, privateSites2 = []) {
     const parts = [];
     let cursor = 0;
     for (const match of body.matchAll(URL_RE)) {
       const start = match.index ?? 0;
       const { url } = trimTrailingUrlPunctuation(match[0]);
-      if (!url || url.length > max || !isSafeCardHref(url)) continue;
+      if (!url || url.length > max || !isSafeCardHref(url, privateSites2)) continue;
       if (start > cursor) {
         parts.push({ type: "text", value: body.slice(cursor, start) });
       }
@@ -6849,6 +6861,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       top: number$1().finite().nonnegative().max(1e6).optional(),
       height: number$1().finite().nonnegative().max(1e6).optional()
     }),
+    /**
+     * Where the section of the host's `find-section` of that number sits, its
+     * folds open, and its words as offsets into the last `find-text`; nothing
+     * when the page draws no such section (docs/live-voice/sections.md).
+     */
+    object({
+      fm: fmMarker,
+      type: literal("section-found"),
+      document: string(),
+      seq: correlationId,
+      top: number$1().finite().nonnegative().max(1e6).optional(),
+      height: number$1().finite().nonnegative().max(1e6).optional(),
+      start: number$1().int().nonnegative().optional(),
+      end: number$1().int().nonnegative().optional()
+    }),
     object({
       fm: fmMarker,
       type: literal("ready"),
@@ -7014,6 +7041,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       questionsGap: cardQuestionsGapSchema.optional()
     })
   ]);
+  const NOTE_LINE_POINTS_MAX = 256;
+  const NOTE_PLACE_LINES_MAX = 8;
+  const pixel = number$1().int().nonnegative();
+  const placeBoxSchema = object({ x: pixel, y: pixel, width: pixel, height: pixel });
+  const placePointSchema = object({
+    x: pixel,
+    y: pixel,
+    /** The line's width here, in the picture's pixels, where the pointer reported its pressure. */
+    w: number$1().int().positive().optional()
+  });
+  const notePlaceSchema = object({
+    width: number$1().int().positive(),
+    height: number$1().int().positive(),
+    picture: number$1().int().positive().optional(),
+    box: placeBoxSchema.optional(),
+    lines: array(array(placePointSchema).min(1).max(NOTE_LINE_POINTS_MAX)).min(1).max(NOTE_PLACE_LINES_MAX).optional()
+  }).refine((place) => place.box !== void 0 || place.lines !== void 0);
+  const notePageSchema = object({
+    url: string().max(2048),
+    title: string().max(240),
+    under: object({ role: string().max(64), name: string().max(240) }).optional()
+  });
+  const wherePhrase = string().min(1).max(160);
+  const noteWhereSchema = discriminatedUnion("found", [
+    object({
+      found: literal(true),
+      line: wherePhrase.optional(),
+      question: wherePhrase.optional(),
+      heading: wherePhrase.optional(),
+      row: object({ task: wherePhrase, title: wherePhrase, card: wherePhrase }).optional()
+    }),
+    object({ found: literal(false), why: _enum(["gone", "moved"]) })
+  ]);
+  const NOTE_KEY_MAX = 65536;
+  const BODY_PART_START = 2147483647;
+  const cardNoteSchema = object({
+    start: number$1().int().nonnegative(),
+    key: string().max(NOTE_KEY_MAX),
+    endKey: string().max(NOTE_KEY_MAX).optional(),
+    kind: string().min(1).max(32),
+    excerpt: string().max(240),
+    span: object({
+      start: number$1().int().nonnegative(),
+      end: number$1().int().nonnegative(),
+      endPart: number$1().int().nonnegative().optional()
+    }).refine((span) => span.endPart !== void 0 || span.end > span.start).optional(),
+    // Same physical field size as the card reply (CARD_REPLY_MAX_CHARS).
+    comment: string().max(4e3),
+    line: number$1().int().positive(),
+    /** Where in the part's picture the note points (`card-note-places.md`). */
+    place: notePlaceSchema.optional(),
+    /** The running page the note marks, in place of a part of a card. */
+    page: notePageSchema.optional(),
+    /** Where the note sits in words, stamped by the host when it is sent (`noteWhereSchema`). */
+    where: noteWhereSchema.optional()
+  });
+  const cardNotesSchema = array(cardNoteSchema);
+  m.cardNotePointAt();
+  m.cardNotePointedAt();
+  m.cardNoteStale();
+  m.cardNoteUnavailable();
+  m.cardNoteEditUnavailable();
+  m.cardNoteEmpty();
+  m.cardNotePageShows();
+  m.cardNoteAnnotate();
+  m.cardNoteQueue();
+  m.cardNoteCommentLabel();
+  m.cardNoteCancel();
+  m.cardNoteEdit();
+  m.cardNoteRemove();
+  m.cardNoteNotSent();
+  m.cardNotePlaceholder();
+  m.cardNoteDiscardHint();
   const FRAME_ANNOTATION_SCRIPT = `
   var annotation = { enabled: false, mode: false, index: -1, current: null, queued: [], offered: false };
   var annotationControl = 'a,button,input,select,textarea,summary,label,[role=button],[contenteditable],[data-inf-action],[data-inf-draft]';
@@ -7027,16 +7127,55 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (!el || el.closest(words ? annotationWordsControl : annotationControl)) return null;
     return el.closest('[data-inf-target]');
   }
-  function annotationBoundary(el, offset) {
-    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), node, remaining = offset;
+  // Selected words always have a part, since a phone's menu offers Annotate on any: the part around them, else
+  // the block the host marked outside every part, else the body itself (cardNoteParts, cardParts.ts).
+  function annotationWordsPart(node) {
+    var el = node.parentElement;
+    if (!el || el.closest(annotationWordsControl)) return null;
+    return el.closest('[data-inf-target],[data-inf-words]') || document.body;
+  }
+  function annotationAt(start) {
+    if (start === ${BODY_PART_START}) return document.body;
+    var found = document.querySelectorAll('[data-inf-target="' + start + '"],[data-inf-words="' + start + '"]');
+    return found.length === 1 ? found[0] : null;
+  }
+  function annotationStart(el) {
+    var start = el.getAttribute('data-inf-target') || el.getAttribute('data-inf-words');
+    return start === null ? ${BODY_PART_START} : Number(start);
+  }
+  // A part's text nodes as the host counts them (partTexts, cardNoteWhere.ts): no script's or style's, and the
+  // body's from its first words, since the served document opens its body with a line break the host never saw.
+  function annotationTexts(el) {
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), node, texts = [];
     while ((node = walk.nextNode())) {
-      if (remaining <= node.textContent.length) return {node:node,offset:remaining};
-      remaining -= node.textContent.length;
+      if (/^(script|style)$/i.test(node.parentNode.nodeName)) continue;
+      if (el === document.body && !texts.length && !node.data.trim()) continue;
+      texts.push(node);
+    }
+    return texts;
+  }
+  // The pieces of text a range holds, each with the characters it takes.
+  function annotationPieces(range) {
+    var root = range.commonAncestorContainer;
+    return annotationTexts(root.nodeType === 1 ? root : root.parentElement).filter(function(node) { return range.intersectsNode(node); }).map(function(node) {
+      return { node: node, from: node === range.startContainer ? range.startOffset : 0, to: node === range.endContainer ? range.endOffset : node.length };
+    }).filter(function(piece) { return piece.to > piece.from; });
+  }
+  function annotationOffset(el, node, offset) {
+    var texts = annotationTexts(el), before = 0;
+    for (var i = 0; i < texts.length && texts[i] !== node; i++) before += texts[i].length;
+    return before + offset;
+  }
+  function annotationBoundary(el, offset) {
+    var texts = annotationTexts(el), remaining = offset;
+    for (var i = 0; i < texts.length; i++) {
+      if (remaining <= texts[i].length) return {node:texts[i],offset:remaining};
+      remaining -= texts[i].length;
     }
     return null;
   }
   function annotationRange(el, span) {
-    var last = span.endPart === undefined ? el : document.querySelector('[data-inf-target="' + span.endPart + '"]');
+    var last = span.endPart === undefined ? el : annotationAt(span.endPart);
     if (!last) return null;
     var start = annotationBoundary(el,span.start), end = annotationBoundary(last,span.end);
     if (!start || !end) return null;
@@ -7047,7 +7186,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     document.querySelectorAll('[data-inf-point-lit],[data-inf-point-queued]').forEach(function(el) { el.removeAttribute('data-inf-point-lit'); el.removeAttribute('data-inf-point-queued'); });
     var ranges = [], queued = [];
     function paint(note, pending) {
-      var el = document.querySelector('[data-inf-target="' + note.start + '"]');
+      var el = annotationAt(note.start);
       if (!el) return;
       if (note.span) { var range = annotationRange(el, note.span); if (range) (pending ? queued : ranges).push(range); }
       else el.setAttribute(pending ? 'data-inf-point-queued' : 'data-inf-point-lit', '');
@@ -7071,8 +7210,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var range = span ? annotationRange(el, span) : null;
     if (span && !range) return;
     var rect = (range || el).getBoundingClientRect();
-    var text = range ? range.toString() : annotationWords(el) || el.getAttribute('alt') || el.getAttribute('aria-label') || 'Picture';
-    var note = { start: Number(el.getAttribute('data-inf-target')), kind: span ? 'text' : ({P:'paragraph',PRE:'code',BLOCKQUOTE:'quote',LI:'list item',DT:'list item',DD:'list item',TR:'table row',FIGURE:'figure',IMG:'picture',PICTURE:'picture',SVG:'drawing',CANVAS:'drawing',FIELDSET:'question',LABEL:'question',H1:'heading',H2:'heading',H3:'heading',H4:'heading',H5:'heading',H6:'heading'})[el.tagName] || 'question', excerpt: text.slice(0,240) };
+    var text = range ? annotationPieces(range).map(function(piece) { return piece.node.data.slice(piece.from, piece.to); }).join('') : annotationWords(el) || el.getAttribute('alt') || el.getAttribute('aria-label') || 'Picture';
+    var note = { start: annotationStart(el), kind: span ? 'text' : ({P:'paragraph',PRE:'code',BLOCKQUOTE:'quote',LI:'list item',DT:'list item',DD:'list item',TR:'table row',FIGURE:'figure',IMG:'picture',PICTURE:'picture',SVG:'drawing',CANVAS:'drawing',FIELDSET:'question',LABEL:'question',H1:'heading',H2:'heading',H3:'heading',H4:'heading',H5:'heading',H6:'heading'})[el.tagName] || 'question', excerpt: text.slice(0,240) };
     if (span) note.span = span;
     annotation.current = note; paintAnnotations();
     post({ type: 'annotate', document: documentId, target: note, focus: focusComment !== false, keys: keys === true, box: { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right } });
@@ -7088,7 +7227,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function queuedMark(event) {
     if (event.target.closest?.(annotationControl)) return null;
     for (var i = 0; i < annotation.queued.length; i++) {
-      var note = annotation.queued[i], el = document.querySelector('[data-inf-target="' + note.start + '"]');
+      var note = annotation.queued[i], el = annotationAt(note.start);
       var range = el && note.span ? annotationRange(el, note.span) : null;
       if (range && Array.from(range.getClientRects()).some(function(r) { return event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom; })) return { el: el, span: note.span };
     }
@@ -7111,14 +7250,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (!annotation.enabled) return false;
     var selection = window.getSelection();
     if (!selection || selection.isCollapsed || !selection.rangeCount) return false;
-    var range = selection.getRangeAt(0), el = annotationPart(range.startContainer, true);
-    var last = annotationPart(range.endContainer, true);
-    if (!el || !last) return false;
-    var prefix = document.createRange(); prefix.selectNodeContents(el); prefix.setEnd(range.startContainer,range.startOffset);
-    var start = prefix.toString().length;
-    prefix.selectNodeContents(last); prefix.setEnd(range.endContainer,range.endOffset);
-    var span = {start:start,end:prefix.toString().length};
-    if (last !== el) span.endPart = Number(last.getAttribute('data-inf-target'));
+    // The note runs from the first word to the last: three presses on a paragraph end the selection in the next
+    // block without taking a word of it, and Select all starts and ends on the body rather than in its words.
+    var pieces = annotationPieces(selection.getRangeAt(0)).filter(function(piece) { return piece.node.data.slice(piece.from, piece.to).trim() && annotationWordsPart(piece.node); });
+    if (!pieces.length) return false;
+    var first = pieces[0], end = pieces[pieces.length - 1];
+    var el = annotationWordsPart(first.node), last = annotationWordsPart(end.node);
+    // An end inside the other's block is counted in that block, since the host reads a start's block to its foot.
+    if (el.contains(last)) last = el; else if (last.contains(el)) el = last;
+    var span = {start:annotationOffset(el, first.node, first.from),end:annotationOffset(last, end.node, end.to)};
+    if (last !== el) span.endPart = annotationStart(last);
     annotation.offered = focusComment !== true;
     pickAnnotation(el, span, focusComment === true, keys);
     return true;
@@ -7983,6 +8124,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // only a step to another match moves visual mode's end.
     var stepped = String(data.spans[data.current]) !== finding.currentSpan;
     finding.current = current;
+    finding.once = data.once === true;
     finding.currentSpan = current ? String(data.spans[data.current]) : null;
     if (!current) { post({ type: "found", seq: data.seq, mark: data.mark }); return; }
     if (visual.on && stepped) visualToMatch(current);
@@ -7994,6 +8136,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       post({ type: "found", seq: data.seq, mark: data.mark, top: Math.max(0, rect.top + window.scrollY), height: Math.max(0, rect.height) });
     });
   }
+  window.addEventListener("keydown", function (event) {
+    if (!finding.once || !event.isTrusted) return;
+    finding.once = false;
+    clearFind();
+  }, true);
   var findStyle = document.createElement("style");
   findStyle.textContent = "::highlight(inf-find){background:var(--accent-dim)}::highlight(inf-find-current){background:var(--accent);color:var(--bg-0)}";
   document.head.appendChild(findStyle);
@@ -9319,7 +9466,8 @@ ${FRAME_TAG_SCRIPT}
     }
     return depth < 0;
   }
-  // The safe opener's rule (linkify's isSafeCardHref), and the bridge's length cap: an address either would refuse stays words.
+  // The safe opener's rule (linkify's isSafeCardHref, listsPrivateSite and
+  // isWrittenOutHost), and the bridge's length cap: an address either would refuse stays words.
   function opens(address) {
     if (address.length > ADDRESS_MAX) return false;
     var url;
@@ -9327,7 +9475,36 @@ ${FRAME_TAG_SCRIPT}
     if (url.protocol === "https:") return true;
     if (url.protocol !== "http:") return false;
     var host = url.hostname.toLowerCase();
-    return LOOPBACK_HOSTS.indexOf(host) >= 0 || host.slice(-LOCALHOST_SUFFIX.length) === LOCALHOST_SUFFIX;
+    if (LOOPBACK_HOSTS.indexOf(host) >= 0 || host.slice(-LOCALHOST_SUFFIX.length) === LOCALHOST_SUFFIX) return true;
+    return !writtenOut(host) && listed(host);
+  }
+  function listed(hostname) {
+    var host = hostname.toLowerCase().replace(/\\.$/, "");
+    if (host.length === 0) return false;
+    for (var i = 0; i < addresses.sites.length; i++) {
+      var site = addresses.sites[i];
+      if (site.charAt(0) === "." ? host.slice(-site.length) === site : host === site) return true;
+    }
+    return false;
+  }
+  function writtenOut(hostname) {
+    var host = hostname.toLowerCase().replace(/\\.$/, "");
+    if (host.indexOf(":") >= 0 || host.charAt(0) === "[") return true;
+    var last = host.slice(host.lastIndexOf(".") + 1);
+    return /^[0-9]+$/.test(last) || /^0x[0-9a-f]*$/.test(last);
+  }
+  // Each address the bridge linked that no longer opens goes back to its words; answers whether any did.
+  function unlinkClosed() {
+    if (!document.body) return false;
+    var changed = false;
+    document.querySelectorAll("a[data-inf-address]").forEach(function (link) {
+      if (opens(link.getAttribute("href") || "")) return;
+      var parent = link.parentNode;
+      if (!parent) return;
+      parent.replaceChild(document.createTextNode(link.textContent || ""), link);
+      changed = true;
+    });
+    return changed;
   }
   // Links the addresses in a text node; answers the text nodes left around them.
   function linkAddresses(node) {
@@ -10339,6 +10516,118 @@ ${FRAME_PRIVATE_FINDER}
   privateStyle.textContent = "::highlight(inf-private){background-color:var(--fg-3);color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}[data-inf-private-field]{-webkit-text-security:disc}[data-inf-private-figure]{fill:transparent!important;stroke:transparent!important}:root[data-inf-private-pointing],:root[data-inf-private-pointing] *{cursor:pointer}";
   document.head.appendChild(privateStyle);
 `;
+  const SECTION_KEY_CHARS = 199;
+  const SECTION_NAMED_BY = {
+    details: { kind: "fold", by: "summary" },
+    fieldset: { kind: "question", by: "legend" },
+    figure: { kind: "figure", by: "figcaption" }
+  };
+  const SECTION_SILENT_TAGS = [
+    "script",
+    "style",
+    "template",
+    "noscript",
+    "audio",
+    "canvas",
+    "iframe",
+    "img",
+    "object",
+    "svg",
+    "video"
+  ];
+  const FRAME_SECTION_SCRIPT = `
+  var SECTION_SILENT = ${JSON.stringify(SECTION_SILENT_TAGS)};
+  var SECTION_NAMED = ${JSON.stringify(SECTION_NAMED_BY)};
+  function sectionSilent(element) {
+    return SECTION_SILENT.indexOf(element.localName) >= 0 || element.hasAttribute("hidden");
+  }
+  function sectionWords(node) {
+    if (node.nodeType === 3) return node.data;
+    if (node.nodeType !== 1 || sectionSilent(node)) return "";
+    var words = "";
+    for (var at = node.firstChild; at; at = at.nextSibling) words += sectionWords(at);
+    return words;
+  }
+  function sectionKeyOf(words) { return words.replace(/\\s+/gu, "").slice(0, ${SECTION_KEY_CHARS}); }
+  // outer: the section the element stands in, or null; name: the child naming the element, whose headings are that name.
+  function pageSections(element, outer, into, name) {
+    for (var at = element.firstElementChild; at; at = at.nextElementSibling) {
+      if (at === name || sectionSilent(at)) continue;
+      if (/^h[1-6]$/.test(at.localName)) {
+        var title = sectionKeyOf(sectionWords(at));
+        if (title) into.push({ kind: "heading", key: title, element: at, outer: outer });
+        continue;
+      }
+      var holder = Object.prototype.hasOwnProperty.call(SECTION_NAMED, at.localName) ? SECTION_NAMED[at.localName] : null;
+      var named = null, held = outer;
+      if (holder) {
+        for (var child = at.firstElementChild; child && !named; child = child.nextElementSibling) if (child.localName === holder.by) named = child;
+        var key = named ? sectionKeyOf(sectionWords(named)) : "";
+        if (!key && at.localName === "figure") key = sectionKeyOf(at.getAttribute("aria-label") || "");
+        if (key) { held = { kind: holder.kind, key: key, element: at, outer: outer }; into.push(held); }
+      }
+      pageSections(at, held, into, named);
+    }
+    return into;
+  }
+  // The section's words among the last read's, as offsets into them: all an element holds, or
+  // from a heading to the next one as high in the same section, or that section's end.
+  function sectionSpan(section, all) {
+    var stop = null, level = section.element.localName;
+    if (section.kind === "heading") {
+      for (var i = all.indexOf(section) + 1; i < all.length && !stop; i++)
+        if (all[i].kind === "heading" && all[i].outer === section.outer && all[i].element.localName <= level) stop = all[i].element;
+    }
+    var start = -1, end = -1;
+    finding.nodes.forEach(function (node, n) {
+      if (section.kind !== "heading") { if (!section.element.contains(node)) return; }
+      else {
+        if (!section.element.contains(node) && !(section.element.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+        if (section.outer && !section.outer.element.contains(node)) return;
+        if (stop && (stop.contains(node) || stop.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+      }
+      if (start < 0) start = finding.starts[n];
+      end = finding.starts[n] + node.data.length;
+    });
+    return start < 0 ? null : { start: start, end: end };
+  }
+  function findSection(data) {
+    var all = document.body ? pageSections(document.body, null, [], null) : [];
+    var same = all.filter(function (section) { return section.kind === data.kind && section.key === data.key; });
+    var section = same.length === data.of ? same[data.nth - 1] : null;
+    if (!section) { post({ type: "section-found", seq: data.seq }); return; }
+    // An opening fold's words slide into place (reveals.css), and no script sees that transition: these
+    // open with none, so the box answered is where the section rests, and the host scrolls there.
+    var opened = [];
+    for (var at = section.element; at; at = at.parentElement) if (at.tagName === "DETAILS" && !at.open) {
+      opened.push({ fold: at, styled: at.hasAttribute("style"), was: at.style.getPropertyValue("--dur-fast") });
+      at.style.setProperty("--dur-fast", "0ms");
+      at.open = true;
+    }
+    resize();
+    requestAnimationFrame(function () {
+      var element = section.element, drawn = element.isConnected && element.getClientRects().length > 0;
+      opened.forEach(function (one) {
+        one.fold.style.setProperty("--dur-fast", one.was);
+        if (!one.styled) one.fold.removeAttribute("style");
+      });
+      // A section the page's own styles hide moves nothing, so its folds go back as they were.
+      if (!drawn) {
+        opened.forEach(function (one) { one.fold.open = false; });
+        resize();
+        post({ type: "section-found", seq: data.seq });
+        return;
+      }
+      var rect = element.getBoundingClientRect();
+      var span = data.read === finding.seq ? sectionSpan(section, all) : null;
+      post({
+        type: "section-found", seq: data.seq,
+        top: Math.max(0, rect.top + window.scrollY), height: Math.max(0, rect.height),
+        start: span ? span.start : undefined, end: span ? span.end : undefined
+      });
+    });
+  }
+`;
   const FRAME_SOUND_SCRIPT = `  // A clip's length as the strip's clock shows it, m:ss, and in words.
   var soundClock = function (ms) {
     var whole = Math.max(1, Math.round(ms / 1000));
@@ -11221,6 +11510,7 @@ ${FRAME_PRIVATE_FINDER}
   var WRITTEN_COUNT_FROM = ${Math.ceil(COMPOSER_COUNT_FROM * CARD_WRITTEN_MAX)};
   ${FRAME_ANNOTATION_SCRIPT}
   ${FRAME_FIND_SCRIPT}
+  ${FRAME_SECTION_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   ${FRAME_PRIVATE_SCRIPT}
   var nextId = 1;
@@ -11249,7 +11539,7 @@ ${FRAME_PRIVATE_FINDER}
   var ADDRESS_MAX = ${FRAME_LINK_HREF_MAX};
   var keys = { known: null, rested: null, quiet: null, lit: null };
   var entries = { known: null };
-  var addresses = { on: false };
+  var addresses = { on: false, sites: [] };
   var caps = { pictures: false, escape: false, expand: false, sound: false, capture: false };
   var held = { element: null, start: null, end: null, direction: null };
   var listen = EventTarget.prototype.addEventListener;
@@ -11535,6 +11825,14 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
       });
       keys.known = any ? known : null;
       rewriteLinks();
+    } else if (data.type === "sites") {
+      addresses.sites = (Array.isArray(data.sites) ? data.sites : []).filter(function (site) { return typeof site === "string"; });
+      if (document.readyState === "loading") return;
+      if (unlinkClosed()) {
+        sizeWatch.takeRecords();
+        keyWatch.takeRecords();
+      }
+      rewriteLinks();
     } else if (data.type === "lit") {
       keys.lit = typeof data.key === "string" ? data.key : null;
       markLit();
@@ -11600,10 +11898,10 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.start)) return;
       var stamp = document.querySelector("[data-inf-revision-offer]");
       if (!stamp || stamp.getAttribute("data-inf-revision-offer") !== data.offerId) return;
-      var targets = document.querySelectorAll('[data-inf-target="' + data.start + '"]');
-      var target = targets.length === 1 ? targets[0] : null;
+      var target = annotationAt(data.start);
       if (!target) { post({ type: "revealed", seq: data.seq, offerId: data.offerId }); return; }
-      var ancestor = target.parentElement;
+      var held = data.span ? annotationRange(target, data.span) : null;
+      var ancestor = held ? held.startContainer.parentElement : target.parentElement;
       while (ancestor) { if (ancestor.tagName === "DETAILS") ancestor.open = true; ancestor = ancestor.parentElement; }
       resize();
       requestAnimationFrame(function () {
@@ -11631,6 +11929,9 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
     } else if (data.type === "find-mark") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || !Number.isSafeInteger(data.mark) || data.mark < 1) return;
       markFind(data);
+    } else if (data.type === "find-section") {
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || typeof data.key !== "string") return;
+      findSection(data);
     } else if (data.type === "question") {
       if (!Number.isSafeInteger(data.seq) || data.seq < 1) return;
       stepQuestion(data.step === -1 ? -1 : 1, data.unpicked === true, data.wrap === true, data.restart === true, data.keyboard === true, data.seq);
@@ -12082,7 +12383,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-7fP+oFxj4UmtsTQ4IMHz5wgVIn3juI9GA9FbpXTTsXY=";
+  const FRAME_BRIDGE_SHA256 = "sha256-icbt3id+EXz8rKtckhvFTtG5+joGtjQsFoaPq6Dvp5U=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -15471,11 +15772,67 @@ ${FRAME_KEYBOARD_SCRIPT}
     const inner = keys.join(" ");
     return `<${name}${attributes ? ` ${attributes}` : ""}>${inner}</${name}>`;
   }
+  const INLINE_TAGS = /* @__PURE__ */ new Set([
+    "a",
+    "abbr",
+    "b",
+    "bdi",
+    "bdo",
+    "br",
+    "cite",
+    "code",
+    "data",
+    "del",
+    "dfn",
+    "em",
+    "font",
+    "i",
+    "ins",
+    "kbd",
+    "mark",
+    "q",
+    "s",
+    "samp",
+    "small",
+    "span",
+    "strike",
+    "strong",
+    "sub",
+    "sup",
+    "time",
+    "tt",
+    "u",
+    "var",
+    "wbr"
+  ]);
+  const FIELD_TAGS = /* @__PURE__ */ new Set(["select", "textarea", "datalist"]);
+  function holdsWords(node2) {
+    return (node2.children ?? []).some((child) => {
+      if (child.type === Text$1) return !!child.data?.trim();
+      const name = child.name?.toLowerCase() ?? "";
+      return INLINE_TAGS.has(name) && !isPart(child, name) && !isHostFragment(child) ? holdsWords(child) : false;
+    });
+  }
+  function isHostFragment(node2) {
+    return HOST_FRAGMENTS.some((attribute) => node2.attribs?.[attribute] !== void 0);
+  }
   function cardNavigationParts(body, media) {
+    return readParts(body, media).parts;
+  }
+  function cardWordParts(body) {
+    return readParts(body).blocks;
+  }
+  function cardNoteParts(body) {
+    const { parts, blocks, words: words2 } = readParts(body);
+    const key = `body:${words2.replace(/\s+/g, " ").trim()}`.slice(0, NOTE_KEY_MAX);
+    return [...parts, ...blocks, { start: BODY_PART_START, key, heading: false }];
+  }
+  function readParts(body, media) {
     const document2 = parseDocument(body, { decodeEntities: true, withStartIndices: true });
     const result = [];
+    const blocks = [];
     const headings = [];
-    const words2 = (node2) => node2.type === Text$1 ? node2.data ?? "" : NON_COPY.has(node2.name ?? "") ? "" : (node2.children ?? []).map((child) => words2(child)).join(" ");
+    const words2 = (node2) => node2.type === Text$1 ? node2.data ?? "" : NON_COPY.has(node2.name ?? "") || isHostFragment(node2) ? "" : (node2.children ?? []).map((child) => words2(child)).join(" ");
     const walk = (nodes, ownerId) => {
       for (const node2 of nodes) {
         if (!ELEMENT_TYPES.has(node2.type)) continue;
@@ -15502,11 +15859,24 @@ ${FRAME_KEYBOARD_SCRIPT}
             heading: false,
             ...headings.at(-1) ? { area: headings.at(-1).area } : {}
           });
-        } else walk(node2.children ?? [], node2.attribs?.id || ownerId);
+        } else {
+          if (typeof start === "number" && !INLINE_TAGS.has(name) && !FIELD_TAGS.has(name) && holdsWords(node2)) {
+            const key = keyOf(node2, media);
+            if (key.length <= NOTE_KEY_MAX)
+              blocks.push({
+                start,
+                key,
+                heading: false,
+                ...headings.at(-1) ? { area: headings.at(-1).area } : {}
+              });
+          }
+          walk(node2.children ?? [], node2.attribs?.id || ownerId);
+        }
       }
     };
-    walk(document2.children);
-    return result;
+    const top = document2.children;
+    walk(top);
+    return { parts: result, blocks, words: top.map(words2).join(" ") };
   }
   const REFUSAL_LIST_CAP = 10;
   function formatRefusalList(items, readRest, cap = REFUSAL_LIST_CAP) {
@@ -16020,7 +16390,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     if (html !== body) return { html, marked: false };
     const parts = cardNavigationParts(body);
     const targets = parts.length <= REVISION_TARGETS_MAX ? parts.map((p) => p.start) : [];
-    const starts = [.../* @__PURE__ */ new Set([...marks, ...targets])].sort((a, b) => b - a);
+    const blocks = cardWordParts(body);
+    const words2 = blocks.length <= REVISION_TARGETS_MAX ? blocks.map((p) => p.start) : [];
+    const starts = [.../* @__PURE__ */ new Set([...marks, ...targets, ...words2])].sort((a, b) => b - a);
     let marked = html;
     const bars = [];
     for (const start of starts) {
@@ -16029,7 +16401,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       const at = start + tag[0].length;
       const n = bars.length;
       const changed = marks.includes(start);
-      marked = `${marked.slice(0, at)}${targets.includes(start) ? ` data-inf-target="${start}"` : ""}${changed ? ` data-inf-changed="${n}"` : ""}${marked.slice(at)}`;
+      marked = `${marked.slice(0, at)}${targets.includes(start) ? ` data-inf-target="${start}"` : words2.includes(start) ? ` data-inf-words="${start}"` : ""}${changed ? ` data-inf-changed="${n}"` : ""}${marked.slice(at)}`;
       if (changed) bars.push(n);
     }
     if (bars.length === 0) return { html: drawnParts(marked), marked: false };
@@ -17157,77 +17529,6 @@ ${CARD_MAXIMIZED_STYLE}`;
     }
     return `<i hidden data-inf-expanded="${escapeHtml$1(JSON.stringify({ index, state: opened }))}"></i>`;
   }
-  const NOTE_LINE_POINTS_MAX = 256;
-  const NOTE_PLACE_LINES_MAX = 8;
-  const pixel = number$1().int().nonnegative();
-  const placeBoxSchema = object({ x: pixel, y: pixel, width: pixel, height: pixel });
-  const placePointSchema = object({
-    x: pixel,
-    y: pixel,
-    /** The line's width here, in the picture's pixels, where the pointer reported its pressure. */
-    w: number$1().int().positive().optional()
-  });
-  const notePlaceSchema = object({
-    width: number$1().int().positive(),
-    height: number$1().int().positive(),
-    picture: number$1().int().positive().optional(),
-    box: placeBoxSchema.optional(),
-    lines: array(array(placePointSchema).min(1).max(NOTE_LINE_POINTS_MAX)).min(1).max(NOTE_PLACE_LINES_MAX).optional()
-  }).refine((place) => place.box !== void 0 || place.lines !== void 0);
-  const notePageSchema = object({
-    url: string().max(2048),
-    title: string().max(240),
-    under: object({ role: string().max(64), name: string().max(240) }).optional()
-  });
-  const wherePhrase = string().min(1).max(160);
-  const noteWhereSchema = discriminatedUnion("found", [
-    object({
-      found: literal(true),
-      line: wherePhrase.optional(),
-      question: wherePhrase.optional(),
-      heading: wherePhrase.optional(),
-      row: object({ task: wherePhrase, title: wherePhrase, card: wherePhrase }).optional()
-    }),
-    object({ found: literal(false), why: _enum(["gone", "moved"]) })
-  ]);
-  const cardNoteSchema = object({
-    start: number$1().int().nonnegative(),
-    key: string().max(65536),
-    endKey: string().max(65536).optional(),
-    kind: string().min(1).max(32),
-    excerpt: string().max(240),
-    span: object({
-      start: number$1().int().nonnegative(),
-      end: number$1().int().nonnegative(),
-      endPart: number$1().int().nonnegative().optional()
-    }).refine((span) => span.endPart !== void 0 || span.end > span.start).optional(),
-    // Same physical field size as the card reply (CARD_REPLY_MAX_CHARS).
-    comment: string().max(4e3),
-    line: number$1().int().positive(),
-    /** Where in the part's picture the note points (`card-note-places.md`). */
-    place: notePlaceSchema.optional(),
-    /** The running page the note marks, in place of a part of a card. */
-    page: notePageSchema.optional(),
-    /** Where the note sits in words, stamped by the host when it is sent (`noteWhereSchema`). */
-    where: noteWhereSchema.optional()
-  });
-  const cardNotesSchema = array(cardNoteSchema);
-  m.cardNotePointAt();
-  m.cardNotePointedAt();
-  m.cardNoteStale();
-  m.cardNoteUnavailable();
-  m.cardNoteEditUnavailable();
-  m.cardNoteEmpty();
-  m.cardNotePageShows();
-  m.cardNoteAnnotate();
-  m.cardNoteQueue();
-  m.cardNoteCommentLabel();
-  m.cardNoteCancel();
-  m.cardNoteEdit();
-  m.cardNoteRemove();
-  m.cardNoteNotSent();
-  m.cardNotePlaceholder();
-  m.cardNoteDiscardHint();
   function notePartIn(parts, note, originalToRendered = (start) => start) {
     if (note.endKey && !parts.some((part) => part.key === note.endKey)) return void 0;
     const same = parts.filter((part) => part.key === note.key);
@@ -17257,7 +17558,7 @@ ${CARD_MAXIMIZED_STYLE}`;
     const { picked, parts, source, originalToRendered } = input2;
     const part = parts.find((candidate) => candidate.start === picked.start);
     if (!part) return void 0;
-    const sourceParts = cardNavigationParts(source);
+    const sourceParts = cardNoteParts(source);
     const rendered = (start) => originalToRendered?.(start) ?? start;
     const original = sourceParts.find(
       (candidate) => candidate.key === part.key && rendered(candidate.start) === part.start
@@ -17272,7 +17573,7 @@ ${CARD_MAXIMIZED_STYLE}`;
       key: part.key,
       ...end && picked.span ? { endKey: end.key, span: { ...picked.span, endPart: originalEnd?.start ?? end.start } } : {},
       comment: "",
-      line: source.slice(0, original?.start ?? part.start).split("\n").length
+      line: part.start === BODY_PART_START ? 1 : source.slice(0, original?.start ?? part.start).split("\n").length
     };
     const existing = input2.queued.find(
       (queued) => !queued.place && queued.key === note.key && notePartIn(parts, queued, originalToRendered) === picked.start && JSON.stringify(noteTarget(parts, queued, originalToRendered)?.span) === JSON.stringify(picked.span)
@@ -20132,6 +20433,7 @@ svg { ${pinned} }
   let handedBack;
   let bodyDrawn = false;
   let linked = [];
+  let privateSites = [];
   let rebuiltFor;
   function rebuildAccessibility(element) {
     const was = element.getAttribute("aria-hidden");
@@ -20182,6 +20484,7 @@ svg { ${pinned} }
       send({ type: "keys", pictures: true, escape: false, expand: true, addresses: true, ...input.readOnly || input.expanded ? {} : { sound: true } });
       send({ type: "width", width: input.width });
       send({ type: "text-scale", scale });
+      send({ type: "sites", sites: privateSites });
       if (linked.length > 0) send({ type: "tasks", keys: linked });
       send({ type: "initialize", document: documentID, latePictures: true, ...input.rebuildsAccessibility ? { rebuildAccessibility: true } : {} });
       return;
@@ -20314,7 +20617,7 @@ svg { ${pinned} }
         break;
       // INF-1524: a link opens in the phone's own browser, a draft goes to the message box and a key opens its record.
       case "link":
-        if (pressed() && isSafeCardHref(message.href)) void native({ type: "link", href: message.href }).catch(() => {
+        if (pressed() && isSafeCardHref(message.href, privateSites)) void native({ type: "link", href: message.href }).catch(() => {
         });
         break;
       case "draft":
@@ -20402,6 +20705,7 @@ svg { ${pinned} }
     const worded = app === void 0 ? wordSaidBody(given.body) : { body: app, at: () => 0 };
     const value = worded.body === given.body ? given : { ...given, body: worded.body, ...given.marks ? { marks: given.marks.map(worded.at) } : {} };
     input = value;
+    privateSites = value.privateSites ?? [];
     previewRevision = void 0;
     if (!value.votes) voteInput = void 0;
     scale = textScale(value.textScale);
@@ -20416,7 +20720,7 @@ svg { ${pinned} }
     const cover = value.expanded ? expandedStamp(value.expanded.index, value.expanded.state) : "";
     const drawn = `${cover}${cardBodyHtml(shown)}<i hidden data-inf-revision-offer="${OFFER}"></i>`;
     const toRendered = (start) => split && start > split.at ? start - split.facts.length : start;
-    notes = { parts: cardNavigationParts(drawn), source: cardBodyHtml(value.body), toRendered, queued: [] };
+    notes = { parts: cardNoteParts(drawn), source: cardBodyHtml(value.body), toRendered, queued: [] };
     pointing = false;
     selectionAsked = false;
     const markup = cardBodyMarkup(drawn, cardBodyHtml(shown) === shown && !cover ? marks : []).html;
@@ -20559,6 +20863,11 @@ svg { ${pinned} }
     },
     resync() {
       reads.resync();
+    },
+    // #660: the list changed at the computer; the body links and unlinks its plain http addresses by it.
+    privateSites(sites) {
+      privateSites = sites.filter((site) => typeof site === "string");
+      if (documentID) send({ type: "sites", sites: privateSites });
     },
     // The shared card's counts changed, or first came: the frame draws them beside its options.
     votes(value) {
