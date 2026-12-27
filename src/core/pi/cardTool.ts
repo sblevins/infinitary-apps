@@ -1008,13 +1008,13 @@ const crewmateCardParams = Type.Object({
           Type.Array(Type.String(), {
             description: "Other gaps of this version, on one checklist.",
           }),
+        ),
         checks: Type.Optional(
           Type.Array(Type.String(), {
             description:
               // i18n-exempt: served only to the crewmate as its card tool's schema
               "Other check requests, on one list with request; the card's words name only the checks listed.",
           }),
-        ),
         ),
       },
       {

@@ -81,7 +81,7 @@ const CASES: WordsCases<CrewmateCaptainWakeKind> = {
         },
       },
       words:
-        'Card "Split the repository": the user chose "Split it" (split). The first mate has this choice and starts what it asks for. Your task stays open, since its card "Make the repository private?" (card-p) still asks the user. If this settled that question too, withdraw it with close_card when it is your card or draws your ask; otherwise leave it up. When nothing on this task asks the user any more, report with finished true.',
+        'Card "Split the repository": the user chose "Split it" (split). The first mate has this choice and starts what it asks for. Your task stays open, since its card "Make the repository private?" (card-p) still asks the user. If this settled that question too, withdraw it with infinitary-card-axi close when it is your card or draws your ask; otherwise leave it up. When nothing on this task asks the user any more, infinitary-task-axi report with finished true.',
     },
     {
       name: "a script's choice to a crewmate",
@@ -166,7 +166,7 @@ const CASES: WordsCases<CrewmateCaptainWakeKind> = {
         },
       },
       words:
-        'The captain pressed Done on your answer "How the split went" (card-a). Your task stays open, since its card "Make the repository private?" (card-p) still asks the user. If this settled that question too, withdraw it with close_card when it is your card or draws your ask; otherwise leave it up. When nothing on this task asks the user any more, report with finished true.',
+        'The captain pressed Done on your answer "How the split went" (card-a). Your task stays open, since its card "Make the repository private?" (card-p) still asks the user. If this settled that question too, withdraw it with infinitary-card-axi close when it is your card or draws your ask; otherwise leave it up. When nothing on this task asks the user any more, infinitary-task-axi report with finished true.',
     },
     {
       name: "put aside",
