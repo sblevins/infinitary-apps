@@ -339,6 +339,7 @@ describe("a task set at its start to merge by itself under a direction", () => {
       const buttons = card()?.actions.length;
       expect(buttons).toBeGreaterThan(0);
       hear();
+      if (merges.length > 0) await vi.waitFor(() => expect(h.forge.merges).toEqual(merges));
       for (let i = 0; i < 20; i++) await tick();
       expect(h.forge.merges).toEqual(merges);
       expect(card()?.actions.length ?? 0).toBe(merges.length ? 0 : buttons);
@@ -370,6 +371,7 @@ describe("a task set at its start to merge by itself under a direction", () => {
       expect(h.forge.merges).toEqual([]);
       expect(card()?.actions).toEqual(h.card.actions);
       read.hear();
+      if (merges.length > 0) await vi.waitFor(() => expect(h.forge.merges).toEqual(merges));
       for (let i = 0; i < 20; i++) await tick();
       expect(h.forge.merges).toEqual(merges);
       expect(card()?.actions ?? []).toEqual(merges.length ? [] : h.card.actions);
