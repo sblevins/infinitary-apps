@@ -153859,6 +153859,320 @@
                     "size"
                   ]
                 }
+              },
+              "inside": {
+                "type": "object",
+                "properties": {
+                  "guide": {
+                    "type": "string"
+                  },
+                  "crew": {
+                    "type": "object",
+                    "properties": {
+                      "sections": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "by": {
+                                "type": "string"
+                              },
+                              "values": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "by",
+                              "values"
+                            ]
+                          }
+                        }
+                      },
+                      "projects": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "files": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "sections"
+                    ]
+                  },
+                  "skills": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "file": {
+                          "type": "string"
+                        },
+                        "line": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "file"
+                      ]
+                    }
+                  },
+                  "parts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "panels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "turnsOff": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  }
+                },
+                "required": [
+                  "skills",
+                  "parts",
+                  "panels"
+                ]
+              },
+              "about": {
+                "type": "object",
+                "properties": {
+                  "row": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 48,
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "panel",
+                          "runbook"
+                        ]
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "author": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+                      },
+                      "repository": {
+                        "type": "string",
+                        "pattern": "^https:\\/\\/github\\.com\\/[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}\\/(?!\\.{1,2}$)(?!.*\\.git$)[A-Za-z0-9._-]{1,100}$"
+                      },
+                      "folder": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "license": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*(?: (?:OR|AND|WITH) [A-Za-z0-9][A-Za-z0-9.+-]*)*$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "pattern": "^\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?$"
+                      },
+                      "commit": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{40}$"
+                      },
+                      "added": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "mine": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "update": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "kind",
+                      "name",
+                      "description",
+                      "author",
+                      "repository",
+                      "license",
+                      "version",
+                      "commit"
+                    ]
+                  },
+                  "versions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "version": {
+                          "type": "string",
+                          "maxLength": 40,
+                          "pattern": "^\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?$"
+                        },
+                        "listedOn": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        }
+                      },
+                      "required": [
+                        "version",
+                        "listedOn"
+                      ]
+                    }
+                  },
+                  "withdrawn": {
+                    "type": "object",
+                    "properties": {
+                      "reason": {
+                        "type": "string",
+                        "enum": [
+                          "harmful",
+                          "author",
+                          "gone"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "reason"
+                    ]
+                  },
+                  "more": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 48,
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "panel",
+                            "runbook"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60
+                        },
+                        "description": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "author": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+                        },
+                        "repository": {
+                          "type": "string",
+                          "pattern": "^https:\\/\\/github\\.com\\/[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}\\/(?!\\.{1,2}$)(?!.*\\.git$)[A-Za-z0-9._-]{1,100}$"
+                        },
+                        "folder": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "license": {
+                          "type": "string",
+                          "maxLength": 100,
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*(?: (?:OR|AND|WITH) [A-Za-z0-9][A-Za-z0-9.+-]*)*$"
+                        },
+                        "version": {
+                          "type": "string",
+                          "maxLength": 40,
+                          "pattern": "^\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?$"
+                        },
+                        "commit": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{40}$"
+                        },
+                        "added": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "blocked": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "mine": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "update": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "name",
+                        "description",
+                        "author",
+                        "repository",
+                        "license",
+                        "version",
+                        "commit"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "row",
+                  "versions",
+                  "more"
+                ]
               }
             },
             "required": [
@@ -153946,6 +154260,215 @@
                   "moves",
                   "actions"
                 ]
+              },
+              "about": {
+                "type": "object",
+                "properties": {
+                  "row": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 48,
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "panel",
+                          "runbook"
+                        ]
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "author": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+                      },
+                      "repository": {
+                        "type": "string",
+                        "pattern": "^https:\\/\\/github\\.com\\/[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}\\/(?!\\.{1,2}$)(?!.*\\.git$)[A-Za-z0-9._-]{1,100}$"
+                      },
+                      "folder": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "license": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*(?: (?:OR|AND|WITH) [A-Za-z0-9][A-Za-z0-9.+-]*)*$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "pattern": "^\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?$"
+                      },
+                      "commit": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{40}$"
+                      },
+                      "added": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "mine": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "update": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "kind",
+                      "name",
+                      "description",
+                      "author",
+                      "repository",
+                      "license",
+                      "version",
+                      "commit"
+                    ]
+                  },
+                  "versions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "version": {
+                          "type": "string",
+                          "maxLength": 40,
+                          "pattern": "^\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?$"
+                        },
+                        "listedOn": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        }
+                      },
+                      "required": [
+                        "version",
+                        "listedOn"
+                      ]
+                    }
+                  },
+                  "withdrawn": {
+                    "type": "object",
+                    "properties": {
+                      "reason": {
+                        "type": "string",
+                        "enum": [
+                          "harmful",
+                          "author",
+                          "gone"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "reason"
+                    ]
+                  },
+                  "more": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 48,
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "panel",
+                            "runbook"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60
+                        },
+                        "description": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "author": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+                        },
+                        "repository": {
+                          "type": "string",
+                          "pattern": "^https:\\/\\/github\\.com\\/[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}\\/(?!\\.{1,2}$)(?!.*\\.git$)[A-Za-z0-9._-]{1,100}$"
+                        },
+                        "folder": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "license": {
+                          "type": "string",
+                          "maxLength": 100,
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*(?: (?:OR|AND|WITH) [A-Za-z0-9][A-Za-z0-9.+-]*)*$"
+                        },
+                        "version": {
+                          "type": "string",
+                          "maxLength": 40,
+                          "pattern": "^\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?$"
+                        },
+                        "commit": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{40}$"
+                        },
+                        "added": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "blocked": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "mine": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "update": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "name",
+                        "description",
+                        "author",
+                        "repository",
+                        "license",
+                        "version",
+                        "commit"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "row",
+                  "versions",
+                  "more"
+                ]
               }
             },
             "required": [
@@ -153972,6 +154495,215 @@
                   "unfetched",
                   "taken",
                   "unusable"
+                ]
+              },
+              "about": {
+                "type": "object",
+                "properties": {
+                  "row": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 48,
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "panel",
+                          "runbook"
+                        ]
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "author": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+                      },
+                      "repository": {
+                        "type": "string",
+                        "pattern": "^https:\\/\\/github\\.com\\/[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}\\/(?!\\.{1,2}$)(?!.*\\.git$)[A-Za-z0-9._-]{1,100}$"
+                      },
+                      "folder": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "license": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*(?: (?:OR|AND|WITH) [A-Za-z0-9][A-Za-z0-9.+-]*)*$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "pattern": "^\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?$"
+                      },
+                      "commit": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{40}$"
+                      },
+                      "added": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "mine": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "update": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "kind",
+                      "name",
+                      "description",
+                      "author",
+                      "repository",
+                      "license",
+                      "version",
+                      "commit"
+                    ]
+                  },
+                  "versions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "version": {
+                          "type": "string",
+                          "maxLength": 40,
+                          "pattern": "^\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?$"
+                        },
+                        "listedOn": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        }
+                      },
+                      "required": [
+                        "version",
+                        "listedOn"
+                      ]
+                    }
+                  },
+                  "withdrawn": {
+                    "type": "object",
+                    "properties": {
+                      "reason": {
+                        "type": "string",
+                        "enum": [
+                          "harmful",
+                          "author",
+                          "gone"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "reason"
+                    ]
+                  },
+                  "more": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 48,
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "panel",
+                            "runbook"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60
+                        },
+                        "description": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "author": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+                        },
+                        "repository": {
+                          "type": "string",
+                          "pattern": "^https:\\/\\/github\\.com\\/[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}\\/(?!\\.{1,2}$)(?!.*\\.git$)[A-Za-z0-9._-]{1,100}$"
+                        },
+                        "folder": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "license": {
+                          "type": "string",
+                          "maxLength": 100,
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*(?: (?:OR|AND|WITH) [A-Za-z0-9][A-Za-z0-9.+-]*)*$"
+                        },
+                        "version": {
+                          "type": "string",
+                          "maxLength": 40,
+                          "pattern": "^\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?$"
+                        },
+                        "commit": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{40}$"
+                        },
+                        "added": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "blocked": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "mine": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "update": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "name",
+                        "description",
+                        "author",
+                        "repository",
+                        "license",
+                        "version",
+                        "commit"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "row",
+                  "versions",
+                  "more"
                 ]
               }
             },

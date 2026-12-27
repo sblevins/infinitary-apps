@@ -45,6 +45,12 @@ export const listingFolderSchema = z
 /** GitHub's own rule: letters, digits and single hyphens, never at an end. */
 const LOGIN = "[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}";
 
+/**
+ * GitHub reads a login in any letter case, as the registry's own rules do
+ * (scripts/registry/rules.mjs).
+ */
+export const sameLogin = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
+
 const listingVersionSchema = z.strictObject({
   /** The author's number: a panel's has three parts, a runbook's may be as short as "1". */
   version: z
@@ -265,11 +271,66 @@ export const listedFileSchema = z.object({
   text: z.string().optional(),
 });
 
+/**
+ * What a listed runbook's files hold, read from them as adding it would serve
+ * them and never from its listing (`runbookOutline`, src/core/runbooks/outline.ts).
+ */
+export const listedOutlineSchema = z.object({
+  /** When the first mate reads its guide; absent without one. */
+  guide: z.string().optional(),
+  /** Which crewmates get its sections and skills; absent when it has neither. */
+  crew: z
+    .object({
+      /**
+       * Each section's conditions, all of which a task must meet; one with
+       * none reaches every crewmate. `by` is a selector's own name, so a
+       * window shows one it does not know instead of claiming a wider reach.
+       */
+      sections: z.array(z.array(z.object({ by: z.string(), values: z.array(z.string()) }))),
+      /** The only projects its sections and skills reach. */
+      projects: z.array(z.string()).optional(),
+      /** The file names a project must hold for them to reach its tasks. */
+      files: z.array(z.string()).optional(),
+    })
+    .optional(),
+  /** `file` is the skill's text among the look's files; `line` is its front matter's. */
+  skills: z.array(z.object({ name: z.string(), file: z.string(), line: z.string().optional() })),
+  /** The card parts, by their file names. */
+  parts: z.array(z.string()),
+  /** The panels' titles. */
+  panels: z.array(z.string()),
+  /** The built-in runbook that adding it turns off. */
+  turnsOff: z.object({ id: z.string(), name: z.string() }).optional(),
+});
+
+export type ListedOutline = z.infer<typeof listedOutlineSchema>;
+
+/** What the list says of an item beyond its row, for its page in Community. */
+export const listedAboutSchema = z.object({
+  row: listedRowSchema,
+  /** Every version with the day it was shared, newest first. */
+  versions: z.array(listingVersionSchema.pick({ version: true, listedOn: true })),
+  withdrawn: listingSchema.shape.withdrawn,
+  /** The same author's other items, newest first. */
+  more: z.array(listedRowSchema),
+});
+
+export type ListedAbout = z.infer<typeof listedAboutSchema>;
+
+/** Absent from a home older than item pages, and when no list read names the item. */
+const about = listedAboutSchema.optional();
+
 /** A listed item's details, read from its files at the commit its listing names. Looking adds nothing. */
 export const listedLookSchema = z.discriminatedUnion("state", [
-  z.object({ state: z.literal("runbook"), files: z.array(listedFileSchema) }),
-  z.object({ state: z.literal("panel"), reach: listedReachSchema }),
-  refusedSchema,
+  z.object({
+    state: z.literal("runbook"),
+    files: z.array(listedFileSchema),
+    /** Absent from a home older than item pages. */
+    inside: listedOutlineSchema.optional(),
+    about,
+  }),
+  z.object({ state: z.literal("panel"), reach: listedReachSchema, about }),
+  refusedSchema.extend({ about }),
 ]);
 
 export type ListedLook = z.infer<typeof listedLookSchema>;
