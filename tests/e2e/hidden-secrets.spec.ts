@@ -80,8 +80,8 @@ const copied = (line: Locator) =>
 /** Every answer the window reads for a task, as the bridge gives it to the page. */
 const answers = (page: Page, taskId: string) =>
   page.evaluate(async (id) => {
-    const { tasks } = window.infinitary;
-    const read = await tasks.crewmate(id);
+    const { tasks, plugins } = window.infinitary;
+    const read = await plugins.read("tasks.crewmate", { id });
     const results = await Promise.all(
       (read?.lines ?? []).flatMap((line) =>
         line.kind === "tool" && line.result?.ref ? [tasks.crewmateResult(id, line.result.ref)] : [],
@@ -91,6 +91,8 @@ const answers = (page: Page, taskId: string) =>
   }, taskId);
 
 const box = async (bar: Locator) => {
+  // The tab opens at its end, which can leave an earlier line above what it draws.
+  await bar.scrollIntoViewIfNeeded();
   const at = await bar.boundingBox();
   if (!at) throw new Error("the bar is not drawn");
   return { ...at, middle: { x: at.x + at.width / 2, y: at.y + at.height / 2 } };
@@ -204,6 +206,10 @@ const clickInPage = (bar: Locator) =>
     );
   });
 
+/** Opens an Activity line with a press beside its bar: Enter on a line that hides a secret shows that first. */
+const openLine = (line: Locator) =>
+  line.locator("> summary").evaluate((summary: HTMLElement) => summary.click());
+
 test("a saved report's secret is read from the crewmate's session, and one no longer kept says so", async () => {
   const { app, page, close } = await launchApp({ userDataDir: seededSecrets() });
   try {
@@ -213,7 +219,7 @@ test("a saved report's secret is read from the crewmate's session, and one no lo
     const frame = recordFrame(page);
     const reports = frame.locator('details[data-record-event="report"]');
     await expect(reports).toHaveCount(2);
-    for (const index of [0, 1]) await pressKey(reports.nth(index).locator("> summary"), "Enter");
+    for (const index of [0, 1]) await openLine(reports.nth(index));
     const whole = frame.locator("[data-record-whole]");
     const kept = whole.filter({ hasText: "printed a test page" });
     const lost = whole.filter({ hasText: "The first try stopped" });
@@ -241,9 +247,8 @@ test("a saved report's secret is read from the crewmate's session, and one no lo
     });
 
     await test.step("a report no session holds turns its bar to an outline that says so", async () => {
-      await clickInPage(bars(lost));
+      await pressKey(bars(lost), "Enter");
       await expect(bars(lost, "gone")).toHaveText([MARK]);
-      await focusOn(bars(lost, "gone"));
       await expect(frame.locator("body")).toContainText(m.privateDetailsSecretGone());
       await expect(frame.locator("body")).not.toContainText(LOST);
       await shoot(recordCard(page), "after-gone.png");
@@ -253,7 +258,7 @@ test("a saved report's secret is read from the crewmate's session, and one no lo
       await openTask(page, UNSURE_TITLE);
       await expect(recordCard(page)).toHaveAttribute("data-task-record", UNSURE_TASK);
       await showRecordTab(page, "activity");
-      await pressKey(reports.locator("> summary"), "Enter");
+      await openLine(reports);
       await clickInPage(bars(whole));
       await expect(bars(whole, "gone")).toHaveCount(1);
       for (const value of UNSURE) await expect(frame.locator("body")).not.toContainText(value);

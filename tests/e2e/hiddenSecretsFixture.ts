@@ -70,6 +70,8 @@ export function seededSecrets(): string {
       status: "idle",
       worktreeDir: WORKTREE,
       deviceId: "studio-computer",
+      // Its session is on record, so the start reads its work as begun there, not as a start to try again.
+      sessionFile: `${SESSION}.jsonl`,
     });
     seedTask(tasks, {
       id: UNSURE_TASK,
