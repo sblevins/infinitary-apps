@@ -85,8 +85,8 @@ export const FRAME_PRIVATE_FINDER = `
 export const FRAME_PRIVATE_SCRIPT = `
   var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0, pressed: null };
 ${FRAME_PRIVATE_FINDER}
-  // Never read: code, and parts a person types in; text fields draw dots (PRIVATE_FIELDS), a list box and an editable region draw neither (docs/private-details.md).
-  var PRIVATE_SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable]";
+  // Never read: code, and parts a person types in; text fields draw dots (PRIVATE_FIELDS), a list box and an editable region draw neither (docs/private-details.md). A secret of the task record has a bar of its own (record.frame.js).
+  var PRIVATE_SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable],[data-inf-secret]";
   var PRIVATE_FIELDS = "textarea,input:not([type]),input[type=text],input[type=email],input[type=search],input[type=url]";
   function privateReadNode(node, checked) {
     var parent = node.parentElement;
@@ -287,7 +287,8 @@ ${FRAME_PRIVATE_FINDER}
     privateReveal([hit.detail.text]);
   }, true);
   window.addEventListener("keydown", function (event) {
-    if (!privacy.on || event.isComposing) return;
+    // A shown secret waits for its own press whatever the switch says, so Esc hides it while details show too.
+    if (event.isComposing || (!privacy.on && !privacy.elsewhere)) return;
     if (event.key === "Escape") {
       // Every Esc hides every shown detail, in this page and through the window in every page; Esc is taken only while
       // a shown detail is still drawn, and otherwise goes on.
@@ -300,7 +301,7 @@ ${FRAME_PRIVATE_FINDER}
       event.stopImmediatePropagation();
       return;
     }
-    if (event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!privacy.on || event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     var control = privateControl(document.activeElement);
     if (!control) return;
     var inside = privateInside(control);

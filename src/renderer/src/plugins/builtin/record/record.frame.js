@@ -133,6 +133,12 @@
   /** @type {Map<number, NonNullable<Detail["timeline"]>>} */
   let actionsByRow = new Map();
   let comparisonOpen = false;
+  /**
+   * What the host says of the saved reports' hidden secrets: the values a press showed and the ones no longer kept,
+   * each by its place (`secretsIn`), and the words of their bars. Null from a host that draws the marks as they are.
+   * @type {{ shown: Record<string, string>, gone: string[], words: { point: Record<"secret" | "key", string>, focus: Record<"secret" | "key", string>, gone: string } } | null}
+   */
+  let secretState = null;
 
   /**
    * @template {Element} T
@@ -352,6 +358,10 @@
     }
 
     return {
+      enter,
+      leave,
+      /** Whether this key press took the label `anchor` showed: an Esc that did does nothing else. @param {Event} event @param {Element} anchor */
+      tookFrom: (event, anchor) => took?.event === event && took.from === anchor,
       /**
        * Shows `words()` for `anchor` on the pointer's rest over `anchor`
        * and the keyboard's focus on `holder`: the age itself, or the
@@ -444,20 +454,24 @@
    * A line's words, the pull request they name linked to its page (the
    * design skill's TaskRecord, "Pull request links"): the host says which
    * words name it (`change`), so the frame reads nothing out of the text.
+   * A line that quotes a saved report draws its hidden secrets as bars.
    * @param {string} text
    * @param {Row["change"]} [change]
    */
   function words(text, change) {
     const node = span("text", "");
+    const secrets = secretsIn(text);
     if (!change || change.from < 0 || change.to > text.length || change.from >= change.to) {
-      node.textContent = text;
+      appendSecrets(node, text, secrets, false);
       return node;
     }
     const link = document.createElement("a");
     link.href = change.url;
     link.textContent = text.slice(change.from, change.to);
     link.setAttribute("data-record-change", "");
-    node.append(text.slice(0, change.from), link, text.slice(change.to));
+    appendSecrets(node, text, secrets, false, 0, change.from);
+    node.append(link);
+    appendSecrets(node, text, secrets, false, change.to);
     return node;
   }
 
@@ -644,7 +658,8 @@
     const text = document.createElement("p");
     text.className = "whole";
     text.setAttribute("data-record-whole", "");
-    text.textContent = override ?? reading?.text ?? word("recordSourceGone");
+    const said = override ?? reading?.text ?? word("recordSourceGone");
+    appendSecrets(text, said, secretsIn(said), true);
     node.append(text);
     if (reading?.details !== undefined) {
       const raw = document.createElement("details");
@@ -1235,6 +1250,164 @@
     );
   }
 
+  /**
+   * The secrets hidden in `text` (docs/private-details.md, "Hidden secrets"): the marks the record lists for a saved
+   * report whose words `text` is, or whose headline it holds or cuts short.
+   * @param {string} text
+   * @returns {{ at: number, end: number, kind: "secret" | "key", place: string }[]}
+   */
+  function secretsIn(text) {
+    const marks = secretState ? (detail?.hiddenInReports ?? []) : [];
+    if (marks.length === 0 || !text.includes("[redacted")) return [];
+    for (const event of detail?.events ?? []) {
+      const own = marks.filter((mark) => mark.event === event.id);
+      if (own.length === 0) continue;
+      const headline = typeof event.data?.summary === "string" ? event.data.summary : "";
+      const start = text.endsWith("…") ? text.slice(0, -1) : text;
+      const shift =
+        event.text === text
+          ? 0
+          : headline.startsWith(start)
+            ? 0
+            : headline
+              ? text.indexOf(headline)
+              : -1;
+      if (shift < 0) continue;
+      const field = event.text === text ? "text" : "summary";
+      const from = field === "text" ? event.text : headline;
+      return own
+        .filter(
+          (mark) =>
+            mark.field === field &&
+            text.slice(mark.start + shift, mark.end + shift) === from.slice(mark.start, mark.end),
+        )
+        .map((mark) => ({
+          at: mark.start + shift,
+          end: mark.end + shift,
+          kind: mark.kind,
+          place: `${mark.event}:${mark.field}:${mark.start}`,
+        }));
+    }
+    return [];
+  }
+
+  /**
+   * `text` with each secret as a bar. One in a line that opens is part of that control: its click shows it, and the
+   * keyboard shows it with Enter on the line; elsewhere Tab reaches it.
+   * @param {HTMLElement} node
+   * @param {string} text
+   * @param {ReturnType<typeof secretsIn>} secrets
+   * @param {boolean} focusable
+   * @param {number} [from] where in `text` to start
+   * @param {number} [to] where to end
+   */
+  function appendSecrets(node, text, secrets, focusable, from = 0, to = text.length) {
+    let at = from;
+    for (const secret of secrets) {
+      if (secret.at < at || secret.end > to) continue;
+      const bar = document.createElement("span");
+      bar.setAttribute("data-secret-place", secret.place);
+      bar.setAttribute("data-secret-kind", secret.kind);
+      bar.setAttribute("data-secret-mark", text.slice(secret.at, secret.end));
+      if (focusable) bar.setAttribute("data-secret-stop", "");
+      drawSecret(bar);
+      node.append(text.slice(at, secret.at), bar);
+      at = secret.end;
+    }
+    node.append(text.slice(at, to));
+  }
+
+  /** @param {HTMLElement} bar */
+  function drawSecret(bar) {
+    const place = bar.getAttribute("data-secret-place") ?? "";
+    const value = secretState?.shown[place];
+    const state =
+      value !== undefined ? "shown" : secretState?.gone.includes(place) ? "gone" : "hidden";
+    bar.setAttribute("data-inf-secret", state);
+    bar.textContent = value ?? bar.getAttribute("data-secret-mark");
+    if (!bar.hasAttribute("data-secret-stop")) return;
+    bar.tabIndex = state === "shown" ? -1 : 0;
+    if (state === "hidden") bar.setAttribute("role", "button");
+    else bar.removeAttribute("role");
+  }
+
+  /** @param {Element} control @returns {HTMLElement[]} */
+  const hiddenSecretsOf = (control) =>
+    control.matches('[data-inf-secret="hidden"]')
+      ? [/** @type {HTMLElement} */ (control)]
+      : control.matches("summary")
+        ? [...control.querySelectorAll('[data-inf-secret="hidden"]')].map(
+            (bar) => /** @type {HTMLElement} */ (bar),
+          )
+        : [];
+
+  /** @param {readonly HTMLElement[]} bars */
+  function askSecrets(bars) {
+    const places = bars.map((bar) => {
+      const [event, field, start] = (bar.getAttribute("data-secret-place") ?? "").split(":");
+      return { event: Number(event), field, start: Number(start) };
+    });
+    bridge.action("show-secret", places).catch(() => {});
+  }
+
+  /** @param {EventTarget | null} target @returns {HTMLElement | null} */
+  const barAt = (target) =>
+    target instanceof Element
+      ? target.closest('[data-inf-secret]:not([data-inf-secret="shown"])')
+      : null;
+
+  /** @param {HTMLElement} bar @param {"point" | "focus"} how */
+  function barWords(bar, how) {
+    if (bar.getAttribute("data-inf-secret") === "gone") return secretState?.words.gone ?? "";
+    const kind = bar.getAttribute("data-secret-kind") === "key" ? "key" : "secret";
+    return secretState?.words[how][kind] ?? "";
+  }
+
+  root.addEventListener("pointerover", (event) => {
+    const bar = barAt(event.target);
+    if (bar && event.pointerType === "mouse") restLabel.enter(bar, barWords(bar, "point"));
+  });
+  root.addEventListener("pointerout", (event) => {
+    const bar = barAt(event.target);
+    if (bar) restLabel.leave(bar);
+  });
+  root.addEventListener("focusin", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element) || !target.matches(":focus-visible")) return;
+    const bar = hiddenSecretsOf(target)[0] ?? barAt(target);
+    if (bar) restLabel.enter(target, barWords(bar, "focus"));
+  });
+  root.addEventListener("focusout", (event) => {
+    if (event.target instanceof Element) restLabel.leave(event.target);
+  });
+  // A click counts only when its press began on the same bar: otherwise it lands on what holds them both.
+  root.addEventListener("click", (event) => {
+    const bar = barAt(event.target);
+    if (!bar) return;
+    event.preventDefault();
+    event.stopPropagation();
+    askSecrets(hiddenSecretsOf(bar));
+  });
+  root.addEventListener("keydown", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (event.key === "Escape") {
+      if (!restLabel.tookFrom(event, target)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    const enter =
+      event.key === "Enter" && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+    if (!enter && !(event.key === " " && barAt(target) === target)) return;
+    const bars = hiddenSecretsOf(target);
+    if (bars.length === 0) return;
+    // Enter on a line that opens shows what it hides before it opens, as it does for a personal detail.
+    event.preventDefault();
+    event.stopPropagation();
+    askSecrets(bars);
+  });
+
   function paint() {
     if (!detail || !readable) return;
     const current = detail;
@@ -1379,7 +1552,16 @@
   };
   showView(bridge.state);
   restoreSections(bridge.state);
+  /** @param {unknown} state */
+  const takeSecrets = (state) => {
+    secretState =
+      /** @type {{ secrets?: NonNullable<typeof secretState> } | null} */ (state)?.secrets ?? null;
+    for (const bar of document.querySelectorAll("[data-secret-place]"))
+      drawSecret(/** @type {HTMLElement} */ (bar));
+  };
+  takeSecrets(bridge.state);
   bridge.onState((state) => {
+    takeSecrets(state);
     showView(state);
     restoreSections(state);
   });

@@ -5994,12 +5994,15 @@
     <string name="privateDetailsFocusAddress">Скрытый сетевой адрес. Нажмите %1$s, чтобы показать его.</string>
     <string name="privateDetailsFocusEmail">Скрытый адрес почты. Нажмите %1$s, чтобы показать его.</string>
     <string name="privateDetailsFocusKey">Скрытый ключ. Нажмите %1$s, чтобы показать его.</string>
+    <string name="privateDetailsFocusSecret">Скрытый секрет. Нажмите %1$s, чтобы показать его.</string>
     <string name="privateDetailsOutsideAddress">[скрытый сетевой адрес]</string>
     <string name="privateDetailsOutsideEmail">[скрытый адрес почты]</string>
     <string name="privateDetailsOutsideKey">[скрытый ключ]</string>
     <string name="privateDetailsPointAddress">Скрытый сетевой адрес. Нажмите, чтобы показать его.</string>
     <string name="privateDetailsPointEmail">Скрытый адрес почты. Нажмите, чтобы показать его.</string>
     <string name="privateDetailsPointKey">Скрытый ключ. Нажмите, чтобы показать его.</string>
+    <string name="privateDetailsPointSecret">Скрытый секрет. Нажмите, чтобы показать его.</string>
+    <string name="privateDetailsSecretGone">Скрытый секрет. Его значение больше не хранится.</string>
     <string name="privateDetailsStandInAddress">Адрес %1$s</string>
     <string name="privateDetailsStandInEmail">Почта %1$s</string>
     <string name="privateDetailsStandInKey">Ключ %1$s</string>

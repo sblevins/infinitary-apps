@@ -5451,12 +5451,15 @@
     <string name="privateDetailsFocusAddress">已隐藏的网络地址。按 %1$s 显示。</string>
     <string name="privateDetailsFocusEmail">已隐藏的电子邮件地址。按 %1$s 显示。</string>
     <string name="privateDetailsFocusKey">已隐藏的密钥。按 %1$s 显示。</string>
+    <string name="privateDetailsFocusSecret">已隐藏的机密。按 %1$s 显示。</string>
     <string name="privateDetailsOutsideAddress">[已隐藏的网络地址]</string>
     <string name="privateDetailsOutsideEmail">[已隐藏的电子邮件地址]</string>
     <string name="privateDetailsOutsideKey">[已隐藏的密钥]</string>
     <string name="privateDetailsPointAddress">已隐藏的网络地址。点按即可显示。</string>
     <string name="privateDetailsPointEmail">已隐藏的电子邮件地址。点按即可显示。</string>
     <string name="privateDetailsPointKey">已隐藏的密钥。点按即可显示。</string>
+    <string name="privateDetailsPointSecret">已隐藏的机密。点按即可显示。</string>
+    <string name="privateDetailsSecretGone">已隐藏的机密。其值已不再保留。</string>
     <string name="privateDetailsStandInAddress">地址 %1$s</string>
     <string name="privateDetailsStandInEmail">邮箱 %1$s</string>
     <string name="privateDetailsStandInKey">密钥 %1$s</string>

@@ -4905,12 +4905,15 @@
 "privateDetailsFocusAddress" = "Endereço de rede oculto. Pressione %1$@ para mostrá-lo.";
 "privateDetailsFocusEmail" = "E-mail oculto. Pressione %1$@ para mostrá-lo.";
 "privateDetailsFocusKey" = "Chave oculta. Pressione %1$@ para mostrá-la.";
+"privateDetailsFocusSecret" = "Segredo oculto. Pressione %1$@ para mostrá-lo.";
 "privateDetailsOutsideAddress" = "[endereço de rede oculto]";
 "privateDetailsOutsideEmail" = "[e-mail oculto]";
 "privateDetailsOutsideKey" = "[chave oculta]";
 "privateDetailsPointAddress" = "Endereço de rede oculto. Clique para mostrá-lo.";
 "privateDetailsPointEmail" = "E-mail oculto. Clique para mostrá-lo.";
 "privateDetailsPointKey" = "Chave oculta. Clique para mostrá-la.";
+"privateDetailsPointSecret" = "Segredo oculto. Clique para mostrá-lo.";
+"privateDetailsSecretGone" = "Segredo oculto. O valor dele não está mais guardado.";
 "privateDetailsStandInAddress" = "Endereço %1$@";
 "privateDetailsStandInEmail" = "E-mail %1$@";
 "privateDetailsStandInKey" = "Chave %1$@";

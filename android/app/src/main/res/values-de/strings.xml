@@ -5632,12 +5632,15 @@
     <string name="privateDetailsFocusAddress">Verborgene Netzwerkadresse. Drück %1$s, um sie zu zeigen.</string>
     <string name="privateDetailsFocusEmail">Verborgene E-Mail-Adresse. Drück %1$s, um sie zu zeigen.</string>
     <string name="privateDetailsFocusKey">Verborgener Schlüssel. Drück %1$s, um ihn zu zeigen.</string>
+    <string name="privateDetailsFocusSecret">Verborgenes Geheimnis. Drück %1$s, um es zu zeigen.</string>
     <string name="privateDetailsOutsideAddress">[verborgene Netzwerkadresse]</string>
     <string name="privateDetailsOutsideEmail">[verborgene E-Mail-Adresse]</string>
     <string name="privateDetailsOutsideKey">[verborgener Schlüssel]</string>
     <string name="privateDetailsPointAddress">Verborgene Netzwerkadresse. Klick, um sie zu zeigen.</string>
     <string name="privateDetailsPointEmail">Verborgene E-Mail-Adresse. Klick, um sie zu zeigen.</string>
     <string name="privateDetailsPointKey">Verborgener Schlüssel. Klick, um ihn zu zeigen.</string>
+    <string name="privateDetailsPointSecret">Verborgenes Geheimnis. Klick, um es zu zeigen.</string>
+    <string name="privateDetailsSecretGone">Verborgenes Geheimnis. Sein Wert ist nicht mehr aufbewahrt.</string>
     <string name="privateDetailsStandInAddress">Adresse %1$s</string>
     <string name="privateDetailsStandInEmail">E-Mail %1$s</string>
     <string name="privateDetailsStandInKey">Schlüssel %1$s</string>

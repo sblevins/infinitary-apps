@@ -4905,12 +4905,15 @@
 "privateDetailsFocusAddress" = "Hidden network address. Press %1$@ to show it.";
 "privateDetailsFocusEmail" = "Hidden email address. Press %1$@ to show it.";
 "privateDetailsFocusKey" = "Hidden key. Press %1$@ to show it.";
+"privateDetailsFocusSecret" = "Hidden secret. Press %1$@ to show it.";
 "privateDetailsOutsideAddress" = "[hidden network address]";
 "privateDetailsOutsideEmail" = "[hidden email address]";
 "privateDetailsOutsideKey" = "[hidden key]";
 "privateDetailsPointAddress" = "Hidden network address. Click to show it.";
 "privateDetailsPointEmail" = "Hidden email address. Click to show it.";
 "privateDetailsPointKey" = "Hidden key. Click to show it.";
+"privateDetailsPointSecret" = "Hidden secret. Click to show it.";
+"privateDetailsSecretGone" = "Hidden secret. Its value is no longer kept.";
 "privateDetailsStandInAddress" = "Address %1$@";
 "privateDetailsStandInEmail" = "Email %1$@";
 "privateDetailsStandInKey" = "Key %1$@";

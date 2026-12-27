@@ -4905,12 +4905,15 @@
 "privateDetailsFocusAddress" = "Địa chỉ mạng đã ẩn. Nhấn %1$@ để hiện.";
 "privateDetailsFocusEmail" = "Email đã ẩn. Nhấn %1$@ để hiện.";
 "privateDetailsFocusKey" = "Khóa đã ẩn. Nhấn %1$@ để hiện.";
+"privateDetailsFocusSecret" = "Bí mật đã ẩn. Nhấn %1$@ để hiện.";
 "privateDetailsOutsideAddress" = "[địa chỉ mạng đã ẩn]";
 "privateDetailsOutsideEmail" = "[email đã ẩn]";
 "privateDetailsOutsideKey" = "[khóa đã ẩn]";
 "privateDetailsPointAddress" = "Địa chỉ mạng đã ẩn. Bấm để hiện.";
 "privateDetailsPointEmail" = "Email đã ẩn. Bấm để hiện.";
 "privateDetailsPointKey" = "Khóa đã ẩn. Bấm để hiện.";
+"privateDetailsPointSecret" = "Bí mật đã ẩn. Bấm để hiện.";
+"privateDetailsSecretGone" = "Bí mật đã ẩn. Giá trị của nó không còn được lưu.";
 "privateDetailsStandInAddress" = "Địa chỉ %1$@";
 "privateDetailsStandInEmail" = "Email %1$@";
 "privateDetailsStandInKey" = "Khóa %1$@";

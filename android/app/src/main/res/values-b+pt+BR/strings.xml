@@ -5813,12 +5813,15 @@
     <string name="privateDetailsFocusAddress">Endereço de rede oculto. Pressione %1$s para mostrá-lo.</string>
     <string name="privateDetailsFocusEmail">E-mail oculto. Pressione %1$s para mostrá-lo.</string>
     <string name="privateDetailsFocusKey">Chave oculta. Pressione %1$s para mostrá-la.</string>
+    <string name="privateDetailsFocusSecret">Segredo oculto. Pressione %1$s para mostrá-lo.</string>
     <string name="privateDetailsOutsideAddress">[endereço de rede oculto]</string>
     <string name="privateDetailsOutsideEmail">[e-mail oculto]</string>
     <string name="privateDetailsOutsideKey">[chave oculta]</string>
     <string name="privateDetailsPointAddress">Endereço de rede oculto. Clique para mostrá-lo.</string>
     <string name="privateDetailsPointEmail">E-mail oculto. Clique para mostrá-lo.</string>
     <string name="privateDetailsPointKey">Chave oculta. Clique para mostrá-la.</string>
+    <string name="privateDetailsPointSecret">Segredo oculto. Clique para mostrá-lo.</string>
+    <string name="privateDetailsSecretGone">Segredo oculto. O valor dele não está mais guardado.</string>
     <string name="privateDetailsStandInAddress">Endereço %1$s</string>
     <string name="privateDetailsStandInEmail">E-mail %1$s</string>
     <string name="privateDetailsStandInKey">Chave %1$s</string>

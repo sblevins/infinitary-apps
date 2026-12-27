@@ -4905,12 +4905,15 @@
 "privateDetailsFocusAddress" = "Verborgene Netzwerkadresse. Drück %1$@, um sie zu zeigen.";
 "privateDetailsFocusEmail" = "Verborgene E-Mail-Adresse. Drück %1$@, um sie zu zeigen.";
 "privateDetailsFocusKey" = "Verborgener Schlüssel. Drück %1$@, um ihn zu zeigen.";
+"privateDetailsFocusSecret" = "Verborgenes Geheimnis. Drück %1$@, um es zu zeigen.";
 "privateDetailsOutsideAddress" = "[verborgene Netzwerkadresse]";
 "privateDetailsOutsideEmail" = "[verborgene E-Mail-Adresse]";
 "privateDetailsOutsideKey" = "[verborgener Schlüssel]";
 "privateDetailsPointAddress" = "Verborgene Netzwerkadresse. Klick, um sie zu zeigen.";
 "privateDetailsPointEmail" = "Verborgene E-Mail-Adresse. Klick, um sie zu zeigen.";
 "privateDetailsPointKey" = "Verborgener Schlüssel. Klick, um ihn zu zeigen.";
+"privateDetailsPointSecret" = "Verborgenes Geheimnis. Klick, um es zu zeigen.";
+"privateDetailsSecretGone" = "Verborgenes Geheimnis. Sein Wert ist nicht mehr aufbewahrt.";
 "privateDetailsStandInAddress" = "Adresse %1$@";
 "privateDetailsStandInEmail" = "E-Mail %1$@";
 "privateDetailsStandInKey" = "Schlüssel %1$@";

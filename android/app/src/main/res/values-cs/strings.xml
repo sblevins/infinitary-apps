@@ -5994,12 +5994,15 @@
     <string name="privateDetailsFocusAddress">Skrytá síťová adresa. Stisknutím %1$s ji zobrazíte.</string>
     <string name="privateDetailsFocusEmail">Skrytá e-mailová adresa. Stisknutím %1$s ji zobrazíte.</string>
     <string name="privateDetailsFocusKey">Skrytý klíč. Stisknutím %1$s ho zobrazíte.</string>
+    <string name="privateDetailsFocusSecret">Skrytý tajný údaj. Stisknutím %1$s ho zobrazíte.</string>
     <string name="privateDetailsOutsideAddress">[skrytá síťová adresa]</string>
     <string name="privateDetailsOutsideEmail">[skrytá e-mailová adresa]</string>
     <string name="privateDetailsOutsideKey">[skrytý klíč]</string>
     <string name="privateDetailsPointAddress">Skrytá síťová adresa. Kliknutím ji zobrazíte.</string>
     <string name="privateDetailsPointEmail">Skrytá e-mailová adresa. Kliknutím ji zobrazíte.</string>
     <string name="privateDetailsPointKey">Skrytý klíč. Kliknutím ho zobrazíte.</string>
+    <string name="privateDetailsPointSecret">Skrytý tajný údaj. Kliknutím ho zobrazíte.</string>
+    <string name="privateDetailsSecretGone">Skrytý tajný údaj. Jeho hodnota už není uložená.</string>
     <string name="privateDetailsStandInAddress">Adresa %1$s</string>
     <string name="privateDetailsStandInEmail">E-mail %1$s</string>
     <string name="privateDetailsStandInKey">Klíč %1$s</string>

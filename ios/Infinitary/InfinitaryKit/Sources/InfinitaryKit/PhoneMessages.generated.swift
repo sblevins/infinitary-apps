@@ -5091,12 +5091,15 @@ public enum PhoneMessages {
     public static func `privateDetailsFocusAddress`(`key`: String) -> String { PhoneWords.format("privateDetailsFocusAddress", [`key`]) }
     public static func `privateDetailsFocusEmail`(`key`: String) -> String { PhoneWords.format("privateDetailsFocusEmail", [`key`]) }
     public static func `privateDetailsFocusKey`(`key`: String) -> String { PhoneWords.format("privateDetailsFocusKey", [`key`]) }
+    public static func `privateDetailsFocusSecret`(`key`: String) -> String { PhoneWords.format("privateDetailsFocusSecret", [`key`]) }
     public static func `privateDetailsOutsideAddress`() -> String { PhoneWords.format("privateDetailsOutsideAddress", []) }
     public static func `privateDetailsOutsideEmail`() -> String { PhoneWords.format("privateDetailsOutsideEmail", []) }
     public static func `privateDetailsOutsideKey`() -> String { PhoneWords.format("privateDetailsOutsideKey", []) }
     public static func `privateDetailsPointAddress`() -> String { PhoneWords.format("privateDetailsPointAddress", []) }
     public static func `privateDetailsPointEmail`() -> String { PhoneWords.format("privateDetailsPointEmail", []) }
     public static func `privateDetailsPointKey`() -> String { PhoneWords.format("privateDetailsPointKey", []) }
+    public static func `privateDetailsPointSecret`() -> String { PhoneWords.format("privateDetailsPointSecret", []) }
+    public static func `privateDetailsSecretGone`() -> String { PhoneWords.format("privateDetailsSecretGone", []) }
     public static func `privateDetailsStandInAddress`(`number`: String) -> String { PhoneWords.format("privateDetailsStandInAddress", [`number`]) }
     public static func `privateDetailsStandInEmail`(`number`: String) -> String { PhoneWords.format("privateDetailsStandInEmail", [`number`]) }
     public static func `privateDetailsStandInKey`(`number`: String) -> String { PhoneWords.format("privateDetailsStandInKey", [`number`]) }
@@ -15975,12 +15978,15 @@ extension PhoneWords {
         "privateDetailsFocusAddress": ["key"],
         "privateDetailsFocusEmail": ["key"],
         "privateDetailsFocusKey": ["key"],
+        "privateDetailsFocusSecret": ["key"],
         "privateDetailsOutsideAddress": [],
         "privateDetailsOutsideEmail": [],
         "privateDetailsOutsideKey": [],
         "privateDetailsPointAddress": [],
         "privateDetailsPointEmail": [],
         "privateDetailsPointKey": [],
+        "privateDetailsPointSecret": [],
+        "privateDetailsSecretGone": [],
         "privateDetailsStandInAddress": ["number"],
         "privateDetailsStandInEmail": ["number"],
         "privateDetailsStandInKey": ["number"],
