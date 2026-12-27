@@ -441,6 +441,22 @@ export function seatServing(
  * command is run, the template line in the crew's words.
  */
 export function seatCommandsNote(tools: readonly BoundTool[], dropped?: TemplateDrop[]): string {
+  // Only a call that collects drops has to walk the templates again.
+  if (dropped) return writeCommandsNote(tools, dropped);
+  const written = notes.get(tools) ?? writeCommandsNote(tools);
+  notes.set(tools, written);
+  return written;
+}
+
+/**
+ * Opening a seat reads the note of its one tool list four times (its stamp
+ * before and in the spec, its prompt and its summary point), and writing it
+ * walks every verb's schema. A list is never changed once served, so its note
+ * is written once and goes with it.
+ */
+const notes = new WeakMap<readonly BoundTool[], string>();
+
+function writeCommandsNote(tools: readonly BoundTool[], dropped?: TemplateDrop[]): string {
   const held = new Map(tools.map((tool) => [tool.name, tool]));
   const lines = SEAT_COMMAND_TABLE.commands.flatMap((def) =>
     def.verbs.flatMap((entry: AppToolVerbDef) => {
