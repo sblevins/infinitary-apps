@@ -103,16 +103,18 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     // e2e-typed-words: the role line is typed in observe.frame.js, a frame script served as text that exports nothing to import
     await expect(detail.locator("[data-observe-role]")).toContainText("The first mate you talk to");
     // The transcript opens at its newest turn and draws only the rows near the
-    // view. The captain's turn sits between the long context served before it
-    // and the command's long answer, so it is read where the context ends.
+    // view, and the crewmate's report may have added turns after the captain's,
+    // a second context among them. So it is walked up a screen at a time, from
+    // the first row drawn, until the captain's turn is drawn.
     await expect
-      .poll(() =>
-        detail.locator("[data-observe-transcript]").evaluate((transcript) => {
-          const context = transcript.querySelector('[data-observe-turn="context"]');
-          if (context) context.scrollIntoView({ block: "end" });
-          else transcript.scrollTop = 0;
-          return transcript.querySelector('[data-observe-turn="user"]')?.textContent ?? "";
-        }),
+      .poll(
+        () =>
+          detail.locator("[data-observe-transcript]").evaluate((transcript) => {
+            const said = transcript.querySelector('[data-observe-turn="user"]')?.textContent;
+            if (!said) transcript.querySelector("[data-observe-turn]")?.scrollIntoView();
+            return said ?? "";
+          }),
+        { timeout: 15_000, intervals: [100] },
       )
       .toContain(SPAWN_PROMPT_MARKER);
     await expect(
