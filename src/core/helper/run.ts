@@ -811,7 +811,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     takeOver?.dispose();
     moveReach.close();
     loadLine.dispose();
-    const lineJournal = loadLine.journalLog.written();
+    const lineWritten = loadLine.written();
     crewWatch.stop();
     captureWatch?.stop();
     questionWatch?.stop();
@@ -826,7 +826,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     const letGo = Promise.race([
       Promise.all([
         leftSignedOut,
-        lineJournal,
+        lineWritten,
         ...updates.pending(),
         conversations
           ?.then(async (held) => {

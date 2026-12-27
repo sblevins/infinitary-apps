@@ -728,16 +728,29 @@ The join time is that computer's own wall clock in milliseconds, so a run's wait
 It is additive: a hold saved without one takes the time the line first reads it after an update, saved once, and older code ignores the field.
 Only that join-time save is best-effort: when it fails, the restored holds still show and the time is saved with the line's next change, while a failure to save any change to the holds themselves still stops the line as before.
 It writes before answering admission and refuses admissions when its saved state cannot be read or written.
+After the line opens,
+the holds,
+the restart places and the ended runs ("A run that ended") are written off the main thread,
+so a busy disk holds up only the claims,
+cancels and end lines that wait for the save,
+never the app (`LoadSaves`,
+`src/core/placed/loadSaves.ts`,
+INF-20326).
+The line changes in memory at once, one round of writes runs at a time and takes each file's newest text, and a claim is told its run may start only once the saved holds list it as running.
+Each round writes the restart places before the holds and the ended runs after them, so an end of the app between two writes loses no place.
+A quit waits for the writes already given (`LoadLine.written`).
 
 ### When the holds cannot be kept
 
 Only a background pass's failed save of the holds stops the line; a claim whose own save fails is refused alone, naming the cause.
 Any other error in a pass, such as the home's task record failing after a save, is logged and the next pass goes on admitting (#1536).
 While a save fails, every claim is refused with words naming the cause: no space left on the disk, the load folder cannot be written, or saving them failed.
-Each background pass then saves the holds again, and the first save that lands ends the stop, so runs start with no restart once the disk has space or the folder is writable again.
+Each background pass then saves the holds again,
+and the first save that lands ends the stop and starts what fits,
+so runs start with no restart once the disk has space or the folder is writable again.
 A saved file that cannot be read at startup stops the line until a restart that reads it, with the cause "the saved holds file cannot be read"; the line never rewrites that file.
 The journal writes one `stopped` line with the cause and the system's error, and one `resumed` line when a save lands.
-A stopped line still answers its home with its runs and `stopped`, its cause and since when (`load-line-stopped.md`), and the home reads that line as unknown.
+A stopped line still answers its home with its runs as the disk last kept them and `stopped`, its cause and since when (`load-line-stopped.md`), and the home reads that line as unknown.
 The home writes one Activity line for each stop, naming the computer and the cause, once across restarts of the home (`LineStoppedNotice`).
 A failed declaration store leaves independent measured Use available and marks last-known declarations unavailable, never ended.
 It stores no command, arguments, environment or credentials.
@@ -1077,6 +1090,10 @@ over a missing,
 a short and a full journal,
 and checks that every other entry is kept whole and in order,
 and that a claim is answered while the disk holds the journal's write.
+`src/core/placed/loadSaves.bounded.test.ts` holds and refuses the line's saves on the real line:
+the app goes on and a claim hears nothing while the disk holds one,
+a start is told only once it is saved in every order of 4 events,
+and a restart's kept place is on the disk before the holds stop listing its run.
 `src/core/placed/loadLineOrder.test.ts` covers the line's order: a run too big for its computer refused and released, the warning a waiting run asking over half of an empty computer gets and its words, the 5-minute passing window and its journal entry, its bound under a stream of small runs, runs starting by priority with a less urgent run never passing and a put-back first in line keeping its window time, a seeded property check of the ordering rules with generated priorities and priority changes, the run whose task holds the least starting first and passing the first in line only for a task holding no more, with a seeded property check of that order over generated arrivals of several runs per task, ends, readings, measured memory above declarations and clocks, what "ahead" counts, and a dropped wait's place.
 `src/core/placed/loadLineRebuild.bounded.test.ts` checks an owed rebuild's rank on the real line:
 every mix of priorities and owed rebuilds over three waiting tasks,
