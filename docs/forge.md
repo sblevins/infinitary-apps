@@ -2572,18 +2572,31 @@ INF-19268;
 `BatchPractice`,
 `src/core/batches/practice.ts`).
 Each is tried once,
-when it is approved,
+when it is approved or once its own checks pass,
 on the waiting batch's tip ("The waiting batch's tip" below),
 with no declared fix and the project's merge setting (`mergeCommits`);
 a try pushes and checks nothing.
-A change whose approval does not stand,
-such as one still being checked,
-is not tried,
+A change whose approval does not stand is not tried,
 nor are the changes that wait for it (`without`,
 `src/core/batches/lineBehind.ts`),
 and the rest of the line goes on as if they were not there;
 an approved stacked change left out with it reads as waiting,
 with nothing to recover.
+A change approved while its own checks still run,
+a version rebuilt under a kept approval included,
+is tried on the tip at once (`Batches.tryEarly`,
+which its kept merge asks at a reading that says those checks are pending;
+INF-19268's approved plan).
+It is not in line:
+its try never moves the tip,
+no batch and no version another change is told to rebuild on carries it,
+and once its checks pass it goes in line and is tried there.
+A clash tells its crewmate then,
+with a `batch-rebuild` wake that says its own checks still run (`early`),
+and it is not told again in line at the same version.
+Checks that failed or an approval that ended drop the try.
+These changes are kept in memory alone,
+since a start runs each kept merge again.
 Each change is told only while it and every change its new version carries stand as they were tried, approved (`BatchPractice.stands`, INF-17168), so a replaced version is never told.
 A change already told keeps that instruction, and is not told again, while the approval of one its new version carries is read again (`practiceTold`).
 Whether two changes' own edits clash is kept in memory by both versions and the versions their own edits start from (`OwnEdits`), since commits never change.
@@ -2760,7 +2773,11 @@ at every step a run waits on,
 beside an open batch and before one forms:
 the tip and a formed batch hold only changes whose approval stands and equal their changes combined,
 no approved change is lost,
-and only versions that stand are told),
+and only versions that stand are told;
+the same with one change that fits and one that clashes whose own checks still run,
+in every order of those checks ending,
+the approval ending,
+the tip moving and a batch forming),
 `tip.test.ts` (real git:
 a tip read back after a restart,
 the changes behind one that left carried over with none tried again,
@@ -2769,6 +2786,8 @@ a batch started from it while another change is tried,
 one started after the default branch moved,
 and an approval, a withdrawal and Pause saved while a change is tried),
 the journey `tests/e2e/batch-start-from-fit.spec.ts` (two clashing changes told together and Start now opening a batch at the waiting batch's own commit),
+`tests/e2e/batch-fit-before-checks.spec.ts` (a clash told while the change's own checks run,
+and a change that fits left out of a batch until its own checks pass),
 `halved.test.ts` (six reads for 60 changes) and `tests/scale-check.test.ts` (one more approval starts no more git processes behind 60 waiting changes than behind 15).
 
 ### Sent ahead of a start
