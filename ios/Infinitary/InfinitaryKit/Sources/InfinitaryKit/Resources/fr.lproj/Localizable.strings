@@ -1714,6 +1714,7 @@
 "communityAdded" = "Ajouté";
 "communityAddedNoPanels" = "Vous n’avez encore ajouté aucun panneau.";
 "communityAddedNoRunbooks" = "Vous n’avez encore ajouté aucune procédure.";
+"communityAllKinds" = "Tout";
 "communityBy" = "par %1$@ · v%2$@";
 "communityDoorPanels" = "Panneaux partagés par d’autres";
 "communityDoorPanelsLine" = "Trouvez un panneau créé par quelqu’un et ajoutez-le.";
@@ -1734,7 +1735,11 @@
 "communityMineSignedOut" = "Connectez-vous à GitHub dans les réglages pour voir si cet élément est partagé.";
 "communityMineTakenBack" = "Vous l’avez retiré. Ceux qui l’ont ajouté gardent leur copie.";
 "communityMineTakingBack" = "Retrait en cours. Une carte vous demande avant tout changement.";
+"communityNewestPanels" = "Panneaux les plus récents";
+"communityNewestRunbooks" = "Procédures les plus récentes";
 "communityNoMatch" = "Aucun élément partagé ne correspond à « %1$@ ».";
+"communityNoMatchPanels" = "Aucun panneau ne correspond à « %1$@ ».";
+"communityNoMatchRunbooks" = "Aucune procédure ne correspond à « %1$@ ».";
 "communityNoPanels" = "Aucun panneau n’est encore partagé.";
 "communityNoRunbooks" = "Aucune procédure n’est encore partagée.";
 "communityNotRead" = "Pas encore lu.";
@@ -1753,7 +1758,6 @@
 "communityRunbooksPlace" = "Procédures partagées";
 "communityShareNewVersion" = "Partager une nouvelle version";
 "communityShareNewVersionNamed" = "Partager une nouvelle version de %1$@";
-"communityShowMore" = "Afficher plus";
 "communityTabFind" = "Rechercher";
 "communityTabMine" = "De moi";
 "communityTabsUpdateThere" = "Mettez à jour Infinitary sur %1$@ pour voir ce que vous avez ajouté et créé.";
@@ -1763,6 +1767,7 @@
 "communityTryAgain" = "Réessayer";
 "communityUnreadable" = "Cette version d’Infinitary ne peut pas lire la liste la plus récente. Mettez Infinitary à jour pour la voir.";
 "communityUpdateThere" = "Mettez à jour Infinitary sur %1$@ pour voir ce que les autres partagent.";
+"communityWhichKind" = "Type";
 "communityWhyGone" = "Cet élément n’est plus partagé.";
 "communityWhyMoved" = "La liste indique désormais d’autres fichiers pour cette version ; elle ne peut donc pas être ajoutée.";
 "communityWhyTaken" = "Un élément portant ce nom existe déjà ici. Retirez-le d’abord, puis ajoutez celui-ci.";

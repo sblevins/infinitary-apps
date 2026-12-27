@@ -1714,6 +1714,7 @@
 "communityAdded" = "Hinzugefügt";
 "communityAddedNoPanels" = "Du hast noch keine Panels hinzugefügt.";
 "communityAddedNoRunbooks" = "Du hast noch keine Leitfäden hinzugefügt.";
+"communityAllKinds" = "Alle";
 "communityBy" = "von %1$@ · v%2$@";
 "communityDoorPanels" = "Panels, die andere teilen";
 "communityDoorPanelsLine" = "Finde ein Panel, das jemand erstellt hat, und füge es hinzu.";
@@ -1734,7 +1735,11 @@
 "communityMineSignedOut" = "Melde dich in den Einstellungen bei GitHub an, um zu sehen, ob es geteilt ist.";
 "communityMineTakenBack" = "Du hast es zurückgenommen. Wer es hinzugefügt hat, behält seine Kopie.";
 "communityMineTakingBack" = "Wird zurückgenommen. Eine Karte fragt dich, bevor sich etwas ändert.";
+"communityNewestPanels" = "Neueste Panels";
+"communityNewestRunbooks" = "Neueste Leitfäden";
 "communityNoMatch" = "Nichts Geteiltes passt zu „%1$@“.";
+"communityNoMatchPanels" = "Keine Panels passen zu „%1$@“.";
+"communityNoMatchRunbooks" = "Keine Leitfäden passen zu „%1$@“.";
 "communityNoPanels" = "Noch wurden keine Panels geteilt.";
 "communityNoRunbooks" = "Noch wurden keine Leitfäden geteilt.";
 "communityNotRead" = "Noch nicht gelesen.";
@@ -1753,7 +1758,6 @@
 "communityRunbooksPlace" = "Geteilte Leitfäden";
 "communityShareNewVersion" = "Neue Version teilen";
 "communityShareNewVersionNamed" = "Neue Version von %1$@ teilen";
-"communityShowMore" = "Mehr anzeigen";
 "communityTabFind" = "Suchen";
 "communityTabMine" = "Von mir";
 "communityTabsUpdateThere" = "Aktualisiere Infinitary auf %1$@, um zu sehen, was du hinzugefügt und erstellt hast.";
@@ -1763,6 +1767,7 @@
 "communityTryAgain" = "Erneut versuchen";
 "communityUnreadable" = "Diese Version von Infinitary kann die neueste Liste nicht lesen. Aktualisiere Infinitary, um sie zu sehen.";
 "communityUpdateThere" = "Aktualisiere Infinitary auf %1$@, um zu sehen, was andere teilen.";
+"communityWhichKind" = "Art";
 "communityWhyGone" = "Das wird nicht mehr geteilt.";
 "communityWhyMoved" = "Die Liste nennt für diese Version jetzt andere Dateien, daher lässt sie sich nicht hinzufügen.";
 "communityWhyTaken" = "Etwas mit diesem Namen ist schon hier. Entferne es zuerst und füge dann dieses hinzu.";

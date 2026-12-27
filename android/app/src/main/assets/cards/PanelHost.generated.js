@@ -19062,8 +19062,8 @@ ${FRAME_KEYBOARD_SCRIPT}
        */
       browserNeedsUpdateThere: literal(true).optional(),
       /**
-       * The first mate there is too old to answer Settings, Community's lists
-       * (the `community-lists` contract change), so they say to update
+       * The first mate there is too old to answer Settings, Community's Find
+       * (the `community-find` contract change), so it says to update
        * Infinitary there (docs/personal-panels.md, "In Community").
        */
       communityNeedsUpdateThere: literal(true).optional(),
@@ -23741,6 +23741,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     source: string(),
     /** Empty for a panel from a folder whose manifest gives no version. */
     version: string(),
+    /** The commit its listing named for that version. */
+    commit: string().optional(),
     /** The newer version listed, which Update asks for. */
     update: string().optional(),
     /** A newer version's card waits for its answer. */

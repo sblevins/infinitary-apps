@@ -1714,6 +1714,7 @@
 "communityAdded" = "Đã thêm";
 "communityAddedNoPanels" = "Bạn chưa thêm bảng nào.";
 "communityAddedNoRunbooks" = "Bạn chưa thêm quy trình nào.";
+"communityAllKinds" = "Tất cả";
 "communityBy" = "của %1$@ · v%2$@";
 "communityDoorPanels" = "Bảng mọi người chia sẻ";
 "communityDoorPanelsLine" = "Tìm một bảng người khác đã tạo và thêm vào.";
@@ -1734,7 +1735,11 @@
 "communityMineSignedOut" = "Đăng nhập GitHub trong Cài đặt để xem mục này đã được chia sẻ chưa.";
 "communityMineTakenBack" = "Bạn đã rút lại. Những người đã thêm vẫn giữ bản của họ.";
 "communityMineTakingBack" = "Đang rút lại. Một thẻ sẽ hỏi bạn trước khi có gì thay đổi.";
+"communityNewestPanels" = "Bảng mới nhất";
+"communityNewestRunbooks" = "Quy trình mới nhất";
 "communityNoMatch" = "Không có mục nào được chia sẻ khớp với \"%1$@\".";
+"communityNoMatchPanels" = "Không có bảng nào khớp với \"%1$@\".";
+"communityNoMatchRunbooks" = "Không có quy trình nào khớp với \"%1$@\".";
 "communityNoPanels" = "Chưa có bảng nào được chia sẻ.";
 "communityNoRunbooks" = "Chưa có quy trình nào được chia sẻ.";
 "communityNotRead" = "Chưa đọc.";
@@ -1753,7 +1758,6 @@
 "communityRunbooksPlace" = "Quy trình được chia sẻ";
 "communityShareNewVersion" = "Chia sẻ phiên bản mới";
 "communityShareNewVersionNamed" = "Chia sẻ phiên bản mới của %1$@";
-"communityShowMore" = "Xem thêm";
 "communityTabFind" = "Tìm";
 "communityTabMine" = "Của tôi";
 "communityTabsUpdateThere" = "Cập nhật Infinitary trên %1$@ để xem những gì bạn đã thêm và tạo.";
@@ -1763,6 +1767,7 @@
 "communityTryAgain" = "Thử lại";
 "communityUnreadable" = "Phiên bản Infinitary này không đọc được danh sách mới nhất. Hãy cập nhật Infinitary để xem.";
 "communityUpdateThere" = "Cập nhật Infinitary trên %1$@ để xem những gì mọi người chia sẻ.";
+"communityWhichKind" = "Loại";
 "communityWhyGone" = "Mục này không còn được chia sẻ.";
 "communityWhyMoved" = "Danh sách hiện nêu các tệp khác cho phiên bản này nên không thể thêm.";
 "communityWhyTaken" = "Đã có mục trùng tên ở đây. Hãy xóa mục đó trước rồi thêm mục này.";

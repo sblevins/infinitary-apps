@@ -2233,6 +2233,7 @@
     <string name="communityAdded">Dodano</string>
     <string name="communityAddedNoPanels">Nie masz jeszcze dodanych paneli.</string>
     <string name="communityAddedNoRunbooks">Nie masz jeszcze dodanych procedur.</string>
+    <string name="communityAllKinds">Wszystko</string>
     <string name="communityBy">od %1$s · v%2$s</string>
     <string name="communityDoorPanels">Panele udostępniane przez innych</string>
     <string name="communityDoorPanelsLine">Znajdź panel, który ktoś przygotował, i dodaj go.</string>
@@ -2253,7 +2254,11 @@
     <string name="communityMineSignedOut">Zaloguj się do GitHuba w Ustawieniach, aby zobaczyć, czy jest udostępnione.</string>
     <string name="communityMineTakenBack">Wycofano na twoje polecenie. Kto to dodał, zachowuje swoją kopię.</string>
     <string name="communityMineTakingBack">Trwa wycofywanie. Zanim cokolwiek się zmieni, zapyta cię karta.</string>
+    <string name="communityNewestPanels">Najnowsze panele</string>
+    <string name="communityNewestRunbooks">Najnowsze procedury</string>
     <string name="communityNoMatch">Nic z udostępnionych nie pasuje do „%1$s”.</string>
+    <string name="communityNoMatchPanels">Żaden panel nie pasuje do „%1$s”.</string>
+    <string name="communityNoMatchRunbooks">Żadna procedura nie pasuje do „%1$s”.</string>
     <string name="communityNoPanels">Nie udostępniono jeszcze żadnych paneli.</string>
     <string name="communityNoRunbooks">Nie udostępniono jeszcze żadnych procedur.</string>
     <string name="communityNotRead">Jeszcze nie odczytano.</string>
@@ -2261,6 +2266,18 @@
     <string name="communityOutOfReach">Nie można połączyć się z listą. Ostatni odczyt: %1$s.</string>
     <string name="communityOutOfReachNever">Nie można połączyć się z listą. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
     <string name="communityPanels">Panele</string>
+    <plurals name="communityPanelsBest">
+        <item quantity="one">%1$s panel, od najlepiej pasujących</item>
+        <item quantity="few">%1$s panele, od najlepiej pasujących</item>
+        <item quantity="many">%1$s paneli, od najlepiej pasujących</item>
+        <item quantity="other">%1$s panelu, od najlepiej pasujących</item>
+    </plurals>
+    <plurals name="communityPanelsNewest">
+        <item quantity="one">%1$s panel, od najnowszych</item>
+        <item quantity="few">%1$s panele, od najnowszych</item>
+        <item quantity="many">%1$s paneli, od najnowszych</item>
+        <item quantity="other">%1$s panelu, od najnowszych</item>
+    </plurals>
     <string name="communityPanelsPlace">Udostępnione panele</string>
     <string name="communityPlaceWords">znajdź, dodaj, przeglądaj, inni</string>
     <string name="communityReading">Odczytywanie listy…</string>
@@ -2269,10 +2286,39 @@
     <string name="communityReportNamed">Zgłoś %1$s</string>
     <string name="communityRepository">Repozytorium</string>
     <string name="communityRunbooks">Procedury</string>
+    <plurals name="communityRunbooksBest">
+        <item quantity="one">%1$s procedura, od najlepiej pasujących</item>
+        <item quantity="few">%1$s procedury, od najlepiej pasujących</item>
+        <item quantity="many">%1$s procedur, od najlepiej pasujących</item>
+        <item quantity="other">%1$s procedury, od najlepiej pasujących</item>
+    </plurals>
+    <plurals name="communityRunbooksNewest">
+        <item quantity="one">%1$s procedura, od najnowszych</item>
+        <item quantity="few">%1$s procedury, od najnowszych</item>
+        <item quantity="many">%1$s procedur, od najnowszych</item>
+        <item quantity="other">%1$s procedury, od najnowszych</item>
+    </plurals>
     <string name="communityRunbooksPlace">Udostępnione procedury</string>
     <string name="communityShareNewVersion">Udostępnij nową wersję</string>
     <string name="communityShareNewVersionNamed">Udostępnij nową wersję: %1$s</string>
-    <string name="communityShowMore">Pokaż więcej</string>
+    <plurals name="communityShowAllPanels">
+        <item quantity="one">Pokaż %1$s panel</item>
+        <item quantity="few">Pokaż wszystkie %1$s panele</item>
+        <item quantity="many">Pokaż wszystkie %1$s paneli</item>
+        <item quantity="other">Pokaż wszystkie %1$s panelu</item>
+    </plurals>
+    <plurals name="communityShowAllRunbooks">
+        <item quantity="one">Pokaż %1$s procedurę</item>
+        <item quantity="few">Pokaż wszystkie %1$s procedury</item>
+        <item quantity="many">Pokaż wszystkie %1$s procedur</item>
+        <item quantity="other">Pokaż wszystkie %1$s procedury</item>
+    </plurals>
+    <plurals name="communityShowMoreCount">
+        <item quantity="one">Pokaż jeszcze %1$s</item>
+        <item quantity="few">Pokaż jeszcze %1$s</item>
+        <item quantity="many">Pokaż jeszcze %1$s</item>
+        <item quantity="other">Pokaż jeszcze %1$s</item>
+    </plurals>
     <string name="communityTabFind">Znajdź</string>
     <string name="communityTabMine">Moje</string>
     <string name="communityTabsUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, aby zobaczyć, co masz dodane i utworzone.</string>
@@ -2282,6 +2328,7 @@
     <string name="communityTryAgain">Spróbuj ponownie</string>
     <string name="communityUnreadable">Ta wersja Infinitary nie może odczytać najnowszej listy. Zaktualizuj Infinitary, aby ją zobaczyć.</string>
     <string name="communityUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, aby zobaczyć, co udostępniają inni.</string>
+    <string name="communityWhichKind">Rodzaj</string>
     <string name="communityWhyGone">Nie jest już udostępniane.</string>
     <string name="communityWhyMoved">Lista wskazuje teraz inne pliki dla tej wersji, więc nie można jej dodać.</string>
     <string name="communityWhyTaken">Coś o tej nazwie już tu jest. Najpierw to usuń, a potem dodaj tę pozycję.</string>

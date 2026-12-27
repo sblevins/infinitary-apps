@@ -187,7 +187,9 @@ export class PluginRecords {
     if (!record?.installedAt) return undefined;
     const { listing, listingState: said } = record;
     const spec = record.spec ?? "";
-    const address = listing ? spec.slice(0, spec.lastIndexOf("#")) : spec;
+    // A listed add's spec is its repository's address and the commit (./listedAdd.ts).
+    const hash = listing ? spec.lastIndexOf("#") : spec.length;
+    const address = spec.slice(0, hash);
     const item = {
       id,
       author: record.name ?? "",
@@ -198,6 +200,7 @@ export class PluginRecords {
     const stopped = said.halt === "stopped";
     return {
       ...item,
+      commit: spec.slice(hash + 1),
       ...(said.newer && said.newer !== listing.version && !stopped ? { update: said.newer } : {}),
       ...(record.pending ? { asking: true as const } : {}),
       ...(said.withdrawn ? { withdrawn: said.withdrawn } : {}),

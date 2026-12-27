@@ -2233,6 +2233,7 @@
     <string name="communityAdded">Přidáno</string>
     <string name="communityAddedNoPanels">Zatím jste nepřidali žádné panely.</string>
     <string name="communityAddedNoRunbooks">Zatím jste nepřidali žádné postupy.</string>
+    <string name="communityAllKinds">Vše</string>
     <string name="communityBy">od %1$s · v%2$s</string>
     <string name="communityDoorPanels">Panely, které lidé sdílejí</string>
     <string name="communityDoorPanelsLine">Najděte panel, který někdo vytvořil, a přidejte si ho.</string>
@@ -2253,7 +2254,11 @@
     <string name="communityMineSignedOut">Přihlaste se v Nastavení ke GitHubu, abyste viděli, zda se položka sdílí.</string>
     <string name="communityMineTakenBack">Stáhli jste to. Kdo si to přidal, má svou kopii dál.</string>
     <string name="communityMineTakingBack">Stahuje se. Než se cokoli změní, zeptá se vás karta.</string>
+    <string name="communityNewestPanels">Nejnovější panely</string>
+    <string name="communityNewestRunbooks">Nejnovější postupy</string>
     <string name="communityNoMatch">Nic sdíleného neodpovídá hledání „%1$s“.</string>
+    <string name="communityNoMatchPanels">Žádné panely neodpovídají hledání „%1$s“.</string>
+    <string name="communityNoMatchRunbooks">Žádné postupy neodpovídají hledání „%1$s“.</string>
     <string name="communityNoPanels">Zatím nejsou sdíleny žádné panely.</string>
     <string name="communityNoRunbooks">Zatím nejsou sdíleny žádné postupy.</string>
     <string name="communityNotRead">Zatím nenačteno.</string>
@@ -2261,6 +2266,18 @@
     <string name="communityOutOfReach">Seznam není dostupný. Naposledy načteno: %1$s.</string>
     <string name="communityOutOfReachNever">Seznam není dostupný. Zkontrolujte připojení k internetu a zkuste to znovu.</string>
     <string name="communityPanels">Panely</string>
+    <plurals name="communityPanelsBest">
+        <item quantity="one">%1$s panel, od nejlepší shody</item>
+        <item quantity="few">%1$s panely, od nejlepší shody</item>
+        <item quantity="many">%1$s panelu, od nejlepší shody</item>
+        <item quantity="other">%1$s panelů, od nejlepší shody</item>
+    </plurals>
+    <plurals name="communityPanelsNewest">
+        <item quantity="one">%1$s panel, od nejnovějších</item>
+        <item quantity="few">%1$s panely, od nejnovějších</item>
+        <item quantity="many">%1$s panelu, od nejnovějších</item>
+        <item quantity="other">%1$s panelů, od nejnovějších</item>
+    </plurals>
     <string name="communityPanelsPlace">Sdílené panely</string>
     <string name="communityPlaceWords">najít, přidat, procházet, ostatní lidé</string>
     <string name="communityReading">Načítání seznamu…</string>
@@ -2269,10 +2286,39 @@
     <string name="communityReportNamed">Nahlásit %1$s</string>
     <string name="communityRepository">Repozitář</string>
     <string name="communityRunbooks">Postupy</string>
+    <plurals name="communityRunbooksBest">
+        <item quantity="one">%1$s postup, od nejlepší shody</item>
+        <item quantity="few">%1$s postupy, od nejlepší shody</item>
+        <item quantity="many">%1$s postupu, od nejlepší shody</item>
+        <item quantity="other">%1$s postupů, od nejlepší shody</item>
+    </plurals>
+    <plurals name="communityRunbooksNewest">
+        <item quantity="one">%1$s postup, od nejnovějších</item>
+        <item quantity="few">%1$s postupy, od nejnovějších</item>
+        <item quantity="many">%1$s postupu, od nejnovějších</item>
+        <item quantity="other">%1$s postupů, od nejnovějších</item>
+    </plurals>
     <string name="communityRunbooksPlace">Sdílené postupy</string>
     <string name="communityShareNewVersion">Sdílet novou verzi</string>
     <string name="communityShareNewVersionNamed">Sdílet novou verzi: %1$s</string>
-    <string name="communityShowMore">Zobrazit více</string>
+    <plurals name="communityShowAllPanels">
+        <item quantity="one">Zobrazit %1$s panel</item>
+        <item quantity="few">Zobrazit všechny %1$s panely</item>
+        <item quantity="many">Zobrazit všech %1$s panelu</item>
+        <item quantity="other">Zobrazit všech %1$s panelů</item>
+    </plurals>
+    <plurals name="communityShowAllRunbooks">
+        <item quantity="one">Zobrazit %1$s postup</item>
+        <item quantity="few">Zobrazit všechny %1$s postupy</item>
+        <item quantity="many">Zobrazit všech %1$s postupu</item>
+        <item quantity="other">Zobrazit všech %1$s postupů</item>
+    </plurals>
+    <plurals name="communityShowMoreCount">
+        <item quantity="one">Zobrazit %1$s další</item>
+        <item quantity="few">Zobrazit %1$s další</item>
+        <item quantity="many">Zobrazit %1$s dalšího</item>
+        <item quantity="other">Zobrazit %1$s dalších</item>
+    </plurals>
     <string name="communityTabFind">Najít</string>
     <string name="communityTabMine">Moje</string>
     <string name="communityTabsUpdateThere">Aktualizujte Infinitary na počítači %1$s, abyste viděli, co jste přidali a vytvořili.</string>
@@ -2282,6 +2328,7 @@
     <string name="communityTryAgain">Zkusit znovu</string>
     <string name="communityUnreadable">Tato verze Infinitary neumí načíst nejnovější seznam. Aktualizujte Infinitary, abyste ho viděli.</string>
     <string name="communityUpdateThere">Aktualizujte Infinitary na počítači %1$s, abyste viděli, co lidé sdílejí.</string>
+    <string name="communityWhichKind">Druh</string>
     <string name="communityWhyGone">Už se nesdílí.</string>
     <string name="communityWhyMoved">Seznam teď pro tuto verzi uvádí jiné soubory, takže ji nelze přidat.</string>
     <string name="communityWhyTaken">Něco s tímto názvem tu už je. Nejdřív to odeberte a pak přidejte toto.</string>

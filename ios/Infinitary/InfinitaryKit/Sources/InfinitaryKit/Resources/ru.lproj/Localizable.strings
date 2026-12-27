@@ -1714,6 +1714,7 @@
 "communityAdded" = "Добавлено";
 "communityAddedNoPanels" = "Вы пока не добавили ни одной панели.";
 "communityAddedNoRunbooks" = "Вы пока не добавили ни одного руководства.";
+"communityAllKinds" = "Все";
 "communityBy" = "автор %1$@ · v%2$@";
 "communityDoorPanels" = "Панели, которыми делятся люди";
 "communityDoorPanelsLine" = "Найдите панель, которую кто-то сделал, и добавьте её.";
@@ -1734,7 +1735,11 @@
 "communityMineSignedOut" = "Войдите в GitHub в настройках, чтобы узнать, опубликовано ли это.";
 "communityMineTakenBack" = "Вы отозвали публикацию. У тех, кто добавил это, копия остаётся.";
 "communityMineTakingBack" = "Отзывается. Прежде чем что-либо изменится, вас спросит карточка.";
+"communityNewestPanels" = "Новейшие панели";
+"communityNewestRunbooks" = "Новейшие руководства";
 "communityNoMatch" = "Среди общего ничего не найдено по запросу «%1$@».";
+"communityNoMatchPanels" = "Нет панелей по запросу «%1$@».";
+"communityNoMatchRunbooks" = "Нет руководств по запросу «%1$@».";
 "communityNoPanels" = "Панелями пока никто не поделился.";
 "communityNoRunbooks" = "Руководствами пока никто не поделился.";
 "communityNotRead" = "Ещё не прочитано.";
@@ -1753,7 +1758,6 @@
 "communityRunbooksPlace" = "Общие руководства";
 "communityShareNewVersion" = "Опубликовать новую версию";
 "communityShareNewVersionNamed" = "Опубликовать новую версию: %1$@";
-"communityShowMore" = "Показать больше";
 "communityTabFind" = "Найти";
 "communityTabMine" = "Мои";
 "communityTabsUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы увидеть, что вы добавили и создали.";
@@ -1763,6 +1767,7 @@
 "communityTryAgain" = "Повторить";
 "communityUnreadable" = "Эта версия Infinitary не может прочитать новейший список. Обновите Infinitary, чтобы увидеть его.";
 "communityUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы увидеть, чем делятся люди.";
+"communityWhichKind" = "Тип";
 "communityWhyGone" = "Этим больше не делятся.";
 "communityWhyMoved" = "Теперь в списке для этой версии указаны другие файлы, поэтому её нельзя добавить.";
 "communityWhyTaken" = "Здесь уже есть что-то с таким названием. Сначала удалите его, затем добавьте это.";

@@ -2147,6 +2147,7 @@
     <string name="communityAdded">Adicionado</string>
     <string name="communityAddedNoPanels">Você ainda não adicionou painéis.</string>
     <string name="communityAddedNoRunbooks">Você ainda não adicionou manuais.</string>
+    <string name="communityAllKinds">Tudo</string>
     <string name="communityBy">por %1$s · v%2$s</string>
     <string name="communityDoorPanels">Painéis que as pessoas compartilham</string>
     <string name="communityDoorPanelsLine">Encontre um painel que alguém fez e adicione-o.</string>
@@ -2167,7 +2168,11 @@
     <string name="communityMineSignedOut">Entre no GitHub nos Ajustes para ver se está compartilhado.</string>
     <string name="communityMineTakenBack">Você retirou. Quem adicionou continua com a própria cópia.</string>
     <string name="communityMineTakingBack">Sendo retirado. Um cartão pergunta antes de qualquer mudança.</string>
+    <string name="communityNewestPanels">Painéis mais recentes</string>
+    <string name="communityNewestRunbooks">Manuais mais recentes</string>
     <string name="communityNoMatch">Nada compartilhado corresponde a \"%1$s\".</string>
+    <string name="communityNoMatchPanels">Nenhum painel corresponde a \"%1$s\".</string>
+    <string name="communityNoMatchRunbooks">Nenhum manual corresponde a \"%1$s\".</string>
     <string name="communityNoPanels">Ainda não há painéis compartilhados.</string>
     <string name="communityNoRunbooks">Ainda não há manuais compartilhados.</string>
     <string name="communityNotRead">Ainda não lido.</string>
@@ -2175,6 +2180,16 @@
     <string name="communityOutOfReach">Não foi possível acessar a lista. Última leitura: %1$s.</string>
     <string name="communityOutOfReachNever">Não foi possível acessar a lista. Verifique a conexão com a internet e tente de novo.</string>
     <string name="communityPanels">Painéis</string>
+    <plurals name="communityPanelsBest">
+        <item quantity="one">%1$s painel, mais relevantes primeiro</item>
+        <item quantity="many">%1$s painéis, mais relevantes primeiro</item>
+        <item quantity="other">%1$s painéis, mais relevantes primeiro</item>
+    </plurals>
+    <plurals name="communityPanelsNewest">
+        <item quantity="one">%1$s painel, mais recentes primeiro</item>
+        <item quantity="many">%1$s painéis, mais recentes primeiro</item>
+        <item quantity="other">%1$s painéis, mais recentes primeiro</item>
+    </plurals>
     <string name="communityPanelsPlace">Painéis compartilhados</string>
     <string name="communityPlaceWords">buscar, adicionar, explorar, outras pessoas</string>
     <string name="communityReading">Lendo a lista…</string>
@@ -2183,10 +2198,34 @@
     <string name="communityReportNamed">Denunciar %1$s</string>
     <string name="communityRepository">Repositório</string>
     <string name="communityRunbooks">Manuais</string>
+    <plurals name="communityRunbooksBest">
+        <item quantity="one">%1$s manual, mais relevantes primeiro</item>
+        <item quantity="many">%1$s manuais, mais relevantes primeiro</item>
+        <item quantity="other">%1$s manuais, mais relevantes primeiro</item>
+    </plurals>
+    <plurals name="communityRunbooksNewest">
+        <item quantity="one">%1$s manual, mais recentes primeiro</item>
+        <item quantity="many">%1$s manuais, mais recentes primeiro</item>
+        <item quantity="other">%1$s manuais, mais recentes primeiro</item>
+    </plurals>
     <string name="communityRunbooksPlace">Manuais compartilhados</string>
     <string name="communityShareNewVersion">Compartilhar nova versão</string>
     <string name="communityShareNewVersionNamed">Compartilhar uma nova versão de %1$s</string>
-    <string name="communityShowMore">Mostrar mais</string>
+    <plurals name="communityShowAllPanels">
+        <item quantity="one">Mostrar %1$s painel</item>
+        <item quantity="many">Mostrar todos os %1$s painéis</item>
+        <item quantity="other">Mostrar todos os %1$s painéis</item>
+    </plurals>
+    <plurals name="communityShowAllRunbooks">
+        <item quantity="one">Mostrar %1$s manual</item>
+        <item quantity="many">Mostrar todos os %1$s manuais</item>
+        <item quantity="other">Mostrar todos os %1$s manuais</item>
+    </plurals>
+    <plurals name="communityShowMoreCount">
+        <item quantity="one">Mostrar mais %1$s</item>
+        <item quantity="many">Mostrar mais %1$s</item>
+        <item quantity="other">Mostrar mais %1$s</item>
+    </plurals>
     <string name="communityTabFind">Buscar</string>
     <string name="communityTabMine">Meus</string>
     <string name="communityTabsUpdateThere">Atualize o Infinitary em %1$s para ver o que você adicionou e criou.</string>
@@ -2196,6 +2235,7 @@
     <string name="communityTryAgain">Tentar de novo</string>
     <string name="communityUnreadable">Esta versão do Infinitary não consegue ler a lista mais recente. Atualize o Infinitary para vê-la.</string>
     <string name="communityUpdateThere">Atualize o Infinitary em %1$s para ver o que as pessoas compartilham.</string>
+    <string name="communityWhichKind">Tipo</string>
     <string name="communityWhyGone">Não está mais compartilhado.</string>
     <string name="communityWhyMoved">A lista agora indica outros arquivos para esta versão, então ela não pode ser adicionada.</string>
     <string name="communityWhyTaken">Já existe algo com este nome aqui. Remova-o primeiro e depois adicione este.</string>

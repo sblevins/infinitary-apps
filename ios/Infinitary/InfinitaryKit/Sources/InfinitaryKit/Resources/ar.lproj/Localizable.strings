@@ -1714,6 +1714,7 @@
 "communityAdded" = "مضاف";
 "communityAddedNoPanels" = "لم تُضف أي لوحات بعد.";
 "communityAddedNoRunbooks" = "لم تُضف أي أدلة تشغيل بعد.";
+"communityAllKinds" = "الكل";
 "communityBy" = "من %1$@ · v%2$@";
 "communityDoorPanels" = "لوحات يشاركها الآخرون";
 "communityDoorPanelsLine" = "ابحث عن لوحة صنعها شخص آخر وأضفها.";
@@ -1734,7 +1735,11 @@
 "communityMineSignedOut" = "سجّل الدخول إلى GitHub من الإعدادات لمعرفة ما إذا كان مُشارَكًا.";
 "communityMineTakenBack" = "لقد سحبته. يحتفظ من أضافه بنسخته.";
 "communityMineTakingBack" = "يجري سحبه. ستسألك بطاقة قبل تغيير أي شيء.";
+"communityNewestPanels" = "أحدث اللوحات";
+"communityNewestRunbooks" = "أحدث أدلة التشغيل";
 "communityNoMatch" = "لا شيء مما يشاركه الآخرون يطابق «%1$@».";
+"communityNoMatchPanels" = "لا توجد لوحات تطابق «%1$@».";
+"communityNoMatchRunbooks" = "لا توجد أدلة تشغيل تطابق «%1$@».";
 "communityNoPanels" = "لم تُشارَك أي لوحات بعد.";
 "communityNoRunbooks" = "لم تُشارَك أي أدلة تشغيل بعد.";
 "communityNotRead" = "لم تُقرأ بعد.";
@@ -1753,7 +1758,6 @@
 "communityRunbooksPlace" = "أدلة التشغيل المشتركة";
 "communityShareNewVersion" = "مشاركة نسخة جديدة";
 "communityShareNewVersionNamed" = "مشاركة نسخة جديدة من %1$@";
-"communityShowMore" = "عرض المزيد";
 "communityTabFind" = "بحث";
 "communityTabMine" = "من صنعي";
 "communityTabsUpdateThere" = "حدّث Infinitary على %1$@ لرؤية ما أضفته وما صنعته.";
@@ -1763,6 +1767,7 @@
 "communityTryAgain" = "المحاولة مجددًا";
 "communityUnreadable" = "لا تستطيع هذه النسخة من Infinitary قراءة أحدث قائمة. حدّث Infinitary لرؤيتها.";
 "communityUpdateThere" = "حدّث Infinitary على %1$@ لرؤية ما يشاركه الآخرون.";
+"communityWhichKind" = "النوع";
 "communityWhyGone" = "لم يعد مشاركًا.";
 "communityWhyMoved" = "تذكر القائمة الآن ملفات أخرى لهذه النسخة، لذا لا يمكن إضافتها.";
 "communityWhyTaken" = "يوجد هنا عنصر بهذا الاسم. أزله أولًا ثم أضف هذا.";

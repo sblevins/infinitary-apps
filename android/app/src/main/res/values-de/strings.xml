@@ -2061,6 +2061,7 @@
     <string name="communityAdded">Hinzugefügt</string>
     <string name="communityAddedNoPanels">Du hast noch keine Panels hinzugefügt.</string>
     <string name="communityAddedNoRunbooks">Du hast noch keine Leitfäden hinzugefügt.</string>
+    <string name="communityAllKinds">Alle</string>
     <string name="communityBy">von %1$s · v%2$s</string>
     <string name="communityDoorPanels">Panels, die andere teilen</string>
     <string name="communityDoorPanelsLine">Finde ein Panel, das jemand erstellt hat, und füge es hinzu.</string>
@@ -2081,7 +2082,11 @@
     <string name="communityMineSignedOut">Melde dich in den Einstellungen bei GitHub an, um zu sehen, ob es geteilt ist.</string>
     <string name="communityMineTakenBack">Du hast es zurückgenommen. Wer es hinzugefügt hat, behält seine Kopie.</string>
     <string name="communityMineTakingBack">Wird zurückgenommen. Eine Karte fragt dich, bevor sich etwas ändert.</string>
+    <string name="communityNewestPanels">Neueste Panels</string>
+    <string name="communityNewestRunbooks">Neueste Leitfäden</string>
     <string name="communityNoMatch">Nichts Geteiltes passt zu „%1$s“.</string>
+    <string name="communityNoMatchPanels">Keine Panels passen zu „%1$s“.</string>
+    <string name="communityNoMatchRunbooks">Keine Leitfäden passen zu „%1$s“.</string>
     <string name="communityNoPanels">Noch wurden keine Panels geteilt.</string>
     <string name="communityNoRunbooks">Noch wurden keine Leitfäden geteilt.</string>
     <string name="communityNotRead">Noch nicht gelesen.</string>
@@ -2089,6 +2094,14 @@
     <string name="communityOutOfReach">Die Liste ist nicht erreichbar. Zuletzt gelesen: %1$s.</string>
     <string name="communityOutOfReachNever">Die Liste ist nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.</string>
     <string name="communityPanels">Panels</string>
+    <plurals name="communityPanelsBest">
+        <item quantity="one">%1$s Panel, beste Treffer zuerst</item>
+        <item quantity="other">%1$s Panels, beste Treffer zuerst</item>
+    </plurals>
+    <plurals name="communityPanelsNewest">
+        <item quantity="one">%1$s Panel, neueste zuerst</item>
+        <item quantity="other">%1$s Panels, neueste zuerst</item>
+    </plurals>
     <string name="communityPanelsPlace">Geteilte Panels</string>
     <string name="communityPlaceWords">suchen, hinzufügen, stöbern, andere</string>
     <string name="communityReading">Die Liste wird gelesen …</string>
@@ -2097,10 +2110,29 @@
     <string name="communityReportNamed">%1$s melden</string>
     <string name="communityRepository">Repository</string>
     <string name="communityRunbooks">Leitfäden</string>
+    <plurals name="communityRunbooksBest">
+        <item quantity="one">%1$s Leitfaden, beste Treffer zuerst</item>
+        <item quantity="other">%1$s Leitfäden, beste Treffer zuerst</item>
+    </plurals>
+    <plurals name="communityRunbooksNewest">
+        <item quantity="one">%1$s Leitfaden, neueste zuerst</item>
+        <item quantity="other">%1$s Leitfäden, neueste zuerst</item>
+    </plurals>
     <string name="communityRunbooksPlace">Geteilte Leitfäden</string>
     <string name="communityShareNewVersion">Neue Version teilen</string>
     <string name="communityShareNewVersionNamed">Neue Version von %1$s teilen</string>
-    <string name="communityShowMore">Mehr anzeigen</string>
+    <plurals name="communityShowAllPanels">
+        <item quantity="one">%1$s Panel anzeigen</item>
+        <item quantity="other">Alle %1$s Panels anzeigen</item>
+    </plurals>
+    <plurals name="communityShowAllRunbooks">
+        <item quantity="one">%1$s Leitfaden anzeigen</item>
+        <item quantity="other">Alle %1$s Leitfäden anzeigen</item>
+    </plurals>
+    <plurals name="communityShowMoreCount">
+        <item quantity="one">%1$s weitere anzeigen</item>
+        <item quantity="other">%1$s weitere anzeigen</item>
+    </plurals>
     <string name="communityTabFind">Suchen</string>
     <string name="communityTabMine">Von mir</string>
     <string name="communityTabsUpdateThere">Aktualisiere Infinitary auf %1$s, um zu sehen, was du hinzugefügt und erstellt hast.</string>
@@ -2110,6 +2142,7 @@
     <string name="communityTryAgain">Erneut versuchen</string>
     <string name="communityUnreadable">Diese Version von Infinitary kann die neueste Liste nicht lesen. Aktualisiere Infinitary, um sie zu sehen.</string>
     <string name="communityUpdateThere">Aktualisiere Infinitary auf %1$s, um zu sehen, was andere teilen.</string>
+    <string name="communityWhichKind">Art</string>
     <string name="communityWhyGone">Das wird nicht mehr geteilt.</string>
     <string name="communityWhyMoved">Die Liste nennt für diese Version jetzt andere Dateien, daher lässt sie sich nicht hinzufügen.</string>
     <string name="communityWhyTaken">Etwas mit diesem Namen ist schon hier. Entferne es zuerst und füge dann dieses hinzu.</string>

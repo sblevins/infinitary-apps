@@ -1975,6 +1975,7 @@
     <string name="communityAdded">Đã thêm</string>
     <string name="communityAddedNoPanels">Bạn chưa thêm bảng nào.</string>
     <string name="communityAddedNoRunbooks">Bạn chưa thêm quy trình nào.</string>
+    <string name="communityAllKinds">Tất cả</string>
     <string name="communityBy">của %1$s · v%2$s</string>
     <string name="communityDoorPanels">Bảng mọi người chia sẻ</string>
     <string name="communityDoorPanelsLine">Tìm một bảng người khác đã tạo và thêm vào.</string>
@@ -1995,7 +1996,11 @@
     <string name="communityMineSignedOut">Đăng nhập GitHub trong Cài đặt để xem mục này đã được chia sẻ chưa.</string>
     <string name="communityMineTakenBack">Bạn đã rút lại. Những người đã thêm vẫn giữ bản của họ.</string>
     <string name="communityMineTakingBack">Đang rút lại. Một thẻ sẽ hỏi bạn trước khi có gì thay đổi.</string>
+    <string name="communityNewestPanels">Bảng mới nhất</string>
+    <string name="communityNewestRunbooks">Quy trình mới nhất</string>
     <string name="communityNoMatch">Không có mục nào được chia sẻ khớp với \"%1$s\".</string>
+    <string name="communityNoMatchPanels">Không có bảng nào khớp với \"%1$s\".</string>
+    <string name="communityNoMatchRunbooks">Không có quy trình nào khớp với \"%1$s\".</string>
     <string name="communityNoPanels">Chưa có bảng nào được chia sẻ.</string>
     <string name="communityNoRunbooks">Chưa có quy trình nào được chia sẻ.</string>
     <string name="communityNotRead">Chưa đọc.</string>
@@ -2003,6 +2008,12 @@
     <string name="communityOutOfReach">Không truy cập được danh sách. Lần đọc gần nhất: %1$s.</string>
     <string name="communityOutOfReachNever">Không truy cập được danh sách. Hãy kiểm tra kết nối internet rồi thử lại.</string>
     <string name="communityPanels">Bảng</string>
+    <plurals name="communityPanelsBest">
+        <item quantity="other">%1$s bảng, khớp nhất trước</item>
+    </plurals>
+    <plurals name="communityPanelsNewest">
+        <item quantity="other">%1$s bảng, mới nhất trước</item>
+    </plurals>
     <string name="communityPanelsPlace">Bảng được chia sẻ</string>
     <string name="communityPlaceWords">tìm, thêm, duyệt, người khác</string>
     <string name="communityReading">Đang đọc danh sách…</string>
@@ -2011,10 +2022,24 @@
     <string name="communityReportNamed">Báo cáo %1$s</string>
     <string name="communityRepository">Kho lưu trữ</string>
     <string name="communityRunbooks">Quy trình</string>
+    <plurals name="communityRunbooksBest">
+        <item quantity="other">%1$s quy trình, khớp nhất trước</item>
+    </plurals>
+    <plurals name="communityRunbooksNewest">
+        <item quantity="other">%1$s quy trình, mới nhất trước</item>
+    </plurals>
     <string name="communityRunbooksPlace">Quy trình được chia sẻ</string>
     <string name="communityShareNewVersion">Chia sẻ phiên bản mới</string>
     <string name="communityShareNewVersionNamed">Chia sẻ phiên bản mới của %1$s</string>
-    <string name="communityShowMore">Xem thêm</string>
+    <plurals name="communityShowAllPanels">
+        <item quantity="other">Hiện tất cả %1$s bảng</item>
+    </plurals>
+    <plurals name="communityShowAllRunbooks">
+        <item quantity="other">Hiện tất cả %1$s quy trình</item>
+    </plurals>
+    <plurals name="communityShowMoreCount">
+        <item quantity="other">Xem thêm %1$s</item>
+    </plurals>
     <string name="communityTabFind">Tìm</string>
     <string name="communityTabMine">Của tôi</string>
     <string name="communityTabsUpdateThere">Cập nhật Infinitary trên %1$s để xem những gì bạn đã thêm và tạo.</string>
@@ -2024,6 +2049,7 @@
     <string name="communityTryAgain">Thử lại</string>
     <string name="communityUnreadable">Phiên bản Infinitary này không đọc được danh sách mới nhất. Hãy cập nhật Infinitary để xem.</string>
     <string name="communityUpdateThere">Cập nhật Infinitary trên %1$s để xem những gì mọi người chia sẻ.</string>
+    <string name="communityWhichKind">Loại</string>
     <string name="communityWhyGone">Mục này không còn được chia sẻ.</string>
     <string name="communityWhyMoved">Danh sách hiện nêu các tệp khác cho phiên bản này nên không thể thêm.</string>
     <string name="communityWhyTaken">Đã có mục trùng tên ở đây. Hãy xóa mục đó trước rồi thêm mục này.</string>

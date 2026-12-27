@@ -1714,6 +1714,7 @@
 "communityAdded" = "Přidáno";
 "communityAddedNoPanels" = "Zatím jste nepřidali žádné panely.";
 "communityAddedNoRunbooks" = "Zatím jste nepřidali žádné postupy.";
+"communityAllKinds" = "Vše";
 "communityBy" = "od %1$@ · v%2$@";
 "communityDoorPanels" = "Panely, které lidé sdílejí";
 "communityDoorPanelsLine" = "Najděte panel, který někdo vytvořil, a přidejte si ho.";
@@ -1734,7 +1735,11 @@
 "communityMineSignedOut" = "Přihlaste se v Nastavení ke GitHubu, abyste viděli, zda se položka sdílí.";
 "communityMineTakenBack" = "Stáhli jste to. Kdo si to přidal, má svou kopii dál.";
 "communityMineTakingBack" = "Stahuje se. Než se cokoli změní, zeptá se vás karta.";
+"communityNewestPanels" = "Nejnovější panely";
+"communityNewestRunbooks" = "Nejnovější postupy";
 "communityNoMatch" = "Nic sdíleného neodpovídá hledání „%1$@“.";
+"communityNoMatchPanels" = "Žádné panely neodpovídají hledání „%1$@“.";
+"communityNoMatchRunbooks" = "Žádné postupy neodpovídají hledání „%1$@“.";
 "communityNoPanels" = "Zatím nejsou sdíleny žádné panely.";
 "communityNoRunbooks" = "Zatím nejsou sdíleny žádné postupy.";
 "communityNotRead" = "Zatím nenačteno.";
@@ -1753,7 +1758,6 @@
 "communityRunbooksPlace" = "Sdílené postupy";
 "communityShareNewVersion" = "Sdílet novou verzi";
 "communityShareNewVersionNamed" = "Sdílet novou verzi: %1$@";
-"communityShowMore" = "Zobrazit více";
 "communityTabFind" = "Najít";
 "communityTabMine" = "Moje";
 "communityTabsUpdateThere" = "Aktualizujte Infinitary na počítači %1$@, abyste viděli, co jste přidali a vytvořili.";
@@ -1763,6 +1767,7 @@
 "communityTryAgain" = "Zkusit znovu";
 "communityUnreadable" = "Tato verze Infinitary neumí načíst nejnovější seznam. Aktualizujte Infinitary, abyste ho viděli.";
 "communityUpdateThere" = "Aktualizujte Infinitary na počítači %1$@, abyste viděli, co lidé sdílejí.";
+"communityWhichKind" = "Druh";
 "communityWhyGone" = "Už se nesdílí.";
 "communityWhyMoved" = "Seznam teď pro tuto verzi uvádí jiné soubory, takže ji nelze přidat.";
 "communityWhyTaken" = "Něco s tímto názvem tu už je. Nejdřív to odeberte a pak přidejte toto.";
