@@ -106,7 +106,9 @@ test("a record an older home reads draws its report's words as they are, and a n
   const older: TaskDetail = {
     ...seeded,
     events: [{ ...event, id: 7, kind: "report", text: WORDS, data: null }],
-    activityLog: [{ ...row, text: WORDS, change: undefined }],
+    // The line's words and its report are this test's own, not the ones the home worded or read for its timeline.
+    activityLog: [{ ...row, id: 7, text: WORDS, said: undefined, change: undefined }],
+    timeline: undefined,
   };
   const start = WORDS.indexOf(MARK);
   const newer: TaskDetail = {
@@ -127,7 +129,7 @@ test("a record an older home reads draws its report's words as they are, and a n
     const page = await drawRecord("en", detail, "activity", holder, secrets);
     const line = page.querySelector('[data-record-section="timeline"]');
     return {
-      words: line?.textContent?.includes(WORDS),
+      words: line?.querySelector(".text")?.textContent === WORDS,
       bars: line?.querySelectorAll('[data-inf-secret="hidden"]').length,
     };
   };

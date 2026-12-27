@@ -664,6 +664,7 @@
           "ar-XB home/crewmate-tab-pending-send",
           "ar-XB home/crewmate-tab-scroll-up",
           "ar-XB home/crewmate-tab-streaming",
+          "ar-XB home/hidden-secrets",
           "ar-XB home/task-browser-hide-page",
           "pl home/character-supernova",
           "pl home/character-warp",
@@ -676,6 +677,7 @@
           "pl home/crewmate-tab-pending-send",
           "pl home/crewmate-tab-scroll-up",
           "pl home/crewmate-tab-streaming",
+          "pl home/hidden-secrets",
           "pl home/task-browser-hide-page"
         ],
         "issues": [
@@ -1419,6 +1421,7 @@
           "en-XA home/crewmate-tab-pending-send",
           "en-XA home/crewmate-tab-scroll-up",
           "en-XA home/crewmate-tab-streaming",
+          "en-XA home/hidden-secrets",
           "en-XA home/task-browser-hide-page"
         ],
         "issues": [
