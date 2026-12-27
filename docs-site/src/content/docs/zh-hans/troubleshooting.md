@@ -40,7 +40,7 @@ description: Infinitary 中的常见问题、应用针对每个问题显示的�
 - 请你的大副把工作转到另一个模型，或自己[切换任务的模型](/zh-hans/tasks-and-crewmates/#switch-a-tasks-model)。
 
 设置 → “**智能**”会显示每个套餐的额度还剩多少，以及何时重置。
-对于 Claude 和 Codex，“**用点数继续**”可以让账户用你在服务商那里设置的点数继续工作。
+对于 Claude、Codex 和 OpenCode Go，“**用点数继续**”可以让账户用你在服务商那里设置的点数继续工作。
 
 ## 你的大副没有回答 {#your-first-mate-is-not-answering}
 

@@ -2269,7 +2269,13 @@ The sign-ins a first mate kept on this same computer before it moved away become
   Claude sessions renew themselves here too; an idle rejection asks the client once, and while it stays held again every 30 minutes on this computer's own timer, with no health-tick status poll or renewal wait (`docs/quota.md`, "A rejected sign-in is held").
   The captain's Refresh in Subscriptions asks each computer in reach that lists `computer-account-settings` to read its allowance now (`inf:sign-ins:read-allowance`, a `demand` read here that still never lets macOS ask), then list its sign-ins again (`DeviceSignIns.readAllowance`); an older computer is only listed again.
 - **Keep going on credits, saved here.**
-  A Claude or Codex account here carries its own Keep going on credits switch (`docs/quota.md`, "Keep going on credits"), saved in this computer's own store; the home turns it with the `inf:sign-ins:keep-going` order, sent only to a computer that lists the `computer-keep-going` change (`DeviceSignIns.keepGoing`).
+  A Claude,
+  Codex or OpenCode Go account here carries its own Keep going on credits switch (`docs/quota.md`,
+  "Keep going on credits"),
+  saved in this computer's own store;
+  the home turns it with the `inf:sign-ins:keep-going` order,
+  sent only to a computer that lists the `computer-keep-going` change (`DeviceSignIns.keepGoing`),
+  and for an OpenCode Go account the `opencode-go-credits` change too.
   This computer lays the switch over the allowance it reads (`stampSnapshot`) before it tells the home, so the home's routing sees a spent allowance on credits as it sees its own, and a reading or the switch turned on while credits read `available` ends a spent allowance's cut-off here early.
   A computer without the change shows the item dimmed in its row's menu, with a note to update Infinitary there first.
 - **A saved reset, used here.**

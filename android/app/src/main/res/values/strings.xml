@@ -1124,6 +1124,9 @@
         <item quantity="other">%1$s commits credit nobody: their author or committer address belongs to no person</item>
     </plurals>
     <string name="cardCreditsKeepWaiting">Keep waiting</string>
+    <string name="cardCreditsUnknownCrew">OpenCode does not say whether Use balance is on for this account. If it is, your crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and the work waits.</string>
+    <string name="cardCreditsUnknownCrewThere">OpenCode does not say whether Use balance is on for this account. If it is, crew work %1$s can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and the work waits.</string>
+    <string name="cardCreditsUnknownFirstmate">OpenCode does not say whether Use balance is on for this account. If it is, your first mate and crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and your messages wait. Your messages are kept.</string>
     <string name="cardCrewRefusedHeld">No new crew work starts on this account, and crew work already on it waits, until you resume it. Pausing or removing the account stays in Settings.</string>
     <string name="cardCrewRefusedKeep">Keep it held</string>
     <string name="cardCrewRefusedMoved">Your first mate read %2$s\'s report as %1$s refusing this account, and moved the task to another provider. The report said:</string>
@@ -10107,9 +10110,14 @@
     <string name="settingsSubscriptionsCreditsCopilotAvailable">Paid premium requests on</string>
     <string name="settingsSubscriptionsCreditsCopilotOff">Paid premium requests off</string>
     <string name="settingsSubscriptionsCreditsKeepsGoing">keeps going on credits</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeInUse">Answering on your OpenCode balance now</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeOff">Use balance off</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeSpent">OpenCode balance or budget used up</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeUnknown">Use balance not known yet</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">needs credits</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">This sign-in\'s credit balance is too low.</string>
     <string name="settingsSubscriptionsCreditsWhere">change it on %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">change it on %2$s, then press %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Crew work prefers this account</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · no allowance reading</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">not signed in yet</string>

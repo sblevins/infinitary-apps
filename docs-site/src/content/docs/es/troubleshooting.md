@@ -40,7 +40,7 @@ Para seguir antes:
 - Pide a tu primer oficial que pase el trabajo a otro modelo, o [cambia tú mismo el modelo de la tarea](/es/tasks-and-crewmates/#switch-a-tasks-model).
 
 Configuración → **Inteligencia** muestra cuánto queda de la asignación de cada plan, y cuándo se renueva.
-Para Claude y Codex, **Seguir con créditos** deja que una cuenta continúe con créditos configurados con tu proveedor.
+Para Claude, Codex y OpenCode Go, **Seguir con créditos** deja que una cuenta continúe con créditos configurados con tu proveedor.
 
 ## Tu primer oficial no responde {#your-first-mate-is-not-answering}
 

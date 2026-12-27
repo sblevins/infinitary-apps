@@ -40,7 +40,7 @@ Hãy bảo thuyền phó chờ, hoặc hỏi bạn trước, nếu bạn muốn 
 - Nhờ thuyền phó của bạn chuyển công việc sang một mô hình khác, hoặc tự [đổi mô hình của tác vụ](/vi/tasks-and-crewmates/#switch-a-tasks-model).
 
 Cài đặt → **Trí tuệ** cho biết hạn mức của từng gói còn lại bao nhiêu, và khi nào được đặt lại.
-Với Claude và Codex, **Tiếp tục dùng tín dụng** cho phép một tài khoản tiếp tục bằng tín dụng đã thiết lập với nhà cung cấp của bạn.
+Với Claude, Codex và OpenCode Go, **Tiếp tục dùng tín dụng** cho phép một tài khoản tiếp tục bằng tín dụng đã thiết lập với nhà cung cấp của bạn.
 
 ## Thuyền phó của bạn không trả lời {#your-first-mate-is-not-answering}
 

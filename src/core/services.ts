@@ -495,6 +495,7 @@ async function buildServices(
     recordClaudeRateLimit: (accountId, reading) => recordClaudeRateLimit(accountId, reading),
     onLimitRefused: (accountId) => homeQuota.limitRefused(accountId),
     noteCutOff,
+    noteServedPaid: homeQuota.noteServedPaid,
     addBypassCard: () => supervisor.cards.hostCards.addClaudeBypassCard(),
     ...(claudeWorkSettings ? { resolveWorkSettings: claudeWorkSettings } : {}),
   });

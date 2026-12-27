@@ -1232,6 +1232,9 @@
         <item quantity="other">%1$s commita nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby</item>
     </plurals>
     <string name="cardCreditsKeepWaiting">Czekaj dalej</string>
+    <string name="cardCreditsUnknownCrew">OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie załoga może pracować dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a praca czeka.</string>
+    <string name="cardCreditsUnknownCrewThere">OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie praca załogi %1$s może iść dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a praca czeka.</string>
+    <string name="cardCreditsUnknownFirstmate">OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie twój pierwszy oficer i załoga mogą pracować dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a twoje wiadomości czekają. Twoje wiadomości są zachowane.</string>
     <string name="cardCrewRefusedHeld">Na tym koncie nie rusza żadna nowa praca załogi, a ta, która już na nim jest, czeka, dopóki jej nie wznowisz. Zapauzowanie lub usunięcie konta pozostaje w Ustawieniach.</string>
     <string name="cardCrewRefusedKeep">Zostaw zablokowane</string>
     <string name="cardCrewRefusedMoved">Twój pierwszy oficer odczytał raport zadania %2$s jako odmowę dostawcy %1$s dla tego konta i przeniósł zadanie do innego dostawcy. Treść raportu:</string>
@@ -10733,9 +10736,14 @@
     <string name="settingsSubscriptionsCreditsCopilotAvailable">Płatne żądania premium włączone</string>
     <string name="settingsSubscriptionsCreditsCopilotOff">Płatne żądania premium wyłączone</string>
     <string name="settingsSubscriptionsCreditsKeepsGoing">kontynuuje na kredytach</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeInUse">Odpowiada teraz z twojego salda OpenCode</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeOff">Use balance wyłączone</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeSpent">Saldo lub budżet OpenCode wyczerpane</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeUnknown">Stan Use balance jeszcze nieznany</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">potrzebuje kredytów</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">Saldo kredytów tego logowania jest zbyt niskie.</string>
     <string name="settingsSubscriptionsCreditsWhere">zmień to na stronie %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">zmień to na stronie %2$s, potem naciśnij %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Praca załogi preferuje to konto</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · limit nieodczytany</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">jeszcze bez logowania</string>

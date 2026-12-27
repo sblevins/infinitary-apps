@@ -958,6 +958,9 @@ cardConsentUsesLine	integration,names
 cardConsentUsesWhy	why	
 cardContributionUncredited	count	count
 cardCreditsKeepWaiting		
+cardCreditsUnknownCrew		
+cardCreditsUnknownCrewThere	where	
+cardCreditsUnknownFirstmate		
 cardCrewRefusedHeld		
 cardCrewRefusedKeep		
 cardCrewRefusedMoved	provider,task	
@@ -9164,9 +9167,14 @@ settingsSubscriptionsCreditsCodexUnlimited
 settingsSubscriptionsCreditsCopilotAvailable		
 settingsSubscriptionsCreditsCopilotOff		
 settingsSubscriptionsCreditsKeepsGoing		
+settingsSubscriptionsCreditsOpenCodeInUse		
+settingsSubscriptionsCreditsOpenCodeOff		
+settingsSubscriptionsCreditsOpenCodeSpent		
+settingsSubscriptionsCreditsOpenCodeUnknown		
 settingsSubscriptionsCreditsRefusedHoldLabel		
 settingsSubscriptionsCreditsRefusedHoldText		
 settingsSubscriptionsCreditsWhere	site	
+settingsSubscriptionsCreditsWhereRefresh	refresh,site	
 settingsSubscriptionsCrewPreferredMarkTitle		
 settingsSubscriptionsDotNoReading	signedIn	
 settingsSubscriptionsDotNotSignedInYet		

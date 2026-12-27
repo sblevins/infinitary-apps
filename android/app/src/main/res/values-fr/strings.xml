@@ -1178,6 +1178,9 @@
         <item quantity="other">%1$s commits ne créditent personne : leur adresse d\'auteur ou de committer n\'appartient à aucune personne</item>
     </plurals>
     <string name="cardCreditsKeepWaiting">Continuer d\'attendre</string>
+    <string name="cardCreditsUnknownCrew">OpenCode n’indique pas si Use balance est activé pour ce compte. Si c’est le cas, votre équipage peut continuer avec votre solde OpenCode, une fois toutes les allocations incluses épuisées. S’il est désactivé, OpenCode refuse et le travail attend.</string>
+    <string name="cardCreditsUnknownCrewThere">OpenCode n’indique pas si Use balance est activé pour ce compte. Si c’est le cas, le travail de l’équipage %1$s peut continuer avec votre solde OpenCode, une fois toutes les allocations incluses épuisées. S’il est désactivé, OpenCode refuse et le travail attend.</string>
+    <string name="cardCreditsUnknownFirstmate">OpenCode n’indique pas si Use balance est activé pour ce compte. Si c’est le cas, votre second et l’équipage peuvent continuer avec votre solde OpenCode, une fois toutes les allocations incluses épuisées. S’il est désactivé, OpenCode refuse et vos messages attendent. Vos messages sont conservés.</string>
     <string name="cardCrewRefusedHeld">Aucun nouveau travail de l’équipage ne démarre sur ce compte, et celui qui y tourne déjà attend, tant que vous ne le reprenez pas. Mettre en pause ou retirer le compte reste dans les Réglages.</string>
     <string name="cardCrewRefusedKeep">Le garder en attente</string>
     <string name="cardCrewRefusedMoved">Votre second a lu le rapport de %2$s comme un refus de ce compte par %1$s et a déplacé la tâche vers un autre fournisseur. Le rapport disait :</string>
@@ -10420,9 +10423,14 @@
     <string name="settingsSubscriptionsCreditsCopilotAvailable">Requêtes premium payantes activées</string>
     <string name="settingsSubscriptionsCreditsCopilotOff">Requêtes premium payantes désactivées</string>
     <string name="settingsSubscriptionsCreditsKeepsGoing">continue avec les crédits</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeInUse">Répond en ce moment sur votre solde OpenCode</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeOff">Use balance désactivé</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeSpent">Solde ou budget OpenCode épuisé</string>
+    <string name="settingsSubscriptionsCreditsOpenCodeUnknown">État de Use balance pas encore connu</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">crédits requis</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">Le solde de crédits de cette connexion est insuffisant.</string>
     <string name="settingsSubscriptionsCreditsWhere">modifiable sur %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">modifiable sur %2$s, puis appuyez sur %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Le travail de l’équipage privilégie ce compte</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · aucune lecture de l’allocation</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">pas encore connecté</string>

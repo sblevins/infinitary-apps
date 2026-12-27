@@ -905,6 +905,9 @@
 "cardConsentUsesLine" = "使用 %1$@：%2$@";
 "cardConsentUsesWhy" = "原因，用它自己的話說：「%1$@」";
 "cardCreditsKeepWaiting" = "繼續等待";
+"cardCreditsUnknownCrew" = "OpenCode 不會說明此帳號是否開啟了 Use balance。如果已開啟，在所有包含的額度用完之後，你的船員可以用你的 OpenCode 餘額繼續。如果已關閉，OpenCode 會拒絕，工作會等待。";
+"cardCreditsUnknownCrewThere" = "OpenCode 不會說明此帳號是否開啟了 Use balance。如果已開啟，在所有包含的額度用完之後，船員%1$@進行的工作可以用你的 OpenCode 餘額繼續。如果已關閉，OpenCode 會拒絕，工作會等待。";
+"cardCreditsUnknownFirstmate" = "OpenCode 不會說明此帳號是否開啟了 Use balance。如果已開啟，在所有包含的額度用完之後，你的大副和船員可以用你的 OpenCode 餘額繼續。如果已關閉，OpenCode 會拒絕，你的訊息會等待。你的訊息已儲存。";
 "cardCrewRefusedHeld" = "在你恢復之前，這個帳戶不會開始新的乘組工作，已在其上的乘組工作也會等待。暫停或移除帳戶仍在設定中進行。";
 "cardCrewRefusedKeep" = "繼續保留";
 "cardCrewRefusedMoved" = "你的大副把 %2$@ 的報告理解為 %1$@ 拒絕了這個帳戶，並把該任務移到了另一家提供方。報告原文：";
@@ -8852,9 +8855,14 @@
 "settingsSubscriptionsCreditsCopilotAvailable" = "付費進階請求已開啟";
 "settingsSubscriptionsCreditsCopilotOff" = "付費進階請求已關閉";
 "settingsSubscriptionsCreditsKeepsGoing" = "用點數繼續";
+"settingsSubscriptionsCreditsOpenCodeInUse" = "正在使用你的 OpenCode 餘額回答";
+"settingsSubscriptionsCreditsOpenCodeOff" = "Use balance 已關閉";
+"settingsSubscriptionsCreditsOpenCodeSpent" = "OpenCode 餘額或預算已用完";
+"settingsSubscriptionsCreditsOpenCodeUnknown" = "Use balance 狀態尚不清楚";
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "需要點數";
 "settingsSubscriptionsCreditsRefusedHoldText" = "這個登入的點數餘額不足。";
 "settingsSubscriptionsCreditsWhere" = "在 %1$@ 變更";
+"settingsSubscriptionsCreditsWhereRefresh" = "在 %2$@ 變更，然後按 %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "船員工作優先使用這個帳號";
 "settingsSubscriptionsDotNoReading" = "%1$@ · 沒有方案額度讀數";
 "settingsSubscriptionsDotNotSignedInYet" = "尚未登入";

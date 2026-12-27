@@ -905,6 +905,9 @@
 "cardConsentUsesLine" = "%1$@ を使用: %2$@";
 "cardConsentUsesWhy" = "理由（パネル自身の言葉）:「%1$@」";
 "cardCreditsKeepWaiting" = "このまま待つ";
+"cardCreditsUnknownCrew" = "このアカウントで Use balance がオンかどうかを、OpenCode は知らせません。オンの場合、乗組員は含まれる利用枠をすべて使った後、OpenCode の残高で続けられます。オフの場合、OpenCode は拒否し、作業は待ちます。";
+"cardCreditsUnknownCrewThere" = "このアカウントで Use balance がオンかどうかを、OpenCode は知らせません。オンの場合、乗組員が%1$@行う作業は、含まれる利用枠をすべて使った後、OpenCode の残高で続けられます。オフの場合、OpenCode は拒否し、作業は待ちます。";
+"cardCreditsUnknownFirstmate" = "このアカウントで Use balance がオンかどうかを、OpenCode は知らせません。オンの場合、一等航海士と乗組員は含まれる利用枠をすべて使った後、OpenCode の残高で続けられます。オフの場合、OpenCode は拒否し、メッセージは待ちます。メッセージは保存されています。";
 "cardCrewRefusedHeld" = "再開するまで、このアカウントでは新しい乗組員の作業は始まらず、すでに動いている乗組員の作業も待機します。アカウントの一時停止や削除は引き続き設定で行います。";
 "cardCrewRefusedKeep" = "保留のままにする";
 "cardCrewRefusedMoved" = "一等航海士は %2$@ の報告を %1$@ によるこのアカウントの拒否と読み取り、タスクを別のプロバイダーに移しました。報告の内容：";
@@ -8852,9 +8855,14 @@
 "settingsSubscriptionsCreditsCopilotAvailable" = "有料プレミアムリクエストオン";
 "settingsSubscriptionsCreditsCopilotOff" = "有料プレミアムリクエストオフ";
 "settingsSubscriptionsCreditsKeepsGoing" = "クレジットで続行";
+"settingsSubscriptionsCreditsOpenCodeInUse" = "現在、OpenCode の残高で応答中";
+"settingsSubscriptionsCreditsOpenCodeOff" = "Use balance オフ";
+"settingsSubscriptionsCreditsOpenCodeSpent" = "OpenCode の残高または予算を使い切りました";
+"settingsSubscriptionsCreditsOpenCodeUnknown" = "Use balance の状態は未確認";
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "クレジットが必要";
 "settingsSubscriptionsCreditsRefusedHoldText" = "このサインインのクレジット残高が足りません。";
 "settingsSubscriptionsCreditsWhere" = "%1$@ で変更";
+"settingsSubscriptionsCreditsWhereRefresh" = "%2$@ で変更してから %1$@ を押す";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "乗組員の作業はこのアカウントを優先します";
 "settingsSubscriptionsDotNoReading" = "%1$@ · 利用枠の読み取りなし";
 "settingsSubscriptionsDotNotSignedInYet" = "まだサインインしていません";
