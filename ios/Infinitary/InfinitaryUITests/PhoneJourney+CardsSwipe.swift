@@ -399,7 +399,7 @@ extension PhoneJourney {
         let advise = app.buttons["card-action-advise"].firstMatch
         XCTAssertTrue(advise.waitForPresence(timeout: 10), "A Review finding card must offer Advise: \(app.debugDescription)")
         picture("swipe-finding-advise")
-        try pickReviewModel("advise", from: fixture, holding: true)
+        try pickReviewModel("advise", from: fixture, opening: .hold)
         XCTAssertEqual(advise.label, "Advise with Mock model", "The button must name the model picked on it")
         reveal(advise); tapOnPhone(advise)
         let pressed = try await readPhoneUntil(10, read: { try await home("swipe-finding-advice", method: "GET") }) { $0["advice"] as? String != nil }
@@ -444,20 +444,39 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == 'Review carefully'"), object: careful, timeout: 10),
                        .completed, "Auto must clear the pick: \(careful.label)")
 
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            // docs/keyboard.md: "On an iPad ⌥⌘2 opens the model menu of the shown card's Critique, Advise or Review
+            // carefully, where the arrows move, Return picks". Auto is the first row, so Down and Return clear the pick.
+            try pickReviewModel("review-carefully", from: fixture, opening: .keys)
+            app.typeKey("2", modifierFlags: [.command, .option])
+            XCTAssertTrue(waitForPhonePress(auto, timeout: 10), "Option-Command-2 must open the menu again: \(app.debugDescription)")
+            waitForSteadyTarget(auto)
+            app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
+            app.typeKey("\n", modifierFlags: [])
+            XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == 'Review carefully'"), object: careful, timeout: 10),
+                           .completed, "Down and Return must pick Auto from the keys: \(app.debugDescription)")
+        }
+
         try pickReviewModel("review-carefully", from: fixture)
         reveal(careful); tapOnPhone(careful)
         try await waitForReviewPick("review-carefully", from: fixture)
         try await waitForHomeAction("swipe-careful", expectedActionID: "review-carefully")
     }
 
-    /// Picks the computer's model on a review button's menu, opened from its chevron or by holding its words, and waits
-    /// until the button names it.
-    private func pickReviewModel(_ action: String, from fixture: [String: Any], holding: Bool = false, picturing name: String? = nil) throws {
+    private enum MenuOpening { case chevron, hold, keys }
+
+    /// Picks the computer's model on a review button's menu, opened from its chevron, by holding its words or, on an iPad,
+    /// with Option-Command-2, and waits until the button names it.
+    private func pickReviewModel(_ action: String, from fixture: [String: Any], opening: MenuOpening = .chevron, picturing name: String? = nil) throws {
         let words = app.buttons["card-action-\(action)"].firstMatch
         let chevron = app.buttons["review-model-\(action)"].firstMatch
         XCTAssertTrue(chevron.waitForPresence(timeout: 10), "\(action) must carry a model menu: \(app.debugDescription)")
-        reveal(holding ? words : chevron)
-        if holding { words.press(forDuration: 1.2) } else { tapOnPhone(chevron) }
+        reveal(opening == .hold ? words : chevron)
+        switch opening {
+        case .chevron: tapOnPhone(chevron)
+        case .hold: words.press(forDuration: 1.2)
+        case .keys: app.typeKey("2", modifierFlags: [.command, .option])
+        }
         let level = app.buttons[try XCTUnwrap(fixture["levelRow"] as? String)].firstMatch
         XCTAssertTrue(waitForPhonePress(level, timeout: 10), "The menu must list the computer's levels: \(app.debugDescription)")
         if let name {
