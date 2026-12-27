@@ -616,6 +616,9 @@ export function hostEnv(extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
   for (const prefix of SETTING_PREFIXES) delete inherited[`${prefix}${DEV_STARTER_SETTING}`];
   for (const name of REPOSITORY_GIT_VARIABLES) delete inherited[name];
   for (const name of INHERITED_GIT_ROUTE) delete inherited[name];
+  // Electron writes this into its own environment on a Linux computer with no session
+  // bus. Podman takes any address for a session, and then no container of it starts.
+  if (inherited.DBUS_SESSION_BUS_ADDRESS === "disabled:") delete inherited.DBUS_SESSION_BUS_ADDRESS;
   // An older app's helper printed its sign-in; a child of this one never names it.
   if (/git-askpass$/.test(inherited.GIT_ASKPASS ?? "")) delete inherited.GIT_ASKPASS;
   return {

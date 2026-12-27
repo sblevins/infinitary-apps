@@ -140,6 +140,8 @@ export type HomeDevices = {
    */
   work: WorkDevices;
   loadLine: LoadLine;
+  /** Takes a resource reading here, for a task container waiting in that line (`computerEnvironments`). */
+  sampleHere: () => Promise<unknown>;
   /**
    * Each computer's System resource scheduler (docs/heavy-runs.md, "When the
    * scheduler is off"): null is this computer. `set` is the captain's click,
