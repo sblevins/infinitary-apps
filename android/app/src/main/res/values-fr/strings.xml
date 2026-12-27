@@ -2293,7 +2293,7 @@
     <string name="crewmateClaudeRanOutMoved">%2$s a épuisé son allocation, donc cette tâche est passée d’elle-même au compte Claude %1$s ; elle garde sa conversation</string>
     <string name="crewmateClaudeRunOutMoveFailed">Cette tâche n’a pas pu quitter %2$s, qui a épuisé son allocation : %1$s</string>
     <string name="crewmateClaudeSwitched">Vous avez déplacé cette tâche vers le compte Claude %1$s ; elle garde sa conversation</string>
-    <string name="crewmateCloneBranchApart">La branche %1$s du projet contient des commits absents de la copie de cette tâche ; les commits de la tâche sont donc gardés à part. Déplacez-les vers une autre branche du projet, et ceux de la tâche iront sur %1$s.</string>
+    <string name="crewmateCloneBranchApart">La branche %1$s du projet contient des commits absents de la copie de cette tâche ; les commits de la tâche sont donc gardés à part jusqu’à ce que son équipier les fusionne.</string>
     <string name="crewmateClosed">Cette tâche est terminée ; sa conversation se lit telle qu’elle s’est déroulée.</string>
     <string name="crewmateCompacted">Sa conversation a été raccourcie pour tenir.</string>
     <string name="crewmateContainerMissing">%2$s n’est pas installé sur %1$s, et les commandes de cette tâche s’y exécutent. Installez-le là-bas, puis relancez la tâche.</string>

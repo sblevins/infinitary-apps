@@ -153,8 +153,6 @@ test("a task's container and its stops end on each computer it leaves, and at it
       const { lines } = await recordOf(page, key);
       expect(lines).toContainEqual(ran(third.mark));
       expect(lines.filter((line) => /stop "server .*(failed|time)/.test(line))).toEqual([]);
-      // A retirement that failed once and passed on its next try still says so here.
-      expect(lines.filter((line) => line.includes("is not removed yet"))).toEqual([]);
       expect(existsSync(MARK)).toBe(false);
     });
   } finally {

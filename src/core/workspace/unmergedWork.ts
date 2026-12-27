@@ -1,9 +1,8 @@
 import { existsSync, realpathSync } from "node:fs";
-import { rm } from "node:fs/promises";
-import { resolve } from "node:path";
 import { HERE } from "@shared/deviceNames";
 import { git } from "./git";
 import { lacking } from "./localFetch";
+import { withScratchIndex } from "./scratchIndex";
 import { strayCloneTips } from "./taskClone";
 
 /**
@@ -104,15 +103,12 @@ export async function workTips(copy: CopyAt): Promise<string[]> {
  * temporary index so the crewmate's own index is untouched.
  */
 export async function worktreeTree(cwd: string, tip: string): Promise<string> {
-  const index = resolve(cwd, await git(cwd, ["rev-parse", "--git-path", "infinitary-kept-index"]));
-  const env = { GIT_INDEX_FILE: index };
-  try {
+  return withScratchIndex(cwd, async (index) => {
+    const env = { GIT_INDEX_FILE: index };
     await git(cwd, ["read-tree", tip], { env });
     await git(cwd, ["add", "-A"], { env });
-    return await git(cwd, ["write-tree"], { env });
-  } finally {
-    await rm(index, { force: true });
-  }
+    return git(cwd, ["write-tree"], { env });
+  });
 }
 
 /**

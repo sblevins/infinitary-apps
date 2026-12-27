@@ -400,12 +400,16 @@ export class TaskEnvironments {
    * runtime did not answer its close. `isOpen` is asked for each one just
    * before, so a task that opens meanwhile keeps its own. A runtime no task
    * here has used is not asked: Podman's first answer makes a store of its own
-   * in the person's home folder.
+   * in the person's home folder. Answers with the runtimes that did not say
+   * what they hold; one no longer installed holds nothing.
    */
-  async sweep(isOpen: (taskId: string) => boolean): Promise<void> {
+  async sweep(isOpen: (taskId: string) => boolean): Promise<ContainerRuntime[]> {
+    const unanswered: ContainerRuntime[] = [];
     for (const runtime of CONTAINER_RUNTIMES) {
       if (!(await pathExists(join(this.#options.stateDir, runtime)))) continue;
-      if ((await this.fact(runtime)).state !== "ready") continue;
+      const { state } = await this.fact(runtime);
+      if (state === "stopped") unanswered.push(runtime);
+      if (state !== "ready") continue;
       const host = this.#host(runtime);
       for (const { id } of await host.list()) {
         const taskId = id.slice(0, id.lastIndexOf("-"));
@@ -414,6 +418,7 @@ export class TaskEnvironments {
         });
       }
     }
+    return unanswered;
   }
 
   /** Lets every relay go when the app quits. Containers stay, for their tasks to find again. */

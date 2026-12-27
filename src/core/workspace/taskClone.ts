@@ -4,15 +4,18 @@ import { saidPart } from "@shared/i18n/said";
 import { SaidError } from "@shared/i18n/saidError";
 import { KeyedTurns } from "../keyedTurns";
 import {
+  broughtTips,
   cloneRepository,
   forgetCloneSettings,
   keepCloneSettings,
+  noteBroughtTip,
   ownGitDir,
+  withoutSignIn,
 } from "./cloneSettings";
 import { git, inheritWorktreeRemotes, taskRemoteName } from "./git";
 import { lacking, localFetch } from "./localFetch";
 import { type TaskClone, taskCloneAt, taskCloneFile } from "./taskCloneFile";
-import { cloneRefPrefix, cloneTreeRefFor } from "./workspaceRefs";
+import { cloneRefPrefix, cloneTreeRefFor, PROJECT_BRANCH_REF } from "./workspaceRefs";
 import { pathExists } from "./worktreeLink";
 
 /**
@@ -79,6 +82,7 @@ export async function makeTaskClone(input: TaskClone & { cwd: string }): Promise
     // Git makes these as it first needs them, but never through the app's links to them.
     for (const name of ["info", "logs"]) await mkdir(join(gitDir, name), { recursive: true });
     await keepCloneSettings(cwd, gitDir);
+    await noteBroughtTip(cwd, await git(gitDir, ["rev-parse", `refs/heads/${branch}`]));
     const clone: TaskClone = { taskId, repoDir: resolve(repoDir), branch };
     await writeFile(taskCloneFile(cwd), `${JSON.stringify(clone)}\n`, { mode: 0o600 });
     await rename(making, cwd);
@@ -100,8 +104,9 @@ export type BranchApart = { branch: string; tip: string };
  *
  * A person can commit to the task's branch in the project's folder, which a
  * worktree's checkout would have kept from them. The branch there is then
- * left alone, the clone's own tip goes on a ref of the task's, and the answer
- * says so.
+ * left alone, the clone's own tip goes on a ref of the task's, the clone gets
+ * the project's on `PROJECT_BRANCH_REF` for its crewmate to merge, and the
+ * answer says so.
  */
 export function syncTaskClone(cwd: string): Promise<BranchApart | undefined> {
   if (!taskCloneAt(cwd)) return Promise.resolve(undefined);
@@ -144,8 +149,15 @@ async function bringHome(
   const head = await read(["rev-parse", "--verify", "--quiet", "HEAD^{commit}"]);
   const tips = new Set([head, ...heads.values(), ...(await stashes(gitDir))]);
   tips.delete("");
-  // Work rewritten inside, as by an amend, still holds the tip it was brought as.
-  const apart = Boolean(own && here && (await lacking(gitDir, [here])).length);
+  // Work rewritten inside, as by an amend, replaces only a tip it was brought as: that the
+  // clone holds the commits says nothing, since one kept apart was given them.
+  const apart = Boolean(
+    own &&
+      here &&
+      own !== here &&
+      !(await broughtTips(cwd)).has(here) &&
+      ((await lacking(gitDir, [here])).length || !(await isAncestor(gitDir, here, own))),
+  );
   if (own && !apart) tips.delete(own);
   else if (own) tips.add(own);
 
@@ -163,10 +175,19 @@ async function bringHome(
       (await git(gitDir, ["rev-list", "--count", "-1", sha, "--not", "--remotes"])) !== "0"
     )
       bring.push(`+${sha}:${prefix}${sha}`);
+  if (apart) await localFetch(gitDir, repoDir, [`+${here}:${PROJECT_BRANCH_REF}`]);
+  else if (own && own !== here) await noteBroughtTip(cwd, own);
   await localFetch(repoDir, await cloneRepository(cwd), bring);
   for (const sha of kept)
     if (!tips.has(sha)) await git(repoDir, ["update-ref", "-d", `${prefix}${sha}`]);
   return apart ? { branch, tip: here } : undefined;
+}
+
+function isAncestor(gitDir: string, older: string, newer: string): Promise<boolean> {
+  return git(gitDir, ["merge-base", older, newer]).then(
+    (base) => base === older,
+    () => false,
+  );
 }
 
 /** Every stash the repository holds. One it cannot read fails the caller, which may be about to delete the folder. */
@@ -307,12 +328,15 @@ async function carryOriginHead(repoDir: string, gitDir: string): Promise<void> {
 
 /** What a clone reads of a remote. Every other setting stays out: a proxy's address can hold a sign-in, and some name a program. */
 const REMOTE_SETTINGS = /\.(url|pushurl|fetch|push|tagopt|promisor|partialclonefilter)$/i;
+/** What a clone reads of a branch: what it follows. A description is a person's own words. */
+const BRANCH_SETTINGS = /\.(remote|pushremote|merge|rebase)$/i;
 
 /**
  * The project's remotes and what its branches follow, as its repository has
- * them, without any task's (`taskRemoteName`), and no address with its
- * sign-in: `origin` would otherwise name the project's folder, which a
- * container does not hold.
+ * them, without any task's (`taskRemoteName`), and no sign-in, which any of
+ * them can hold: a branch may follow an address, and a remote be named by one.
+ * `origin` would otherwise name the project's folder, which a container does
+ * not hold.
  */
 async function carrySettings(repoDir: string, gitDir: string): Promise<void> {
   await git(gitDir, ["config", "--remove-section", "remote.origin"]).catch(() => "");
@@ -339,15 +363,7 @@ async function carrySettings(repoDir: string, gitDir: string): Promise<void> {
     if (kind === "branch" && tasks.has(name)) continue;
     if (kind === "remote" && name.startsWith(taskRemoteName(""))) continue;
     if (kind === "remote" && !REMOTE_SETTINGS.test(key)) continue;
-    const isAddress = /\.(url|pushurl)$/i.test(key);
-    await git(gitDir, ["config", "--add", key, isAddress ? withoutSignIn(value) : value]);
+    if (kind === "branch" && !BRANCH_SETTINGS.test(key)) continue;
+    await git(gitDir, ["config", "--add", withoutSignIn(key), withoutSignIn(value)]);
   }
-}
-
-/** `https://name:token@host/path` as `https://host/path`; an SSH address keeps its user name, which is no secret. */
-function withoutSignIn(address: string): string {
-  // Up to the last @ before the path, since a password can hold one.
-  return address
-    .replace(/^(https?:\/\/)[^/]*@/i, "$1")
-    .replace(/^([a-z][a-z0-9+.-]*:\/\/[^/:@]*):[^/]*@/i, "$1@");
 }

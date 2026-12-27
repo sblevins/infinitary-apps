@@ -12,7 +12,7 @@
   "crewmateClaudeRanOutMoved": "{from} agotó su asignación, así que esta tarea pasó sola a la cuenta de Claude {account}; conserva su conversación",
   "crewmateClaudeRunOutMoveFailed": "Esta tarea no pudo salir de {from}, que agotó su asignación: {detail}",
   "crewmateClaudeSwitched": "Moviste esta tarea a la cuenta de Claude {account}; conserva su conversación",
-  "crewmateCloneBranchApart": "La rama {branch} del proyecto tiene commits que la copia de esta tarea no contiene, así que los commits de la tarea se guardan aparte. Mueve esos commits a otra rama del proyecto y los de la tarea pasarán a {branch}.",
+  "crewmateCloneBranchApart": "La rama {branch} del proyecto tiene commits que la copia de esta tarea no contiene, así que los commits de la tarea se guardan aparte hasta que su tripulante los fusione.",
   "crewmateClosed": "Esta tarea está cerrada; sus notas se leen tal como ocurrieron.",
   "crewmateCompacted": "Su conversación se acortó para que cupiera.",
   "crewmateContainerMissing": "{runtime} no está instalado en {computer}, y los comandos de esta tarea se ejecutan dentro. Instálalo ahí y vuelve a iniciar la tarea.",

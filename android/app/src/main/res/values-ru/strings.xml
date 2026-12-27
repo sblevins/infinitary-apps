@@ -2380,7 +2380,7 @@
     <string name="crewmateClaudeRanOutMoved">У аккаунта %2$s закончился лимит, поэтому эта задача сама перенеслась в аккаунт Claude %1$s; её разговор сохраняется</string>
     <string name="crewmateClaudeRunOutMoveFailed">Эту задачу не удалось перенести с аккаунта %2$s, у которого закончился лимит: %1$s</string>
     <string name="crewmateClaudeSwitched">Вы перенесли эту задачу в аккаунт Claude %1$s; её разговор сохраняется</string>
-    <string name="crewmateCloneBranchApart">В ветке проекта %1$s есть коммиты, которых нет в копии этой задачи, поэтому коммиты задачи хранятся отдельно. Перенесите их в другую ветку проекта, и коммиты задачи попадут в %1$s.</string>
+    <string name="crewmateCloneBranchApart">В ветке проекта %1$s есть коммиты, которых нет в копии этой задачи, поэтому коммиты задачи хранятся отдельно, пока её член экипажа не сольёт их.</string>
     <string name="crewmateClosed">Эта задача закрыта; разговор показан так, как он шёл.</string>
     <string name="crewmateCompacted">Его разговор сокращён, чтобы уместиться.</string>
     <string name="crewmateContainerMissing">На компьютере %1$s не установлен %2$s, а команды этой задачи выполняются в нём. Установите его там и запустите задачу снова.</string>

@@ -255,7 +255,17 @@ export function computerMoveHome() {
       ...(options.moveChangedLine ? { moveChangedLine: options.moveChangedLine } : {}),
       ...(options.accounts ? { accounts: options.accounts } : {}),
       ...(options.leave
-        ? { leftovers: { begin: async () => {}, settled: async () => {}, leave: options.leave } }
+        ? {
+            leftovers: { begin: async () => {}, settled: async () => {}, leave: options.leave },
+            environments: {
+              fact: async (runtime) => ({ runtime, state: "ready" as const }),
+              open: async ({ runtime }) => ({
+                runtime,
+                enter: "/unused",
+                size: { cpus: 2, memoryMiB: 4096 },
+              }),
+            },
+          }
         : {}),
       ...(browser
         ? {
@@ -280,7 +290,11 @@ export function computerMoveHome() {
     await git(repo.path, [...author, "commit", "--quiet", "-m", "chore: start"]);
     const remote = join(scratchDir("infinitary-move-origin-"), "origin.git");
     await git(dirname(remote), ["init", "--bare", "--initial-branch=main", remote]);
-    h0.repos.configure(repo.id, { origin: remote, delivery: "direct-pr" });
+    h0.repos.configure(repo.id, {
+      origin: remote,
+      delivery: "direct-pr",
+      ...(options.leave ? { runsIn: "docker" as const } : {}),
+    });
     const h = {
       ...h0,
       crewmate,

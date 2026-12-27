@@ -10,7 +10,13 @@ import { operationRefs } from "../forge/gitEndpoint/appOperation";
 import { bundledGit, gitOperationKey, gitRouteParameters, hostEnv, hostPath } from "../hostEnv";
 import { atUtilityQos } from "../utilityQos";
 import { asCloneCommand, stageAll, withInnerStatus } from "./cloneCommands";
-import { cloneAround, cloneEnvironment, ownGitDir } from "./cloneSettings";
+import {
+  cloneAround,
+  cloneEnvironment,
+  ownGitDir,
+  refuseLinksWithin,
+  withoutSignIn,
+} from "./cloneSettings";
 import { fetchFailureKind } from "./fetchFailure";
 import {
   GitCleanups,
@@ -152,6 +158,23 @@ function commandOf(args: readonly string[]): string | undefined {
   while (args[at] === "-c") at += 2;
   return args[at];
 }
+
+/** The commands that write no ref and no object; any other is taken for one that can. */
+const READS = new Set([
+  "cat-file",
+  "config",
+  "diff",
+  "diff-files",
+  "for-each-ref",
+  "log",
+  "ls-files",
+  "ls-tree",
+  "merge-base",
+  "rev-list",
+  "rev-parse",
+  "show",
+  "status",
+]);
 
 const cleanups = new GitCleanups({
   clean: async (gitFolder) => {
@@ -302,7 +325,7 @@ export function inheritWorktreeRemotes(
     const pushes = remote
       ? [remote.pushOrigin ?? remote.origin]
       : effectiveConfigValues(await configValues(dir, [], "remote.origin.pushurl"));
-    const bind = (file: string, follow: boolean) =>
+    const bind = (file: string, follow: boolean, said = (address: string) => address) =>
       editGitConfig(
         file,
         async (lock) => {
@@ -318,7 +341,7 @@ export function inheritWorktreeRemotes(
             await unsetConfig(repo, ["config", "--file", lock, "--unset-all", key]);
           await appendFile(
             lock,
-            `\n[remote ${gitConfigValue(name)}]\n${origins.map((value) => `\turl = ${gitConfigValue(value)}\n`).join("")}${pushes.map((value) => `\tpushurl = ${gitConfigValue(value)}\n`).join("")}\tfetch = ${gitConfigValue(`+refs/heads/*:refs/remotes/${name}/*`)}\n\tpush = ${gitConfigValue(`refs/heads/${branch}:refs/heads/${branch}`)}\n[branch ${gitConfigValue(branch)}]\n\tremote = ${gitConfigValue(name)}\n\tpushRemote = ${gitConfigValue(name)}\n\tmerge = ${gitConfigValue(`refs/heads/${branch}`)}\n`,
+            `\n[remote ${gitConfigValue(name)}]\n${origins.map((value) => `\turl = ${gitConfigValue(said(value))}\n`).join("")}${pushes.map((value) => `\tpushurl = ${gitConfigValue(said(value))}\n`).join("")}\tfetch = ${gitConfigValue(`+refs/heads/*:refs/remotes/${name}/*`)}\n\tpush = ${gitConfigValue(`refs/heads/${branch}:refs/heads/${branch}`)}\n[branch ${gitConfigValue(branch)}]\n\tremote = ${gitConfigValue(name)}\n\tpushRemote = ${gitConfigValue(name)}\n\tmerge = ${gitConfigValue(`refs/heads/${branch}`)}\n`,
           );
         },
         true,
@@ -328,8 +351,8 @@ export function inheritWorktreeRemotes(
       await git(repo, ["rev-parse", "--path-format=absolute", "--git-path", "config"]),
       true,
     );
-    // The crewmate's own git, inside its container, reads the clone's own settings.
-    if (cloneAround(repo)) await bind(join(await ownGitDir(repo), "config"), false);
+    // The crewmate's own git, inside its container, reads the clone's own settings, which hold no sign-in.
+    if (cloneAround(repo)) await bind(join(await ownGitDir(repo), "config"), false, withoutSignIn);
   });
 }
 
@@ -574,6 +597,7 @@ async function startGit(
   const app = bundledGit();
   // Asked in one go for every other folder, since a wait here would reorder every caller's steps.
   const clone = options.cloneOwnSettings ? null : cloneAround(repoDir);
+  if (clone && !READS.has(commandOf(args) ?? "")) await refuseLinksWithin(clone);
   const cloneEnv = clone ? await cloneGitEnvironment(repoDir) : undefined;
   // Checkouts and removals can touch tens of thousands of files: below the UI.
   const command = atUtilityQos(app?.binary ?? "git", ["-C", repoDir, ...args]);

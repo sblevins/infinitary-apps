@@ -2293,7 +2293,7 @@
     <string name="crewmateClaudeRanOutMoved">%2$s agotó su asignación, así que esta tarea pasó sola a la cuenta de Claude %1$s; conserva su conversación</string>
     <string name="crewmateClaudeRunOutMoveFailed">Esta tarea no pudo salir de %2$s, que agotó su asignación: %1$s</string>
     <string name="crewmateClaudeSwitched">Moviste esta tarea a la cuenta de Claude %1$s; conserva su conversación</string>
-    <string name="crewmateCloneBranchApart">La rama %1$s del proyecto tiene commits que la copia de esta tarea no contiene, así que los commits de la tarea se guardan aparte. Mueve esos commits a otra rama del proyecto y los de la tarea pasarán a %1$s.</string>
+    <string name="crewmateCloneBranchApart">La rama %1$s del proyecto tiene commits que la copia de esta tarea no contiene, así que los commits de la tarea se guardan aparte hasta que su tripulante los fusione.</string>
     <string name="crewmateClosed">Esta tarea está cerrada; sus notas se leen tal como ocurrieron.</string>
     <string name="crewmateCompacted">Su conversación se acortó para que cupiera.</string>
     <string name="crewmateContainerMissing">%2$s no está instalado en %1$s, y los comandos de esta tarea se ejecutan dentro. Instálalo ahí y vuelve a iniciar la tarea.</string>

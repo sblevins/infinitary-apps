@@ -56,7 +56,6 @@ it("destroys the containers of the service it took over, and no other", async ()
   const end = () =>
     endJoinedContainers({
       homeData: at.homeData,
-      resourcesDir: "/unused",
       log: () => {},
       hostOf: () => hosted(computer, "service"),
     });

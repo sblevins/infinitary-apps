@@ -2293,7 +2293,7 @@
     <string name="crewmateClaudeRanOutMoved">%2$s esgotou a franquia, então esta tarefa passou sozinha para a conta do Claude %1$s; ela mantém a conversa</string>
     <string name="crewmateClaudeRunOutMoveFailed">Esta tarefa não conseguiu sair de %2$s, que esgotou a franquia: %1$s</string>
     <string name="crewmateClaudeSwitched">Você moveu esta tarefa para a conta do Claude %1$s; ela mantém a conversa</string>
-    <string name="crewmateCloneBranchApart">A branch %1$s do projeto tem commits que a cópia desta tarefa não contém, por isso os commits da tarefa ficam guardados à parte. Mova esses commits para outra branch do projeto, e os da tarefa irão para %1$s.</string>
+    <string name="crewmateCloneBranchApart">A branch %1$s do projeto tem commits que a cópia desta tarefa não contém, por isso os commits da tarefa ficam guardados à parte até o tripulante dela mesclar esses commits.</string>
     <string name="crewmateClosed">Esta tarefa foi encerrada; a sessão dela aparece como foi executada.</string>
     <string name="crewmateCompacted">A conversa dele foi encurtada para caber.</string>
     <string name="crewmateContainerMissing">%2$s não está instalado em %1$s, e os comandos desta tarefa rodam dentro dele. Instale-o lá e inicie a tarefa de novo.</string>

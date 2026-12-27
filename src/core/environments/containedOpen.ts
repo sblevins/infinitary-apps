@@ -5,8 +5,9 @@ import { SaidError } from "../../shared/i18n/saidError";
 import { containedCrewSpec } from "../axi/crewCommandTool";
 import { APP_COMMAND_TOOL_NAME } from "../axi/names";
 import type { SessionSpec } from "../session/session";
-import type { BoundTool } from "../session/tools";
-import { syncTaskClone } from "../workspace/taskClone";
+import type { BoundTool, ToolOutput } from "../session/tools";
+import { type BranchApart, syncTaskClone } from "../workspace/taskClone";
+import { PROJECT_BRANCH_REF } from "../workspace/workspaceRefs";
 import { runtimeRefusal } from "./runtimeFacts";
 import type { TaskEnvironments } from "./taskEnvironments";
 
@@ -48,17 +49,29 @@ export async function containedOpen(
  * The app reads a task's commits in the project's repository, so its clone's
  * go there before each of the app's commands. One that cannot be read stops
  * no command, a report that says so among them: each reading that needs the
- * commits brings them itself and fails there.
+ * commits brings them itself and fails there. While the project's branch
+ * holds commits the clone's lacks, each command also tells the crewmate to
+ * merge them, since only its clone can hold both.
  */
 function afterSync(tool: BoundTool, cwd: string): BoundTool {
   if (tool.name !== APP_COMMAND_TOOL_NAME) return tool;
   return {
     ...tool,
     run: async (params, signal) => {
-      await syncTaskClone(cwd).catch((caught: unknown) =>
-        console.warn(`[environments] the commits of ${cwd} did not come home:`, caught),
-      );
-      return tool.run(params, signal);
+      const apart = await syncTaskClone(cwd).catch((caught: unknown) => {
+        console.warn(`[environments] the commits of ${cwd} did not come home:`, caught);
+        return undefined;
+      });
+      const output = await tool.run(params, signal);
+      return apart ? withApartWords(output, apart) : output;
     },
   };
 }
+
+// i18n-exempt: said to the crewmate with its command's answer, never shown to a person
+const withApartWords = (output: ToolOutput, { branch, tip }: BranchApart): ToolOutput => ({
+  ...output,
+  text: `${output.text}
+
+The project's own branch ${branch} holds commits your clone's ${branch} does not, up to ${tip.slice(0, 10)}, such as ones a person made in the project's folder. Your commits stay off that branch, and nothing can merge them, until you merge those in: run "git merge ${PROJECT_BRANCH_REF}" on ${branch} in your clone.`,
+});

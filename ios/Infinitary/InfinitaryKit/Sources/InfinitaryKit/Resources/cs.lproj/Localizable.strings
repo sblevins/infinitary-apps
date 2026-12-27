@@ -1855,7 +1855,7 @@
 "crewmateClaudeRanOutMoved" = "Účet %2$@ vyčerpal limit, takže se tento úkol sám přesunul na účet Claude %1$@; jeho konverzace zůstává zachována";
 "crewmateClaudeRunOutMoveFailed" = "Tento úkol se nepodařilo přesunout z účtu %2$@, který vyčerpal limit: %1$@";
 "crewmateClaudeSwitched" = "Tento úkol byl na váš pokyn přesunut na účet Claude %1$@; jeho konverzace zůstává zachována";
-"crewmateCloneBranchApart" = "Větev projektu %1$@ má commity, které kopie tohoto úkolu neobsahuje, a proto jsou commity úkolu uloženy odděleně. Přesuňte je do jiné větve projektu a commity úkolu se dostanou do %1$@.";
+"crewmateCloneBranchApart" = "Větev projektu %1$@ má commity, které kopie tohoto úkolu neobsahuje, a proto jsou commity úkolu uloženy odděleně, dokud je jeho člen posádky nesloučí.";
 "crewmateClosed" = "Tento úkol je uzavřený; jeho konverzace se zobrazuje tak, jak probíhala.";
 "crewmateCompacted" = "Jeho konverzace byla zkrácena, aby se vešla.";
 "crewmateContainerMissing" = "Na počítači %1$@ není nainstalován %2$@, ve kterém běží příkazy tohoto úkolu. Nainstalujte ho tam a pak úkol spusťte znovu.";

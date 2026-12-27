@@ -12,7 +12,7 @@
   "crewmateClaudeRanOutMoved": "{from} a épuisé son allocation, donc cette tâche est passée d’elle-même au compte Claude {account} ; elle garde sa conversation",
   "crewmateClaudeRunOutMoveFailed": "Cette tâche n’a pas pu quitter {from}, qui a épuisé son allocation : {detail}",
   "crewmateClaudeSwitched": "Vous avez déplacé cette tâche vers le compte Claude {account} ; elle garde sa conversation",
-  "crewmateCloneBranchApart": "La branche {branch} du projet contient des commits absents de la copie de cette tâche ; les commits de la tâche sont donc gardés à part. Déplacez-les vers une autre branche du projet, et ceux de la tâche iront sur {branch}.",
+  "crewmateCloneBranchApart": "La branche {branch} du projet contient des commits absents de la copie de cette tâche ; les commits de la tâche sont donc gardés à part jusqu’à ce que son équipier les fusionne.",
   "crewmateClosed": "Cette tâche est terminée ; sa conversation se lit telle qu’elle s’est déroulée.",
   "crewmateCompacted": "Sa conversation a été raccourcie pour tenir.",
   "crewmateContainerMissing": "{runtime} n’est pas installé sur {computer}, et les commandes de cette tâche s’y exécutent. Installez-le là-bas, puis relancez la tâche.",

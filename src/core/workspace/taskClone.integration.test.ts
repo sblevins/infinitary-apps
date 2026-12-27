@@ -10,15 +10,22 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
+import { Type } from "typebox";
 import { describe, expect, it, vi } from "vitest";
+import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { service } from "../../../tests/helpers/workspaceServices";
+import { APP_COMMAND_TOOL_NAME } from "../axi/names";
+import { containedOpen } from "../environments/containedOpen";
+import type { BoundTool } from "../session/tools";
 import { adoptTaskBranch } from "./adoptTaskBranch";
 import { followFolder } from "./folderFollow";
 import { git } from "./git";
+import { withScratchIndex } from "./scratchIndex";
 import { taskOfBranch } from "./taskBranches";
-import { bindCloneRemote, bringTaskBranch, syncTaskClone } from "./taskClone";
+import { bindCloneRemote, bringTaskBranch, giveToClone, syncTaskClone } from "./taskClone";
 import { taskCloneAt } from "./taskCloneFile";
+import { worktreeTree } from "./unmergedWork";
 import { keptRefFor } from "./workspaceRefs";
 
 /**
@@ -95,6 +102,32 @@ async function cloned(branch?: string) {
   return { workspace, paths, repo, copy };
 }
 
+/** What the crewmate reads with the answer to one of the app's commands, run from its container. */
+async function askedInside(cwd: string): Promise<string> {
+  const environments = {
+    open: async () => ({
+      runtime: "docker" as const,
+      enter: "/bin/sh",
+      size: { cpus: 2, memoryMiB: 4096 },
+    }),
+    fact: async () => ({ runtime: "docker" as const, state: "ready" as const }),
+  };
+  const answers: BoundTool = {
+    name: APP_COMMAND_TOOL_NAME,
+    label: "Command",
+    description: "Runs one of the app's commands",
+    parameters: Type.Object({}),
+    run: async () => ({ text: "Reported." }),
+  };
+  const spec = codingSpec({
+    binding: { backend: "claude", accountId: "acct-1" },
+    cwd,
+    tools: [answers],
+  });
+  const { tools } = await containedOpen(environments, { ...spec, runsIn: "docker" }, []);
+  return (await tools[0]?.run({}))?.text ?? "";
+}
+
 const refs = async (repo: string) =>
   (await git(repo, ["for-each-ref", "--format=%(refname) %(objectname)"])).split("\n");
 
@@ -105,6 +138,14 @@ describe("a task's own clone", () => {
     await git(repo, ["remote", "add", "origin", "https://me:t0ken@forge.example/team/shop.git"]);
     await git(repo, ["config", "remote.origin.pushurl", "ssh://me:s3@cret@forge.example/shop.git"]);
     await git(repo, ["config", "remote.origin.proxy", "http://me:pr0xy@proxy.example:3128"]);
+    // Git takes an address wherever it takes a remote's name, so a branch or a remote can hold a sign-in.
+    const address = "https://forge.example/fork/shop.git";
+    const signedIn = "https://me:f0rk@forge.example/fork/shop.git";
+    await git(repo, ["config", "branch.main.remote", signedIn]);
+    await git(repo, ["config", "branch.main.pushRemote", signedIn]);
+    await git(repo, ["config", "branch.main.merge", "refs/heads/main"]);
+    await git(repo, ["config", "branch.main.description", "Pushed with the token n0te"]);
+    await git(repo, ["config", `remote.${signedIn}.tagOpt`, "--no-tags"]);
     const main = await git(repo, ["rev-parse", "main"]);
     await git(repo, ["update-ref", "refs/remotes/origin/main", main]);
     await git(repo, ["symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main"]);
@@ -115,7 +156,7 @@ describe("a task's own clone", () => {
       "aabbccdd",
       repo,
       { sha: main, ref: "main", fetch: "none" },
-      { origin: "https://forge.example/team/shop.git" },
+      { origin: "https://me:t4sk@forge.example/team/shop.git" },
     );
     expect(await inside(cwd, "rev-parse", "--absolute-git-dir")).toBe(
       await inside(cwd, "rev-parse", "--path-format=absolute", "--git-common-dir"),
@@ -123,8 +164,12 @@ describe("a task's own clone", () => {
     const config = readFileSync(join(cwd, ".git", "config"), "utf8");
     expect(config).toContain("https://forge.example/team/shop.git");
     expect(config).toContain("ssh://me@forge.example/shop.git");
-    for (const kept of [repo, "t0ken", "s3@cret", "pr0xy", other.branch])
+    for (const kept of [repo, "t0ken", "s3@cret", "pr0xy", "f0rk", "n0te", "t4sk", other.branch])
       expect(config).not.toContain(kept);
+    for (const key of ["branch.main.remote", "branch.main.pushRemote"])
+      expect(await inside(cwd, "config", "--get", key)).toBe(address);
+    expect(await inside(cwd, "config", "--get", "branch.main.merge")).toBe("refs/heads/main");
+    expect(await inside(cwd, "config", "--get", `remote.${address}.tagOpt`)).toBe("--no-tags");
     expect(await git(cwd, ["symbolic-ref", "refs/remotes/origin/HEAD"])).toBe(
       "refs/remotes/origin/main",
     );
@@ -167,11 +212,18 @@ describe("a task's own clone", () => {
     expect(await git(repo, ["rev-parse", `refs/infinitary/clone/aabbccdd/${more}`])).toBe(more);
     await expect(bringTaskBranch(cwd)).rejects.toThrow(branch);
 
-    await git(cwd, ["fetch", "--quiet", repo, branch]);
-    await inside(cwd, ...ME, "merge", "--quiet", "--no-edit", "FETCH_HEAD");
+    // The clone has been given their commits by now, which is not to have taken them in.
+    expect(await syncTaskClone(cwd)).toEqual({ branch, tip: theirs });
+    expect(await git(repo, ["rev-parse", branch])).toBe(theirs);
+
+    const told = await askedInside(cwd);
+    expect(told).toContain(branch);
+    const [, ref = ""] = /"git merge (\S+)"/.exec(told) ?? [];
+    await inside(cwd, ...ME, "merge", "--quiet", "--no-edit", ref);
     const joined = await git(cwd, ["rev-parse", "HEAD"]);
     await bringTaskBranch(cwd);
     expect(await git(repo, ["rev-parse", branch])).toBe(joined);
+    expect(await askedInside(cwd)).not.toContain("git merge");
 
     // Its own work rewritten inside is no one else's.
     await inside(cwd, ...ME, "commit", "--quiet", "--amend", "-m", "said better");
@@ -447,6 +499,54 @@ describe("a task's own clone", () => {
     await expect(git(join(copy.cwd, "borrowed"), ["status"])).rejects.toThrow("does not hold");
     rmSync(join(paths.worktreesDir, ".clone-settings"), { recursive: true });
     await expect(git(copy.cwd, ["status"])).rejects.toThrow("are gone");
+  });
+
+  // The review of INF-18976: git writes an index, a ref and its log through a link, so one a
+  // command inside left would have the app write over any file of the person's.
+  it("writes over no file a link inside leads to, whatever the app writes there", async () => {
+    const { workspace, repo, copy } = await cloned();
+    const { cwd } = copy;
+    const own = await commit(cwd, "own.txt", "own", "own work");
+    writeFileSync(join(cwd, "edit.txt"), "not committed");
+    const theirs = scratchDir("infinitary-theirs-");
+    const planted = async (name: string, asked: () => Promise<unknown>) => {
+      const at = join(cwd, ".git", name);
+      const file = join(theirs, "file");
+      writeFileSync(file, "a person's");
+      const before = existsSync(at) ? readFileSync(at) : undefined;
+      rmSync(at, { force: true });
+      symlinkSync(file, at);
+      const said = await asked().then(
+        () => "written",
+        (caught: Error) => caught.message,
+      );
+      expect(readFileSync(file, "utf8"), name).toBe("a person's");
+      rmSync(at);
+      if (before) writeFileSync(at, before);
+      return said;
+    };
+    // The names the app's own indexes had, which a command inside could foresee, are read no more.
+    expect(await planted("infinitary-kept-index", () => worktreeTree(cwd, own))).toBe("written");
+    // One is where no command inside sees it, so none can put a link in its place meanwhile.
+    const inClone = readdirSync(join(cwd, ".git"));
+    await withScratchIndex(cwd, async (index) => {
+      await git(cwd, ["read-tree", own], { env: { GIT_INDEX_FILE: index } });
+      expect(existsSync(index)).toBe(true);
+      expect(readdirSync(join(cwd, ".git"))).toEqual(inClone);
+    });
+    const held = "holds a link";
+    expect(await planted("index", () => git(cwd, ["write-tree"]))).toContain(held);
+    expect(await planted("packed-refs", () => syncTaskClone(cwd))).toContain(held);
+    const given = () => giveToClone(cwd, ["main"]);
+    expect(await planted("logs/refs/heads/main", given)).toContain(held);
+    symlinkSync(theirs, join(cwd, ".git", "refs", "infinitary"));
+    await expect(giveToClone(cwd, [own])).rejects.toThrow(held);
+    expect(readdirSync(theirs)).toEqual(["file"]);
+    rmSync(join(cwd, ".git", "refs", "infinitary"));
+
+    // Its work is still saved once the links are gone, and none of the app's files stay.
+    expect(await workspace.retireTaskWorktree(copy)).toMatchObject({ outcome: "removed" });
+    expect(await git(repo, ["show", `${keptRefFor("aabbccdd")}:edit.txt`])).toBe("not committed");
   });
 
   it("gives its branch's remote to the crewmate's git and the app's, through no link", async () => {

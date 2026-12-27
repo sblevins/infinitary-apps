@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import {
+  appendFile,
   copyFile,
   lstat,
   mkdir,
@@ -12,6 +13,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
+import { entriesOf, walk } from "../files/noFollow";
 import { taskCloneAt } from "./taskCloneFile";
 import { pathExists } from "./worktreeLink";
 
@@ -45,6 +47,9 @@ const SHARED = [
   "objects",
 ];
 
+/** What git writes in the clone's git folder beside the shared parts, through a link where one stands in its place. */
+const WRITTEN = new Set(["index", "HEAD", ...SHARED]);
+
 type GitRunner = (repoDir: string, args: string[]) => Promise<string>;
 
 export function cloneSettingsDir(cwd: string): string {
@@ -68,6 +73,25 @@ export async function keepCloneSettings(cwd: string, gitDir: string): Promise<vo
   await mkdir(settings, { recursive: true, mode: 0o700 });
   await writeHead(settings);
   await copyFile(join(gitDir, "config"), join(settings, "config"));
+}
+
+/**
+ * The tips the clone at `cwd` was made with or brought its branch at. Kept
+ * with its settings, since what a clone itself says it holds is a command's
+ * inside to change.
+ */
+export async function broughtTips(cwd: string): Promise<ReadonlySet<string>> {
+  const text = await readFile(join(cloneSettingsDir(cwd), "brought"), "utf8").catch(
+    (error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+      return "";
+    },
+  );
+  return new Set(text.split("\n").filter(Boolean));
+}
+
+export async function noteBroughtTip(cwd: string, tip: string): Promise<void> {
+  await appendFile(join(cloneSettingsDir(cwd), "brought"), `${tip}\n`, { mode: 0o600 });
 }
 
 export async function forgetCloneSettings(cwd: string): Promise<void> {
@@ -109,13 +133,43 @@ export async function cloneEnvironment(
 /**
  * The clone's git folder, refused unless it is a folder of the clone's own:
  * a link or a file in its place, which a command inside can leave, would
- * have the app read some other repository as the task's.
+ * have the app read some other repository as the task's. So is one with a
+ * link where git writes, which would have the app write over the file it
+ * names.
  */
 export async function ownGitDir(cwd: string): Promise<string> {
   const gitDir = join(cwd, ".git");
   const own = await lstat(gitDir).catch(() => undefined);
   if (!own?.isDirectory()) throw new Error(`${cwd} no longer holds a git repository of its own.`);
+  for (const { name, kind } of await entriesOf(gitDir))
+    if (kind === "link" && WRITTEN.has(name)) throw leadsOut(cwd, name);
   return realpath(gitDir);
+}
+
+/**
+ * Refuses the clone at `cwd` while a link stands anywhere among its refs and
+ * their logs, or in place of one of its folders of objects. Asked before a
+ * command that can write, since a project can have a file for each of
+ * thousands of refs.
+ */
+export async function refuseLinksWithin(cwd: string): Promise<void> {
+  const gitDir = await ownGitDir(cwd);
+  for (const folder of ["refs", "logs", "objects"])
+    await walk(join(gitDir, folder), ({ name, kind }) => {
+      if (kind === "link") throw leadsOut(cwd, `${folder}/${name}`);
+      return folder !== "objects";
+    });
+}
+
+const leadsOut = (cwd: string, name: string) =>
+  new Error(`The git folder of ${cwd} holds a link at ${name}, so the app writes nothing there.`);
+
+/** `https://name:token@host/path` as `https://host/path`, wherever it stands in `text`; an SSH address keeps its user name, which is no secret. */
+export function withoutSignIn(text: string): string {
+  // Up to the last @ before the path, since a password can hold one.
+  return text
+    .replace(/(https?:\/\/)[^/]*@/gi, "$1")
+    .replace(/([a-z][a-z0-9+.-]*:\/\/[^/:@]*):[^/]*@/gi, "$1@");
 }
 
 /** The repository between `dir` and the clone's `top`, such as a submodule's checkout. */

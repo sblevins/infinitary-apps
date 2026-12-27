@@ -121,8 +121,11 @@ and the container never writes to the project.
 - Git refuses to bring commits to a branch the person has checked out in the project's folder; the commits then wait in the clone.
 - A person can commit to the task's branch in the project's folder, which a worktree's checkout would have kept from them.
   That branch is then left as it stands, the clone's own commits go on a ref of the task's (`refs/infinitary/clone/<task>/`), and the task's timeline names the branch.
-  A merge, a move and a sync from another computer refuse until the clone has those commits (`bringTaskBranch`).
-- Of the project's remotes the clone has only their addresses, without a sign-in, and what they fetch and push.
+  The clone gets the project's tip as `refs/infinitary/project-branch`, and the answer to each of the app's commands tells the crewmate to merge it (`containedOpen`).
+  A merge, a move and a sync from another computer refuse until the clone's branch holds those commits (`bringTaskBranch`).
+  The app replaces the project's branch only where its tip is one the clone brought before, by a list kept beside its settings (`broughtTips`), or one the clone's branch holds.
+- Of the project's remotes the clone has only their addresses, and what they fetch and push, and of its branches what they follow.
+  A sign-in in any of them, a remote's name included, stays out.
 - The project's own git hooks are not copied.
 - The app reads a clone by git settings of its own (`src/core/workspace/cloneSettings.ts`).
   A command inside can write the clone's `.git/config`, and git starts the filters, text converters, external diffs, file watchers and SSH commands such a file names.
@@ -132,6 +135,10 @@ and the container never writes to the project.
   the Claude client's own reads included.
   A setting a crewmate saves in its clone is read by its own git inside and never by the app's.
   A repository checked out inside the clone, such as a submodule, is asked by itself with plain settings, since the outer git would start one that reads the inner settings (`cloneCommands.ts`).
+- Git writes an index, a ref and a ref's log through a link, and a command inside can leave one.
+  So the app reads and writes nothing in a clone whose git folder has a link where git writes (`ownGitDir`, `refuseLinksWithin`),
+  and its own indexes are in the kept settings' folder (`withScratchIndex`).
+  It looks before each command, so a link made while a command runs is not caught.
 - Dependencies are not installed ahead: what the computer installs can be wrong for the container's system, so the crewmate installs them inside.
 
 ### Where it ends
@@ -158,6 +165,10 @@ A task that moves to another computer runs the stops registered inside, destroys
 When the home itself moves onto a computer that already ran its tasks,
 those tasks open new containers,
 and the first mate's next start destroys the ones that computer's service had opened (`endJoinedContainers`).
+A computer its home removed, and a first mate that steps down for one that took over, destroy every container they made (`endEveryContainer`),
+since no task closes them there any more.
+A runtime that does not answer leaves the removal unfinished, and its next try asks again;
+a step-down goes on without it, and logs that they stay.
 A command the app starts for a task, such as a page's saved start, fails while the task's container is not open, and never runs on the computer instead.
 
 ## The kit on every change

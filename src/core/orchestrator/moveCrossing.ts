@@ -44,7 +44,12 @@ export type Outcome =
   /** The destination makes its own; the words say how. */
   | { readonly madeAgain: string }
   /** It stays on the computer the task left, for the reason given. */
-  | { readonly staysBehind: string; readonly told?: string }
+  | {
+      readonly staysBehind: string;
+      readonly told?: string;
+      /** Told in place of `told` to a task whose commands run in a container. */
+      readonly toldInContainer?: string;
+    }
   /** It ends on the computer the task left; the crewmate is told what ended. */
   | { readonly ends: string; readonly told: string };
 
@@ -328,7 +333,9 @@ export const MOVE_CROSSING = {
     home: {
       staysBehind:
         "they stay in the task's folder on the first mate's computer and run at the task's close, but for those registered in a container, which run in it before the old copy's retire destroys it",
-      told: "the stops you registered there, which run at your task's close, or in your container there before it goes",
+      told: "the stops you registered there, which run at your task's close",
+      toldInContainer:
+        "the stops you registered there, which run at your task's close, or in your container there before it goes",
     },
     away: {
       ends: "the close of the kept copy runs them once that computer is back",
@@ -628,13 +635,19 @@ export function waitsFor(store: CrossingStore, path: MovePath): Said | undefined
  * What the new conversation is told stayed on the computer it left and what
  * ended there, from each row's `told` on this path, in the map's order.
  */
-export function crossingTold(path: MovePath): { stayed: string[]; ended: string[] } {
+export function crossingTold(
+  path: MovePath,
+  inContainer = false,
+): { stayed: string[]; ended: string[] } {
   const stayed: string[] = [];
   const ended: string[] = [];
   for (const store of Object.keys(MOVE_CROSSING) as CrossingStore[]) {
     const outcome: Outcome = MOVE_CROSSING[store][path];
     if ("ends" in outcome) ended.push(outcome.told);
-    else if ("staysBehind" in outcome && outcome.told) stayed.push(outcome.told);
+    else if ("staysBehind" in outcome) {
+      const told = (inContainer && outcome.toldInContainer) || outcome.told;
+      if (told) stayed.push(told);
+    }
   }
   return { stayed, ended };
 }

@@ -12,7 +12,7 @@
   "crewmateClaudeRanOutMoved": "{from} đã hết hạn mức, nên tác vụ này tự chuyển sang tài khoản Claude {account}; cuộc trò chuyện vẫn được giữ nguyên",
   "crewmateClaudeRunOutMoveFailed": "Không thể chuyển tác vụ này khỏi {from} (đã hết hạn mức): {detail}",
   "crewmateClaudeSwitched": "Bạn đã chuyển tác vụ này sang tài khoản Claude {account}; cuộc trò chuyện vẫn được giữ nguyên",
-  "crewmateCloneBranchApart": "Nhánh {branch} của dự án có các commit mà bản sao của tác vụ này không có, nên các commit của tác vụ được giữ riêng. Hãy chuyển các commit đó sang một nhánh khác của dự án, rồi commit của tác vụ sẽ vào {branch}.",
+  "crewmateCloneBranchApart": "Nhánh {branch} của dự án có các commit mà bản sao của tác vụ này không có, nên các commit của tác vụ được giữ riêng cho đến khi thủy thủ của nó gộp các commit đó.",
   "crewmateClosed": "Tác vụ này đã đóng; cuộc trò chuyện của nó được hiển thị đúng như lúc chạy.",
   "crewmateCompacted": "Cuộc trò chuyện đã được rút gọn cho vừa khung.",
   "crewmateContainerMissing": "{runtime} chưa được cài trên {computer}, mà các lệnh của tác vụ này chạy trong đó. Hãy cài ở đó rồi bắt đầu lại tác vụ.",

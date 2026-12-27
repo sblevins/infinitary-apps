@@ -1855,7 +1855,7 @@
 "crewmateClaudeRanOutMoved" = "%2$@ hat kein Kontingent mehr, daher wurde diese Aufgabe von selbst auf das Claude-Konto %1$@ verschoben; die Unterhaltung bleibt erhalten";
 "crewmateClaudeRunOutMoveFailed" = "Diese Aufgabe konnte nicht von %2$@ wechseln, dessen Kontingent aufgebraucht ist: %1$@";
 "crewmateClaudeSwitched" = "Du hast diese Aufgabe auf das Claude-Konto %1$@ verschoben; die Unterhaltung bleibt erhalten";
-"crewmateCloneBranchApart" = "Der Branch %1$@ des Projekts hat Commits, die in der Kopie dieser Aufgabe fehlen, deshalb bleiben die Commits der Aufgabe davon getrennt. Verschiebe sie auf einen anderen Branch des Projekts, dann kommen die Commits der Aufgabe auf %1$@.";
+"crewmateCloneBranchApart" = "Der Branch %1$@ des Projekts hat Commits, die in der Kopie dieser Aufgabe fehlen, deshalb bleiben die Commits der Aufgabe davon getrennt, bis ihr Crewmitglied sie zusammenführt.";
 "crewmateClosed" = "Diese Aufgabe ist geschlossen; die Unterhaltung liest sich, wie sie ablief.";
 "crewmateCompacted" = "Seine Unterhaltung wurde gekürzt, damit sie passt.";
 "crewmateContainerMissing" = "%2$@ ist auf %1$@ nicht installiert, und die Befehle dieser Aufgabe laufen darin. Installiere es dort und starte die Aufgabe dann erneut.";

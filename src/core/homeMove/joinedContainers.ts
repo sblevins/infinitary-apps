@@ -1,7 +1,6 @@
 import { join } from "node:path";
-import { computerEnvironments } from "../environments/computerEnvironments";
+import { endEveryContainer } from "../environments/computerEnvironments";
 import type { TaskEnvironmentsOptions } from "../environments/taskEnvironments";
-import { pathExists } from "../workspace/worktreeLink";
 import { serviceBeside } from "./joinHere";
 
 /**
@@ -11,17 +10,10 @@ import { serviceBeside } from "./joinHere";
  */
 export async function endJoinedContainers(options: {
   homeData: string;
-  resourcesDir: string;
   log: (line: string) => void;
   hostOf?: TaskEnvironmentsOptions["hostOf"];
 }): Promise<void> {
   const { homeData, ...rest } = options;
-  const dataDir = join(homeData, "work");
-  if (!(await pathExists(join(dataDir, "environments"))) || serviceBeside(homeData)) return;
-  await computerEnvironments({
-    ...rest,
-    dataDir,
-    folderOf: (taskId) => join(dataDir, "tasks", taskId),
-    runsInside: () => true,
-  }).sweep(() => false);
+  if (!serviceBeside(homeData))
+    await endEveryContainer({ ...rest, dataDir: join(homeData, "work") });
 }

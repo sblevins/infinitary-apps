@@ -12,7 +12,7 @@
   "crewmateClaudeRanOutMoved": "{from} の利用枠を使い切ったため、このタスクは自動で Claude アカウント {account} に移りました。会話はそのまま続きます",
   "crewmateClaudeRunOutMoveFailed": "利用枠を使い切った {from} からこのタスクを移せませんでした: {detail}",
   "crewmateClaudeSwitched": "このタスクを Claude アカウント {account} に移しました。会話はそのまま続きます",
-  "crewmateCloneBranchApart": "プロジェクトのブランチ {branch} に、このタスクのコピーにはないコミットがあるため、タスクのコミットは別に保管されています。それらをプロジェクトの別のブランチに移すと、タスクのコミットが {branch} に入ります。",
+  "crewmateCloneBranchApart": "プロジェクトのブランチ {branch} に、このタスクのコピーにはないコミットがあるため、担当の乗組員がそれらをマージするまで、タスクのコミットは別に保管されます。",
   "crewmateClosed": "このタスクは終了しています。会話は実行時のまま表示されます。",
   "crewmateCompacted": "会話は収まるように短縮されました。",
   "crewmateContainerMissing": "{computer} に {runtime} がインストールされていません。このタスクのコマンドはその中で実行されます。インストールしてから、タスクをもう一度開始してください。",

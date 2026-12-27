@@ -879,10 +879,12 @@ export class CrewSessions {
             ...(moved && !moved.away && !moved.joined
               ? {
                   // The crewmate now runs elsewhere, so the first mate's computer is never "this computer" to it.
-                  left:
-                    moved.from === RUNS_ON_THIS_MAC
+                  left: {
+                    ...(moved.from === RUNS_ON_THIS_MAC
                       ? { on: HOME.the, home: true as const }
-                      : { on: this.core.moves.computerName(moved.from) },
+                      : { on: this.core.moves.computerName(moved.from) }),
+                    ...(record.runsIn ? { inContainer: true as const } : {}),
+                  },
                 }
               : {}),
             ...(moved?.away

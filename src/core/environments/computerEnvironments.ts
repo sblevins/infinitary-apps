@@ -1,7 +1,47 @@
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import type { LoadLine } from "../placed/loadLine";
+import { pathExists } from "../workspace/worktreeLink";
 import { TaskEnvironments, type TaskEnvironmentsOptions } from "./taskEnvironments";
+
+/** Where an app profile keeps what it knows of its containers, in its data folder. */
+export const ENVIRONMENTS_DIR = "environments";
+
+/** The mark on each container the app profile at `dataDir` makes, which stays that path's wherever its files go. */
+export const containerOwner = (dataDir: string) =>
+  `infinitary-${createHash("sha256").update(dataDir).digest("hex").slice(0, 12)}`;
+
+/**
+ * Destroys every container the app profile at `dataDir` made here, once
+ * nothing of it runs: no task of its own closes them any more. Answers
+ * whether none can be left; a runtime that did not answer, or failed at one,
+ * may still hold some.
+ */
+export async function endEveryContainer(options: {
+  dataDir: string;
+  log: (line: string) => void;
+  hostOf?: TaskEnvironmentsOptions["hostOf"];
+}): Promise<boolean> {
+  const { dataDir, log } = options;
+  if (!(await pathExists(join(dataDir, ENVIRONMENTS_DIR)))) return true;
+  const environments = computerEnvironments({
+    ...options,
+    // Nothing is run in a container here, so none of the scripts this names is read.
+    resourcesDir: dataDir,
+    folderOf: (taskId) => join(dataDir, "tasks", taskId),
+    runsInside: () => true,
+  });
+  const unanswered = await environments
+    .sweep(() => false)
+    .catch((error: unknown) => {
+      // i18n-exempt: a log line
+      log(`its containers were not all removed: ${String(error)}`);
+      return undefined;
+    });
+  // i18n-exempt: a log line
+  if (unanswered?.length) log(`its containers stay, as ${unanswered.join(", ")} did not answer`);
+  return unanswered?.length === 0;
+}
 
 /**
  * This computer's task containers, on the home and on every computer that
@@ -22,9 +62,9 @@ export function computerEnvironments(options: {
 }): TaskEnvironments {
   const { dataDir, resourcesDir, folderOf, runsInside, load, sample, log, hostOf } = options;
   return new TaskEnvironments({
-    stateDir: join(dataDir, "environments"),
+    stateDir: join(dataDir, ENVIRONMENTS_DIR),
     scriptsDir: join(resourcesDir, "worker-environments"),
-    owner: `infinitary-${createHash("sha256").update(dataDir).digest("hex").slice(0, 12)}`,
+    owner: containerOwner(dataDir),
     folderOf,
     runsInside,
     ...(load ? { load: (taskId: string) => load.forTask(taskId) } : {}),

@@ -6,6 +6,7 @@ import { git } from "../workspace/git";
 import { gitPath } from "../workspace/linkFiles";
 import { localFetch } from "../workspace/localFetch";
 import { OPERATION_UNDER_WAY } from "../workspace/operationUnderWay";
+import { withScratchIndex } from "../workspace/scratchIndex";
 import { packWork, unpackWork } from "../workspace/workMove";
 import { worktreeAdmin } from "../workspace/worktreeLink";
 import type { HandOverJournal } from "./handOverJournal";
@@ -36,16 +37,13 @@ async function readCopy(copy: string): Promise<Reading> {
   const branch = await git(copy, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(() => "");
   const gitDir = await git(copy, ["rev-parse", "--absolute-git-dir"]);
   const index = join(gitDir, "index");
-  const scratch = join(gitDir, `infinitary-hand-over-index-${process.pid}`);
-  try {
+  return withScratchIndex(copy, async (scratch) => {
     if (existsSync(index)) copyFileSync(index, scratch);
     const env = { GIT_INDEX_FILE: scratch };
     const indexTree = await git(copy, ["write-tree"], { env });
     await git(copy, ["add", "--all", "--", "."], { env });
     return { head, branch, indexTree, workTree: await git(copy, ["write-tree"], { env }) };
-  } finally {
-    await rm(scratch, { force: true });
-  }
+  });
 }
 
 function same(a: Reading, b: Reading): boolean {

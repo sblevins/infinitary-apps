@@ -19,6 +19,7 @@ import { innerCheckouts } from "./cloneCommands";
 import { cloneAround } from "./cloneSettings";
 import { git } from "./git";
 import { OPERATION_UNDER_WAY } from "./operationUnderWay";
+import { withScratchIndex } from "./scratchIndex";
 
 /**
  * A started task's work, packed to move to another computer (docs/helper.md,
@@ -500,16 +501,12 @@ const DIFF = [
  */
 async function treesOf(cwd: string): Promise<{ indexTree: string; workTree: string }> {
   const indexTree = await git(cwd, ["write-tree"]);
-  const gitDir = await git(cwd, ["rev-parse", "--absolute-git-dir"]);
-  const scratch = join(gitDir, `infinitary-move-index-${process.pid}-${Date.now()}`);
-  try {
+  return withScratchIndex(cwd, async (scratch) => {
     const env = { GIT_INDEX_FILE: scratch };
     await git(cwd, ["read-tree", indexTree], { env });
     await git(cwd, ["add", "--all", "--", "."], { env });
     return { indexTree, workTree: await git(cwd, ["write-tree"], { env }) };
-  } finally {
-    await rm(scratch, { force: true });
-  }
+  });
 }
 
 async function entryOf(area: MoveEntry["area"], root: string, path: string): Promise<MoveEntry> {

@@ -2554,7 +2554,7 @@
     <string name="crewmateClaudeRanOutMoved">نفد رصيد %2$s، لذا انتقلت هذه المهمة تلقائيًا إلى حساب Claude %1$s؛ وتحتفظ بمحادثتها</string>
     <string name="crewmateClaudeRunOutMoveFailed">تعذّر نقل هذه المهمة من %2$s الذي نفد رصيده: %1$s</string>
     <string name="crewmateClaudeSwitched">نقلت هذه المهمة إلى حساب Claude %1$s؛ وتحتفظ بمحادثتها</string>
-    <string name="crewmateCloneBranchApart">يحتوي فرع المشروع %1$s على إيداعات لا توجد في نسخة هذه المهمة، لذلك تُحفظ إيداعات المهمة منفصلة عنه. انقل تلك الإيداعات إلى فرع آخر في المشروع، فتنتقل إيداعات المهمة إلى %1$s.</string>
+    <string name="crewmateCloneBranchApart">يحتوي فرع المشروع %1$s على إيداعات لا توجد في نسخة هذه المهمة، لذلك تُحفظ إيداعات المهمة منفصلة عنه إلى أن يدمج فرد طاقمها تلك الإيداعات.</string>
     <string name="crewmateClosed">هذه المهمة مغلقة؛ تُقرأ محادثتها كما جرت.</string>
     <string name="crewmateCompacted">اختُصرت محادثته ليتسع لها المجال.</string>
     <string name="crewmateContainerMissing">%2$s غير مثبت على %1$s، وأوامر هذه المهمة تعمل داخله. ثبّته هناك، ثم ابدأ المهمة من جديد.</string>

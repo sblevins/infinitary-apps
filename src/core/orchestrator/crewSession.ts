@@ -348,9 +348,10 @@ export type CrewmateRestart =
        * The computer a move in reach left, and whether it was the first
        * mate's own, so its words name what stayed there and what ended
        * there from the crossing map (`crossingTold`); a restart an older
-       * build saved has none and names neither.
+       * build saved has none and names neither. `inContainer`: the task's
+       * commands run in a container, so it had one there.
        */
-      left?: { on: string; home?: true };
+      left?: { on: string; home?: true; inContainer?: true };
       /** The first mate arrived on the computer whose work service ran it, and took the work over (docs/devices.md, "The work already there"). */
       joined?: true;
     };
@@ -467,7 +468,7 @@ export function crewmateRestartText(input: {
                     ? // i18n-exempt: served to the crewmate, never shown to a person
                       `your first mate moved to ${restart.to}, the computer your task already ran on, and took over the work that computer ran for it. Your working copy stays at the same path, and your evidence, your card bodies and your handed files were moved into the folders your messages name now. Paths in your earlier messages and your brief that name your task's folders name the old ones, so use the ones your messages name now.`
                     : restart.changed === "computer"
-                      ? `your task moved to ${restart.to}, where your working copy, your evidence, your card bodies and your handed files were moved with it, in the folders your messages name now. Paths in your earlier messages and your brief name the folders on the computer it left, so use the ones your messages name now.${restart.left ? crossingWords(restart.left.home ? "home" : "computer", restart.left.on) : ""}`
+                      ? `your task moved to ${restart.to}, where your working copy, your evidence, your card bodies and your handed files were moved with it, in the folders your messages name now. Paths in your earlier messages and your brief name the folders on the computer it left, so use the ones your messages name now.${restart.left ? crossingWords(restart.left.home ? "home" : "computer", restart.left.on, restart.left.inContainer) : ""}`
                       : restart.changed.includes("prompt")
                         ? // i18n-exempt: served to the crewmate, never shown to a person
                           `${promptChangeWords(restart.parts)}. ${kept}`
@@ -495,8 +496,8 @@ export function crewmateRestartText(input: {
  * that path (`crossingTold`): what stays there, and what ended there or
  * ends once that computer is back. Empty when the map tells neither.
  */
-function crossingWords(path: MovePath, on: string): string {
-  const { stayed, ended } = crossingTold(path);
+function crossingWords(path: MovePath, on: string, inContainer?: true): string {
+  const { stayed, ended } = crossingTold(path, inContainer);
   // i18n-exempt: served to the crewmate, never shown to a person
   const endedWords =
     path === "away"

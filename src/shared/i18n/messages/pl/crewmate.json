@@ -12,7 +12,7 @@
   "crewmateClaudeRanOutMoved": "Na koncie {from} wyczerpał się limit, więc to zadanie samo przeniosło się na konto Claude {account}; zachowuje swoją rozmowę",
   "crewmateClaudeRunOutMoveFailed": "Tego zadania nie udało się przenieść z konta {from}, na którym wyczerpał się limit: {detail}",
   "crewmateClaudeSwitched": "To zadanie zostało przez ciebie przeniesione na konto Claude {account}; zachowuje swoją rozmowę",
-  "crewmateCloneBranchApart": "Gałąź projektu {branch} ma commity, których nie ma w kopii tego zadania, dlatego commity zadania są przechowywane osobno. Przenieś je do innej gałęzi projektu, a commity zadania trafią do {branch}.",
+  "crewmateCloneBranchApart": "Gałąź projektu {branch} ma commity, których nie ma w kopii tego zadania, dlatego commity zadania są przechowywane osobno, dopóki jego członek załogi ich nie scali.",
   "crewmateClosed": "To zadanie jest zamknięte; jego rozmowa jest pokazana tak, jak przebiegała.",
   "crewmateCompacted": "Jego rozmowa została skrócona, żeby się zmieścić.",
   "crewmateContainerMissing": "Na komputerze {computer} nie ma programu {runtime}, w którym działają polecenia tego zadania. Zainstaluj go tam, a potem uruchom zadanie ponownie.",

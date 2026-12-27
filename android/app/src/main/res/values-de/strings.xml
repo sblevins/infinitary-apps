@@ -2206,7 +2206,7 @@
     <string name="crewmateClaudeRanOutMoved">%2$s hat kein Kontingent mehr, daher wurde diese Aufgabe von selbst auf das Claude-Konto %1$s verschoben; die Unterhaltung bleibt erhalten</string>
     <string name="crewmateClaudeRunOutMoveFailed">Diese Aufgabe konnte nicht von %2$s wechseln, dessen Kontingent aufgebraucht ist: %1$s</string>
     <string name="crewmateClaudeSwitched">Du hast diese Aufgabe auf das Claude-Konto %1$s verschoben; die Unterhaltung bleibt erhalten</string>
-    <string name="crewmateCloneBranchApart">Der Branch %1$s des Projekts hat Commits, die in der Kopie dieser Aufgabe fehlen, deshalb bleiben die Commits der Aufgabe davon getrennt. Verschiebe sie auf einen anderen Branch des Projekts, dann kommen die Commits der Aufgabe auf %1$s.</string>
+    <string name="crewmateCloneBranchApart">Der Branch %1$s des Projekts hat Commits, die in der Kopie dieser Aufgabe fehlen, deshalb bleiben die Commits der Aufgabe davon getrennt, bis ihr Crewmitglied sie zusammenführt.</string>
     <string name="crewmateClosed">Diese Aufgabe ist geschlossen; die Unterhaltung liest sich, wie sie ablief.</string>
     <string name="crewmateCompacted">Seine Unterhaltung wurde gekürzt, damit sie passt.</string>
     <string name="crewmateContainerMissing">%2$s ist auf %1$s nicht installiert, und die Befehle dieser Aufgabe laufen darin. Installiere es dort und starte die Aufgabe dann erneut.</string>

@@ -2119,7 +2119,7 @@
     <string name="crewmateClaudeRanOutMoved">%2$s đã hết hạn mức, nên tác vụ này tự chuyển sang tài khoản Claude %1$s; cuộc trò chuyện vẫn được giữ nguyên</string>
     <string name="crewmateClaudeRunOutMoveFailed">Không thể chuyển tác vụ này khỏi %2$s (đã hết hạn mức): %1$s</string>
     <string name="crewmateClaudeSwitched">Bạn đã chuyển tác vụ này sang tài khoản Claude %1$s; cuộc trò chuyện vẫn được giữ nguyên</string>
-    <string name="crewmateCloneBranchApart">Nhánh %1$s của dự án có các commit mà bản sao của tác vụ này không có, nên các commit của tác vụ được giữ riêng. Hãy chuyển các commit đó sang một nhánh khác của dự án, rồi commit của tác vụ sẽ vào %1$s.</string>
+    <string name="crewmateCloneBranchApart">Nhánh %1$s của dự án có các commit mà bản sao của tác vụ này không có, nên các commit của tác vụ được giữ riêng cho đến khi thủy thủ của nó gộp các commit đó.</string>
     <string name="crewmateClosed">Tác vụ này đã đóng; cuộc trò chuyện của nó được hiển thị đúng như lúc chạy.</string>
     <string name="crewmateCompacted">Cuộc trò chuyện đã được rút gọn cho vừa khung.</string>
     <string name="crewmateContainerMissing">%2$s chưa được cài trên %1$s, mà các lệnh của tác vụ này chạy trong đó. Hãy cài ở đó rồi bắt đầu lại tác vụ.</string>

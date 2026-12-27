@@ -1855,7 +1855,7 @@
 "crewmateClaudeRanOutMoved" = "%2$@ 的額度已用完，這項任務已自動移到 Claude 帳號 %1$@；它保留原來的對話";
 "crewmateClaudeRunOutMoveFailed" = "這項任務無法從額度已用完的 %2$@ 移走：%1$@";
 "crewmateClaudeSwitched" = "你已把這項任務移到 Claude 帳號 %1$@；它保留原來的對話";
-"crewmateCloneBranchApart" = "專案的分支 %1$@ 上有此任務副本中沒有的提交，因此任務的提交與它分開保存。把那些提交移到專案的另一個分支，任務的提交就會進入 %1$@。";
+"crewmateCloneBranchApart" = "專案的分支 %1$@ 上有此任務副本中沒有的提交，因此任務的提交與它分開保存，直到船員合併那些提交。";
 "crewmateClosed" = "這項任務已關閉；對話內容保持當時執行的樣子。";
 "crewmateCompacted" = "它的對話已縮短以便容納。";
 "crewmateContainerMissing" = "%1$@ 上沒有安裝 %2$@，而這個任務的指令要在其中執行。請在那台電腦上安裝，然後重新開始任務。";
