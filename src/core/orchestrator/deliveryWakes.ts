@@ -482,6 +482,8 @@ export type DeliveryFacts =
        * branch, which `branch` names. Absent, on the open batch.
        */
       waiting?: "line" | "main";
+      /** Found while the change's own checks still ran, before it was in line. */
+      early?: true;
     }
   | {
       /** A task-scoped run's first failure or terminal reading, independent of PR green. */
@@ -785,11 +787,15 @@ function renderWaitingRebuild(
   if (facts.waiting === "main" && facts.unapproved)
     return `Your change at ${facts.head} is in no batch and not in line, because no merge approval of the captain's covers it, and ${reason}. Bring it up to date with the branch work goes into now: git fetch origin ${facts.branch}, then bring only your own commits onto ${facts.on}, resolve the clash, ${REBUILD_CHECKS}, and push. ${facts.approval}`;
   // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
+  const place = facts.early
+    ? "is approved and its own checks still run"
+    : "waits in line for this project's next batch of approved changes";
+  // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
   if (facts.waiting === "main")
-    return `Your change at ${facts.head} waits in line for this project's next batch of approved changes, but ${reason}. Bring it up to date with the branch work goes into now rather than waiting to be left out of that batch: git fetch origin ${facts.branch}, then bring only your own commits onto ${facts.on}, resolve the clash, ${REBUILD_CHECKS}, and push. Declare that push with ${appTool("check_change")} conflictRepair, giving ${facts.on} as newBase. ${facts.approval} Once its own checks pass, the new version goes in line behind every change then waiting.`;
+    return `Your change at ${facts.head} ${place}, but ${reason}. Bring it up to date with the branch work goes into now rather than waiting ${facts.early ? "for those checks" : "to be left out of that batch"}: git fetch origin ${facts.branch}, then bring only your own commits onto ${facts.on}, resolve the clash, ${REBUILD_CHECKS}, and push. Declare that push with ${appTool("check_change")} conflictRepair, giving ${facts.on} as newBase. ${facts.approval} Once its own checks pass, the new version goes in line behind every change then waiting.`;
   const members = facts.members.map((member) => `${member.task} "${member.title}"`).join(", ");
   // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
-  return `Your change at ${facts.head} waits in line for this project's next batch of approved changes, and a practice combine of that batch found a clash: ${reason}. Rebuild it now rather than waiting to be left out of that batch: git fetch origin ${facts.branch}, then bring only your own commits onto ${facts.on}, a practice version of the next batch, resolve the clash, ${REBUILD_CHECKS}, and push. That version carries, in order: ${members}. Declare that push with ${appTool("check_change")} conflictRepair, giving ${facts.on} as newBase. ${facts.approval} Once its own checks pass, the rebuilt version goes in line behind every change then waiting and joins the batch that carries them as one commit of its own difference from ${facts.on}; if that batch forms before then, it goes in the next one. If one of those changes that yours clashes with leaves the line or changes before then, you are told once to rebuild again; another of them moving, or one of them merging, is no such change, so keep rebuilding on ${facts.on}.`;
+  return `Your change at ${facts.head} ${place}, and a practice combine of ${facts.early ? "this project's next batch of approved changes" : "that batch"} found a clash: ${reason}. Rebuild it now rather than waiting ${facts.early ? "for those checks" : "to be left out of that batch"}: git fetch origin ${facts.branch}, then bring only your own commits onto ${facts.on}, a practice version of the next batch, resolve the clash, ${REBUILD_CHECKS}, and push. That version carries, in order: ${members}. Declare that push with ${appTool("check_change")} conflictRepair, giving ${facts.on} as newBase. ${facts.approval} Once its own checks pass, the rebuilt version goes in line behind every change then waiting and joins the batch that carries them as one commit of its own difference from ${facts.on}; if that batch forms before then, it goes in the next one. If one of those changes that yours clashes with leaves the line or changes before then, you are told once to rebuild again; another of them moving, or one of them merging, is no such change, so keep rebuilding on ${facts.on}.`;
 }
 
 export type RunBatchFacts = {

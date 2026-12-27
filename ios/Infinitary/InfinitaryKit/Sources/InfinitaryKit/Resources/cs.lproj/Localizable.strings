@@ -5518,6 +5518,7 @@
 "recordNoteMergeBatchLeftOut" = "Tato změna byla vynechána ze své dávky, protože %1$@. Aktualizujte větev a ukažte novou verzi; ostatní změny pokračovaly.";
 "recordNoteMergeBatchLeftOutAhead" = "Tato změna byla vynechána ze své dávky, protože %1$@. Zatím nelze nic udělat, protože větev, do které míří práce, tuto změnu neobsahuje: její sloučení pokračuje, jakmile se ta dávka sloučí nebo ji ta změna opustí.";
 "recordNoteMergeBatchRebuild" = "Tato změna se střetává s otevřenou dávkou: %2$@. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na verzi dávky %1$@, takže se zařadí do fronty za změny té dávky a za ty, které už čekají.";
+"recordNoteMergeBatchRebuildEarly" = "Vlastní kontroly této změny ještě běží, ale %2$@. Její člen posádky dostal pokyn, aby ji znovu sestavil na %1$@ už teď, a ne až po těchto kontrolách.";
 "recordNoteMergeBatchRebuildMain" = "Tato změna čeká ve frontě na další dávku, ale %2$@. Její člen posádky dostal pokyn, aby ji teď aktualizoval podle větve, do které míří práce, ve verzi %1$@.";
 "recordNoteMergeBatchRebuildWaiting" = "Tato změna čeká ve frontě na další dávku, ale %2$@. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na %1$@, zkušební verzi další dávky, takže se zařadí do fronty za všechny změny, které v tu chvíli čekají.";
 "recordNoteMergeBatchSentBackTask" = "Tato změna byla vrácena ze své dávky: %1$@";

@@ -8,6 +8,7 @@ import {
   type OpenBatch,
   repairNow,
 } from "@shared/batches";
+import { currentCheckStatus } from "@shared/checkSnapshot";
 import { type Said, saidPart } from "@shared/i18n/said";
 import type { RepoView } from "@shared/repos";
 import { Batches, type BatchesOptions } from "../batches/batches";
@@ -343,7 +344,11 @@ export function createOwnBatches(owners: {
       });
     },
     practice: true,
-    rebuild: ({ change, reason, told, open, carries, merged, cancelled }) => {
+    checksRunning: (taskId, head) => {
+      const delivery = tasks.get(taskId)?.delivery;
+      return delivery?.headSha === head && currentCheckStatus(delivery) === "pending";
+    },
+    rebuild: ({ change, reason, told, open, carries, merged, cancelled, early }) => {
       // The approval stays kept when the instruction is issued, replaced or cancelled.
       const kept = approval(change.taskId, change.head);
       const front = kept ? standingAuthorization(tasks.get(change.taskId)?.delivery) : undefined;
@@ -372,6 +377,7 @@ export function createOwnBatches(owners: {
           ...(label ? { change: label } : {}),
           ...(batch?.url ? { url: batch.url } : {}),
           ...(told.practice ? { waiting: told.members.length ? "line" : "main" } : {}),
+          ...(early ? { early: true as const } : {}),
           branch: told.branch,
           on: told.on,
           members: told.members.map((member) => ({

@@ -231,6 +231,8 @@ export type BatchesOptions = TaskReads & {
      */
     merged?: true;
     cancelled?: true;
+    /** Its own checks still run, so it is not in line yet (`Batches.tryEarly`). */
+    early?: true;
   }) => void;
   /**
    * Whether passes practice the next batch's combine while changes wait in
@@ -238,6 +240,11 @@ export type BatchesOptions = TaskReads & {
    * (docs/forge.md, "A change rebuilt while it waits"). It needs `rebuild`.
    */
   practice?: boolean;
+  /**
+   * Whether a change's own checks still run at this version, as the last reading of them says:
+   * only then is it tried before it is in line (`tryEarly`). Absent, none is.
+   */
+  checksRunning?: (taskId: string, head: string) => boolean;
   /** A batch of several is held: the first mate hears it once. */
   held: (held: BatchHeld) => void;
   /**
@@ -573,7 +580,21 @@ export class Batches {
       };
       return enqueue(record, candidate);
     });
+    this.practice.endEarly(repoId, change);
     void this.pass(repoId);
+  }
+
+  /**
+   * Try an approved change on the waiting batch's tip while its own checks still run, so a clash
+   * reaches its crewmate now (docs/forge.md, "A change rebuilt while it waits"). It is not in
+   * line: only `enqueue`, once those checks passed, puts it there.
+   */
+  tryEarly(repoId: string, change: BatchChange): void {
+    const repo = this.options.repos.get(repoId);
+    if (!repo || !this.options.practice) return;
+    void this.practice
+      .tryEarly(repo, change)
+      .catch((caught: unknown) => this.turnFailed(repoId, caught));
   }
 
   /**

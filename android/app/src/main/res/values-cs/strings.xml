@@ -6841,6 +6841,7 @@
     <string name="recordNoteMergeBatchLeftOut">Tato změna byla vynechána ze své dávky, protože %1$s. Aktualizujte větev a ukažte novou verzi; ostatní změny pokračovaly.</string>
     <string name="recordNoteMergeBatchLeftOutAhead">Tato změna byla vynechána ze své dávky, protože %1$s. Zatím nelze nic udělat, protože větev, do které míří práce, tuto změnu neobsahuje: její sloučení pokračuje, jakmile se ta dávka sloučí nebo ji ta změna opustí.</string>
     <string name="recordNoteMergeBatchRebuild">Tato změna se střetává s otevřenou dávkou: %2$s. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na verzi dávky %1$s, takže se zařadí do fronty za změny té dávky a za ty, které už čekají.</string>
+    <string name="recordNoteMergeBatchRebuildEarly">Vlastní kontroly této změny ještě běží, ale %2$s. Její člen posádky dostal pokyn, aby ji znovu sestavil na %1$s už teď, a ne až po těchto kontrolách.</string>
     <string name="recordNoteMergeBatchRebuildMain">Tato změna čeká ve frontě na další dávku, ale %2$s. Její člen posádky dostal pokyn, aby ji teď aktualizoval podle větve, do které míří práce, ve verzi %1$s.</string>
     <string name="recordNoteMergeBatchRebuildWaiting">Tato změna čeká ve frontě na další dávku, ale %2$s. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na %1$s, zkušební verzi další dávky, takže se zařadí do fronty za všechny změny, které v tu chvíli čekají.</string>
     <plurals name="recordNoteMergeBatchSentBack">

@@ -71,6 +71,8 @@ export function tellStackMain(
   change: BatchChange,
   reason: string,
   target: { branch: string; head: string },
+  /** The change's own checks still run, so it is not in line yet. */
+  early = false,
 ): void {
   if (!host.options.rebuild || mainTold(record, change)) return;
   const told = toldPractice(
@@ -88,8 +90,19 @@ export function tellStackMain(
       return { ...left, reason };
     }),
   });
-  host.options.taskNote(change.taskId, BATCH_WORDS.rebuildMain(reason, target.head));
-  host.options.rebuild({ change, reason, told: told.told, carries: [] });
+  host.options.taskNote(
+    change.taskId,
+    early
+      ? BATCH_WORDS.rebuildEarly(reason, target.head)
+      : BATCH_WORDS.rebuildMain(reason, target.head),
+  );
+  host.options.rebuild({
+    change,
+    reason,
+    told: told.told,
+    ...(early ? { early: true as const } : {}),
+    carries: [],
+  });
 }
 
 /** A change stacked on another pull request's branch, rather than built on another task's version. */

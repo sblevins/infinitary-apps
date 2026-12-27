@@ -5518,6 +5518,7 @@
 "recordNoteMergeBatchLeftOut" = "Tę zmianę wyłączono z jej pakietu. Powód: %1$@. Zaktualizuj gałąź i pokaż nową wersję; pozostałe zmiany poszły dalej.";
 "recordNoteMergeBatchLeftOutAhead" = "Tę zmianę wyłączono z jej pakietu. Powód: %1$@. Na razie nic nie da się zrobić, bo gałąź, do której trafia praca, nie zawiera tamtej zmiany: scalenie tej zmiany pójdzie dalej, gdy tamten pakiet zostanie scalony albo tamta zmiana go opuści.";
 "recordNoteMergeBatchRebuild" = "Ta zmiana koliduje z otwartym pakietem: %2$@. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji pakietu %1$@, więc trafi do kolejki za zmianami tego pakietu i tymi, które już czekają.";
+"recordNoteMergeBatchRebuildEarly" = "Własne kontrole tej zmiany jeszcze trwają. Przeszkoda: %2$@. Jej członek załogi dostał polecenie, aby przebudować ją na wersji %1$@ teraz, a nie dopiero po tych kontrolach.";
 "recordNoteMergeBatchRebuildMain" = "Ta zmiana czeka w kolejce na następny pakiet. Przeszkoda: %2$@. Jej członek załogi dostał polecenie, aby teraz zaktualizować ją względem gałęzi, do której trafia praca, w wersji %1$@.";
 "recordNoteMergeBatchRebuildWaiting" = "Ta zmiana czeka w kolejce na następny pakiet. Przeszkoda: %2$@. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji %1$@, próbnej wersji następnego pakietu, więc trafi do kolejki za wszystkimi zmianami, które będą wtedy czekać.";
 "recordNoteMergeBatchSentBackTask" = "Tę zmianę odesłano z jej pakietu: %1$@";

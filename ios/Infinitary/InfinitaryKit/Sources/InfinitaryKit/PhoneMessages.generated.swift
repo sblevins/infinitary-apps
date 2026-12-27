@@ -5743,6 +5743,7 @@ public enum PhoneMessages {
     public static func `recordNoteMergeBatchLeftOut`(`reason`: String) -> String { PhoneWords.format("recordNoteMergeBatchLeftOut", [`reason`]) }
     public static func `recordNoteMergeBatchLeftOutAhead`(`reason`: String) -> String { PhoneWords.format("recordNoteMergeBatchLeftOutAhead", [`reason`]) }
     public static func `recordNoteMergeBatchRebuild`(`head`: String, `reason`: String) -> String { PhoneWords.format("recordNoteMergeBatchRebuild", [`head`, `reason`]) }
+    public static func `recordNoteMergeBatchRebuildEarly`(`head`: String, `reason`: String) -> String { PhoneWords.format("recordNoteMergeBatchRebuildEarly", [`head`, `reason`]) }
     public static func `recordNoteMergeBatchRebuildMain`(`head`: String, `reason`: String) -> String { PhoneWords.format("recordNoteMergeBatchRebuildMain", [`head`, `reason`]) }
     public static func `recordNoteMergeBatchRebuildWaiting`(`head`: String, `reason`: String) -> String { PhoneWords.format("recordNoteMergeBatchRebuildWaiting", [`head`, `reason`]) }
     public static func `recordNoteMergeBatchSentBack`(`count`: Int, `evidence`: String) -> String { PhoneWords.format("recordNoteMergeBatchSentBack", [`count`, `evidence`]) }
@@ -16627,6 +16628,7 @@ extension PhoneWords {
         "recordNoteMergeBatchLeftOut": ["reason"],
         "recordNoteMergeBatchLeftOutAhead": ["reason"],
         "recordNoteMergeBatchRebuild": ["head", "reason"],
+        "recordNoteMergeBatchRebuildEarly": ["head", "reason"],
         "recordNoteMergeBatchRebuildMain": ["head", "reason"],
         "recordNoteMergeBatchRebuildWaiting": ["head", "reason"],
         "recordNoteMergeBatchSentBack": ["count", "evidence"],

@@ -5743,6 +5743,7 @@ object PhoneMessages {
     fun `recordNoteMergeBatchLeftOut`(`reason`: String): String = PhoneWords.format("recordNoteMergeBatchLeftOut", listOf(`reason`))
     fun `recordNoteMergeBatchLeftOutAhead`(`reason`: String): String = PhoneWords.format("recordNoteMergeBatchLeftOutAhead", listOf(`reason`))
     fun `recordNoteMergeBatchRebuild`(`head`: String, `reason`: String): String = PhoneWords.format("recordNoteMergeBatchRebuild", listOf(`head`, `reason`))
+    fun `recordNoteMergeBatchRebuildEarly`(`head`: String, `reason`: String): String = PhoneWords.format("recordNoteMergeBatchRebuildEarly", listOf(`head`, `reason`))
     fun `recordNoteMergeBatchRebuildMain`(`head`: String, `reason`: String): String = PhoneWords.format("recordNoteMergeBatchRebuildMain", listOf(`head`, `reason`))
     fun `recordNoteMergeBatchRebuildWaiting`(`head`: String, `reason`: String): String = PhoneWords.format("recordNoteMergeBatchRebuildWaiting", listOf(`head`, `reason`))
     fun `recordNoteMergeBatchSentBack`(`count`: Int, `evidence`: String): String = PhoneWords.format("recordNoteMergeBatchSentBack", listOf(`count`, `evidence`), count = `count`)
