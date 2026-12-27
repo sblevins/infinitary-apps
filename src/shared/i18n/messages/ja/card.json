@@ -256,6 +256,7 @@
   "cardConsentMovesDetail": "タスクは、パネル内でクリックかキーを押したときだけ1件ずつ扱います。マージや破棄は決してできません。",
   "cardConsentMovesLine": "クリックしたときにタスクをキューに入れ、開始し、取りやめにできます",
   "cardConsentMovesValue": "クリックしたときのタスク: キューに入れる、開始、取りやめ",
+  "cardConsentNoMaker": "作者の記載がないため、あなた自身のパネルとして表示されます。",
   "cardConsentNothingOfYours": "あなたのデータはなし",
   "cardConsentPanelNote": "アプリ内で独自のコードを実行せず、{here}の外には何も送りません。",
   "cardConsentPanelNoteThrough": "アプリ内で独自のコードを実行せず、これらの連携を通す場合を除き、{here}の外には何も送りません。",
@@ -281,6 +282,8 @@
   "cardConsentTurnBackOn": "あとでオンに戻せます。",
   "cardConsentTurnsOff": "オフにする",
   "cardConsentTurnsOffInProject": "これがオンの間、{project} のタスクに限ります。",
+  "cardConsentUpdateAsks": "{title} の新しいバージョンは、あなたが同意した内容と異なるものを求めています。",
+  "cardConsentUpdateDropsMaker": "{title} の新しいバージョンには、作者 {maker} の記載がなくなりました。",
   "cardConsentUses": "使用",
   "cardConsentUsesActions": {
     "plural": "count",

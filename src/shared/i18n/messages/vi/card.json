@@ -256,6 +256,7 @@
   "cardConsentMovesDetail": "Các tác vụ của bạn, chỉ khi bạn nhấn chuột hoặc nhấn phím trong đó. Bảng không bao giờ có thể gộp hoặc hủy bỏ.",
   "cardConsentMovesLine": "Có thể xếp hàng, khởi chạy và bỏ qua tác vụ của bạn khi bạn nhấn",
   "cardConsentMovesValue": "Tác vụ của bạn khi bạn nhấn: xếp hàng, khởi chạy và bỏ qua",
+  "cardConsentNoMaker": "Bảng không ghi tên người làm, nên hiển thị như một bảng của chính bạn.",
   "cardConsentNothingOfYours": "Không lưu gì của bạn",
   "cardConsentPanelNote": "Bảng không chạy mã riêng trong ứng dụng và không gửi gì ra khỏi {here}.",
   "cardConsentPanelNoteThrough": "Bảng không chạy mã riêng trong ứng dụng và không gửi gì ra khỏi {here}, ngoại trừ qua các tích hợp đó.",
@@ -281,6 +282,8 @@
   "cardConsentTurnBackOn": "Bạn có thể bật lại sau.",
   "cardConsentTurnsOff": "Tắt",
   "cardConsentTurnsOffInProject": "Chỉ với các tác vụ của {project}, khi quy trình này đang bật.",
+  "cardConsentUpdateAsks": "Phiên bản mới của {title} yêu cầu điều khác với những gì bạn đã đồng ý.",
+  "cardConsentUpdateDropsMaker": "Phiên bản mới của {title} không còn ghi tên người làm là {maker}.",
   "cardConsentUses": "Sử dụng",
   "cardConsentUsesActions": {
     "plural": "count",

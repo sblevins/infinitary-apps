@@ -1128,6 +1128,7 @@
     <string name="cardConsentMovesDetail">Tus tareas, cada una solo cuando haces clic o pulsas una tecla en el panel. Nunca puede fusionar ni descartar.</string>
     <string name="cardConsentMovesLine">Puede poner en cola, iniciar y abandonar tus tareas cuando haces clic</string>
     <string name="cardConsentMovesValue">Tus tareas cuando haces clic: poner en cola, iniciar y abandonar</string>
+    <string name="cardConsentNoMaker">No indica ningún autor, así que aparece como uno de tus propios paneles.</string>
     <string name="cardConsentNothingOfYours">Nada tuyo</string>
     <string name="cardConsentPanelNote">No ejecuta código propio en la app y no envía nada fuera de %1$s.</string>
     <string name="cardConsentPanelNoteThrough">No ejecuta código propio en la app y no envía nada fuera de %1$s, salvo a través de esas integraciones.</string>
@@ -1156,6 +1157,8 @@
     <string name="cardConsentTurnBackOn">Puedes volver a activarlo.</string>
     <string name="cardConsentTurnsOff">Desactiva</string>
     <string name="cardConsentTurnsOffInProject">Solo para las tareas de %1$s, mientras este manual esté activado.</string>
+    <string name="cardConsentUpdateAsks">Una versión nueva de %1$s pide algo distinto de lo que aceptaste.</string>
+    <string name="cardConsentUpdateDropsMaker">Una versión nueva de %2$s ya no indica su autor, %1$s.</string>
     <string name="cardConsentUses">Usa</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, acción %3$s, según su regla en Configuración → Integraciones.</item>
@@ -7580,6 +7583,8 @@
     <string name="settingsAddRepositoryTitle">Agregar un repositorio</string>
     <string name="settingsAddedAsking">Su tarjeta espera tu respuesta.</string>
     <string name="settingsAddedFrom">De %1$s · %2$s · versión %3$s</string>
+    <string name="settingsAddedFromFolder">%1$s · versión %2$s</string>
+    <string name="settingsAddedFromUnversioned">De %1$s · %2$s</string>
     <string name="settingsAddedPanelRemoveAsk">¿Quitar %1$s? Sus archivos y datos guardados se quitan con él.</string>
     <string name="settingsAddedPanels">Agregados</string>
     <string name="settingsAddedStopped">Detenido: se retiró de Comunidad por ser dañino. No hace nada hasta que lo vuelvas a activar.</string>

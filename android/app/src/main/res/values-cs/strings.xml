@@ -1176,6 +1176,7 @@
     <string name="cardConsentMovesDetail">Vaše úkoly, každý jen po vašem kliknutí nebo stisku klávesy v panelu. Nikdy nemůže slučovat ani zahazovat.</string>
     <string name="cardConsentMovesLine">Po kliknutí může vaše úkoly zařadit do fronty, spustit a vzdát</string>
     <string name="cardConsentMovesValue">Vaše úkoly po kliknutí: zařadit do fronty, spustit a vzdát</string>
+    <string name="cardConsentNoMaker">Neuvádí autora, takže se zobrazuje jako jeden z vašich vlastních panelů.</string>
     <string name="cardConsentNothingOfYours">Nic vašeho</string>
     <string name="cardConsentPanelNote">Nespouští v aplikaci žádný vlastní kód a nic neposílá mimo %1$s.</string>
     <string name="cardConsentPanelNoteThrough">Nespouští v aplikaci žádný vlastní kód a nic neposílá mimo %1$s jinak než přes tyto integrace.</string>
@@ -1207,6 +1208,8 @@
     <string name="cardConsentTurnBackOn">Můžete to znovu zapnout.</string>
     <string name="cardConsentTurnsOff">Vypíná</string>
     <string name="cardConsentTurnsOffInProject">Jen pro úkoly projektu %1$s, dokud je toto zapnuté.</string>
+    <string name="cardConsentUpdateAsks">Nová verze panelu %1$s žádá o něco jiného, než s čím jste souhlasili.</string>
+    <string name="cardConsentUpdateDropsMaker">Nová verze panelu %2$s už neuvádí svého autora: %1$s.</string>
     <string name="cardConsentUses">Používá</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, akce %3$s, podle jejího pravidla v Nastavení → Integrace.</item>
@@ -7828,6 +7831,8 @@
     <string name="settingsAddRepositoryTitle">Přidat repozitář</string>
     <string name="settingsAddedAsking">Jeho karta čeká na vaši odpověď.</string>
     <string name="settingsAddedFrom">Autor %1$s · %2$s · verze %3$s</string>
+    <string name="settingsAddedFromFolder">%1$s · verze %2$s</string>
+    <string name="settingsAddedFromUnversioned">Autor %1$s · %2$s</string>
     <string name="settingsAddedPanelRemoveAsk">Odebrat %1$s? Odeberou se i soubory a uložená data.</string>
     <string name="settingsAddedPanels">Přidané</string>
     <string name="settingsAddedStopped">Zastaveno: položka byla stažena z Komunity jako škodlivá. Nic nedělá, dokud ji znovu nezapnete.</string>

@@ -1080,6 +1080,7 @@
     <string name="cardConsentMovesDetail">Deine Aufgaben, jede nur, wenn du darin klickst oder eine Taste drückst. Es kann nie zusammenführen oder verwerfen.</string>
     <string name="cardConsentMovesLine">Kann deine Aufgaben auf deinen Klick einreihen, starten und aufgeben</string>
     <string name="cardConsentMovesValue">Deine Aufgaben auf deinen Klick: einreihen, starten und aufgeben</string>
+    <string name="cardConsentNoMaker">Es nennt keinen Autor und erscheint deshalb wie eines deiner eigenen Panels.</string>
     <string name="cardConsentNothingOfYours">Nichts von dir</string>
     <string name="cardConsentPanelNote">Es führt keinen eigenen Code in der App aus und sendet nichts von %1$s weg.</string>
     <string name="cardConsentPanelNoteThrough">Es führt keinen eigenen Code in der App aus und sendet nichts von %1$s weg, außer über diese Integrationen.</string>
@@ -1105,6 +1106,8 @@
     <string name="cardConsentTurnBackOn">Du kannst ihn wieder einschalten.</string>
     <string name="cardConsentTurnsOff">Schaltet aus</string>
     <string name="cardConsentTurnsOffInProject">Nur für die Aufgaben von %1$s, solange dieser Leitfaden an ist.</string>
+    <string name="cardConsentUpdateAsks">Eine neue Version von %1$s verlangt etwas anderes, als du erlaubt hast.</string>
+    <string name="cardConsentUpdateDropsMaker">Eine neue Version von %2$s nennt ihren Autor %1$s nicht mehr.</string>
     <string name="cardConsentUses">Nutzt</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, Aktion %3$s, nach ihrer Regel unter Einstellungen → Integrationen.</item>
@@ -7332,6 +7335,8 @@
     <string name="settingsAddRepositoryTitle">Ein Repository hinzufügen</string>
     <string name="settingsAddedAsking">Die Karte wartet auf deine Antwort.</string>
     <string name="settingsAddedFrom">Von %1$s · %2$s · Version %3$s</string>
+    <string name="settingsAddedFromFolder">%1$s · Version %2$s</string>
+    <string name="settingsAddedFromUnversioned">Von %1$s · %2$s</string>
     <string name="settingsAddedPanelRemoveAsk">%1$s entfernen? Die Dateien und gespeicherten Daten werden mit entfernt.</string>
     <string name="settingsAddedPanels">Hinzugefügt</string>
     <string name="settingsAddedStopped">Gestoppt: als schädlich aus Community zurückgezogen. Es passiert nichts, bis du es wieder einschaltest.</string>

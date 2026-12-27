@@ -57,6 +57,8 @@
   "settingsAddRepositoryTitle": "加入存放庫",
   "settingsAddedAsking": "它的卡片正在等你回答。",
   "settingsAddedFrom": "作者 {author} · {source} · 版本 {version}",
+  "settingsAddedFromFolder": "{source} · 版本 {version}",
+  "settingsAddedFromUnversioned": "作者 {author} · {source}",
   "settingsAddedPanelRemoveAsk": "移除 {name}？它的檔案和儲存的資料會一併移除。",
   "settingsAddedPanels": "已加入",
   "settingsAddedStopped": "已停止：它因有害已從社群撤下。在你重新開啟之前，它不會做任何事。",

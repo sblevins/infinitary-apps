@@ -885,6 +885,7 @@
 "cardConsentMovesDetail" = "Suas tarefas, cada uma só quando você clica ou pressiona uma tecla no painel. Ele nunca pode mesclar nem descartar.";
 "cardConsentMovesLine" = "Pode enfileirar, iniciar e abandonar suas tarefas quando você clica";
 "cardConsentMovesValue" = "Suas tarefas quando você clica: enfileirar, iniciar e abandonar";
+"cardConsentNoMaker" = "Ele não indica autor, por isso aparece como um dos seus próprios painéis.";
 "cardConsentNothingOfYours" = "Nada seu";
 "cardConsentPanelNote" = "Ele não executa código próprio no app e não envia nada para outro lugar: tudo fica com %1$@.";
 "cardConsentPanelNoteThrough" = "Ele não executa código próprio no app e não envia nada para outro lugar: tudo fica com %1$@, exceto o que passa por essas integrações.";
@@ -898,6 +899,8 @@
 "cardConsentTurnBackOn" = "Você pode ativá-lo de novo.";
 "cardConsentTurnsOff" = "Desativa";
 "cardConsentTurnsOffInProject" = "Só nas tarefas de %1$@, enquanto este manual estiver ativado.";
+"cardConsentUpdateAsks" = "Uma nova versão de %1$@ pede algo diferente do que você aceitou.";
+"cardConsentUpdateDropsMaker" = "Uma nova versão de %2$@ não indica mais o autor, %1$@.";
 "cardConsentUses" = "Usa";
 "cardConsentUsesLine" = "Usa %1$@: %2$@";
 "cardConsentUsesWhy" = "Por quê, nas palavras dele: “%1$@”";
@@ -6337,6 +6340,8 @@
 "settingsAddRepositoryTitle" = "Adicionar um repositório";
 "settingsAddedAsking" = "O cartão dele espera a sua resposta.";
 "settingsAddedFrom" = "De %1$@ · %2$@ · versão %3$@";
+"settingsAddedFromFolder" = "%1$@ · versão %2$@";
+"settingsAddedFromUnversioned" = "De %1$@ · %2$@";
 "settingsAddedPanelRemoveAsk" = "Remover %1$@? Os arquivos e os dados salvos vão junto.";
 "settingsAddedPanels" = "Adicionados";
 "settingsAddedStopped" = "Parado: foi retirado de Comunidade por ser nocivo. Não faz nada até você ativar de novo.";

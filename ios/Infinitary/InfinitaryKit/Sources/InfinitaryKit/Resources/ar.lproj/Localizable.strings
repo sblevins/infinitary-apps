@@ -885,6 +885,7 @@
 "cardConsentMovesDetail" = "مهامك، كلٌّ منها فقط عند نقرك أو ضغطك مفتاحًا داخل اللوحة. لا يمكنها أبدًا الدمج أو التجاهل.";
 "cardConsentMovesLine" = "يمكنه وضع مهامك في قائمة الانتظار وبدؤها وإسقاطها عند نقرك";
 "cardConsentMovesValue" = "مهامك عند نقرك: وضعها في قائمة الانتظار وبدؤها وإسقاطها";
+"cardConsentNoMaker" = "لا تذكر صانعًا، لذا تظهر كواحدة من لوحاتك.";
 "cardConsentNothingOfYours" = "لا شيء من بياناتك";
 "cardConsentPanelNote" = "لا تشغّل أي شيفرة خاصة بها في التطبيق ولا ترسل شيئًا خارج %1$@.";
 "cardConsentPanelNoteThrough" = "لا تشغّل أي شيفرة خاصة بها في التطبيق ولا ترسل شيئًا خارج %1$@ إلا عبر تلك التكاملات.";
@@ -898,6 +899,8 @@
 "cardConsentTurnBackOn" = "يمكنك تشغيله مجددًا.";
 "cardConsentTurnsOff" = "يوقف";
 "cardConsentTurnsOffInProject" = "لمهام %1$@ فقط، ما دام دليل التشغيل هذا قيد التشغيل.";
+"cardConsentUpdateAsks" = "نسخة جديدة من %1$@ تطلب شيئًا مختلفًا عما وافقت عليه.";
+"cardConsentUpdateDropsMaker" = "نسخة جديدة من %2$@ لم تعد تذكر صانعها، %1$@.";
 "cardConsentUses" = "يستخدم";
 "cardConsentUsesLine" = "يستخدم %1$@: %2$@";
 "cardConsentUsesWhy" = "السبب، بكلماتها: «%1$@»";
@@ -6337,6 +6340,8 @@
 "settingsAddRepositoryTitle" = "إضافة مستودع";
 "settingsAddedAsking" = "بطاقته بانتظار إجابتك.";
 "settingsAddedFrom" = "من %1$@ · %2$@ · النسخة %3$@";
+"settingsAddedFromFolder" = "%1$@ · النسخة %2$@";
+"settingsAddedFromUnversioned" = "من %1$@ · %2$@";
 "settingsAddedPanelRemoveAsk" = "إزالة %1$@؟ تُزال معه ملفاته وبياناته المحفوظة.";
 "settingsAddedPanels" = "المُضافة";
 "settingsAddedStopped" = "متوقف: سُحب من المجتمع لأنه ضار. لن يفعل شيئًا حتى تشغّله مجددًا.";

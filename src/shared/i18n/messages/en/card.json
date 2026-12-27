@@ -268,6 +268,7 @@
   "cardConsentMovesDetail": "Your tasks, each only when you click or press a key in it. It can never merge or discard.",
   "cardConsentMovesLine": "Can queue, start and drop your tasks when you click",
   "cardConsentMovesValue": "Your tasks when you click: queue, start and drop",
+  "cardConsentNoMaker": "It names no maker, so it shows as one of your own panels.",
   "cardConsentNothingOfYours": "Nothing of yours",
   "cardConsentPanelNote": "It runs no code of its own in the app and sends nothing off {here}.",
   "cardConsentPanelNoteThrough": "It runs no code of its own in the app and sends nothing off {here} except through those integrations.",
@@ -296,6 +297,8 @@
   "cardConsentTurnBackOn": "You can turn it back on.",
   "cardConsentTurnsOff": "Turns off",
   "cardConsentTurnsOffInProject": "Only for the tasks of {project}, while this is on.",
+  "cardConsentUpdateAsks": "A new version of {title} asks for something different from what you agreed to.",
+  "cardConsentUpdateDropsMaker": "A new version of {title} no longer names its maker, {maker}.",
   "cardConsentUses": "Uses",
   "cardConsentUsesActions": {
     "plural": "count",

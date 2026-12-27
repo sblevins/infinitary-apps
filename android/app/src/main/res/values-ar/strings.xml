@@ -1272,6 +1272,7 @@
     <string name="cardConsentMovesDetail">مهامك، كلٌّ منها فقط عند نقرك أو ضغطك مفتاحًا داخل اللوحة. لا يمكنها أبدًا الدمج أو التجاهل.</string>
     <string name="cardConsentMovesLine">يمكنه وضع مهامك في قائمة الانتظار وبدؤها وإسقاطها عند نقرك</string>
     <string name="cardConsentMovesValue">مهامك عند نقرك: وضعها في قائمة الانتظار وبدؤها وإسقاطها</string>
+    <string name="cardConsentNoMaker">لا تذكر صانعًا، لذا تظهر كواحدة من لوحاتك.</string>
     <string name="cardConsentNothingOfYours">لا شيء من بياناتك</string>
     <string name="cardConsentPanelNote">لا تشغّل أي شيفرة خاصة بها في التطبيق ولا ترسل شيئًا خارج %1$s.</string>
     <string name="cardConsentPanelNoteThrough">لا تشغّل أي شيفرة خاصة بها في التطبيق ولا ترسل شيئًا خارج %1$s إلا عبر تلك التكاملات.</string>
@@ -1309,6 +1310,8 @@
     <string name="cardConsentTurnBackOn">يمكنك تشغيله مجددًا.</string>
     <string name="cardConsentTurnsOff">يوقف</string>
     <string name="cardConsentTurnsOffInProject">لمهام %1$s فقط، ما دام دليل التشغيل هذا قيد التشغيل.</string>
+    <string name="cardConsentUpdateAsks">نسخة جديدة من %1$s تطلب شيئًا مختلفًا عما وافقت عليه.</string>
+    <string name="cardConsentUpdateDropsMaker">نسخة جديدة من %2$s لم تعد تذكر صانعها، %1$s.</string>
     <string name="cardConsentUses">يستخدم</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="zero">%2$s، الإجراءات %3$s، وفق قاعدته في الإعدادات → التكاملات.</item>
@@ -8324,6 +8327,8 @@
     <string name="settingsAddRepositoryTitle">إضافة مستودع</string>
     <string name="settingsAddedAsking">بطاقته بانتظار إجابتك.</string>
     <string name="settingsAddedFrom">من %1$s · %2$s · النسخة %3$s</string>
+    <string name="settingsAddedFromFolder">%1$s · النسخة %2$s</string>
+    <string name="settingsAddedFromUnversioned">من %1$s · %2$s</string>
     <string name="settingsAddedPanelRemoveAsk">إزالة %1$s؟ تُزال معه ملفاته وبياناته المحفوظة.</string>
     <string name="settingsAddedPanels">المُضافة</string>
     <string name="settingsAddedStopped">متوقف: سُحب من المجتمع لأنه ضار. لن يفعل شيئًا حتى تشغّله مجددًا.</string>

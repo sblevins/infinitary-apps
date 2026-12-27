@@ -1176,6 +1176,7 @@
     <string name="cardConsentMovesDetail">Twoje zadania, każde tylko wtedy, gdy klikniesz lub naciśniesz w nim klawisz. Nigdy nie może scalać ani odrzucać.</string>
     <string name="cardConsentMovesLine">Może dodawać twoje zadania do kolejki, uruchamiać je i porzucać, gdy klikniesz</string>
     <string name="cardConsentMovesValue">Twoje zadania, gdy klikniesz: dodanie do kolejki, uruchomienie i porzucenie</string>
+    <string name="cardConsentNoMaker">Nie podaje autora, więc wyświetla się jak jeden z twoich własnych paneli.</string>
     <string name="cardConsentNothingOfYours">Nic twojego</string>
     <string name="cardConsentPanelNote">Nie uruchamia w aplikacji własnego kodu i nie wysyła niczego poza %1$s.</string>
     <string name="cardConsentPanelNoteThrough">Nie uruchamia w aplikacji własnego kodu i nie wysyła niczego poza %1$s inaczej niż przez te integracje.</string>
@@ -1207,6 +1208,8 @@
     <string name="cardConsentTurnBackOn">Możesz włączyć to z powrotem.</string>
     <string name="cardConsentTurnsOff">Wyłącza</string>
     <string name="cardConsentTurnsOffInProject">Tylko w zadaniach projektu %1$s, dopóki ta procedura jest włączona.</string>
+    <string name="cardConsentUpdateAsks">Nowa wersja panelu %1$s prosi o coś innego niż to, na co wcześniej wyrażono zgodę.</string>
+    <string name="cardConsentUpdateDropsMaker">Nowa wersja panelu %2$s nie podaje już autora: %1$s.</string>
     <string name="cardConsentUses">Używa</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, działanie %3$s, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.</item>
@@ -7828,6 +7831,8 @@
     <string name="settingsAddRepositoryTitle">Dodaj repozytorium</string>
     <string name="settingsAddedAsking">Karta tej pozycji czeka na twoją odpowiedź.</string>
     <string name="settingsAddedFrom">Od %1$s · %2$s · wersja %3$s</string>
+    <string name="settingsAddedFromFolder">%1$s · wersja %2$s</string>
+    <string name="settingsAddedFromUnversioned">Od %1$s · %2$s</string>
     <string name="settingsAddedPanelRemoveAsk">Usunąć %1$s? Znikną też pliki i zapisane dane.</string>
     <string name="settingsAddedPanels">Dodane</string>
     <string name="settingsAddedStopped">Zatrzymano: pozycję wycofano z sekcji Społeczność jako szkodliwą. Nic nie robi, dopóki nie włączysz jej ponownie.</string>

@@ -1032,6 +1032,7 @@
     <string name="cardConsentMovesDetail">タスクは、パネル内でクリックかキーを押したときだけ1件ずつ扱います。マージや破棄は決してできません。</string>
     <string name="cardConsentMovesLine">クリックしたときにタスクをキューに入れ、開始し、取りやめにできます</string>
     <string name="cardConsentMovesValue">クリックしたときのタスク: キューに入れる、開始、取りやめ</string>
+    <string name="cardConsentNoMaker">作者の記載がないため、あなた自身のパネルとして表示されます。</string>
     <string name="cardConsentNothingOfYours">あなたのデータはなし</string>
     <string name="cardConsentPanelNote">アプリ内で独自のコードを実行せず、%1$sの外には何も送りません。</string>
     <string name="cardConsentPanelNoteThrough">アプリ内で独自のコードを実行せず、これらの連携を通す場合を除き、%1$sの外には何も送りません。</string>
@@ -1054,6 +1055,8 @@
     <string name="cardConsentTurnBackOn">あとでオンに戻せます。</string>
     <string name="cardConsentTurnsOff">オフにする</string>
     <string name="cardConsentTurnsOffInProject">これがオンの間、%1$s のタスクに限ります。</string>
+    <string name="cardConsentUpdateAsks">%1$s の新しいバージョンは、あなたが同意した内容と異なるものを求めています。</string>
+    <string name="cardConsentUpdateDropsMaker">%2$s の新しいバージョンには、作者 %1$s の記載がなくなりました。</string>
     <string name="cardConsentUses">使用</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="other">%2$s、アクション %3$s。設定 → 連携のルールに従います。</item>
@@ -7084,6 +7087,8 @@
     <string name="settingsAddRepositoryTitle">リポジトリを追加</string>
     <string name="settingsAddedAsking">カードが回答を待っています。</string>
     <string name="settingsAddedFrom">作者 %1$s · %2$s · バージョン %3$s</string>
+    <string name="settingsAddedFromFolder">%1$s · バージョン %2$s</string>
+    <string name="settingsAddedFromUnversioned">作者 %1$s · %2$s</string>
     <string name="settingsAddedPanelRemoveAsk">%1$s を削除しますか？ファイルと保存データも一緒に削除されます。</string>
     <string name="settingsAddedPanels">追加済み</string>
     <string name="settingsAddedStopped">停止中：有害なためコミュニティから取り下げられました。オンに戻すまで何もしません。</string>

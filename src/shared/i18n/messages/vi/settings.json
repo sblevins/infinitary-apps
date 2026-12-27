@@ -57,6 +57,8 @@
   "settingsAddRepositoryTitle": "Thêm kho lưu trữ",
   "settingsAddedAsking": "Thẻ của mục này đang chờ câu trả lời của bạn.",
   "settingsAddedFrom": "Của {author} · {source} · phiên bản {version}",
+  "settingsAddedFromFolder": "{source} · phiên bản {version}",
+  "settingsAddedFromUnversioned": "Của {author} · {source}",
   "settingsAddedPanelRemoveAsk": "Gỡ bỏ {name}? Các tệp và dữ liệu đã lưu sẽ bị gỡ cùng.",
   "settingsAddedPanels": "Đã thêm",
   "settingsAddedStopped": "Đã dừng: mục này bị rút khỏi Cộng đồng vì gây hại. Nó không làm gì cho đến khi bạn bật lại.",

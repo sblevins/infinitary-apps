@@ -1032,6 +1032,7 @@
     <string name="cardConsentMovesDetail">你的任务，每次仅在你于面板中点击或按键时。它永远不能合并或丢弃。</string>
     <string name="cardConsentMovesLine">在你点击时可将你的任务排队、开始和放弃</string>
     <string name="cardConsentMovesValue">你点击时的任务：排队、开始和放弃</string>
+    <string name="cardConsentNoMaker">它没有注明制作者，因此会显示为你自己的面板。</string>
     <string name="cardConsentNothingOfYours">不读取你的内容</string>
     <string name="cardConsentPanelNote">它不在应用中运行自己的代码，也不会把任何内容发出%1$s。</string>
     <string name="cardConsentPanelNoteThrough">它不在应用中运行自己的代码，除通过这些集成外，也不会把任何内容发出%1$s。</string>
@@ -1054,6 +1055,8 @@
     <string name="cardConsentTurnBackOn">你可以重新开启它。</string>
     <string name="cardConsentTurnsOff">关闭</string>
     <string name="cardConsentTurnsOffInProject">仅限 %1$s 的任务，且只在此操作手册开启期间。</string>
+    <string name="cardConsentUpdateAsks">%1$s 的新版本请求的内容与你同意的不同。</string>
+    <string name="cardConsentUpdateDropsMaker">%2$s 的新版本不再注明制作者 %1$s。</string>
     <string name="cardConsentUses">使用</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="other">%2$s，操作 %3$s，遵循“设置” → “集成”中的规则。</item>
@@ -7084,6 +7087,8 @@
     <string name="settingsAddRepositoryTitle">添加仓库</string>
     <string name="settingsAddedAsking">它的卡片正在等你回答。</string>
     <string name="settingsAddedFrom">作者 %1$s · %2$s · 版本 %3$s</string>
+    <string name="settingsAddedFromFolder">%1$s · 版本 %2$s</string>
+    <string name="settingsAddedFromUnversioned">作者 %1$s · %2$s</string>
     <string name="settingsAddedPanelRemoveAsk">移除 %1$s？它的文件和保存的数据会一并移除。</string>
     <string name="settingsAddedPanels">已添加</string>
     <string name="settingsAddedStopped">已停止：它因有害已从社区撤下。在你重新开启之前，它不会做任何事。</string>

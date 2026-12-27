@@ -885,6 +885,7 @@
 "cardConsentMovesDetail" = "タスクは、パネル内でクリックかキーを押したときだけ1件ずつ扱います。マージや破棄は決してできません。";
 "cardConsentMovesLine" = "クリックしたときにタスクをキューに入れ、開始し、取りやめにできます";
 "cardConsentMovesValue" = "クリックしたときのタスク: キューに入れる、開始、取りやめ";
+"cardConsentNoMaker" = "作者の記載がないため、あなた自身のパネルとして表示されます。";
 "cardConsentNothingOfYours" = "あなたのデータはなし";
 "cardConsentPanelNote" = "アプリ内で独自のコードを実行せず、%1$@の外には何も送りません。";
 "cardConsentPanelNoteThrough" = "アプリ内で独自のコードを実行せず、これらの連携を通す場合を除き、%1$@の外には何も送りません。";
@@ -898,6 +899,8 @@
 "cardConsentTurnBackOn" = "あとでオンに戻せます。";
 "cardConsentTurnsOff" = "オフにする";
 "cardConsentTurnsOffInProject" = "これがオンの間、%1$@ のタスクに限ります。";
+"cardConsentUpdateAsks" = "%1$@ の新しいバージョンは、あなたが同意した内容と異なるものを求めています。";
+"cardConsentUpdateDropsMaker" = "%2$@ の新しいバージョンには、作者 %1$@ の記載がなくなりました。";
 "cardConsentUses" = "使用";
 "cardConsentUsesLine" = "%1$@ を使用: %2$@";
 "cardConsentUsesWhy" = "理由（パネル自身の言葉）:「%1$@」";
@@ -6337,6 +6340,8 @@
 "settingsAddRepositoryTitle" = "リポジトリを追加";
 "settingsAddedAsking" = "カードが回答を待っています。";
 "settingsAddedFrom" = "作者 %1$@ · %2$@ · バージョン %3$@";
+"settingsAddedFromFolder" = "%1$@ · バージョン %2$@";
+"settingsAddedFromUnversioned" = "作者 %1$@ · %2$@";
 "settingsAddedPanelRemoveAsk" = "%1$@ を削除しますか？ファイルと保存データも一緒に削除されます。";
 "settingsAddedPanels" = "追加済み";
 "settingsAddedStopped" = "停止中：有害なためコミュニティから取り下げられました。オンに戻すまで何もしません。";

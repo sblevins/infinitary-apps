@@ -516,6 +516,7 @@ The library, the skills, the tidy-up and the look above all apply.
 What differs is where it runs and what it is served, and that is the host's call, never the author's.
 
 **The manifest** is the same file with two more things a panel for others must carry: `name` (the maker, shown as the panel's attribution) and `version` (semver; an update is a new version).
+A panel added from a folder on the captain's computer may leave out either one ("A folder's panel with no maker").
 A panel inside a runbook, a folder its `runbook.json` lists under `panels`, carries neither: its runbook's name is its attribution and its runbook's version is its version (`docs/runbooks.md`, "Panels").
 Its card views (`cards/<view>.tsx`) are checked and pinned with its panel when it is added, and a card, button or command its manifest names that the folder does not have refuses the whole folder.
 The capability keys are the grant it asks for and the consent card words: `reads` (the app's own reads, `PANEL_READ_NAMES`), `sql` (published views, by their exact versioned names: `v_usage_v1`), `integrations` (each connection it uses, with its actions, events and why, listed on the card), `storage` (a byte cap under the store's own), `moves` (it queues, starts and drops the captain's tasks on the captain's click or key, in a line of its own on the card), and `actions` (the settings it may change by their action catalog names, each while the captain's click or key is in the panel, each on a line of its own on the card; `docs/ui-plugins.md`, "Changing settings").
@@ -557,7 +558,29 @@ pinned to the commit) or a folder on the captain's Mac;
 links are refused.
 The app checks it exactly as it checks its own - the manifest, the import allowlist, the tidy-up's refusals, a compile - and then asks the captain once, on its own card, in the words of what the panel can read.
 Nothing is added before the captain's click.
-An update asks again only when what it can read or do changes - moves and settings included; the captain takes it back with "remove my panel ...", and the one switch in Settings takes every panel back at once.
+An update asks again when what it can read or do changes - moves and settings included - or when it stops naming the maker its title shows;
+the captain takes it back with "remove my panel ...",
+and the one switch in Settings takes every panel back at once.
+
+**A folder's panel with no maker.**
+A person's own folder is the one place a panel may come from with no `name`,
+no `version` or neither. npm,
+git,
+a listed add and `pnpm listing:check` refuse it,
+at the add and at every load of what they added.
+A `name` that draws nothing, such as only spaces or zero-width characters, counts as none.
+No maker is an empty value in the record and the snapshot (`by: null`), never a word standing in for one, and every reader draws it as the captain's own:
+nothing follows the title in the header, on its cards, in Settings or in the remove question,
+its row under Settings, Panels, Added gives only its folder and any version (`addedFromLine`, `src/shared/addedItemWords.ts`),
+the feed says `added "My clock"`,
+Observe says `added`,
+and the first mate's surfaces list says `(added)`.
+Its add card names the whole folder and says "It names no maker, so it shows as one of your own panels."
+To take the maker off a panel already added, delete the `name` line and add the folder again:
+the card says the new version no longer names it, even when nothing else changed, and the title changes only on the captain's click.
+It is still an added panel: contained, served only what was agreed, run from its pinned copy, and refused with a `server.ts`.
+Share goes by where a panel's files are, never by a missing maker, so it has none (`docs/listing-share.md`).
+`src/core/plugins/folderMaker.bounded.test.ts` checks these rules on the real installer over every mix of place, `name` and `version`, and over every two updates.
 
 **Writing and trying one.**
 Write it in the personal workspace first - the build loop, `lint_panel` and `capture_panel` all work there, in the same kind of frame - then add the folder from elsewhere to see it contained: the same files, the same pixels, served only what the captain agrees to.
@@ -582,6 +605,7 @@ pnpm listing:check https://github.com/octocat/panels --commit 7fd1a60b01f91b314f
 
 It prints Pass and exits 0, or prints each refusal with its file and its fix and exits 1; a call it cannot read exits 2.
 It fetches with the installer's own fetcher and judges with the installer's own `checkInstallTree` (`src/core/plugins/installTree.ts`), as a fresh app with nothing added would, so its verdict and its reason are the installer's; `src/core/plugins/listingCheck.integration.test.ts` holds the two to one answer.
+The one difference is a missing `name` or `version`, which the installer takes from a person's own folder and a listing never does.
 A panel's id is its folder's name, or the repository's when it is at the top.
 Nothing the files hold runs.
 
@@ -729,7 +753,7 @@ what the list last said,
 Update or Turn back on,
 and Remove.
 The phones' Runbooks page shows the runbook's part in the same words (`addedLines`, `src/renderer/src/settings/phonePages.ts`).
-Items added by an address, a package or a folder show who made them, their source and version with Remove; nothing is read about them, and they update as before.
+Items added by an address, a package or a folder show who made them when they name it, their source and version with Remove; nothing is read about them, and they update as before.
 
 `src/core/plugins/listedUpdates.bounded.test.ts` checks three rules on the real installer, panel host and runbooks.
 An update never widens what an item reaches without a card naming the new reach: every change between two reads a panel or a runbook's panel may declare.

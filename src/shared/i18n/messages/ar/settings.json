@@ -67,6 +67,8 @@
   "settingsAddRepositoryTitle": "إضافة مستودع",
   "settingsAddedAsking": "بطاقته بانتظار إجابتك.",
   "settingsAddedFrom": "من {author} · {source} · النسخة {version}",
+  "settingsAddedFromFolder": "{source} · النسخة {version}",
+  "settingsAddedFromUnversioned": "من {author} · {source}",
   "settingsAddedPanelRemoveAsk": "إزالة {name}؟ تُزال معه ملفاته وبياناته المحفوظة.",
   "settingsAddedPanels": "المُضافة",
   "settingsAddedStopped": "متوقف: سُحب من المجتمع لأنه ضار. لن يفعل شيئًا حتى تشغّله مجددًا.",

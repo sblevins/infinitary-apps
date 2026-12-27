@@ -885,6 +885,7 @@
 "cardConsentMovesDetail" = "你的任务，每次仅在你于面板中点击或按键时。它永远不能合并或丢弃。";
 "cardConsentMovesLine" = "在你点击时可将你的任务排队、开始和放弃";
 "cardConsentMovesValue" = "你点击时的任务：排队、开始和放弃";
+"cardConsentNoMaker" = "它没有注明制作者，因此会显示为你自己的面板。";
 "cardConsentNothingOfYours" = "不读取你的内容";
 "cardConsentPanelNote" = "它不在应用中运行自己的代码，也不会把任何内容发出%1$@。";
 "cardConsentPanelNoteThrough" = "它不在应用中运行自己的代码，除通过这些集成外，也不会把任何内容发出%1$@。";
@@ -898,6 +899,8 @@
 "cardConsentTurnBackOn" = "你可以重新开启它。";
 "cardConsentTurnsOff" = "关闭";
 "cardConsentTurnsOffInProject" = "仅限 %1$@ 的任务，且只在此操作手册开启期间。";
+"cardConsentUpdateAsks" = "%1$@ 的新版本请求的内容与你同意的不同。";
+"cardConsentUpdateDropsMaker" = "%2$@ 的新版本不再注明制作者 %1$@。";
 "cardConsentUses" = "使用";
 "cardConsentUsesLine" = "使用 %1$@：%2$@";
 "cardConsentUsesWhy" = "原因，用它自己的话说：“%1$@”";
@@ -6337,6 +6340,8 @@
 "settingsAddRepositoryTitle" = "添加仓库";
 "settingsAddedAsking" = "它的卡片正在等你回答。";
 "settingsAddedFrom" = "作者 %1$@ · %2$@ · 版本 %3$@";
+"settingsAddedFromFolder" = "%1$@ · 版本 %2$@";
+"settingsAddedFromUnversioned" = "作者 %1$@ · %2$@";
 "settingsAddedPanelRemoveAsk" = "移除 %1$@？它的文件和保存的数据会一并移除。";
 "settingsAddedPanels" = "已添加";
 "settingsAddedStopped" = "已停止：它因有害已从社区撤下。在你重新开启之前，它不会做任何事。";

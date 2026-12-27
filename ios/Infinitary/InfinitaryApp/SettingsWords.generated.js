@@ -3016,6 +3016,80 @@ var PhoneSettingsWords = (function(exports) {
     }
     return `By ${author} · ${source} · version ${version2}`;
   }
+  function settingsAddedFromFolder(input) {
+    const source = input.source;
+    const version2 = input.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return ledRightToLeft(`${source} · النسخة ${version2}`);
+      case "cs":
+        return `${source} · verze ${version2}`;
+      case "de":
+        return `${source} · Version ${version2}`;
+      case "es":
+        return `${source} · versión ${version2}`;
+      case "fr":
+        return `${source} · version ${version2}`;
+      case "ja":
+        return `${source} · バージョン ${version2}`;
+      case "ko":
+        return `${source} · 버전 ${version2}`;
+      case "pl":
+        return `${source} · wersja ${version2}`;
+      case "pt-BR":
+        return `${source} · versão ${version2}`;
+      case "ru":
+        return `${source} · версия ${version2}`;
+      case "vi":
+        return `${source} · phiên bản ${version2}`;
+      case "zh-Hans":
+        return `${source} · 版本 ${version2}`;
+      case "zh-Hant":
+        return `${source} · 版本 ${version2}`;
+      case "en-XA":
+        return `[${source} · ṽéŕšîöñ ${version2} ~~~~]`;
+      case "ar-XB":
+        return `${source}‮ · version ‬${version2}`;
+    }
+    return `${source} · version ${version2}`;
+  }
+  function settingsAddedFromUnversioned(input) {
+    const author = input.author;
+    const source = input.source;
+    switch (currentLanguage()) {
+      case "ar":
+        return `من ${author} · ${source}`;
+      case "cs":
+        return `Autor ${author} · ${source}`;
+      case "de":
+        return `Von ${author} · ${source}`;
+      case "es":
+        return `De ${author} · ${source}`;
+      case "fr":
+        return `Par ${author} · ${source}`;
+      case "ja":
+        return `作者 ${author} · ${source}`;
+      case "ko":
+        return `제작 ${author} · ${source}`;
+      case "pl":
+        return `Od ${author} · ${source}`;
+      case "pt-BR":
+        return `De ${author} · ${source}`;
+      case "ru":
+        return `Автор: ${author} · ${source}`;
+      case "vi":
+        return `Của ${author} · ${source}`;
+      case "zh-Hans":
+        return `作者 ${author} · ${source}`;
+      case "zh-Hant":
+        return `作者 ${author} · ${source}`;
+      case "en-XA":
+        return `[Ɓý ${author} · ${source} ~~]`;
+      case "ar-XB":
+        return `‮By ‬${author}‮ · ‬${source}`;
+    }
+    return `By ${author} · ${source}`;
+  }
   function settingsAddedStopped() {
     switch (currentLanguage()) {
       case "ar":
@@ -18239,6 +18313,11 @@ var PhoneSettingsWords = (function(exports) {
     }
     return `Infinitary cannot replace this copy. Ask an administrator to install the new disk image, keeping your saved work.`;
   }
+  function addedFromLine({ author, source, version: version2 }) {
+    if (author && version2) return settingsAddedFrom({ author, source, version: version2 });
+    if (author) return settingsAddedFromUnversioned({ author, source });
+    return version2 ? settingsAddedFromFolder({ source, version: version2 }) : source;
+  }
   function addedStateLine(added) {
     if (added.stopped) return settingsAddedStopped();
     if (added.withdrawn === "harmful") return settingsAddedWithdrawnHarmful();
@@ -24674,9 +24753,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const addedItemSchema = object({
     /** Its record's id, which Update, Remove and Turn back on name; an unreadable runbook's row has another. */
     id: string(),
+    /** Empty for a panel from a folder whose manifest names no maker. */
     author: string(),
     /** Where it came from: a repository's address with its folder, a package or a folder. */
     source: string(),
+    /** Empty for a panel from a folder whose manifest gives no version. */
     version: string(),
     /** The newer version listed, which Update asks for. */
     update: string().optional(),
@@ -34924,7 +35005,7 @@ ${file.after}`);
   function addedLines(name, added) {
     const line = addedStateLine(added);
     return {
-      from: settingsAddedFrom(added),
+      from: addedFromLine(added),
       ...line ? added.stopped ? { error: line } : { notes: [line] } : {},
       presses: [
         ...added.stopped ? [{ kind: "turn-on", id: added.id, label: settingsAddedTurnOn() }] : added.update !== void 0 ? [

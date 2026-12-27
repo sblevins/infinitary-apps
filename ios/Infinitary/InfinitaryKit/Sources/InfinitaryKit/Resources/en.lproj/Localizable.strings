@@ -885,6 +885,7 @@
 "cardConsentMovesDetail" = "Your tasks, each only when you click or press a key in it. It can never merge or discard.";
 "cardConsentMovesLine" = "Can queue, start and drop your tasks when you click";
 "cardConsentMovesValue" = "Your tasks when you click: queue, start and drop";
+"cardConsentNoMaker" = "It names no maker, so it shows as one of your own panels.";
 "cardConsentNothingOfYours" = "Nothing of yours";
 "cardConsentPanelNote" = "It runs no code of its own in the app and sends nothing off %1$@.";
 "cardConsentPanelNoteThrough" = "It runs no code of its own in the app and sends nothing off %1$@ except through those integrations.";
@@ -898,6 +899,8 @@
 "cardConsentTurnBackOn" = "You can turn it back on.";
 "cardConsentTurnsOff" = "Turns off";
 "cardConsentTurnsOffInProject" = "Only for the tasks of %1$@, while this is on.";
+"cardConsentUpdateAsks" = "A new version of %1$@ asks for something different from what you agreed to.";
+"cardConsentUpdateDropsMaker" = "A new version of %2$@ no longer names its maker, %1$@.";
 "cardConsentUses" = "Uses";
 "cardConsentUsesLine" = "Uses %1$@: %2$@";
 "cardConsentUsesWhy" = "Why, in its words: “%1$@”";
@@ -6337,6 +6340,8 @@
 "settingsAddRepositoryTitle" = "Add a repository";
 "settingsAddedAsking" = "Its card is waiting for your answer.";
 "settingsAddedFrom" = "By %1$@ · %2$@ · version %3$@";
+"settingsAddedFromFolder" = "%1$@ · version %2$@";
+"settingsAddedFromUnversioned" = "By %1$@ · %2$@";
 "settingsAddedPanelRemoveAsk" = "Remove %1$@? Its files and saved data go with it.";
 "settingsAddedPanels" = "Added";
 "settingsAddedStopped" = "Stopped: it was withdrawn from Community as harmful. It does nothing until you turn it back on.";

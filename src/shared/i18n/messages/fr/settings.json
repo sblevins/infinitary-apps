@@ -61,6 +61,8 @@
   "settingsAddRepositoryTitle": "Ajouter un dépôt",
   "settingsAddedAsking": "Sa carte attend votre réponse.",
   "settingsAddedFrom": "Par {author} · {source} · version {version}",
+  "settingsAddedFromFolder": "{source} · version {version}",
+  "settingsAddedFromUnversioned": "Par {author} · {source}",
   "settingsAddedPanelRemoveAsk": "Retirer {name} ? Ses fichiers et ses données enregistrées sont supprimés aussi.",
   "settingsAddedPanels": "Ajoutés",
   "settingsAddedStopped": "Arrêt : élément retiré de Communauté car nuisible. Il ne fait rien tant que vous ne le réactivez pas.",

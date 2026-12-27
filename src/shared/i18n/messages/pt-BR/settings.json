@@ -61,6 +61,8 @@
   "settingsAddRepositoryTitle": "Adicionar um repositório",
   "settingsAddedAsking": "O cartão dele espera a sua resposta.",
   "settingsAddedFrom": "De {author} · {source} · versão {version}",
+  "settingsAddedFromFolder": "{source} · versão {version}",
+  "settingsAddedFromUnversioned": "De {author} · {source}",
   "settingsAddedPanelRemoveAsk": "Remover {name}? Os arquivos e os dados salvos vão junto.",
   "settingsAddedPanels": "Adicionados",
   "settingsAddedStopped": "Parado: foi retirado de Comunidade por ser nocivo. Não faz nada até você ativar de novo.",

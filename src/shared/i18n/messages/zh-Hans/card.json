@@ -256,6 +256,7 @@
   "cardConsentMovesDetail": "你的任务，每次仅在你于面板中点击或按键时。它永远不能合并或丢弃。",
   "cardConsentMovesLine": "在你点击时可将你的任务排队、开始和放弃",
   "cardConsentMovesValue": "你点击时的任务：排队、开始和放弃",
+  "cardConsentNoMaker": "它没有注明制作者，因此会显示为你自己的面板。",
   "cardConsentNothingOfYours": "不读取你的内容",
   "cardConsentPanelNote": "它不在应用中运行自己的代码，也不会把任何内容发出{here}。",
   "cardConsentPanelNoteThrough": "它不在应用中运行自己的代码，除通过这些集成外，也不会把任何内容发出{here}。",
@@ -281,6 +282,8 @@
   "cardConsentTurnBackOn": "你可以重新开启它。",
   "cardConsentTurnsOff": "关闭",
   "cardConsentTurnsOffInProject": "仅限 {project} 的任务，且只在此操作手册开启期间。",
+  "cardConsentUpdateAsks": "{title} 的新版本请求的内容与你同意的不同。",
+  "cardConsentUpdateDropsMaker": "{title} 的新版本不再注明制作者 {maker}。",
   "cardConsentUses": "使用",
   "cardConsentUsesActions": {
     "plural": "count",

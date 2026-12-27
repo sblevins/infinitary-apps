@@ -1032,6 +1032,7 @@
     <string name="cardConsentMovesDetail">Các tác vụ của bạn, chỉ khi bạn nhấn chuột hoặc nhấn phím trong đó. Bảng không bao giờ có thể gộp hoặc hủy bỏ.</string>
     <string name="cardConsentMovesLine">Có thể xếp hàng, khởi chạy và bỏ qua tác vụ của bạn khi bạn nhấn</string>
     <string name="cardConsentMovesValue">Tác vụ của bạn khi bạn nhấn: xếp hàng, khởi chạy và bỏ qua</string>
+    <string name="cardConsentNoMaker">Bảng không ghi tên người làm, nên hiển thị như một bảng của chính bạn.</string>
     <string name="cardConsentNothingOfYours">Không lưu gì của bạn</string>
     <string name="cardConsentPanelNote">Bảng không chạy mã riêng trong ứng dụng và không gửi gì ra khỏi %1$s.</string>
     <string name="cardConsentPanelNoteThrough">Bảng không chạy mã riêng trong ứng dụng và không gửi gì ra khỏi %1$s, ngoại trừ qua các tích hợp đó.</string>
@@ -1054,6 +1055,8 @@
     <string name="cardConsentTurnBackOn">Bạn có thể bật lại sau.</string>
     <string name="cardConsentTurnsOff">Tắt</string>
     <string name="cardConsentTurnsOffInProject">Chỉ với các tác vụ của %1$s, khi quy trình này đang bật.</string>
+    <string name="cardConsentUpdateAsks">Phiên bản mới của %1$s yêu cầu điều khác với những gì bạn đã đồng ý.</string>
+    <string name="cardConsentUpdateDropsMaker">Phiên bản mới của %2$s không còn ghi tên người làm là %1$s.</string>
     <string name="cardConsentUses">Sử dụng</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="other">%2$s, hành động %3$s, theo quy tắc trong Cài đặt → Tích hợp.</item>
@@ -7084,6 +7087,8 @@
     <string name="settingsAddRepositoryTitle">Thêm kho lưu trữ</string>
     <string name="settingsAddedAsking">Thẻ của mục này đang chờ câu trả lời của bạn.</string>
     <string name="settingsAddedFrom">Của %1$s · %2$s · phiên bản %3$s</string>
+    <string name="settingsAddedFromFolder">%1$s · phiên bản %2$s</string>
+    <string name="settingsAddedFromUnversioned">Của %1$s · %2$s</string>
     <string name="settingsAddedPanelRemoveAsk">Gỡ bỏ %1$s? Các tệp và dữ liệu đã lưu sẽ bị gỡ cùng.</string>
     <string name="settingsAddedPanels">Đã thêm</string>
     <string name="settingsAddedStopped">Đã dừng: mục này bị rút khỏi Cộng đồng vì gây hại. Nó không làm gì cho đến khi bạn bật lại.</string>

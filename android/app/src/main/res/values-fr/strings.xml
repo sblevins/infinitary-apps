@@ -1128,6 +1128,7 @@
     <string name="cardConsentMovesDetail">Vos tâches, chacune seulement quand vous cliquez ou appuyez sur une touche dans le panneau. Il ne peut jamais fusionner ni abandonner.</string>
     <string name="cardConsentMovesLine">Peut mettre en file, démarrer et écarter vos tâches quand vous cliquez</string>
     <string name="cardConsentMovesValue">Vos tâches, quand vous cliquez : mettre en file, démarrer et écarter</string>
+    <string name="cardConsentNoMaker">Il n’indique aucun auteur, il s’affiche donc comme l’un de vos propres panneaux.</string>
     <string name="cardConsentNothingOfYours">Rien de vos données</string>
     <string name="cardConsentPanelNote">Il n’exécute aucun code à lui dans l’app et n’envoie rien hors de %1$s.</string>
     <string name="cardConsentPanelNoteThrough">Il n’exécute aucun code à lui dans l’app et n’envoie rien hors de %1$s, sauf par ces intégrations.</string>
@@ -1156,6 +1157,8 @@
     <string name="cardConsentTurnBackOn">Vous pouvez la réactiver.</string>
     <string name="cardConsentTurnsOff">Désactive</string>
     <string name="cardConsentTurnsOffInProject">Seulement pour les tâches de %1$s, tant que cette procédure est activée.</string>
+    <string name="cardConsentUpdateAsks">Une nouvelle version de %1$s demande autre chose que ce que vous avez accepté.</string>
+    <string name="cardConsentUpdateDropsMaker">Une nouvelle version de %2$s n’indique plus son auteur, %1$s.</string>
     <string name="cardConsentUses">Utilise</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, action %3$s, selon sa règle dans Réglages → Intégrations.</item>
@@ -7580,6 +7583,8 @@
     <string name="settingsAddRepositoryTitle">Ajouter un dépôt</string>
     <string name="settingsAddedAsking">Sa carte attend votre réponse.</string>
     <string name="settingsAddedFrom">Par %1$s · %2$s · version %3$s</string>
+    <string name="settingsAddedFromFolder">%1$s · version %2$s</string>
+    <string name="settingsAddedFromUnversioned">Par %1$s · %2$s</string>
     <string name="settingsAddedPanelRemoveAsk">Retirer %1$s ? Ses fichiers et ses données enregistrées sont supprimés aussi.</string>
     <string name="settingsAddedPanels">Ajoutés</string>
     <string name="settingsAddedStopped">Arrêt : élément retiré de Communauté car nuisible. Il ne fait rien tant que vous ne le réactivez pas.</string>

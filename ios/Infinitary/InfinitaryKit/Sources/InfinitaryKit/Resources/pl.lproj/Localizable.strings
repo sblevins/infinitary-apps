@@ -885,6 +885,7 @@
 "cardConsentMovesDetail" = "Twoje zadania, każde tylko wtedy, gdy klikniesz lub naciśniesz w nim klawisz. Nigdy nie może scalać ani odrzucać.";
 "cardConsentMovesLine" = "Może dodawać twoje zadania do kolejki, uruchamiać je i porzucać, gdy klikniesz";
 "cardConsentMovesValue" = "Twoje zadania, gdy klikniesz: dodanie do kolejki, uruchomienie i porzucenie";
+"cardConsentNoMaker" = "Nie podaje autora, więc wyświetla się jak jeden z twoich własnych paneli.";
 "cardConsentNothingOfYours" = "Nic twojego";
 "cardConsentPanelNote" = "Nie uruchamia w aplikacji własnego kodu i nie wysyła niczego poza %1$@.";
 "cardConsentPanelNoteThrough" = "Nie uruchamia w aplikacji własnego kodu i nie wysyła niczego poza %1$@ inaczej niż przez te integracje.";
@@ -898,6 +899,8 @@
 "cardConsentTurnBackOn" = "Możesz włączyć to z powrotem.";
 "cardConsentTurnsOff" = "Wyłącza";
 "cardConsentTurnsOffInProject" = "Tylko w zadaniach projektu %1$@, dopóki ta procedura jest włączona.";
+"cardConsentUpdateAsks" = "Nowa wersja panelu %1$@ prosi o coś innego niż to, na co wcześniej wyrażono zgodę.";
+"cardConsentUpdateDropsMaker" = "Nowa wersja panelu %2$@ nie podaje już autora: %1$@.";
 "cardConsentUses" = "Używa";
 "cardConsentUsesLine" = "Używa integracji %1$@: %2$@";
 "cardConsentUsesWhy" = "Dlaczego, jej słowami: „%1$@”";
@@ -6337,6 +6340,8 @@
 "settingsAddRepositoryTitle" = "Dodaj repozytorium";
 "settingsAddedAsking" = "Karta tej pozycji czeka na twoją odpowiedź.";
 "settingsAddedFrom" = "Od %1$@ · %2$@ · wersja %3$@";
+"settingsAddedFromFolder" = "%1$@ · wersja %2$@";
+"settingsAddedFromUnversioned" = "Od %1$@ · %2$@";
 "settingsAddedPanelRemoveAsk" = "Usunąć %1$@? Znikną też pliki i zapisane dane.";
 "settingsAddedPanels" = "Dodane";
 "settingsAddedStopped" = "Zatrzymano: pozycję wycofano z sekcji Społeczność jako szkodliwą. Nic nie robi, dopóki nie włączysz jej ponownie.";

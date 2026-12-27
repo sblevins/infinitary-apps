@@ -280,6 +280,7 @@
   "cardConsentMovesDetail": "Tus tareas, cada una solo cuando haces clic o pulsas una tecla en el panel. Nunca puede fusionar ni descartar.",
   "cardConsentMovesLine": "Puede poner en cola, iniciar y abandonar tus tareas cuando haces clic",
   "cardConsentMovesValue": "Tus tareas cuando haces clic: poner en cola, iniciar y abandonar",
+  "cardConsentNoMaker": "No indica ningún autor, así que aparece como uno de tus propios paneles.",
   "cardConsentNothingOfYours": "Nada tuyo",
   "cardConsentPanelNote": "No ejecuta código propio en la app y no envía nada fuera de {here}.",
   "cardConsentPanelNoteThrough": "No ejecuta código propio en la app y no envía nada fuera de {here}, salvo a través de esas integraciones.",
@@ -311,6 +312,8 @@
   "cardConsentTurnBackOn": "Puedes volver a activarlo.",
   "cardConsentTurnsOff": "Desactiva",
   "cardConsentTurnsOffInProject": "Solo para las tareas de {project}, mientras este manual esté activado.",
+  "cardConsentUpdateAsks": "Una versión nueva de {title} pide algo distinto de lo que aceptaste.",
+  "cardConsentUpdateDropsMaker": "Una versión nueva de {title} ya no indica su autor, {maker}.",
   "cardConsentUses": "Usa",
   "cardConsentUsesActions": {
     "plural": "count",

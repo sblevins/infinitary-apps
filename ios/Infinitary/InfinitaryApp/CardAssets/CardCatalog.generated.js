@@ -28834,6 +28834,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Your tasks when you click: queue, start and drop`;
   }
+  function cardConsentNoMaker() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تذكر صانعًا، لذا تظهر كواحدة من لوحاتك.`;
+      case "cs":
+        return `Neuvádí autora, takže se zobrazuje jako jeden z vašich vlastních panelů.`;
+      case "de":
+        return `Es nennt keinen Autor und erscheint deshalb wie eines deiner eigenen Panels.`;
+      case "es":
+        return `No indica ningún autor, así que aparece como uno de tus propios paneles.`;
+      case "fr":
+        return `Il n’indique aucun auteur, il s’affiche donc comme l’un de vos propres panneaux.`;
+      case "ja":
+        return `作者の記載がないため、あなた自身のパネルとして表示されます。`;
+      case "ko":
+        return `만든 사람이 적혀 있지 않아 내 패널로 표시돼요.`;
+      case "pl":
+        return `Nie podaje autora, więc wyświetla się jak jeden z twoich własnych paneli.`;
+      case "pt-BR":
+        return `Ele não indica autor, por isso aparece como um dos seus próprios painéis.`;
+      case "ru":
+        return `Автор не указан, поэтому она отображается как одна из ваших собственных панелей.`;
+      case "vi":
+        return `Bảng không ghi tên người làm, nên hiển thị như một bảng của chính bạn.`;
+      case "zh-Hans":
+        return `它没有注明制作者，因此会显示为你自己的面板。`;
+      case "zh-Hant":
+        return `它沒有註明製作者，因此會顯示為你自己的面板。`;
+      case "en-XA":
+        return `[Îţ ñáɱéš ñö ɱáķéŕ, šö îţ šĥöŵš áš öñé öƒ ýöûŕ öŵñ þáñéļš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It names no maker, so it shows as one of your own panels.‬`;
+    }
+    return `It names no maker, so it shows as one of your own panels.`;
+  }
   function cardConsentNothingOfYours() {
     switch (currentLanguage()) {
       case "ar":
@@ -29691,6 +29726,79 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Only for the tasks of ‬${project}‮, while this is on.‬`;
     }
     return `Only for the tasks of ${project}, while this is on.`;
+  }
+  function cardConsentUpdateAsks(input) {
+    const title = input.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة جديدة من ${title} تطلب شيئًا مختلفًا عما وافقت عليه.`;
+      case "cs":
+        return `Nová verze panelu ${title} žádá o něco jiného, než s čím jste souhlasili.`;
+      case "de":
+        return `Eine neue Version von ${title} verlangt etwas anderes, als du erlaubt hast.`;
+      case "es":
+        return `Una versión nueva de ${title} pide algo distinto de lo que aceptaste.`;
+      case "fr":
+        return `Une nouvelle version de ${title} demande autre chose que ce que vous avez accepté.`;
+      case "ja":
+        return `${title} の新しいバージョンは、あなたが同意した内容と異なるものを求めています。`;
+      case "ko":
+        return `${title}의 새 버전이 동의한 내용과 다른 것을 요청해요.`;
+      case "pl":
+        return `Nowa wersja panelu ${title} prosi o coś innego niż to, na co wcześniej wyrażono zgodę.`;
+      case "pt-BR":
+        return `Uma nova versão de ${title} pede algo diferente do que você aceitou.`;
+      case "ru":
+        return `Новая версия панели ${title} запрашивает не то, на что вы согласились.`;
+      case "vi":
+        return `Phiên bản mới của ${title} yêu cầu điều khác với những gì bạn đã đồng ý.`;
+      case "zh-Hans":
+        return `${title} 的新版本请求的内容与你同意的不同。`;
+      case "zh-Hant":
+        return `${title} 的新版本要求的內容與你同意的不同。`;
+      case "en-XA":
+        return `[Å ñéŵ ṽéŕšîöñ öƒ ${title} ášķš ƒöŕ šöɱéţĥîñĝ ðîƒƒéŕéñţ ƒŕöɱ ŵĥáţ ýöû áĝŕééð ţö. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A new version of ‬${title}‮ asks for something different from what you agreed to.‬`;
+    }
+    return `A new version of ${title} asks for something different from what you agreed to.`;
+  }
+  function cardConsentUpdateDropsMaker(input) {
+    const maker = input.maker;
+    const title = input.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة جديدة من ${title} لم تعد تذكر صانعها، ${maker}.`;
+      case "cs":
+        return `Nová verze panelu ${title} už neuvádí svého autora: ${maker}.`;
+      case "de":
+        return `Eine neue Version von ${title} nennt ihren Autor ${maker} nicht mehr.`;
+      case "es":
+        return `Una versión nueva de ${title} ya no indica su autor, ${maker}.`;
+      case "fr":
+        return `Une nouvelle version de ${title} n’indique plus son auteur, ${maker}.`;
+      case "ja":
+        return `${title} の新しいバージョンには、作者 ${maker} の記載がなくなりました。`;
+      case "ko":
+        return `${title}의 새 버전에는 만든 사람(${maker})이 더 이상 적혀 있지 않아요.`;
+      case "pl":
+        return `Nowa wersja panelu ${title} nie podaje już autora: ${maker}.`;
+      case "pt-BR":
+        return `Uma nova versão de ${title} não indica mais o autor, ${maker}.`;
+      case "ru":
+        return `В новой версии панели ${title} больше не указан автор: ${maker}.`;
+      case "vi":
+        return `Phiên bản mới của ${title} không còn ghi tên người làm là ${maker}.`;
+      case "zh-Hans":
+        return `${title} 的新版本不再注明制作者 ${maker}。`;
+      case "zh-Hant":
+        return `${title} 的新版本不再註明製作者 ${maker}。`;
+      case "en-XA":
+        return `[Å ñéŵ ṽéŕšîöñ öƒ ${title} ñö ļöñĝéŕ ñáɱéš îţš ɱáķéŕ, ${maker}. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A new version of ‬${title}‮ no longer names its maker, ‬${maker}‮.‬`;
+    }
+    return `A new version of ${title} no longer names its maker, ${maker}.`;
   }
   function cardConsentUses() {
     switch (currentLanguage()) {
@@ -200597,6 +200705,80 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `By ${author} · ${source} · version ${version}`;
   }
+  function settingsAddedFromFolder(input) {
+    const source = input.source;
+    const version = input.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${source} · النسخة ${version}`;
+      case "cs":
+        return `${source} · verze ${version}`;
+      case "de":
+        return `${source} · Version ${version}`;
+      case "es":
+        return `${source} · versión ${version}`;
+      case "fr":
+        return `${source} · version ${version}`;
+      case "ja":
+        return `${source} · バージョン ${version}`;
+      case "ko":
+        return `${source} · 버전 ${version}`;
+      case "pl":
+        return `${source} · wersja ${version}`;
+      case "pt-BR":
+        return `${source} · versão ${version}`;
+      case "ru":
+        return `${source} · версия ${version}`;
+      case "vi":
+        return `${source} · phiên bản ${version}`;
+      case "zh-Hans":
+        return `${source} · 版本 ${version}`;
+      case "zh-Hant":
+        return `${source} · 版本 ${version}`;
+      case "en-XA":
+        return `[${source} · ṽéŕšîöñ ${version} ~~~~]`;
+      case "ar-XB":
+        return `${source}‮ · version ‬${version}`;
+    }
+    return `${source} · version ${version}`;
+  }
+  function settingsAddedFromUnversioned(input) {
+    const author = input.author;
+    const source = input.source;
+    switch (currentLanguage()) {
+      case "ar":
+        return `من ${author} · ${source}`;
+      case "cs":
+        return `Autor ${author} · ${source}`;
+      case "de":
+        return `Von ${author} · ${source}`;
+      case "es":
+        return `De ${author} · ${source}`;
+      case "fr":
+        return `Par ${author} · ${source}`;
+      case "ja":
+        return `作者 ${author} · ${source}`;
+      case "ko":
+        return `제작 ${author} · ${source}`;
+      case "pl":
+        return `Od ${author} · ${source}`;
+      case "pt-BR":
+        return `De ${author} · ${source}`;
+      case "ru":
+        return `Автор: ${author} · ${source}`;
+      case "vi":
+        return `Của ${author} · ${source}`;
+      case "zh-Hans":
+        return `作者 ${author} · ${source}`;
+      case "zh-Hant":
+        return `作者 ${author} · ${source}`;
+      case "en-XA":
+        return `[Ɓý ${author} · ${source} ~~]`;
+      case "ar-XB":
+        return `‮By ‬${author}‮ · ‬${source}`;
+    }
+    return `By ${author} · ${source}`;
+  }
   function settingsAddedPanelRemoveAsk(input) {
     const name = input.name;
     switch (currentLanguage()) {
@@ -363650,6 +363832,7 @@ var PhoneCardCatalog = (function(exports) {
     cardConsentMovesDetail,
     cardConsentMovesLine,
     cardConsentMovesValue,
+    cardConsentNoMaker,
     cardConsentNothingOfYours,
     cardConsentPanelNote,
     cardConsentPanelNoteThrough,
@@ -363666,6 +363849,8 @@ var PhoneCardCatalog = (function(exports) {
     cardConsentTurnBackOn,
     cardConsentTurnsOff,
     cardConsentTurnsOffInProject,
+    cardConsentUpdateAsks,
+    cardConsentUpdateDropsMaker,
     cardConsentUses,
     cardConsentUsesActions,
     cardConsentUsesEvents,
@@ -368090,6 +368275,8 @@ var PhoneCardCatalog = (function(exports) {
     settingsAddRepositoryTitle,
     settingsAddedAsking,
     settingsAddedFrom,
+    settingsAddedFromFolder,
+    settingsAddedFromUnversioned,
     settingsAddedPanelRemoveAsk,
     settingsAddedPanels,
     settingsAddedStopped,
@@ -373106,6 +373293,7 @@ var PhoneCardCatalog = (function(exports) {
     "cardConsentMovesDetail": [],
     "cardConsentMovesLine": [],
     "cardConsentMovesValue": [],
+    "cardConsentNoMaker": [],
     "cardConsentNothingOfYours": [],
     "cardConsentPanelNote": ["here"],
     "cardConsentPanelNoteThrough": ["here"],
@@ -373122,6 +373310,8 @@ var PhoneCardCatalog = (function(exports) {
     "cardConsentTurnBackOn": [],
     "cardConsentTurnsOff": [],
     "cardConsentTurnsOffInProject": ["project"],
+    "cardConsentUpdateAsks": ["title"],
+    "cardConsentUpdateDropsMaker": ["maker", "title"],
     "cardConsentUses": [],
     "cardConsentUsesActions": ["count", "integration", "names"],
     "cardConsentUsesEvents": ["count", "integration", "names"],
@@ -377546,6 +377736,8 @@ var PhoneCardCatalog = (function(exports) {
     "settingsAddRepositoryTitle": [],
     "settingsAddedAsking": [],
     "settingsAddedFrom": ["author", "source", "version"],
+    "settingsAddedFromFolder": ["source", "version"],
+    "settingsAddedFromUnversioned": ["author", "source"],
     "settingsAddedPanelRemoveAsk": ["name"],
     "settingsAddedPanels": [],
     "settingsAddedStopped": [],
@@ -382567,6 +382759,7 @@ var PhoneCardCatalog = (function(exports) {
     cardConsentMovesDetail,
     cardConsentMovesLine,
     cardConsentMovesValue,
+    cardConsentNoMaker,
     cardConsentNothingOfYours,
     cardConsentPanelNote,
     cardConsentPanelNoteThrough,
@@ -382583,6 +382776,8 @@ var PhoneCardCatalog = (function(exports) {
     cardConsentTurnBackOn,
     cardConsentTurnsOff,
     cardConsentTurnsOffInProject,
+    cardConsentUpdateAsks,
+    cardConsentUpdateDropsMaker,
     cardConsentUses,
     cardConsentUsesActions,
     cardConsentUsesEvents,
@@ -387007,6 +387202,8 @@ var PhoneCardCatalog = (function(exports) {
     settingsAddRepositoryTitle,
     settingsAddedAsking,
     settingsAddedFrom,
+    settingsAddedFromFolder,
+    settingsAddedFromUnversioned,
     settingsAddedPanelRemoveAsk,
     settingsAddedPanels,
     settingsAddedStopped,

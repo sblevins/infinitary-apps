@@ -63,6 +63,8 @@
   "settingsAddRepositoryTitle": "Dodaj repozytorium",
   "settingsAddedAsking": "Karta tej pozycji czeka na twoją odpowiedź.",
   "settingsAddedFrom": "Od {author} · {source} · wersja {version}",
+  "settingsAddedFromFolder": "{source} · wersja {version}",
+  "settingsAddedFromUnversioned": "Od {author} · {source}",
   "settingsAddedPanelRemoveAsk": "Usunąć {name}? Znikną też pliki i zapisane dane.",
   "settingsAddedPanels": "Dodane",
   "settingsAddedStopped": "Zatrzymano: pozycję wycofano z sekcji Społeczność jako szkodliwą. Nic nie robi, dopóki nie włączysz jej ponownie.",

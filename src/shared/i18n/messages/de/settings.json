@@ -59,6 +59,8 @@
   "settingsAddRepositoryTitle": "Ein Repository hinzufügen",
   "settingsAddedAsking": "Die Karte wartet auf deine Antwort.",
   "settingsAddedFrom": "Von {author} · {source} · Version {version}",
+  "settingsAddedFromFolder": "{source} · Version {version}",
+  "settingsAddedFromUnversioned": "Von {author} · {source}",
   "settingsAddedPanelRemoveAsk": "{name} entfernen? Die Dateien und gespeicherten Daten werden mit entfernt.",
   "settingsAddedPanels": "Hinzugefügt",
   "settingsAddedStopped": "Gestoppt: als schädlich aus Community zurückgezogen. Es passiert nichts, bis du es wieder einschaltest.",

@@ -1176,6 +1176,7 @@
     <string name="cardConsentMovesDetail">Вашими задачами, каждой только по вашему щелчку или нажатию клавиши на панели. Она никогда не сливает и не отбрасывает изменения.</string>
     <string name="cardConsentMovesLine">Может ставить в очередь, запускать и снимать ваши задачи по вашему щелчку</string>
     <string name="cardConsentMovesValue">Вашими задачами по вашему щелчку: ставит в очередь, запускает и снимает</string>
+    <string name="cardConsentNoMaker">Автор не указан, поэтому она отображается как одна из ваших собственных панелей.</string>
     <string name="cardConsentNothingOfYours">Ничего вашего</string>
     <string name="cardConsentPanelNote">Она не запускает в приложении собственный код, и данные не покидают %1$s.</string>
     <string name="cardConsentPanelNoteThrough">Она не запускает в приложении собственный код, и данные не покидают %1$s, кроме как через эти интеграции.</string>
@@ -1207,6 +1208,8 @@
     <string name="cardConsentTurnBackOn">Это можно снова включить.</string>
     <string name="cardConsentTurnsOff">Выключает</string>
     <string name="cardConsentTurnsOffInProject">Только для задач проекта %1$s, пока это руководство включено.</string>
+    <string name="cardConsentUpdateAsks">Новая версия панели %1$s запрашивает не то, на что вы согласились.</string>
+    <string name="cardConsentUpdateDropsMaker">В новой версии панели %2$s больше не указан автор: %1$s.</string>
     <string name="cardConsentUses">Использует</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, действие %3$s, по её правилу в разделе Настройки → Интеграции.</item>
@@ -7828,6 +7831,8 @@
     <string name="settingsAddRepositoryTitle">Добавить репозиторий</string>
     <string name="settingsAddedAsking">Карточка ждёт вашего ответа.</string>
     <string name="settingsAddedFrom">Автор: %1$s · %2$s · версия %3$s</string>
+    <string name="settingsAddedFromFolder">%1$s · версия %2$s</string>
+    <string name="settingsAddedFromUnversioned">Автор: %1$s · %2$s</string>
     <string name="settingsAddedPanelRemoveAsk">Удалить %1$s? Файлы и сохранённые данные тоже удалятся.</string>
     <string name="settingsAddedPanels">Добавленные</string>
     <string name="settingsAddedStopped">Остановлено: публикация отозвана из раздела «Сообщество» как вредоносная. Ничего не делает, пока вы не включите снова.</string>

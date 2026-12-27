@@ -885,6 +885,7 @@
 "cardConsentMovesDetail" = "Các tác vụ của bạn, chỉ khi bạn nhấn chuột hoặc nhấn phím trong đó. Bảng không bao giờ có thể gộp hoặc hủy bỏ.";
 "cardConsentMovesLine" = "Có thể xếp hàng, khởi chạy và bỏ qua tác vụ của bạn khi bạn nhấn";
 "cardConsentMovesValue" = "Tác vụ của bạn khi bạn nhấn: xếp hàng, khởi chạy và bỏ qua";
+"cardConsentNoMaker" = "Bảng không ghi tên người làm, nên hiển thị như một bảng của chính bạn.";
 "cardConsentNothingOfYours" = "Không lưu gì của bạn";
 "cardConsentPanelNote" = "Bảng không chạy mã riêng trong ứng dụng và không gửi gì ra khỏi %1$@.";
 "cardConsentPanelNoteThrough" = "Bảng không chạy mã riêng trong ứng dụng và không gửi gì ra khỏi %1$@, ngoại trừ qua các tích hợp đó.";
@@ -898,6 +899,8 @@
 "cardConsentTurnBackOn" = "Bạn có thể bật lại sau.";
 "cardConsentTurnsOff" = "Tắt";
 "cardConsentTurnsOffInProject" = "Chỉ với các tác vụ của %1$@, khi quy trình này đang bật.";
+"cardConsentUpdateAsks" = "Phiên bản mới của %1$@ yêu cầu điều khác với những gì bạn đã đồng ý.";
+"cardConsentUpdateDropsMaker" = "Phiên bản mới của %2$@ không còn ghi tên người làm là %1$@.";
 "cardConsentUses" = "Sử dụng";
 "cardConsentUsesLine" = "Sử dụng %1$@: %2$@";
 "cardConsentUsesWhy" = "Lý do, theo lời mô tả: “%1$@”";
@@ -6337,6 +6340,8 @@
 "settingsAddRepositoryTitle" = "Thêm kho lưu trữ";
 "settingsAddedAsking" = "Thẻ của mục này đang chờ câu trả lời của bạn.";
 "settingsAddedFrom" = "Của %1$@ · %2$@ · phiên bản %3$@";
+"settingsAddedFromFolder" = "%1$@ · phiên bản %2$@";
+"settingsAddedFromUnversioned" = "Của %1$@ · %2$@";
 "settingsAddedPanelRemoveAsk" = "Gỡ bỏ %1$@? Các tệp và dữ liệu đã lưu sẽ bị gỡ cùng.";
 "settingsAddedPanels" = "Đã thêm";
 "settingsAddedStopped" = "Đã dừng: mục này bị rút khỏi Cộng đồng vì gây hại. Nó không làm gì cho đến khi bạn bật lại.";

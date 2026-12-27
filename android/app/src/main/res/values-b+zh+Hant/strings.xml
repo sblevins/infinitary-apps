@@ -1032,6 +1032,7 @@
     <string name="cardConsentMovesDetail">你的任務，每次僅在你於面板中點按或按鍵時。它永遠不能合併或捨棄。</string>
     <string name="cardConsentMovesLine">在你點按時可將你的任務排入佇列、開始和放棄</string>
     <string name="cardConsentMovesValue">你點按時的任務：排入佇列、開始和放棄</string>
+    <string name="cardConsentNoMaker">它沒有註明製作者，因此會顯示為你自己的面板。</string>
     <string name="cardConsentNothingOfYours">不讀取你的內容</string>
     <string name="cardConsentPanelNote">它不在應用程式中執行自己的程式碼，也不會把任何內容送出%1$s。</string>
     <string name="cardConsentPanelNoteThrough">它不在應用程式中執行自己的程式碼，除透過這些整合外，也不會把任何內容送出%1$s。</string>
@@ -1054,6 +1055,8 @@
     <string name="cardConsentTurnBackOn">你可以重新開啟它。</string>
     <string name="cardConsentTurnsOff">關閉</string>
     <string name="cardConsentTurnsOffInProject">僅限 %1$s 的任務，且只在這份作業手冊開啟期間。</string>
+    <string name="cardConsentUpdateAsks">%1$s 的新版本要求的內容與你同意的不同。</string>
+    <string name="cardConsentUpdateDropsMaker">%2$s 的新版本不再註明製作者 %1$s。</string>
     <string name="cardConsentUses">使用</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="other">%2$s，動作 %3$s，遵循「設定 → 整合」中的規則。</item>
@@ -7084,6 +7087,8 @@
     <string name="settingsAddRepositoryTitle">加入存放庫</string>
     <string name="settingsAddedAsking">它的卡片正在等你回答。</string>
     <string name="settingsAddedFrom">作者 %1$s · %2$s · 版本 %3$s</string>
+    <string name="settingsAddedFromFolder">%1$s · 版本 %2$s</string>
+    <string name="settingsAddedFromUnversioned">作者 %1$s · %2$s</string>
     <string name="settingsAddedPanelRemoveAsk">移除 %1$s？它的檔案和儲存的資料會一併移除。</string>
     <string name="settingsAddedPanels">已加入</string>
     <string name="settingsAddedStopped">已停止：它因有害已從社群撤下。在你重新開啟之前，它不會做任何事。</string>

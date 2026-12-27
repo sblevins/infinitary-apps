@@ -1080,6 +1080,7 @@
     <string name="cardConsentMovesDetail">Your tasks, each only when you click or press a key in it. It can never merge or discard.</string>
     <string name="cardConsentMovesLine">Can queue, start and drop your tasks when you click</string>
     <string name="cardConsentMovesValue">Your tasks when you click: queue, start and drop</string>
+    <string name="cardConsentNoMaker">It names no maker, so it shows as one of your own panels.</string>
     <string name="cardConsentNothingOfYours">Nothing of yours</string>
     <string name="cardConsentPanelNote">It runs no code of its own in the app and sends nothing off %1$s.</string>
     <string name="cardConsentPanelNoteThrough">It runs no code of its own in the app and sends nothing off %1$s except through those integrations.</string>
@@ -1105,6 +1106,8 @@
     <string name="cardConsentTurnBackOn">You can turn it back on.</string>
     <string name="cardConsentTurnsOff">Turns off</string>
     <string name="cardConsentTurnsOffInProject">Only for the tasks of %1$s, while this is on.</string>
+    <string name="cardConsentUpdateAsks">A new version of %1$s asks for something different from what you agreed to.</string>
+    <string name="cardConsentUpdateDropsMaker">A new version of %2$s no longer names its maker, %1$s.</string>
     <string name="cardConsentUses">Uses</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, action %3$s, under its rule in Settings → Integrations.</item>
@@ -7332,6 +7335,8 @@
     <string name="settingsAddRepositoryTitle">Add a repository</string>
     <string name="settingsAddedAsking">Its card is waiting for your answer.</string>
     <string name="settingsAddedFrom">By %1$s · %2$s · version %3$s</string>
+    <string name="settingsAddedFromFolder">%1$s · version %2$s</string>
+    <string name="settingsAddedFromUnversioned">By %1$s · %2$s</string>
     <string name="settingsAddedPanelRemoveAsk">Remove %1$s? Its files and saved data go with it.</string>
     <string name="settingsAddedPanels">Added</string>
     <string name="settingsAddedStopped">Stopped: it was withdrawn from Community as harmful. It does nothing until you turn it back on.</string>

@@ -885,6 +885,7 @@
 "cardConsentMovesDetail" = "내 작업은 패널 안에서 클릭하거나 키를 누를 때만 하나씩 다뤄요. 병합하거나 폐기할 수는 없어요.";
 "cardConsentMovesLine" = "클릭할 때 작업을 대기열에 넣고, 시작하고, 중단할 수 있어요";
 "cardConsentMovesValue" = "클릭할 때 내 작업: 대기열에 넣기, 시작, 중단";
+"cardConsentNoMaker" = "만든 사람이 적혀 있지 않아 내 패널로 표시돼요.";
 "cardConsentNothingOfYours" = "내 데이터 없음";
 "cardConsentPanelNote" = "앱에서 자체 코드를 실행하지 않고 %1$@ 밖으로 아무것도 보내지 않아요.";
 "cardConsentPanelNoteThrough" = "앱에서 자체 코드를 실행하지 않고, 이 연동을 통하는 경우를 빼면 %1$@ 밖으로 아무것도 보내지 않아요.";
@@ -898,6 +899,8 @@
 "cardConsentTurnBackOn" = "다시 켤 수 있어요.";
 "cardConsentTurnsOff" = "끄는 항목";
 "cardConsentTurnsOffInProject" = "이 런북이 켜져 있는 동안 %1$@의 작업에서만요.";
+"cardConsentUpdateAsks" = "%1$@의 새 버전이 동의한 내용과 다른 것을 요청해요.";
+"cardConsentUpdateDropsMaker" = "%2$@의 새 버전에는 만든 사람(%1$@)이 더 이상 적혀 있지 않아요.";
 "cardConsentUses" = "사용";
 "cardConsentUsesLine" = "%1$@ 사용: %2$@";
 "cardConsentUsesWhy" = "이유(패널의 말): “%1$@”";
@@ -6337,6 +6340,8 @@
 "settingsAddRepositoryTitle" = "저장소 추가";
 "settingsAddedAsking" = "카드가 답을 기다리고 있어요.";
 "settingsAddedFrom" = "제작 %1$@ · %2$@ · 버전 %3$@";
+"settingsAddedFromFolder" = "%1$@ · 버전 %2$@";
+"settingsAddedFromUnversioned" = "제작 %1$@ · %2$@";
 "settingsAddedPanelRemoveAsk" = "%1$@을(를) 제거할까요? 파일과 저장된 데이터도 함께 제거돼요.";
 "settingsAddedPanels" = "추가한 항목";
 "settingsAddedStopped" = "중지됨: 해로워서 커뮤니티에서 내려갔어요. 다시 켜기 전까지 아무것도 하지 않아요.";

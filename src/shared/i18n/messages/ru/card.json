@@ -292,6 +292,7 @@
   "cardConsentMovesDetail": "Вашими задачами, каждой только по вашему щелчку или нажатию клавиши на панели. Она никогда не сливает и не отбрасывает изменения.",
   "cardConsentMovesLine": "Может ставить в очередь, запускать и снимать ваши задачи по вашему щелчку",
   "cardConsentMovesValue": "Вашими задачами по вашему щелчку: ставит в очередь, запускает и снимает",
+  "cardConsentNoMaker": "Автор не указан, поэтому она отображается как одна из ваших собственных панелей.",
   "cardConsentNothingOfYours": "Ничего вашего",
   "cardConsentPanelNote": "Она не запускает в приложении собственный код, и данные не покидают {here}.",
   "cardConsentPanelNoteThrough": "Она не запускает в приложении собственный код, и данные не покидают {here}, кроме как через эти интеграции.",
@@ -326,6 +327,8 @@
   "cardConsentTurnBackOn": "Это можно снова включить.",
   "cardConsentTurnsOff": "Выключает",
   "cardConsentTurnsOffInProject": "Только для задач проекта {project}, пока это руководство включено.",
+  "cardConsentUpdateAsks": "Новая версия панели {title} запрашивает не то, на что вы согласились.",
+  "cardConsentUpdateDropsMaker": "В новой версии панели {title} больше не указан автор: {maker}.",
   "cardConsentUses": "Использует",
   "cardConsentUsesActions": {
     "plural": "count",

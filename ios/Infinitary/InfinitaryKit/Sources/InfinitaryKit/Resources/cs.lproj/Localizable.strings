@@ -885,6 +885,7 @@
 "cardConsentMovesDetail" = "Vaše úkoly, každý jen po vašem kliknutí nebo stisku klávesy v panelu. Nikdy nemůže slučovat ani zahazovat.";
 "cardConsentMovesLine" = "Po kliknutí může vaše úkoly zařadit do fronty, spustit a vzdát";
 "cardConsentMovesValue" = "Vaše úkoly po kliknutí: zařadit do fronty, spustit a vzdát";
+"cardConsentNoMaker" = "Neuvádí autora, takže se zobrazuje jako jeden z vašich vlastních panelů.";
 "cardConsentNothingOfYours" = "Nic vašeho";
 "cardConsentPanelNote" = "Nespouští v aplikaci žádný vlastní kód a nic neposílá mimo %1$@.";
 "cardConsentPanelNoteThrough" = "Nespouští v aplikaci žádný vlastní kód a nic neposílá mimo %1$@ jinak než přes tyto integrace.";
@@ -898,6 +899,8 @@
 "cardConsentTurnBackOn" = "Můžete to znovu zapnout.";
 "cardConsentTurnsOff" = "Vypíná";
 "cardConsentTurnsOffInProject" = "Jen pro úkoly projektu %1$@, dokud je toto zapnuté.";
+"cardConsentUpdateAsks" = "Nová verze panelu %1$@ žádá o něco jiného, než s čím jste souhlasili.";
+"cardConsentUpdateDropsMaker" = "Nová verze panelu %2$@ už neuvádí svého autora: %1$@.";
 "cardConsentUses" = "Používá";
 "cardConsentUsesLine" = "Používá integraci %1$@: %2$@";
 "cardConsentUsesWhy" = "Proč, jeho slovy: „%1$@“";
@@ -6337,6 +6340,8 @@
 "settingsAddRepositoryTitle" = "Přidat repozitář";
 "settingsAddedAsking" = "Jeho karta čeká na vaši odpověď.";
 "settingsAddedFrom" = "Autor %1$@ · %2$@ · verze %3$@";
+"settingsAddedFromFolder" = "%1$@ · verze %2$@";
+"settingsAddedFromUnversioned" = "Autor %1$@ · %2$@";
 "settingsAddedPanelRemoveAsk" = "Odebrat %1$@? Odeberou se i soubory a uložená data.";
 "settingsAddedPanels" = "Přidané";
 "settingsAddedStopped" = "Zastaveno: položka byla stažena z Komunity jako škodlivá. Nic nedělá, dokud ji znovu nezapnete.";
