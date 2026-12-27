@@ -1363,6 +1363,25 @@
     return secretState?.words[how][kind] ?? "";
   }
 
+  /**
+   * The words of a bar whose secret came or went are no longer true: they go, and one no longer kept says so at once
+   * where the pointer or the keyboard already rests on it.
+   * @param {HTMLElement} bar
+   */
+  function relabel(bar) {
+    const focused = document.activeElement;
+    const holder =
+      focused?.matches(":focus-visible") &&
+      (focused === bar || (focused.matches("summary") && focused.contains(bar)))
+        ? focused
+        : null;
+    restLabel.leave(bar);
+    if (holder) restLabel.leave(holder);
+    const rests = bar.matches(":hover") ? bar : holder;
+    if (rests && bar.getAttribute("data-inf-secret") === "gone")
+      restLabel.enter(rests, barWords(bar, "point"));
+  }
+
   root.addEventListener("pointerover", (event) => {
     const bar = barAt(event.target);
     if (bar && event.pointerType === "mouse") restLabel.enter(bar, barWords(bar, "point"));
@@ -1556,8 +1575,12 @@
   const takeSecrets = (state) => {
     secretState =
       /** @type {{ secrets?: NonNullable<typeof secretState> } | null} */ (state)?.secrets ?? null;
-    for (const bar of document.querySelectorAll("[data-secret-place]"))
-      drawSecret(/** @type {HTMLElement} */ (bar));
+    for (const node of document.querySelectorAll("[data-secret-place]")) {
+      const bar = /** @type {HTMLElement} */ (node);
+      const was = bar.getAttribute("data-inf-secret");
+      drawSecret(bar);
+      if (bar.getAttribute("data-inf-secret") !== was) relabel(bar);
+    }
   };
   takeSecrets(bridge.state);
   bridge.onState((state) => {

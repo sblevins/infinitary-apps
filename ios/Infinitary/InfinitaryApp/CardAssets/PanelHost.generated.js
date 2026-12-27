@@ -17530,7 +17530,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     parent.postMessage({ fm: VERSION, document: documentId, type: "ready", reuseReads: true }, "*", [presses.port2]);
   })();
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-ImBLtTEGSmTyIbhHHBnvNF5u5b87GPdFkcAH7HBaxc0=";
+  const FRAME_BRIDGE_SHA256 = "sha256-sYTDvhgv8CG4r+mUffW6LjD54vFKs1WU34hqZalRgqM=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

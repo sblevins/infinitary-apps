@@ -1,5 +1,6 @@
 import type { CrewTranscript } from "@shared/crewTranscript";
 import type { ShownSecret } from "@shared/hiddenSecrets";
+import { privateDetailsSecretGone } from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import type { TaskDetail } from "../../src/shared/tasks";
@@ -55,7 +56,7 @@ test("an older home's words stay as they are; a refused or late answer shows not
   const bridge = fakeBridge(subscribed(await seededHome()));
   let marks = false;
   bridge.answer("inf:tasks:crewmate", () => transcript(marks, marks ? "2" : "1"));
-  const answers: ((answer: ShownSecret | Error) => void)[] = [];
+  const answers: ((answer: ShownSecret | null | Error) => void)[] = [];
   bridge.answer(
     "inf:tasks:secret",
     () =>
@@ -95,6 +96,20 @@ test("an older home's words stay as they are; a refused or late answer shows not
   answers[2]?.({ ref: "q8Yt", value: VALUE, places: [] });
   await expect.poll(() => bar()?.dataset.infSecret).toBe("shown");
   expect(said()?.textContent).toContain(`I signed in with ${VALUE} and printed a test page.`);
+
+  // One the home no longer keeps says so to the keyboard that asked, with no second look needed.
+  hideShownPrivate();
+  await expect.poll(() => bar()?.dataset.infSecret).toBe("hidden");
+  bar()?.blur();
+  await userEvent.tab();
+  bar()?.focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(() => bridge.requests("inf:tasks:secret").length).toBe(4);
+  answers[3]?.(null);
+  await expect.poll(() => bar()?.dataset.infSecret).toBe("gone");
+  await expect
+    .poll(() => document.querySelector("[data-icon-label]:not([hidden])")?.textContent)
+    .toBe(privateDetailsSecretGone());
 });
 
 test("a record an older home reads draws its report's words as they are, and a newer one's draws the bar", async () => {

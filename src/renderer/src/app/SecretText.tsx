@@ -1,7 +1,7 @@
 import type { SecretMark } from "@shared/hiddenSecrets";
-import { type ReactNode, useEffect, useSyncExternalStore } from "react";
+import { type ReactNode, useEffect, useRef, useSyncExternalStore } from "react";
 import { labelEnter } from "../design/core/iconLabel";
-import { useRestLabel } from "../design/core/restLabel";
+import { useRestLabelWith } from "../design/core/restLabel";
 import {
   privateVersion,
   type SecretSpot,
@@ -29,15 +29,22 @@ function SecretBar({
   useSyncExternalStore(subscribePrivate, privateVersion, privateVersion);
   const now = secretState(spot);
   const { state } = now;
-  const rest = useRestLabel(
+  const own = useRef<HTMLSpanElement>(null);
+  const rest = useRestLabelWith<HTMLSpanElement>(
     state === "hidden"
       ? PRIVATE_WORDS.secretPoint(kind)
       : state === "gone"
         ? PRIVATE_WORDS.secretGone()
         : undefined,
     { fact: true },
+    { ref: own },
   );
   useEffect(() => (state === "shown" ? secretDrawn() : undefined), [state]);
+  // The press that found it gone took the label away: what the pointer or the keyboard still rests on says so at once.
+  useEffect(() => {
+    if (state === "gone" && own.current?.matches(":hover, :focus-visible"))
+      labelEnter(own.current, PRIVATE_WORDS.secretGone());
+  }, [state]);
   const hidden = state === "hidden";
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: a button while the secret is hidden; once shown it is words that keep the focus.
